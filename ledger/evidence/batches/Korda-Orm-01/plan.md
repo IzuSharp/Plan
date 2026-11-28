@@ -1,11 +1,12 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **research selection, detailed specifications, cross-review and paired-PR
-delivery complete**. The user's 2026-11-28 continuation reopened the earlier
-own-executor choice and required instructions detailed enough for implementation
-without another architecture design phase. This task authorizes research, formal
-Design/Plan changes and necessary document CI only. Product implementation, merge,
-publication, cutover and deletion remain unauthorized.
+Status: **third-round Fluent SQL precompilation research in progress**. The earlier
+2026-11-28 continuation completed mature execution selection and detailed
+implementation specifications. The further instruction adds a build-time Fluent
+compiler with jOOQ-wide SQL coverage and the same requirement that implementers
+can follow the plan without designing another protocol. This task authorizes
+research, formal Design/Plan changes and necessary document CI only. Product
+implementation, merge, publication, cutover and deletion remain unauthorized.
 
 ## Objective and fixed result
 
@@ -67,7 +68,7 @@ explicit seams; SQLite scalar/RETURNING and MariaDB JSON budget behavior require
 profile-specific rules; existing package validation needed an exact dependency
 closure protocol. The handoff records the final repairs and evidence boundaries.
 
-## Milestones and remaining delivery gates
+## Completed second-round milestones
 
 1. **Complete:** preserve the existing task branches/PRs, formal reopening and
    read-only product scope; retain valid earlier jOOQ work without ritual reruns.
@@ -97,6 +98,42 @@ Real modules and services become mandatory at each declared acceptance gate.
 Four database profiles plus specified advanced/nested slices are mandatory final
 scope; Parser is optional. Product cutover and retirement have later independent
 review and concrete authorization requirements.
+
+## Third-round milestones and delivery gates
+
+1. **Complete:** reverify the same task branches and open PRs, preserve the prior
+   research and product read-only boundary, and reopen this plan and handoff.
+2. **In progress, parallel:** inspect fixed EF Core 11, Roslyn, ASP.NET Core,
+   ComputeSharp and jOOQ sources; derive a source-backed mechanism and full SQL
+   family inventory. The inventory combines DSL declarations, public Step
+   interfaces and rendering implementations; an incomplete QOM is not its sole
+   coverage denominator. Record commercial/unavailable implementation boundaries.
+3. **In progress, parallel:** compare complete-chain interception, build-time
+   source transformation and explicit compilation boundaries through actual
+   Linux prototypes. Prove original evaluation order, single evaluation and
+   exception/cancellation behavior as well as elimination of runtime AST/render
+   work. Run Native AOT, unmodified Dapper.AOT Runtime and a real database/DTO path.
+4. **Pending:** freeze a shared SQL semantics/type/rendering path, schema metadata
+   input, exact compiler stages, typed capture protocol, generated factories,
+   local build/publish behavior, diagnostics, finite-variant policy and explicit
+   runtime fallback. No user business code is executed by static analysis.
+5. **Pending:** reconcile all affected architecture/contracts/generation/schema/
+   execution/package/CI documents and detailed task packets. Add independent
+   compiler/coverage tasks and their real start/acceptance dependencies. Every
+   jOOQ family needs an explicit lowering or availability entry and acceptance
+   ownership; a representative prototype is not exhaustive feature acceptance.
+6. **Pending:** measure precompiled, pre-rendered and runtime paths separately
+   against direct-provider and hand-written Dapper.AOT controls. Report allocation,
+   timing variation, build/incremental costs and generated/native size within the
+   actually measured scope. Derive prospective product gates from evidence.
+7. **Pending:** independent review of other owners' specifications, formal source
+   attribution/license review, final immutable Design pin, normal local/GitHub
+   document CI and updates to the existing PRs and this maintained handoff.
+
+Completion requires either an extensible, actually demonstrated route that merits
+implementation, or source-backed blockers after reasonable alternatives have
+been researched. A SELECT-only demonstration or the prior runtime-reuse result
+does not close this round. Do not implement, merge or publish the product.
 
 ## Source and evidence policy
 

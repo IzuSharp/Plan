@@ -1,17 +1,18 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **research, detailed implementation specifications, independent cross-review
-and paired-PR delivery complete**. Research stop
-condition A is met: the verified route merits implementation. Product implementation,
-merge, package publication, cutover and deletion remain unauthorized. This is the
-single maintained continuation and result record for Korda-Orm-01.
+Status: **third-round Fluent SQL precompilation research in progress**. The prior
+runtime-reuse research, detailed specifications and paired delivery remain valid
+within their recorded scope. Their stop condition A does not establish the new
+compile-time route. Product implementation, merge, package publication, cutover
+and deletion remain unauthorized. This is the single maintained continuation and
+result record for Korda-Orm-01.
 
 ## Scope and formal entries
 
 - [Research and specification plan](plan.md).
 - Existing review PRs: [Korda-Design #23](https://github.com/IzuSharp/Korda-Design/pull/23) and [Plan #39](https://github.com/IzuSharp/Plan/pull/39); both remain open and unmerged.
 - [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 30 detailed task packets.
-- [Final published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md.
+- [Second-round published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md; this remains the graph pin until the third-round design is reconciled and published.
 - [Execution selection and alternatives](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/execution-aot.md), [mature-runtime analysis](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/mature-execution.md) and [bounded validation](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/validation.md).
 
 Only IzuSharp/Korda-Design and IzuSharp/Plan are writable, on the existing
@@ -21,7 +22,39 @@ branch, PR, workflow or setting was changed. All raw experiments, checkouts,
 generated source, logs, archives, binaries and benchmark outputs remain outside
 the document repositories and were not uploaded elsewhere.
 
-## Fixed decision and what the implementer receives
+## Third-round scope and continuation checkpoint
+
+The user's further 2026-11-28 instruction requires ordinary strongly typed Fluent
+SQL to compile into SQL, typed parameter layout and execution wiring before the
+application runs. Coverage must account for essentially the complete jOOQ SQL
+surface, not stop at a small SELECT subset. SQL language coverage and the ability
+to statically interpret arbitrary C# are separate obligations: fixed structure,
+bounded structural variants and truly dynamic runtime queries receive explicit,
+observable policies. A terminal interceptor alone does not satisfy elimination
+of receiver-chain construction, argument-tree construction and repeated rendering.
+
+The existing unmodified Dapper.AOT Runtime and driver decisions are retained.
+Research now examines EF Core 11 / Roslyn, ASP.NET Core request delegate generation,
+ComputeSharp and other relevant mature sources, distinguishing source reuse,
+source adaptation, algorithm transfer, reference-only mechanisms and SQL-specific
+work. No EF Runtime, LINQ or IQueryable becomes a product dependency.
+
+Parallel work is active with disjoint ownership: compiler/source and build-host
+research; actual Linux Native AOT Fluent-to-database proof and controlled costs;
+jOOQ-wide coverage plus mature generator extension mechanisms; and coordination
+of shared semantics, contracts, task packets, dependency graph and delivery.
+The compiler mechanism is not selected until its complete-chain behavior,
+evaluation semantics, normal local build integration and costs are checked.
+
+The opening checkpoint reverified Design #23 at
+`8962dceda119d66eba00425a0500bcfcdb93553b` and Plan #39 at
+`8eed7616c1965ba14d0674825ed2c74c7c87cc34`; both were open and unmerged. The new
+round must update the formal architecture and implementation packets, perform
+independent review, pin the final new Design commit in Plan and complete ordinary
+document CI on these same PRs. Source copies, generated source and all raw research
+remain scratch-only under the existing evidence policy.
+
+## Retained runtime decision and second-round implementation specifications
 
 The default is a driver-free C# DSL and renderer translated from reviewed jOOQ
 semantics, **unmodified Dapper.AOT1.1.0 Runtime**, a small typed-layout
