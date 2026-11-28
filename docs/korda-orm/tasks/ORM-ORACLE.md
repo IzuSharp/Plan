@@ -151,3 +151,19 @@ for explicit regeneration. The latter requires a user-selected scratch output an
 never writes caches/logs/binaries into tracked case directories. Record concise
 source-linked conclusions and maintained expectations only. Register orm-oracle;
 Integration owns the later actual Korda/database matrix, not this harness task.
+
+
+## Full-language and compile/runtime parity corpus
+
+Extend the maintained oracle corpus with precompile-coverage's complete operation
+families and profile cases, retaining exact jOOQ source/provenance and unavailable
+commercial boundaries. Runtime-versus-compiled equality alone is insufficient:
+both could share a wrong renderer. Keep independent pinned-source SQL/semantic
+oracles and direct-provider result checks, especially NULL quantifiers, FILTER,
+QUALIFY phase order, DISTINCT ON, nested collections and DDL.
+
+The catalogue manifest gives each supported full signature a family/recipe/case
+owner. Verify classifiable source deltas and checked unavailability rather than a
+SELECT-only success percentage. Do not download or upload raw upstream snapshots
+as document CI evidence; the product's explicit oracle refresh is separate from
+ordinary builds and native consumers.

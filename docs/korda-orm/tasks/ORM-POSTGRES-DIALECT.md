@@ -89,7 +89,9 @@ is admitted only as its explicit node with the ORDER BY prefix validation below.
 CTE bodies containing accepted DML are admitted only in the explicit DML-CTE
 context, with a declared RETURNING shape and no recursive self-reference.
 
-Unsupported baseline: QUALIFY, MERGE, vendor optimizer hints, procedural SQL,
+Unsupported initial forms remain vendor optimizer hints and unavailable procedural SQL;
+QUALIFY and ordinary PostgreSQL 18 MERGE now follow the mandatory coverage recipes.
+Unsupported execution behaviors include
 implicit generated-key queries, and any feature missing a registered writer.
 No generic “PostgreSQL supports advanced SQL” flag enables these families. Lock
 clauses are limited to the explicitly modeled `FOR UPDATE` / `FOR SHARE`, optional
@@ -245,3 +247,43 @@ artifacts, never beside source. Run this packet's enumerated pure fixtures and
 report individual case failures with nonzero exit. The runner does not start a
 database, accept an absent peer as a passing stub, or claim live SQL correctness.
 Real four-server rows, faults and SQL execution remain ORM-INTEGRATION's gate.
+
+
+## Full jOOQ-derived coverage and precompilation
+
+This profile consumes the actual ORM-LANGUAGE-EXPANSION nodes and shared lowerers
+before final acceptance. The earlier inventory is an initial subset, not a final
+capability ceiling. Implement the exact precompile-coverage operation/profile
+ledger, sections4.2/4.3 and section7 recipes; every operation receives its own
+native/equivalent/unsupported entry with version, settings, volatility and codec
+preconditions. The compiler and runtime call this same rules implementation.
+
+DISTINCT ON and QUALIFY use their explicit native or checked derived/window
+lowerings; hidden columns never leak into visible result shape or DISTINCT.
+Aggregate FILTER is operation-specific, preserving NULL-retaining semantics.
+SEMI/ANTI preserves left duplicates, and nullable quantified rows preserve SQL
+TRUE/FALSE/UNKNOWN in projection as well as filtering. Named windows/frame offsets
+and lock clauses follow the extended profile-specific contract. PostgreSQL MERGE
+uses source-ordered actions; unsupported non-PostgreSQL MERGE remains an exact U
+cell, not a substitute upsert. DDL actions are separately classified with the real
+catalogue/grammar boundary.
+
+Add POSTGRES-PC01 compile/runtime SQL/layout/result parity; PC02 the required
+DISTINCT ON/QUALIFY stable and unsafe-expression cases; PC03 FILTER/quantifier NULL
+truth tables; PC04 named-window/frame and lock/version/engine cases; PC05 ordinary
+DDL create-inspect-query-drop and unsupported ALTER; PC06 metadata-only descriptor
+rendering without its runtime Type getter; and PC07 known unsupported operation
+ORMPC009 propagation. Execute supported cases against this profile's real database
+at aggregate acceptance. Rendering-only text success does not accept a SQL family.
+
+Do not add build-time driver I/O, duplicate compiler render rules, a Java executor,
+or hidden SET/prelude/restore commands. A jOOQ emulation requiring session mutation
+or a multi-command protocol is recorded as structurally compilable but outside
+the current single-command execution contract, with its precise source and reason.
+
+Implement IDialectRules.DescribeCapabilities with the exact immutable records,
+catalogue identity, complete-profile equality and closed operation/availability
+lookup from precompile-coverage section3.3. The common renderer owns BeforeDialect
+and AfterDialect expansion; this dialect's Lower remains NestedLowering followed
+by its own transform and never references Rendering. Unknown facts or a later pass
+reintroducing an earlier-stage node are errors, not an iterative fallback loop.

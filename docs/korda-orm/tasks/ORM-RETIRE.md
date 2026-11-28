@@ -8,6 +8,9 @@ Start after the actual accepted/authorized CUTOVER report. Require current sourc
 commit, switched/retained-old consumer inventory, exact new package closure and a
 concrete authorized removal manifest. A documentation PR, new product build or
 historical optimization approval does not satisfy this gate.
+The accepted closure is the eight-product 0.3.0-contract cohort, ORM-C01–C08,
+including Precompile's private host/tasks and the full mandatory SQL catalogue.
+Deletion must preserve the already accepted runtime and precompiled routes.
 
 The graph initially grants only `docs/orm/migration/retirement.md`. Prepare the
 maintained manifest before asking for any missing deletion authorization; the
@@ -29,6 +32,7 @@ are the following; they are not preapproved deletion globs:
 | Old driver transports | src/Data.Postgres, Data.Sqlite, Data.NativeHost/Providers | Remove only after loader/protocol/package consumers are zero |
 | Native database execution/compiler | native/cpp database-specific code, native/database, native/compiler where present | Enumerate files and target/reference closure; shared interop must remain |
 | Shared infrastructure | src/Korda.Core, native/interop, common CI/package utilities | Presume retained until every independent consumer is examined |
+| New compiler and shared SQL runtime | src/Orm/Compiler, Precompile.Build, Contracts, Language, Rendering and their accepted inputs | Retain: these implement the new shared semantics, full catalogue, ordinary build and explicit Off/dynamic route; a similar legacy name does not make them retirement candidates |
 | Packaging/tests | old provider package scripts/manifests and tests exclusive to removed modules | Preserve current release/history guidance; remove only now-orphaned execution assets |
 | Licenses/notices | per-component notices and THIRD_PARTY_NOTICES entries | Retain obligations for any translated/shared code or shipped native driver |
 
@@ -63,9 +67,14 @@ commit raw rg output, native binaries, profiling data or source archives.
 3. Remove their exact project/package/native target references and obsolete loader
    entries. Coordinate shared registry/root edits with ORM-CI; do not delete an
    existing check while a retained consumer still needs it.
-4. Update the seven new packages' actual input/asset closure and notices. The new
+4. Update the eight new packages' actual input/asset closure and notices. The new
    product must remain independent of the old compiler/executor; preserve
    Microsoft.Data.Sqlite's required SQLitePCLRaw/e_sqlite3 driver-native assets.
+   Keep Precompile's exact task/host/catalogue and pure implementation payloads,
+   normal generator schema/DTO/registrar behavior, source attribution and matching
+   cohort fingerprints. Do not delete shared runtime AST/rendering code merely
+   because migrated fixed sites no longer execute it; Off and dynamic queries
+   remain supported, and the build host uses those same semantic implementations.
 5. Update current documentation/entry points so they do not link deleted live files.
    Historical acceptance/design documents keep their historical commit references
    and scope; do not rewrite them to imply they described the new implementation.
@@ -84,11 +93,13 @@ commit raw rg output, native binaries, profiling data or source archives.
 | RET-03 | Pure Korda.Orm exact nupkg Native AOT consumer | Runs without old native loader/query compiler/executor |
 | RET-04 | PostgreSQL/MySQL exact native consumers | Use their selected mature drivers and intended native dependency closure only |
 | RET-05 | SQLite exact native consumer in clean package cache | Required driver-native SQLite still loads and query/transaction cases pass |
-| RET-06 | Seven package file lists and notices | No obsolete payload/duplicate Execution DLL; all remaining obligations retained |
+| RET-06 | Eight package file lists and notices | No obsolete payload/duplicate Execution DLL; exact private compiler closure and all remaining obligations retained |
 | RET-07 | Existing retained-old/shared module checks | Still build/run, or their absence is explicitly part of the accepted cutover scope |
 | RET-08 | Current Markdown/source/build links | No unintended broken reference; historical commit links remain valid |
 | RET-09 | Removal manifest versus Git diff | Every deleted/edited legacy path accounted for; no unapproved broad cleanup |
 | RET-10 | Prior supported release availability and rollback instructions | Historical release remains obtainable; no rewritten/deleted Git history |
+| RET-11 | Packaged fixed/finite and Off/runtime routes after changed shared inputs | Complete accepted catalogue/binding denominator remains intact; ordinary Require/Off mode transitions and actual native queries still work |
+| RET-12 | Precompile build assets, schema staging and retained normal generator | No legacy loader dependency; original sources unchanged, one schema owner, DTO/registrars intact and no private tool payload deployed |
 
 If an incoming consumer or unexplained native import remains, retain that component
 and return a precise blocker to CUTOVER. Completion is the reviewed bounded removal

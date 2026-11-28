@@ -1,12 +1,13 @@
-# ORM-PACKAGE — seven fixed products and exact archive consumers
+# ORM-PACKAGE — eight fixed products and exact archive consumers
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed package boundary
 
 Use the graph-pinned Design architecture, `implementation-spec.md`,
-`generation-integration.md`, `mature-execution.md`, ORM-C05/ORM-C06 and provenance
-policy. Package boundaries are decided here; the implementer does not choose a
+`generation-integration.md`, `mature-execution.md`, `compile-time-design.md`,
+`precompile-coverage.md`, ORM-C01–ORM-C08 version 0.3.0 and provenance policy.
+Package boundaries are decided here; the implementer does not choose a
 new product split or silently swap the execution backend.
 
 | NuGet ID | Shipped managed/build assets | Normal dependency closure |
@@ -18,6 +19,7 @@ new product split or silently swap the execution backend.
 | `Korda.Orm.MySql` | MySqlConnector adapter with separate MySQL/MariaDB profiles | Matching Execution, MySqlConnector 3.0.0 and its closure only |
 | `Korda.Orm.Generators` | `analyzers/dotnet/cs/Korda.Orm.Generators.dll`, required private helper dependencies and `buildTransitive` property registration | Optional build tooling; no `lib/` runtime payload, driver or runtime Roslyn dependency |
 | `Korda.Orm.Schema` | net11.0 framework-dependent .NET tool, command `korda-orm-schema`, static acquisition adapters and offline emitter | Tool-owned closure of the three adapters and their drivers; not an application dependency |
+| `Korda.Orm.Precompile` | Isolated net11.0 compiler host, lightweight MSBuild task, props/targets and exact private semantic/catalogue/Roslyn closure | Optional build tooling; consumer uses PrivateAssets=all; no `lib/`, analyzer payload, implicit provider or application runtime dependency |
 
 Provider packages depend on the same Execution package. They must not each bundle
 another assembly with the same Execution identity. Internal modules remain
@@ -29,6 +31,14 @@ it must not leak into a provider or pure-core application.
 command/typed values, a `DbConnection` and explicit static factories without using
 Fluent queries, the Korda generator or a Korda-specific provider package. Its
 archive consumer must prove that use case.
+
+All eight products belong to the initial coordinated 0.3.0-contract cohort and
+use the accepted candidate version supplied by NW_VERSION. Each consumer selects
+only its required products. Precompile's private pure implementation DLLs must
+match the exact application-side semantic implementations and catalogue contract,
+not merely share a version string. The build host validates those hashes through
+ORM-C08; mixing an older compiler payload with a newly changed Core is an error.
+Do not introduce a ninth public compiler, protocol or MSBuild micro-package.
 
 ## Exact internal assembly and module manifests
 
@@ -45,13 +55,18 @@ a different split during packaging.
 | `orm-package-mysql` | orm-mysql-driver | Korda.Orm.MySql |
 | `orm-package-generator` | orm-generator | No lib asset; Korda.Orm.Generators under analyzers/dotnet/cs |
 | `orm-package-schema-tool` | orm-schema-tool | Korda.Orm.SchemaTool and its private tool closure under tools/net11.0/any |
+| `orm-package-precompile` | orm-compiler, orm-precompile-build and the exact private pure semantic/emitter inputs | No lib asset; Korda.Orm.Compiler under tools/net11.0/any and Korda.Orm.Precompile.Build under tasks/net11.0 |
 
-`orm-language` includes query/expressions/DML/relational leaves once. Source projects
+`orm-language` includes query/expressions/DML/relational/language-expansion leaves
+once. The compiler aggregate includes coverage/frontend/emission/hosting leaves;
+the build-task leaf remains a separate project. Source projects
 are `src/Orm/<Module>/<AssemblyName>.csproj`, with the fixed exceptions
 `Schema/Korda.Orm.SchemaModel.csproj`, `Generation/Korda.Orm.Generators.csproj`,
 `SchemaTool/Korda.Orm.SchemaTool.csproj`, dialects under `Dialects/<Family>/`, and
-provider projects under `Providers/<Family>/`. The optional Parser assembly is
-not an initial mandatory payload; accepting it later does not create an eighth
+provider projects under `Providers/<Family>/`, plus
+`Compiler/Korda.Orm.Compiler.csproj` and
+`Precompile.Build/Korda.Orm.Precompile.Build.csproj`. The optional Parser assembly
+is not an initial mandatory payload; accepting it later does not create another
 public micro-package.
 
 The generator's archive also contains exactly
@@ -84,6 +99,81 @@ ORMGEN007. Do not glob every JSON file or run a target that connects to a databa
 Physical CLI output uses None/omission of the corresponding AdditionalFile and
 contains no DbRow attributes that would trigger duplicate mapping generation.
 
+### Exact Precompile archive and consumer setup
+
+The Precompile archive has the following fixed asset roots. Its reviewed package
+manifest lists every file, identity, version, input fingerprint and SHA-256;
+wildcard copying of restore output is not an implementation of this manifest.
+
+| Archive path | Required payload and isolation rule |
+| --- | --- |
+| `buildTransitive/Korda.Orm.Precompile.props` | Supported Auto/Require/Off/profile/limit defaults, exact private task/host paths and schema metadata registration |
+| `buildTransitive/Korda.Orm.Precompile.targets` | ORM-C08 staged build, root lease, compiler-input replacement/state stamp, retained FileWrites and exclusive Clean |
+| `tasks/net11.0/Korda.Orm.Precompile.Build.dll` | Lightweight in-process task; source-linked protocol and BCL JSON only; resolve MSBuild interfaces from the selected MSBuild host, without bundling another Microsoft.Build assembly |
+| `tools/net11.0/any/Korda.Orm.Compiler.dll` | Framework-dependent net11.0 compiler entrypoint; no RID apphost is required |
+| `tools/net11.0/any/Korda.Orm.Compiler.deps.json` and `.runtimeconfig.json` | Exact private closure and Microsoft.NETCore.App 11 runtime requirement |
+| `tools/net11.0/any/<pure-assembly>.dll` | The eleven exact Core assembly names listed above, with matching implementation bytes; no Execution or provider DLL |
+| `tools/net11.0/any/Microsoft.CodeAnalysis.dll` and `Microsoft.CodeAnalysis.CSharp.dll` | Pinned SDK-compatible Roslyn 5.12.0-1.26529.118 host dependencies and only their reviewed private nonframework closure |
+| `tools/net11.0/any/catalog/` | Coverage-owned package catalog.json, 62 operations/<familyId>.json files, four exact profile files, method-bindings.json and coverage-manifest.json; fixed names and per-file hashes from the shared catalogue protocol |
+| `korda/public.json`, package README, license and notices | Existing input-fingerprint/provenance protocol plus compiler source-adaptation notices |
+
+No task/host dependency goes into `lib/`, `ref/`, `analyzers/`, application
+runtime targets or consumer CopyLocal items. No EF, database driver, Java/native
+query executor, app assembly or whole SDK is copied into the private tool closure.
+The host links the neutral schema emitter against its single net11.0 SchemaModel;
+it does not load Generators.dll. Its Roslyn 5.12 pin is independent of the ordinary
+netstandard2.0 generator's Roslyn 4.14 compile references. The task process never
+loads either Roslyn set or the SQL semantic assemblies.
+
+The four profile payload names are `profiles/postgresql-18.json`,
+`profiles/sqlite-3.45.json`, `profiles/mysql-8.4.json` and
+`profiles/mariadb-11.8.json`. Package catalog.json has Kind=package,
+SourceCatalogHash and the 68 payload entries with SHA-256, preserving the 66
+source payloads and adding the two build-derived manifests. Follow Coverage's
+exact canonical schema and case ordering; do not produce a second catalogue index.
+The installed task starts the selected dotnet host with ArgumentList containing
+the absolute packaged compiler DLL, `--request`, its absolute request path,
+`--result` and its absolute result path. ORM-C08 section 7.5 owns the outcome/exit,
+bounded stream-drain and cancellation protocol; the package adds no wrapper shell
+or alternate command discovery mechanism.
+
+Every project whose own source contains queries to precompile explicitly references
+the package. PrivateAssets=all prevents accidental transitive activation in that
+project's consumers; installing it only in the final app does not rewrite an
+already compiled referenced library. A normal SQLite consumer uses:
+
+```xml
+<PropertyGroup>
+  <KordaOrmCohortVersion>ACCEPTED_EXACT_CANDIDATE_VERSION</KordaOrmCohortVersion>
+  <KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode>
+  <KordaOrmProfilesFile>korda-orm.profiles.json</KordaOrmProfilesFile>
+</PropertyGroup>
+<ItemGroup>
+  <PackageReference Include="Korda.Orm.Sqlite" Version="$(KordaOrmCohortVersion)" />
+  <PackageReference Include="Korda.Orm.Generators" Version="$(KordaOrmCohortVersion)" PrivateAssets="all" />
+  <PackageReference Include="Korda.Orm.Precompile" Version="$(KordaOrmCohortVersion)" PrivateAssets="all" />
+  <AdditionalFiles Include="schema/app.korda-schema.json" KordaOrmGeneration="Incremental" />
+</ItemGroup>
+```
+
+Replace the displayed version token with the accepted exact version. The profile
+file has ORM-C08 formatVersion=1 and the complete validated settings map; it is an
+explicit content-hashed build input. `dotnet build` and `dotnet publish` use the
+packaged target automatically, without a user generation script or initial app
+execution. Only schema AdditionalFiles assigned to physical generation are staged
+to None for the real enabled compilation. Ordinary DTO mapping and final-consumer
+registrars remain enabled. Off and DesignTimeBuild retain their documented original
+schema behavior and separate analyzer-config ownership.
+MySQL/MariaDB consumer profiles use their complete rules-version 0.3.0 maps with
+`command_transport="mysqlconnector.text"`. Preserve this existing profile setting
+through packaged catalogue/configuration, compiled template and cache identities;
+do not add a second public execution-contract field. DescribeCapabilities and
+provider preflight enforce it together with CanPrepare=false before commands.
+Invalid build profile configuration is ORMPC006, pure DescribeCapabilities rejects
+an invalid profile with KORM-DIALECT-001, and a runtime mismatch/unsupported
+transport preflight is KORM-EXEC-001. Do not relabel configuration failure as the
+ORMPC009 unsupported-SQL diagnostic.
+
 ## Owned dependency staging in the existing runner
 
 The current product runner assumes one standalone owned package. The new public
@@ -100,13 +190,19 @@ and resolves to NW_VERSION for the first coordinated cohort. No ranges/floating
 versions are accepted. `externalDependencies` maps external IDs to exact pinned
 versions permitted in the nuspec. The initial owned edges are:
 
-- Core, Generators and the tool archive with its private dependency payload: no owned NuGet edge.
+- Core, Generators, Schema tool and Precompile with their declared private payloads: no owned NuGet edge.
 - Execution: Korda.Orm → orm-package-core.
 - Each provider: Korda.Orm.Execution → orm-package-execution; Core is transitive.
 
 The tool bundles its own declared managed/native tool closure, not application
 lib assets, and therefore does not acquire the provider packages as NuGet-owned
 edges. It still records their source/module inputs and exact external versions.
+Precompile likewise records all embedded pure/Roslyn implementation inputs but
+does not acquire Core/Execution/provider packages as hidden consumer dependencies.
+Its cohort and content checks still require the explicit application's semantic
+packages to match. A later independent package release is allowed only when the
+complete accepted compatibility/input closure remains exact; a changed semantic
+implementation requires a matching reviewed Precompile payload.
 The direct runtime Execution edge needs Dapper.AOT 1.1.0 only; that package's
 net10.0 runtime group has no Dapper dependency. Dapper 2.1.100 belongs to the
 original-SqlMapper/DynamicParameters compatibility fixture, not the default
@@ -159,12 +255,129 @@ owned dependency, cycle, old-product unchanged behavior, and successful fresh-ca
 Execution and provider archive consumers. Tests verify the target feed still has
 one nupkg and no dependency archive is accidentally published as that target.
 
+### Fixture-only cohort inputs
+
+The analyzer and Precompile have no owned runtime NuGet edge, but their executable
+consumers need other public products. Declare those test inputs separately in
+the same package manifest as `consumerDependencies`: canonical owned NuGet ID to
+`{ "module": "orm-package-...", "version": "candidate" }` or a reviewed exact
+accepted version. Use `consumerExternalDependencies` for exact external fixture
+roots that are absent from the target's own closure. These two maps never become
+nuspec dependencies, release.json dependency edges or publication targets.
+
+The initial consumer roots are fixed:
+
+| Target | consumerDependencies roots | Additional external fixture roots |
+| --- | --- | --- |
+| Korda.Orm | None | None |
+| Korda.Orm.Execution | None | Microsoft.Data.Sqlite 11.0.0 for the application-supplied driver; Dapper 2.1.100 only for its original-SqlMapper compatibility fixture |
+| Korda.Orm.PostgreSql, Korda.Orm.Sqlite, Korda.Orm.MySql | Korda.Orm.Generators | None beyond the declared product closures |
+| Korda.Orm.Generators | Korda.Orm.Sqlite | None beyond the declared product closures |
+| Korda.Orm.Schema | Korda.Orm.PostgreSql, Korda.Orm.Sqlite, Korda.Orm.MySql, Korda.Orm.Generators | None beyond the declared product closures |
+| Korda.Orm.Precompile | Korda.Orm.PostgreSql, Korda.Orm.Sqlite, Korda.Orm.MySql, Korda.Orm.Generators | None beyond the declared product closures |
+
+Each consumer root uses its exact package-module row and the initial candidate
+cohort version. Expand its real ownedDependencies transitively with the **same**
+staging helper, without recursively expanding that dependency's consumerDependencies.
+For example, staging SQLite for the Generators fixture must not recurse back into
+SQLite's own Generators fixture. This is a test-root expansion, not a new public
+package dependency cycle. Build/stage archives as needed without requiring their
+aggregate Package acceptance state; only their actual artifact/input validation
+is required before the consumer executes.
+
+Keep NW_FEED and NW_DEPENDENCY_FEED unchanged. Place only extra fixture archives,
+excluding the target and its already staged real owned closure, in a separate
+read-only `NW_CONSUMER_FEED`. Write `NW_CONSUMER_MANIFEST` with the following
+exact version-1 shape:
+
+```text
+schema_version: 1
+role: "consumer-fixtures"
+target: { id, version, module }
+roots: [ { id, version, module } ]
+external_roots: { externalNuGetId: exactVersion }
+contexts: [ { id, kind, owned_roots: [ id ], external_roots: [ id ] } ]
+packages: [ packageRecord + { feed: "target" | "dependency" | "consumer" } ]
+```
+
+`target` matches NW_PACKAGE/NW_VERSION and the reviewed module. `roots` equals
+the resolved consumerDependencies set; `external_roots` equals the declared
+consumerExternalDependencies map. Arrays/maps use ordinal canonical ID order.
+`contexts` equals the package manifest's reviewed `consumerContexts` records;
+kind is exactly `application` or `dotnet-tool`, and all root IDs resolve to the
+validated owned or external sets. Use these initial restore contexts:
+
+| Target | Context ID/kind and exact owned roots |
+| --- | --- |
+| Core | app/application: Korda.Orm |
+| Execution | app/application and compat/application: Korda.Orm.Execution; external app root Microsoft.Data.Sqlite, compat roots Microsoft.Data.Sqlite and Dapper |
+| Each provider | app/application: that provider and Korda.Orm.Generators; MySQL/Maria run separately from the same MySql restore context |
+| Generators | app/application: Korda.Orm.Generators and Korda.Orm.Sqlite |
+| Schema tool | tool/dotnet-tool: Korda.Orm.Schema; postgres/sqlite/mysql application contexts: the corresponding provider and Korda.Orm.Generators; mysql also runs MariaDB |
+| Precompile | postgres/sqlite/mysql application contexts: Korda.Orm.Precompile, Korda.Orm.Generators and the corresponding provider; mysql also runs MariaDB |
+
+External context roots are empty except the explicit Execution cases above;
+real external dependencies of each owned root remain its normal restored closure.
+Subcases reuse their context rather than create a different dependency set.
+Schema tool installation is a separate tool restore, never an application
+PackageReference to a DotnetTool package. Each application must still exclude
+unrelated providers despite the consumer staging feed containing all required
+profile fixtures.
+
+Each packageRecord uses the existing dependency-manifest fields: id, version,
+module, origin, source_commit, inputs, archive, upload_archive_sha256,
+unsigned_entries and dependencies. The archive is a relative filename in the
+selected feed; dependencies contains **only actual owned nuspec dependencies**.
+packages is exactly the union of target, its real closure and fixture roots'
+real closure, with each normalized NuGet ID/version appearing once. Identical
+overlaps reuse the target/dependency archive rather than copy it; conflicting
+version, hash, provenance or input fingerprints fail before restore.
+
+Reject duplicate/case-colliding IDs, a target listed as its own fixture root,
+unknown fields/roles/modules, unlisted roots or archives, unresolved owned edges,
+cycles in real dependency edges, traversal and digest mismatch. Check exact feed
+membership: one target in NW_FEED, its real closure in NW_DEPENDENCY_FEED and only
+the set difference in NW_CONSUMER_FEED. Restore consumers from these three explicit
+feeds plus the reviewed pinned external closure into an isolated cache. For each
+context compare the resolved owned set with the exact real transitive closure of
+its owned_roots; compare its external set with those packages' pinned dependencies,
+the context's declared external roots and supported-framework closure. The union
+of all required context results must account for the whole manifest package set.
+A successful
+restore with an unlisted global-cache artifact is a failure.
+
+The Precompile archive consumer invokes the maintained Verify harness with
+`--input-mode archive --archive-manifest <NW_CONSUMER_MANIFEST>
+--restore-config <isolated-NuGet.Config>` and its existing lane/profile arguments.
+The harness maps product references to these exact public archives and rejects
+owned-product ProjectReferences/loose DLL substitutes. Component development uses
+the same cases with `--input-mode source`; that earlier stage does not claim
+archive fidelity or require this aggregate packaging task to have passed.
+
+Reuse compatibility.validate_closure for the assembled real package edges.
+validate_public and release.json continue to use only the target and its real
+owned closure; they must not read fixture edges as release dependencies. Capture
+target-feed membership and target nuspec/dependency hashes before staging and
+assert they are unchanged afterward. Normal completion, failure and cancellation
+remove only this invocation's temporary consumer feed/manifest/cache; leave target
+archives and verified caller-owned dependency caches intact. No fixture archive
+is automatically published or retained as an Actions research artifact.
+
+At final aggregate documentation acceptance, the same verified-archive helper
+collects the eight already produced cohort archives into a separate read-only
+consumer feed for `samples/orm/check.sh --all --feed ... --version ...`. Its
+record lists exactly those eight IDs/hashes and their real closures. This aggregate
+test input is independent of every module's single-target NW_FEED and never feeds
+publication metadata. It does not require a previously accepted Package state.
+
 ## Start, acceptance and file ownership
 
 Start after `ORM-FOUNDATION`. Final aggregate acceptance requires the language,
 expression/DML/relational/render modules, all four dialect tasks, generator,
-schema tool, advanced/nested modules, three provider tasks, `ORM-DOCS` and
-`ORM-CI`, exactly
+schema tool, advanced/nested modules, three provider tasks,
+`ORM-LANGUAGE-EXPANSION`, `ORM-PRECOMPILE-COVERAGE`,
+`ORM-PRECOMPILE-FRONTEND`, `ORM-PRECOMPILE-EMIT`, `ORM-PRECOMPILE-BUILD`,
+`ORM-PRECOMPILE-VERIFY`, `ORM-DOCS` and `ORM-CI`, exactly
 as recorded in the graph. Each package can be built and consumed independently
 as its own inputs become ready. Package work does not wait for the whole product
 before testing the first archive.
@@ -208,8 +421,9 @@ Do not rename it, introduce a second dispatcher or move routing into YAML.
    closure; an unexpected dependency is a failed manifest check, not permission
    to copy every restore-cache DLL. NETStandard.Library is a build reference and
    is not shipped as an analyzer DLL.
-5. BuildTransitive props expose only the fixed AdditionalFiles metadata
-   registration above. They must not run a database
+5. The Generators buildTransitive props expose only the fixed AdditionalFiles
+   metadata registration above. Precompile's separate props/targets implement
+   ORM-C08 using the exact private assets. Neither package may run a database
    command, download tooling, write generated source into the project directory
    or enable an experimental compiler API.
 6. Produce exactly one nupkg for the requested ID/version into `NW_FEED`. Include
@@ -245,12 +459,32 @@ Do not upload research materials as package/Actions artifacts.
 | MySql | One independently reported MySQL fixture and one MariaDB fixture; driver sharing does not combine support claims |
 | Generators | Restore the analyzer archive in both Models and final consumer, compile DTO/schema and explicit registrar roots, inspect actual generated factories, run the native consumer, and confirm analyzer/Roslyn/JSON helper DLLs did not enter runtime closure |
 | Schema tool | Install the exact tool archive into an isolated tool path; `--help`, `validate`, `generate` work offline, then selected acquisition lanes work; generated application publishes/runs natively |
+| Precompile | Restore exact Core/Execution/provider/Generators/Precompile archives; ordinary build and publish automatically compile full Fluent through the packaged host, preserve original files, run native DTO/DML cases and verify task/Roslyn/pure-tool copies are absent from application assets |
 
 Also consume PostgreSql+Sqlite and PostgreSql+MySql together in one application.
 Require a single coherent Core/Execution assembly version; duplicate packaged
 runtime identities or divergent dependencies fail. Test required/init/record DTOs
 from another assembly through the packaged generator/runtime, not only monolithic
 samples.
+
+The Precompile consumer additionally runs these fixed archive cases:
+
+| ID | Required archive observation |
+| --- | --- |
+| PKG-PC-01 | A fresh Require build with an offline schema emits physical schema once; normal DTO and cross-assembly registrars still generate; real native SELECT/DML succeeds |
+| PKG-PC-02 | Auto records a known dynamic construction with its exact reason; Require rejects it; a reasoned source Off is recorded without being counted Compiled |
+| PKG-PC-03 | Same obj directory Require → Off → Require, with old generated timestamps and a host cache hit, executes the correct native behavior after each publish |
+| PKG-PC-04 | Profile-only edit invalidates the output; missing/invalid/unknown settings fail ORMPC006; missing/changed MySQL/Maria command_transport fails validation/preflight before commands; runtime wrong session profile fails KORM-EXEC-001 before command creation |
+| PKG-PC-05 | The referenced Models library supplies verified schema attributes/ref-DLL metadata; query-bearing libraries each opt in explicitly; final consumer roots their DTO registrars |
+| PKG-PC-06 | A downstream consumer without a direct Precompile reference receives no transitive target activation; packaged host/MSBuild/Roslyn/JSON helper assets never enter application runtime closure |
+| PKG-PC-07 | Missing/mixed semantic/catalogue/host assets fail enabled builds; no fallback to runtime AST or globally cached tool DLL satisfies the archive |
+| PKG-PC-08 | Distinct build roots coexist; competing same-root invocations fail ORMPC018; Off retains owned generations and exclusive Clean preserves unrelated files and the persistent lease file |
+
+Load the complete mandatory jOOQ-derived catalogue/case manifest from the accepted
+Coverage/Verify inputs; these eight archive fixtures are additional packaging
+obligations, not a replacement denominator. Preserve PostgreSQL, SQLite, MySQL and
+MariaDB profile and transport distinctions, including MariaDB's supported ordinary
+frame-parameter transport and rejected server-prepared form.
 
 The tool itself is framework-dependent by design; do not call its successful
 `dotnet tool run` a Native AOT tool test. The generated application remains subject

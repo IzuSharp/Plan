@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -15,7 +15,7 @@ products. This task implements the specified data contracts and project seams.
 It does not select an execution backend, invent public API names, or defer those
 choices to the other task owners.
 
-Normative inputs: implementation-spec §§1–9; contracts ORM-C01–C06;
+Normative inputs: implementation-spec §§1–9; contracts ORM-C01–C08;
 `mature-execution.md` public Runtime protocol; `generation-integration.md` schema,
 mapper and analyzer-host contracts; the six execution/provider task signatures.
 
@@ -47,8 +47,13 @@ Contracts and its own implementation; integration waits for real peers.
    the ordered fields in Design. Every collection constructor copies to an
    ImmutableArray. Construction validates empty IDs, negative facets, duplicate
    ordinals and malformed names before publishing a usable descriptor.
-3. Allocate SlotId and RelationId with Interlocked.Increment; keep constructors
-   internal. They are process identities, not schema IDs or emitted SQL names.
+3. Allocate new runtime DSL SlotId and RelationId values with Interlocked.Increment.
+   Keep the specified public readonly record struct value constructors; generated
+   and declared template metadata require that public surface. The constructors
+   are not an unforgeable capability. Runtime handles own allocated process
+   identities; generated normalized ordinals are local to one frozen template.
+   A raw metadata ID from another template is not a bindable Param handle.
+   Neither form is a schema ID or emitted SQL name.
    Two parameters with the same label must still receive distinct IDs. Include
    TableKeyDefinition and both Table.Define overloads from Design; freeze ordered
    key columns, reject empty/duplicate columns and multiple primary keys, preserve
@@ -65,7 +70,7 @@ Contracts and its own implementation; integration waits for real peers.
 5. Put one shared atomic InvocationState inside each BoundCommand. Expose only the
    internal admission seam to Execution; copying a public record must not create a
    second token. Templates remain reusable, and Bind creates a new invocation.
-6. Add the seven public-product project/dependency records specified by ORM-PACKAGE;
+6. Add the eight public-product project/dependency records specified by ORM-PACKAGE;
    no internal assembly gets a separate tiny NuGet package. Core has no Dapper
    dependency; Execution owns the one shared Dapper.AOT-backed runtime assembly.
 7. Register source/test roots and literal ProjectReference dependencies using the
@@ -109,3 +114,78 @@ Run `python3 eng/ci/worker.py check-index` and inspect
 Acceptance requires the actual shared data contracts and the listed fixtures,
 not complete queries or databases. Stop after the reviewed foundation commit and
 ownership handoff. It does not authorize beginning another task, merging or publishing.
+
+
+## Third-round shared compiler and coverage declarations
+
+ORM-C01–ORM-C08 version0.3.0, compile-time-design and precompile-coverage extend
+this task's exact surface. Add Contracts/Compilation/ClrTypeIdentity.cs,
+PlatformAssemblyIdentityCatalog.cs, CapturedParameter.cs, ParameterCapture.cs,
+SqlPrecompileAttribute.cs and CompiledSchemaAttribute.cs. The last declaration is
+exactly the assembly chunk attribute in compile-time-design section4.5, namespace
+Korda.Orm; it carries the existing canonical SchemaSnapshot JSON, not a new model.
+Update
+SqlTypeDescriptor to the exact portable-identity/runtime-payload declaration,
+explicit structural equality/hash and metadata-safe ToString. Do not create a
+second descriptor or use object as a source-defined type placeholder.
+
+Add all shared extended nodes/handles from precompile-coverage, including
+AggregateCallNode, NamedFunctionNode, TableFunctionNode, SQLLambdaNode,
+DdlCommandNode and DdlCommand. Row9–22/N declarations follow that document's
+mechanical arity/shape rules; old Row1–8 declarations remain compatible. Shared
+SqlSemanticBuilder entry declarations belong to Language/Semantics; compiler
+MethodBinding/QuerySite/BoundOperation/CaptureSlot/EvaluationStep,
+EvaluationGroupInput/EvaluationGroup/GroupResultSlot/GroupResult and
+VariantPlan/CompiledSitePlan, ExplicitParameterInput, BindingBoundaryPlan and
+OccurrenceTokenBinding records belong to Compiler/Model. The separate BCL-only
+C08 request/result records live in Precompile.Build/Protocol and are source-linked
+into Compiler; never link Roslyn-bearing C07 models into the MSBuild task.
+Add Contracts/Rendering/DialectCapabilitySet.cs and the exact enums/records and
+IDialectRules.DescribeCapabilities declaration from precompile-coverage section3.3.
+This task freezes their signatures and data
+invariants, not their downstream transformation algorithms.
+
+Create Compiler/Korda.Orm.Compiler.csproj and
+Precompile.Build/Korda.Orm.Precompile.Build.csproj and add the eighth public package
+registration. Compiler is net11 and references the same pure semantic/render/schema
+assemblies, never Execution/drivers/business assemblies. The lightweight build task
+uses MSBuild and the source-linked JSON protocol; it does not load Roslyn. Add
+Korda.Orm.Compiler to the exact Contracts/Language/Rendering friends needed for
+metadata-only construction; add no consumer friendship. Register actual linked
+schema-emitter inputs and disjoint owner paths from the six new task packets.
+
+FND-14 checks metadata-only descriptor construction, structural equality/hash and
+printing without a runtime Type getter. FND-15 checks the runtime identity adapter
+against the published canonical byte vectors, including nested generics and
+forwarded/public/internal platform types. Actual metadata-driven rendering and
+Roslyn/runtime adapter equivalence belong to Render/Frontend/Verify acceptance,
+after those implementations exist; they are not hidden Foundation prerequisites.
+FND-16 rejects accidental same-name/different-assembly equality.
+FND-17 validates initialized/default typed capture tokens and one shared snapshot
+algorithm. FND-18 compiles generated public factory consumers against original
+Dapper.AOT without internal access. FND-19 checks full extended node/arity signatures
+and negative generic cases. FND-20 checks Auto/Require/Off attributes and schema
+chunk declarations; FND-21 verifies all compiler/runtime/project directions
+remain acyclic and no runtime package acquires Roslyn/EF/build-host assemblies.
+
+The compiled-factory declaration test is a signature check. It does not accept an
+unimplemented compiler, renderer, coverage catalogue or provider. Start and
+acceptance dependencies remain separate so each new owner can work against these
+fixed declarations before the final product is complete.
+
+The final C03/C07 surface also includes ParameterValueConstraint,
+ParameterOccurrence.Constraint, ListParameterShape and both template kinds'
+ListParameters; the public frozen-token/list-shape helpers; ParameterCapture.Validate;
+and CompiledArgumentValidator<TArgs>(in TArgs) supplied before createFactory in
+CompiledQuery/CompiledCommand constructors. The validator delegate lets the shared
+execution path perform pure Bind checks before codec/factory/mapping preparation.
+Foundation implements the Contracts-owned frozen-cell reads, list-shape checks,
+ParameterCapture.Validate and ParameterConstraintValidator with the fixed C03/C07
+algorithms, alongside their exact declarations and data invariants. These are
+pure Contracts behavior; the Types owner consumes them and supplies concrete
+snapshot policies and its integration fixtures without acquiring Contracts files.
+Render/Frontend/Emit/Execution implement their separately owned algorithms. Add FND-22
+five-positional-argument occurrence constructor compatibility plus Constraint
+initialization, and FND-23 list-shape/opaque-token/delegate public surface consumers
+plus pure missing/type/count/negative-constraint data cases using explicit snapshot
+delegates. No renderer, provider or compiler implementation is needed for those cases.

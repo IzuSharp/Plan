@@ -395,3 +395,29 @@ and tool owners without waiting for acquisition.
 
 Stop at the reviewed implementation PR. Do not add a migration/diff engine,
 connect to a database, change the format ad hoc or publish a package.
+
+
+## Compile-time metadata protocol
+
+The same validated schema model, generation options and identifier map supply
+runtime declarations and the precompile host. Implement the exact CompiledSchema assembly attribute chunk protocol in
+compile-time-design, reusing SchemaSnapshotCodec.Write canonical bytes and its
+existing fingerprint; schema, generation options and format version are already
+bound by that representation. Do not invent a second JSON envelope serializer. No connection string, credentials or request values belong in
+that metadata. Reassemble/validate only declarative compiler data; never execute
+schema accessors or business assemblies to recover it.
+
+Generated and source-defined CLR carriers use the portable identity rules while
+binding; emitted runtime descriptors restore typeof(T). Unknown custom snapshot
+policy/codec availability remains an explicit runtime requirement and is not
+invented by schema metadata. Add schema fixtures for deterministic canonical schema JSON bytes,
+chunk boundaries including surrogate pairs, reference-assembly attributes,
+renamed/overridden output symbols, cross-assembly duplicate IDs and schema hash
+invalidation. The normal schema JSON schema and existing acquisition semantics
+remain compatible; the assembly attribute protocol is its versioned metadata carrier.
+
+This task tests its canonical codec, chunk/attribute transport and frozen identifier
+vectors with direct declaration fixtures. Actual normal-SG/physical emitter output
+and compiler symbol resolution are GEN/BUILD/FRONTEND integration gates; Schema
+acceptance must not wait for those downstream tasks or count fixture declarations
+as their implementations.

@@ -63,7 +63,8 @@ runtime reuse.
 ## Fixed profile and native inventory
 
 `Create` uses family MariaDb, [11.8.0,11.9.0), named parameters,
-`max_parameters=65535`, utf8mb4 connection text, `time_zone=+00:00` for instant values, NO_BACKSLASH_ESCAPES,
+`max_parameters=65535`, `rules_version=0.3.0`,
+`command_transport=mysqlconnector.text`, utf8mb4 connection text, `time_zone=+00:00` for instant values, NO_BACKSLASH_ESCAPES,
 ONLY_FULL_GROUP_BY and STRICT_TRANS_TABLES required. HIGH_NOT_PRECEDENCE and EMPTY_STRING_IS_NULL are required off. SIMULTANEOUS_ASSIGNMENT and
 Oracle compatibility mode are not enabled by this profile. The driver verifies
 settings; neither the pure renderer nor execution quietly changes them.
@@ -79,7 +80,7 @@ requires no live server.
 | Returning | Native INSERT RETURNING and single-table DELETE RETURNING; UPDATE RETURNING and multi-table DELETE RETURNING rejected |
 | Conflict | Explicit AnyUniqueKeyUpdate only; native VALUES(column) refers to inserted values |
 | JSON | Text representation with JSON functions; JSON_ARRAYAGG supports ORDER BY and is constrained by group_concat_max_len |
-| Locking/other | FOR UPDATE or LOCK IN SHARE MODE, Wait only and empty OF list; explicit wait modifiers, QUALIFY, DISTINCT ON and MERGE rejected |
+| Locking/other | FOR UPDATE or LOCK IN SHARE MODE with the exact engine/wait policy in precompile-coverage section4.3; QUALIFY/DISTINCT ON use checked shared lowerings; MERGE remains unsupported |
 | Comparison | `<=>` for null-safe equality, NOT around it for distinctness; explicit NULL ordering via safe discriminator lowering |
 
 The documentation for newer MariaDB releases is not a feature flag for 11.8.
@@ -232,3 +233,45 @@ artifacts, never beside source. Run this packet's enumerated pure fixtures and
 report individual case failures with nonzero exit. The runner does not start a
 database, accept an absent peer as a passing stub, or claim live SQL correctness.
 Real four-server rows, faults and SQL execution remain ORM-INTEGRATION's gate.
+
+
+## Full jOOQ-derived coverage and precompilation
+
+This profile consumes the actual ORM-LANGUAGE-EXPANSION nodes and shared lowerers
+before final acceptance. The earlier inventory is an initial subset, not a final
+capability ceiling. Implement the exact precompile-coverage operation/profile
+ledger, sections4.2/4.3 and section7 recipes; every operation receives its own
+native/equivalent/unsupported entry with version, settings, volatility and codec
+preconditions. The compiler and runtime call this same rules implementation.
+
+DISTINCT ON and QUALIFY use their explicit native or checked derived/window
+lowerings; hidden columns never leak into visible result shape or DISTINCT.
+Aggregate FILTER is operation-specific, preserving NULL-retaining semantics.
+SEMI/ANTI preserves left duplicates, and nullable quantified rows preserve SQL
+TRUE/FALSE/UNKNOWN in projection as well as filtering. Named windows/frame offsets
+and lock clauses follow the extended profile-specific contract. PostgreSQL MERGE
+uses source-ordered actions; unsupported non-PostgreSQL MERGE remains an exact U
+cell, not a substitute upsert. DDL actions are separately classified with the real
+catalogue/grammar boundary.
+
+Add MARIADB-PC01 compile/runtime SQL/layout/result parity; PC02 the required
+DISTINCT ON/QUALIFY stable and unsafe-expression cases; PC03 FILTER/quantifier NULL
+truth tables; PC04 named-window/frame and lock/version/engine cases; PC05 ordinary
+DDL create-inspect-query-drop and unsupported ALTER; PC06 metadata-only descriptor
+rendering without its runtime Type getter; and PC07 known unsupported operation
+ORMPC009 propagation. Execute supported cases against this profile's real database
+at aggregate acceptance. Rendering-only text success does not accept a SQL family.
+
+Do not add build-time driver I/O, duplicate compiler render rules, a Java executor,
+or hidden SET/prelude/restore commands. A jOOQ emulation requiring session mutation
+or a multi-command protocol is recorded as structurally compilable but outside
+the current single-command execution contract, with its precise source and reason.
+
+The generated capability snapshot implements IDialectRules.DescribeCapabilities
+using precompile-coverage section3.3's exact records and the one reviewed catalogue.
+The common renderer owns ExpansionLowering; this dialect never references Rendering.
+For MySqlConnectorText, validate the literal complete-profile setting above; no
+request value or driver reflection chooses support. Add a missing/changed transport
+fixture expecting KORM-DIALECT-001 and no emitted template, plus the fixed-profile
+compiled/runtime parity fixture. Current execution always uses CanPrepare=false;
+future prepared transport requires a new reviewed capability/profile contract.

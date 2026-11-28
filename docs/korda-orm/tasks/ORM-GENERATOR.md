@@ -504,3 +504,43 @@ prose edits select no product build. Final package-asset acceptance belongs to
 
 Stop after its reviewed implementation PR and the declared checks. Do not redesign
 terminals, publish packages, add a runtime mapper fallback or start migration.
+
+
+## Precompiler schema staging and extended closed shapes
+
+Keep ordinary DTO/RowFactory/registrar generation as specified. The independent
+Precompile host uses the same neutral SchemaSourceEmitter to provide schema types
+before its semantic analysis; it does not rely on an ordinary generator seeing
+another generator's output. Compiler and SchemaTool reference the real net11
+SchemaModel and link only the neutral emitter subset; they never reference the
+netstandard analyzer DLL with its source-linked duplicate model types.
+
+Implement the exact CompiledSchemaAttribute protocol from compile-time-design
+section4.5 for generated source and referenced model assemblies. Emit bounded
+16384-UTF16-unit chunks of the existing SchemaSnapshotCodec canonical schema JSON,
+without splitting a surrogate pair, with exact count/index/hash metadata. Do not
+invent a second envelope or serialized member-map format: the host reconstructs
+member identities from that same snapshot using the shared schema identifier
+allocator and declaration emitter. Attribute identity and the resolved producer
+assembly are mandatory, including attributes retained in reference assemblies.
+The host reads those attributes through Roslyn metadata, never Assembly.Load or a
+schema property getter. Generated schema static accessors retain explicit trusted
+initialization/barrier semantics; an arbitrary user Field-returning getter is not
+proof of static structure. Physical CLI output uses the identical declaration and
+metadata emitter.
+
+When the build package owns physical schema emission, only the successfully owned
+schema inputs are marked KordaOrmGeneration=None before generated editorconfig
+metadata is collected. The host preserves their original mode for its own input.
+Normal DTO/registrar generation remains enabled, including final-consumer roots
+for generated compiled plans. A failed physical stage stops Csc; it cannot continue
+with both schema generators disabled. Design-time analysis adds the same schema
+in memory and leaves normal IDE Compile/generator inputs intact.
+
+Extend closed Row registration/mapping to arities1–22 and explicit N shape rules
+from precompile-coverage. Add GEN-23 same-round SG blindness versus physical/in-memory
+schema stage; GEN-24 no duplicate schema plus retained DTO registrar; GEN-25
+cross-assembly schema chunks/hash/symbol mapping; GEN-26 stale/ambiguous/spoofed
+same-name metadata diagnostics; GEN-27 source-defined type identity; GEN-28 row22/N
+and compiled final-consumer mapping roots. These are required normal build/package
+consumer cases, not a request for a second runtime mapper.

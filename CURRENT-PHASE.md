@@ -3,7 +3,10 @@
 ## Independent proposed direction
 
 [Korda-Orm-01](docs/korda-orm/README.md) defines a new jOOQ-derived pure C# SQL
-framework with independent rendering and mature .NET driver execution. Its
+framework with independent rendering, ordinary Fluent SQL precompilation and
+mature .NET driver execution. The third-round 0.3 contracts and 36-node graph
+extend the complete reviewed jOOQ SQL coverage, preserving exact C# evaluation
+and one shared compile/runtime semantic pipeline. Its
 implementation graph is isolated from the historical graphs below. Research and
 bounded prototype results are recorded in the [Linux handoff](ledger/evidence/batches/Korda-Orm-01/handoff-linux.md).
 All new product tasks remain planned candidates; this study does not authorize

@@ -268,14 +268,14 @@ Physical payload descriptors account for outer-join null extension. Logical
 non-null child members are checked conditionally when presence=1; declaring every
 child member nullable to work around an absent join is not the implementation.
 
-## Collection query subset and order contract
+## Collection source composition and order contract
 
-The first accepted collection source is a SELECT with a fixed typed projection,
-FROM/joins, WHERE/correlation and optional ORDER BY. Reject source DISTINCT,
-GROUP BY/HAVING, set operations, CTE-local mutations, windows already in the source,
-LIMIT/OFFSET, locks and arbitrary scalar subquery cells with `KORM-NESTED-004`.
-They require additional semantic lowerings and are not silently stripped. Parent
-queries may still use their independently supported SQL families.
+The direct aggregate recipe below first handles a SELECT with fixed typed
+projection, FROM/joins, WHERE/correlation and optional ORDER BY. Contract 0.3 also
+requires the complete-source wrapper in the following subsection for DISTINCT,
+GROUP BY/HAVING, set operations, windows and LIMIT/OFFSET. These clauses must not
+be dropped or rejected merely because the initial direct recipe cannot absorb
+them. Parent queries retain their independently supported SQL families.
 
 Collect requires a nonempty explicit stable ORDER BY. Preserve the requested
 sort-tuple order; ties have the SQL query's ordinary unspecified relative order.
@@ -293,6 +293,74 @@ MariaDB's guard to evaluate the row JSON expression twice without changing
 meaning. Volatile/unknown functions fail before rendering; no hidden materialized
 query is invented. Correlation is an explicit outer relation reference in the
 source WHERE and follows the common lexical scope validator.
+
+### Complete-source wrapper and exact capability boundary
+
+Follow jOOQ Multiset.acceptDefaultJSONEmulation's derived-input branch, while
+explicitly reapplying collection ordering at the final JSON aggregate/window.
+The pinned source itself has a TODO for that derived-table ordering; copied inner
+ORDER BY is not a proof that an outer aggregate receives the requested order.
+Implement this algorithm in `NestedCollectionInput.cs`:
+
+1. Validate the original query with the shared scope/type/profile rules and retain
+   its complete SELECT/set/CTE tree as S. Shared expansion runs before the dialect's
+   NestedLowering; QUALIFY/DISTINCT ON in S therefore already have their accepted
+   semantic graph. Do not reset DISTINCT, GROUP BY, HAVING, windows, set kinds,
+   limits, offsets, conversion IDs or lexical references.
+2. Give S's outputs collision-free internal ordinal aliases and build a derived
+   relation D with the same declared output descriptors/conversion IDs. Preserve
+   the alias/RelationId mapping; do not re-resolve textual names in an outer scope.
+   Build each encoded row R from D's output columns, not by copying the original
+   scalar expressions into the JSON constructor.
+3. Rebind the requested order O to D. Reuse projected sort expressions by semantic
+   expression identity. A hidden sort projection may be added to an ordinary
+   non-DISTINCT, non-set SELECT when shared grouping validation permits it and its
+   stable expression cannot alter cardinality. For DISTINCT/set outputs, require
+   each sort key to be an output column or an expression reconstructible entirely
+   from output columns; adding a hidden DISTINCT key would change the result and
+   is forbidden. Missing representable order is KORM-NESTED-004 with reason
+   `collection.order-not-projectable`, not silently unspecified ordering.
+4. Keep source ORDER/LIMIT/OFFSET together inside S so row selection remains
+   unchanged. Apply O again to the final collection aggregate/window; inner order
+   alone is never relied upon. Use the four exact JSON encoders below with F=D
+   and no additional filter: PG jsonb_agg, SQLite json_group_array, MySQL's full-
+   frame JSON_ARRAYAGG window plus outer LIMIT1, or MariaDB's byte-budget guard.
+   Project only logical cells into R; hidden order columns never leak into DTOs.
+5. Preserve correlation to an ancestor query by RelationId. PostgreSQL, SQLite
+   and MySQL 8.4 accept this correlated-derived form. MariaDB 11.8 does not: an
+   S needing an ancestor reference inside D receives the exact
+   `collection.correlated-derived` profile restriction. MariaDB still accepts an
+   uncorrelated complete-source wrapper and the existing direct correlated recipe.
+   A caller's static precomputed CTE/derived relation with correlation only in
+   the immediate aggregate WHERE also remains admissible. Do not pretend this
+   engine restriction is unknown C# construction or invent a session/temp-table
+   execution sequence to bypass it.
+6. Scalar subquery cells use their normal scalar cardinality/nullability and
+   stability rules; they are not categorically forbidden. A lock stays on its
+   original SELECT block and must pass that profile's native lock/context rules;
+   never move it onto the aggregation query. A data-modifying CTE retains the
+   shared top-level/context restriction and explicit command effect. This
+   wrapper cannot hoist a mutation to a different scope or add a second command.
+7. Apply the same stable-expression rule to the source and any encoder/guard that
+   can duplicate evaluation. The wrapper does not promise optimizer
+   materialization of volatile or potentially failing expressions. Keep exact
+   per-operation failure/effect guards from the shared catalogue.
+
+This closes the broad source-clause limitation for the three admitting profiles
+and uncorrelated MariaDB sources. A MariaDB correlated source that requires the
+derived layer has an explicit unsupported combination with its negative fixture;
+it is not marked deferred or accepted through plain SQL. The ledger distinguishes
+this profile combination from each independently supported SQL family.
+
+The 2026-11-28 SQL probe used PostgreSQL 18.7, SQLite 3.53.4 and MySQL 8.4.11 and
+verified correlated wrappers containing LIMIT, GROUP/HAVING, windows, DISTINCT,
+UNION ALL and scalar-subquery cells. All preserved the expected duplicate/empty
+parent results. MariaDB 11.8.10 rejected the same correlated-derived forms with
+1054/42S22 and accepted the uncorrelated LIMIT wrapper. This is source-rule SQL
+evidence, not a generated/Native compiler acceptance claim. The boundary agrees
+with pinned [DerivedTable](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/DerivedTable.java),
+[MySQL derived-table rules](https://dev.mysql.com/doc/refman/8.4/en/derived-tables.html)
+and [MariaDB subquery restrictions](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/subqueries/subquery-limitations).
 
 ## Fixed wire encoding and lossless cell codecs
 
@@ -361,9 +429,12 @@ without a statically supplied encoding in this baseline fails KORM-NESTED-006 in
 shape preflight, never a guessed ordinary-type decoder. Required JSON null/wrong
 token/arity still follows KORM-NESTED-003; physical required DBNull remains MAP-003.
 The known cast/aggregate conversion exception keeps TYPE-005 instead of being
-rewrapped as a generic cell error. Collection source projections containing an
-aggregate directly are excluded with KORM-NESTED-004; a typed CTE/derived relation
-may project an already computed aggregate column with its preserved conversion ID.
+rewrapped as a generic cell error. An aggregate directly in the source projection
+uses the complete-source wrapper and keeps its effective conversion ID at D's
+output column. A typed CTE/derived relation likewise retains an already computed
+aggregate's conversion ID. Never nest a scalar aggregate expression illegally
+inside the same-level JSON aggregate or erase its conversion metadata to avoid
+that error.
 
 For SQLite/MySQL/Maria Boolean x, build a JSON fragment from
 `CASE WHEN x=0 THEN 'false' WHEN x=1 THEN 'true' ELSE
@@ -455,6 +526,88 @@ all driver/server allocations stop at MaxBytes. A streaming outer query still bu
 field. MaxBytes bounds encoded payload and MaxItems bounds object count; these are
 not an exact managed-RSS or database working-memory promise. The template and
 nested shape are reusable; decoder builders and payloads are invocation-local.
+
+## Contract 0.3 compiler and complete-catalogue integration
+
+Consume ORM-C07/C08 and Design's compiler/coverage specifications. N01 includes
+Row/TableAsField/MULTISET/MULTISET_AGG and their existing typed result semantics;
+this packet's first direct JSON recipe is not its final query-family whitelist.
+Language Expansion owns the additional public SQL grammar and catalogue rows;
+Nested owns the result shape, pure nesting transform and generated JSON decoder
+contract. Keep existing dependencies and let Coverage accept the combined result;
+do not add a reverse dependency on Coverage/Frontend.
+
+Implement these additional steps:
+
+1. Register every Nested.Row/Optional/NullOnAllNull/Collect/Multiset overload by
+   exact symbol, including generated row degrees 1..22 and descriptor-based
+   projections. The receiver/query/projection/presence arguments are SqlChild or
+   ResultShapeReference; NestedOptions and presence policy are structural data.
+   Runtime bytes/items/depth options cannot be reclassified as SQL parameters.
+   Every statically chosen budget participates in the same shape/fingerprint.
+2. Add `NestedSemanticRecipes.cs` as the module-side adapter to Language's shared
+   SqlSemanticBuilder. Contribute pure node construction/shape-reference rules
+   through the Language owner, using only Contracts node/descriptor data. The
+   builder never references Nested decoder implementation; the adapter calls the
+   builder and merges existing captured sidecars. Both runtime and compiler
+   therefore create the same nested node, and deeper profile transformations
+   still run once in the existing pure NestedLowering.
+3. Consume portable ResultShape/NestedShapeDescriptor, MappingId, conversion IDs,
+   presence and budget metadata under the normal mapping generator's versioned
+   contract. Do not execute Projection or user DTO constructors to discover
+   members. Reconstruct each physical leaf's own descriptor, preserve the logical
+   member and bind the exact existing `nested.payload.utf8` codec. An optional
+   child's physical nullable columns do not rewrite its logical non-null fields.
+4. Analyze every nested query's full receiver/argument graph and lexical outer
+   references. Preserve runtime input evaluation, snapshot and guard order across
+   outer/nested source positions; final SQL occurrence order can differ. A value
+   captured in a nested predicate is ordinary typed runtime data. Different
+   nested source evaluations cannot be merged merely because their SQL matches.
+5. Run common ExpansionLowering.BeforeDialect, the profile's
+   NestedLowering/own-lowering stages and ExpansionLowering.AfterDialect in the
+   fixed common pipeline. NestedCollectionInput builds the complete-source
+   wrapper above. Nested receives Contracts profile data and uses its pure known
+   profile rules; it never calls Rendering or Compiler and never starts execution.
+   Reject an undeclared lowering output under the shared phase-closure check.
+6. Freeze the complete physical/logical result shape into the compiled plan.
+   The ordinary generated RowFactory still tokenizes the one DbDataReader and
+   calls the existing typed nested decoders. Precompilation adds no custom reader
+   loop, query-per-parent execution, object[] materializer, dynamic serializer or
+   reflected DTO constructor. Build-time inputs contain MappingId/descriptor
+   data, while generated runtime source statically references the concrete DTO
+   and mapping factory selected by the ordinary generator.
+7. Supply catalogue profile rows for each source/encoding/ordering combination.
+   Unknown construction, unsupported correlated-derived grammar, unavailable cell
+   codec, invalid presence proof and budget overflow keep distinct reasons/tests.
+   None is a reason to erase the entire containing SQL family from the static
+   language catalogue. Register additional conversion/cell encodings only as
+   closed lossless rules with their own fixture; never infer one from CLR type.
+
+Add `NestedCompilerMetadataTests` and these fixed corpus cases, using the existing
+parents/children below. The wrapper examples project `[id,seq]` unless noted;
+every asserted ordered sequence has explicit ORDER BY id,seq or its renamed
+output equivalent:
+
+| Case | Exact assertion |
+| --- | --- |
+| NESTPC-01 Static/ordinary shape parity | Row, Optional, Collect and Multiset produce identical normalized nodes, physical leaves, logical members, MappingId, conversion IDs, budgets, SQL/layout and fingerprints through both frontends. |
+| NESTPC-02 Presence and decoder | A present child with nullable payload entirely NULL remains Some; an absent join key skips non-null child reads. Presence=2 fails KORM-NESTED-002, not absent. Results remain owned after reader/session disposal. |
+| NESTPC-03 Runtime nested captures | Change a nested score threshold through two values and retain one SQL/shape; capture logs preserve outer/nested source order and shared Param identity even when SQL repeats that slot in JSON encoding/guards. |
+| NESTPC-04 LIMIT/OFFSET source | Source ORDER BY id,seq LIMIT2 yields parent1 `[[1,1],[1,2]]`, parent2 `[]`; OFFSET1 LIMIT1 yields `[[1,2]]`. PG/SQLite/MySQL admit the correlated wrapper; Maria rejects that exact wrapper and accepts the uncorrelated source form. |
+| NESTPC-05 GROUP/HAVING source | Project id,COUNT(*) grouped by id with HAVING COUNT(*)>1: parent1 `[[1,2]]`, parent2 `[]`. Preserve aggregate conversion metadata at the derived output. Maria's correlated-derived restriction is separate from its supported ordinary grouping family. |
+| NESTPC-06 Window source | Project id,ROW_NUMBER() OVER(ORDER BY id,seq): parent1 `[[1,1],[1,2],[3,3]]`, parent2 `[]` on PG/SQLite/MySQL; window computation precedes collection aggregation. |
+| NESTPC-07 DISTINCT source | DISTINCT id plus literal0 yields parent1 `[[1,0],[3,0]]`; no hidden order key changes DISTINCT cardinality. A request to sort by an unavailable source seq fails collection.order-not-projectable. |
+| NESTPC-08 Set source | UNION ALL the correlated source with its id=3 branch: parent1 `[[1,1],[1,2],[3,0],[3,0]]`; retain both id3 occurrences. UNION DISTINCT has its separately reduced bag. |
+| NESTPC-09 Scalar-subquery cell | Per child, a scalar COUNT over children with equal id yields parent1 `[[1,2],[1,2],[3,1]]`. Admit the direct stable-cell form on all four profiles; illegal scalar cardinality/nullability and volatile cells retain their precise failures. |
+| NESTPC-10 Scope/CTE/phase | Read a static CTE in the nested source and retain its lexical identity; QUALIFY/DISTINCT ON apply before nesting. A source-local modifying CTE illegal in that profile/context fails rather than being hoisted into a new command. |
+| NESTPC-11 Full-degree mappings | Typed rows9/22 and a 23-member declared DTO projection retain all cells in order with the existing normal generator. No hidden order/discriminator column becomes a DTO member; degree mismatch fails before dispatch. |
+| NESTPC-12 Budget and transport | Defaults and a second known budget give their distinct fingerprints; runtime unknown budget is dynamic structure. Existing Maria 46/45-byte and 88/87-byte boundaries, nested depth/items, UTF-8 and SQL-null/JSON-null envelope cases run unchanged through generated plans. |
+
+The local packet gate uses portable descriptors and shared semantic recipes with
+the normal mapping generator; it does not pretend a small test adapter is the
+production C# frontend. Integration repeats these cases with real source rewrite,
+runtime AST/render/layout fault guards, Dapper.AOT execution and four-profile
+outcomes. Representative probe results do not replace that final gate.
 
 ## Exact fixtures, diagnostics and acceptance
 

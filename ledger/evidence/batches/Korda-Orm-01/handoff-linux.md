@@ -1,18 +1,20 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **third-round Fluent SQL precompilation research in progress**. The prior
-runtime-reuse research, detailed specifications and paired delivery remain valid
-within their recorded scope. Their stop condition A does not establish the new
-compile-time route. Product implementation, merge, package publication, cutover
-and deletion remain unauthorized. This is the single maintained continuation and
-result record for Korda-Orm-01.
+Status: **third-round research and implementation specification completed for
+paired review**. The selected ordinary Fluent precompiler reuses one SQL semantic
+pipeline and the retained mature execution runtime. The source-wide catalogue,
+contracts 0.3 and 36 detailed task packets are formal implementation inputs;
+product implementation, merge, package publication, cutover and deletion remain
+unauthorized. This is the single maintained result and continuation record for
+Korda-Orm-01. Earlier results below retain their separate measured scope.
 
 ## Scope and formal entries
 
 - [Research and specification plan](plan.md).
 - Existing review PRs: [Korda-Design #23](https://github.com/IzuSharp/Korda-Design/pull/23) and [Plan #39](https://github.com/IzuSharp/Plan/pull/39); both remain open and unmerged.
-- [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 30 detailed task packets.
-- [Second-round published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md; this remains the graph pin until the third-round design is reconciled and published.
+- [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 36 detailed task packets.
+- [Third-round immutable Design](https://github.com/IzuSharp/Korda-Design/tree/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm), with ORM-C01–C08 version 0.3.0; the implementation graph pins this full revision.
+- [Second-round published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md; retained as the prior-round input, superseded by the new graph pin.
 - [Execution selection and alternatives](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/execution-aot.md), [mature-runtime analysis](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/mature-execution.md) and [bounded validation](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/validation.md).
 
 Only IzuSharp/Korda-Design and IzuSharp/Plan are writable, on the existing
@@ -22,37 +24,185 @@ branch, PR, workflow or setting was changed. All raw experiments, checkouts,
 generated source, logs, archives, binaries and benchmark outputs remain outside
 the document repositories and were not uploaded elsewhere.
 
-## Third-round scope and continuation checkpoint
+## Third-round decision and exact deliverables
 
-The user's further 2026-11-28 instruction requires ordinary strongly typed Fluent
-SQL to compile into SQL, typed parameter layout and execution wiring before the
-application runs. Coverage must account for essentially the complete jOOQ SQL
-surface, not stop at a small SELECT subset. SQL language coverage and the ability
-to statically interpret arbitrary C# are separate obligations: fixed structure,
-bounded structural variants and truly dynamic runtime queries receive explicit,
-observable policies. A terminal interceptor alone does not satisfy elimination
-of receiver-chain construction, argument-tree construction and repeated rendering.
+The further 2026-11-28 instruction requires ordinary strongly typed Fluent SQL to
+compile into static SQL, typed parameter layout and execution wiring before the
+application runs, with essentially the full reviewed jOOQ SQL surface. The selected
+route is a separate Roslyn build host that proves complete query regions, lowers
+them through the **same** non-generic SQL semantic builder and renderer, and emits
+intermediate source copies with typed captures and static plans. Final Csc and
+normal DTO/registrar generation run through the ordinary SDK. Application source
+files remain unchanged. Runtime dynamic structure has an explicit recorded route;
+a missing binding for a required supported SQL operation is a build error.
 
-The existing unmodified Dapper.AOT Runtime and driver decisions are retained.
-Research now examines EF Core 11 / Roslyn, ASP.NET Core request delegate generation,
-ComputeSharp and other relevant mature sources, distinguishing source reuse,
-source adaptation, algorithm transfer, reference-only mechanisms and SQL-specific
-work. No EF Runtime, LINQ or IQueryable becomes a product dependency.
+The retained execution is unmodified Dapper.AOT 1.1.0 Runtime and mature .NET
+drivers. There is no EF Runtime, LINQ/IQueryable query layer, runtime expression
+compilation or new reader loop. Multi-operation interceptors remain a demonstrated
+alternative, not a mechanism dismissed as impossible. Whole-source transformation
+was selected because it directly removes the entire known construction region
+while making evaluation preservation and generated runtime work reviewable.
 
-Parallel work is active with disjoint ownership: compiler/source and build-host
-research; actual Linux Native AOT Fluent-to-database proof and controlled costs;
-jOOQ-wide coverage plus mature generator extension mechanisms; and coordination
-of shared semantics, contracts, task packets, dependency graph and delivery.
-The compiler mechanism is not selected until its complete-chain behavior,
-evaluation semantics, normal local build integration and costs are checked.
+The formal Design additions are:
 
-The opening checkpoint reverified Design #23 at
+- [Compile-time contract](https://github.com/IzuSharp/Korda-Design/blob/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm/compile-time-design.md): portable CLR identities in the existing SQL descriptor; exact MethodBindings/plans; grouped value/conversion/snapshot evaluation; compiled argument/runtime infrastructure; finite variants; profile configuration; diagnostics; source/build manifests and local SDK integration.
+- [Compiler source analysis](https://github.com/IzuSharp/Korda-Design/blob/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm/compile-time-sources.md): pinned EF Core 11, SDK/Roslyn, ASP.NET Core, ComputeSharp and MSBuild mechanisms, actual semantic probes, reuse distinctions and licenses.
+- [Full SQL coverage](https://github.com/IzuSharp/Korda-Design/blob/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm/precompile-coverage.md): 62 source-derived families, exact inventories, concrete shared lowerings, four-profile dispositions, source gaps and completeness gates.
+- [Actual compiler validation](https://github.com/IzuSharp/Korda-Design/blob/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm/compile-time-validation.md): complete native path, C# evaluation/fault controls, SDK invalidation, schema/reference/signature probes, transport evidence, comparable costs and honest limits.
+
+The catalogue accounts for 2,165 core DSL declarations and all 552 method names;
+433 public nested QOM interfaces; 122 dialect-DSL declarations across 41 owner/name
+pairs; public Step/model APIs; and actual renderers outside QOM. The 505
+accept(Context) file candidates are cross-checks, not 505 independent features.
+All 173 additional renderer filenames and source-empty public/implementation files
+have explicit classifications. Commercial placeholders, Java utilities and
+service APIs are not misrepresented as usable SQL implementations. Available
+required SQL operations cannot remain `unimplemented` at product acceptance.
+
+Six new independent packets are ORM-LANGUAGE-EXPANSION,
+ORM-PRECOMPILE-COVERAGE, ORM-PRECOMPILE-FRONTEND, ORM-PRECOMPILE-EMIT,
+ORM-PRECOMPILE-BUILD and ORM-PRECOMPILE-VERIFY. Existing 30 packets are retained and
+affected contracts/owners are reconciled. The graph has 36 planned candidates,
+separate start/acceptance edges, no historical-task prerequisites, and one optional
+Parser node. All product authorization flags remain false. Eight public packages
+include the optional private build-host package Korda.Orm.Precompile; the core and
+Execution assemblies are shared rather than copied into provider packages.
+
+## Third-round actual evidence
+
+| Experiment | Observed result and precise limit |
+| --- | --- |
+| Whole-Fluent compiler to real SQLite | Ordinary Fluent C# → actual Roslyn symbols → shared SQL semantics/renderer DLL → physical rewrite/static typed plans → .NET 11 Linux x64 Native AOT → unchanged Dapper.AOT Runtime → Microsoft.Data.Sqlite 11 / SQLite 3.53.4 → typed DTO. Final suite: **210 assertions, 26 compiled sites**, two explicit dynamic fallbacks and 17 runtime controls; publish had zero warnings/errors. This is a bounded prototype, not the complete public OrmSession/product implementation. |
+| SQL family/equivalence checks | Nineteen family labels cover SELECT, joins, grouping/HAVING, subqueries, CTE, windows, set operations, mutations and finite branching. Twelve queries compare shared compile/runtime SQL and DTO results. The full 62-family catalogue and four-provider compiled product matrix remain future gates. |
+| Eliminated runtime query work | Accepted compiled sites pass fault switches/counters for AST construction, rendering, layout construction, tree visits and DSL carriers, all zero. Cold shared schema initialization has six descriptors and is reported separately; no process-wide zero-allocation claim. The ordinary basic runtime control constructed seven AST objects, rendered once, built one layout and made twelve visits. |
+| C# evaluation and faults | Actual cases cover named argument order, receiver/value/conversion evaluation once, source order different from SQL bind order, mutable snapshot timing, throwing snapshots suppressing later arguments, checked overflow, business exceptions, await and pre-cancellation. The production compiler additionally has explicit grouped-multiargument/caller-information/expanded-params rules and future fixtures; those are not all claimed as native prototype coverage. |
+| Interceptor alternative | A real complete five-operation DAG interceptor path, including nested predicate construction, ran natively with value 42 and zero AST construction; it retained two carrier objects. Feasible alternative, not the selected no-carrier transformation route. |
+| Build correctness | A real BeforeCoreCompile-only implementation reused an obsolete Off binary after toggling On with a host cache hit. Moving preparation before _GenerateCompileDependencyCache and always writing a stable mode/item/input stamp fixed On→Off→On and warm cache mode changes. Input edit/rename and missing/corrupt output cases were exercised. The complete packaged manifest/concurrency/IDE matrix remains specified future acceptance. |
+| Schema and compiler semantics | Direct-csc/Roslyn probes verified named arguments, implicit conversion operations, expanded params grouping, original caller information, shared schema staging and chunked CompiledSchema metadata retained in implementation/reference DLLs without getter execution. Portable CLR identity probes expose framework forwarding/internal-name collisions. These are bounded managed/signature probes, with any CS1701 reference-unification warnings explicitly retained. |
+| Build-root lifetime | A no-restore MSBuild micro-probe verified an IBuildEngine4 Build-lifetime exclusive file lease surviving later compile/publish targets and disposing once at build completion. SDK source inspection additionally requires retained-generation FileWrites under Off and private enabled-build editorconfig. This is not a claim that the complete production host has shipped. |
+| Frame/transport SQL | Four engines accepted same-kind reversed window offsets as legal empty frames. PG/MySQL server-prepared frame parameters work; Maria server-prepared parameters fail. A direct-csc MySqlConnector 3.0.0 managed probe kept the same SQL and parameter object while changing long 1/2: Maria text execution succeeded and explicit Prepare failed 1064/42000; MySQL succeeded in both modes. Current CanPrepare=false therefore preserves Maria fixed-plan frame parameters. This is transport evidence, not new Native AOT coverage. |
+| Nested source preservation | Direct SQL checks on PG18.7, SQLite3.53.4 and MySQL8.4.11 preserved a complete correlated SELECT under the JSON wrapper for limit, grouping/HAVING, window, DISTINCT, set and scalar-subquery cases. Maria11.8.10 rejected that correlated derived-table form but accepted the noncorrelated form. The exact required lowerings and narrow Maria limitation replace an old blanket rejection; these are SQL checks, not additional native assertions. |
+
+All disposable database services were stopped. Experiments, source copies,
+prototype scripts, logs, generated files and binaries stay only on the execution
+machine. No research implementation was copied into either document repository.
+
+### Third-round cost evidence
+
+Two independent native process campaigns used SQLite in-memory, the same two
+parameters/two rows, 2,000 warmups per path, seven rotated 20,000-operation rounds
+and CPU affinity. The handwritten typed Dapper control was corrected to perform
+the same strict schema-name checks as the generated mapper; the earlier unequal
+control was rejected.
+
+| Path | Campaign 1 median μs/query | Campaign 2 median μs/query | Allocated bytes/query |
+| --- | ---: | ---: | ---: |
+| Direct provider, known ordinals | 7.546 | 7.490 | 1,504 |
+| Handwritten typed Dapper.AOT, strict mapper | 7.952 | 7.914 | 1,608 |
+| Compiled Fluent | 7.902 | 7.909 | 1,608 |
+| Pre-rendered template | 7.927 | 7.913 | 1,776 |
+| Runtime Fluent construction/rendering | 10.853 | 10.731 | 6,288 |
+| Finite compiled choice | 7.862 | 7.808 | 1,608 |
+
+Paired compiled/Dapper median ratios were 1.0098 and 0.9947; empirical bootstrap
+95% intervals were [1.0034,1.0836] and [0.9870,1.0096]. Shared-host variance and
+seven rounds do not establish a strict speed ranking. The final public session
+wrapper and full schema/codec/profile corpus were not measured. ORM-PERFORMANCE
+separates each real public path and defines prospective P8/P9 limits of 1.15× its
+matched P7 control and +256 bytes, requiring two valid campaigns; these are future
+acceptance policy, not already passed product budgets.
+
+The 26 entries contained 3,956 UTF-8 SQL bytes (20 distinct strings, 3,184 bytes)
+and 51,137 generated C# bytes. The measured native executable increased from
+3,331,896 to 3,409,944 bytes: +78,048 bytes (+2.34%); the 1,470,824-byte SQLite
+asset is separate. One corrected local sample was Off 11.444s, On cold host
+16.212s (host 1.059s) and unchanged On 1.977s (host 45.3ms). These are a small
+single-project sample, not a build-time guarantee or the future 16/128/1024-site
+scale gate.
+
+### Third-round independent review and fixed seams
+
+The compiler/source owner reviewed native evidence and performance boundaries;
+the native owner reviewed frontend/build/capture declarations; the SQL coverage
+owner reviewed shared semantics/emission and profile limits. The coordinator
+reconciled old packets, ownership, graph, package composition and read-only product
+constraints. Concrete repairs include:
+
+1. Runtime and compiler share SqlTypeDescriptor with portable CLR identity;
+   equality/hash/fingerprint exclude runtime Type payload, and record ToString
+   cannot invoke the unavailable metadata-only ClrType getter.
+2. A non-generic SqlSemanticBuilder prevents host reflection over application
+   generic types. One shape-v2 canonical identity preserves slot/relation sharing
+   while removing process-local IDs.
+3. Multiargument calls evaluate all raw arguments/conversions before that method's
+   own snapshots. Typed capture groups preserve Between/params/named-argument
+   boundaries; nested calls retain their own groups.
+4. Original checked expressions and implicit user conversions are not lost by
+   simplistic IArgumentOperation.Syntax or IsImplicit filtering. Caller metadata,
+   schema initialization and the outer C# binding require explicit preservation.
+5. Generated writers use public SqlTypes.Define and exact public Dapper runtime
+   signatures; neither internal UnifiedCommand construction nor private SqlType
+   constructors are assumed available to a consumer assembly.
+6. A session owns weakly keyed immutable plan metadata preparation, not request
+   values. Normal and compiled execution share admission, cancellation, lazy
+   streams, failure cleanup and strict mapping; runtime failures keep KORM codes.
+7. Schema staging uses one canonical codec and assembly chunk protocol, retaining
+   reference-DLL attributes. Only the handled schema inputs are suppressed before
+   editorconfig generation; ordinary DTO/registrar generation remains active.
+8. Build input ordering, mode stamps, private editorconfig, immutable generations,
+   Build-lifetime same-root exclusion and retained FileWrites prevent stale SQL,
+   concurrent consumers and SDK cleanup from invalidating the selected source map.
+9. MariaDB nullable-row comparison UNKNOWN is detected by the verified CASE
+   truth rule, not a failing direct IS NULL test; true/unknown, false/unknown and
+   empty-set regression cases are fixed. Complete catalogue reconciliation
+   distinguishes actual unsupported database
+   behavior from an absent compiler binding. DISTINCT ON/QUALIFY, nullable
+   quantified comparisons, row arities 1–22/N, DDL/MERGE, expanded windows/locks and
+   full nested source forms have exact dispositions, algorithms and negative cases.
+10. The common capability snapshot and expansion pass boundaries preserve the
+    inward dialect dependency direction, one catalogue and one render pipeline.
+    Later passes cannot reintroduce nodes requiring an already completed stage.
+11. Exact package dependency feeds and separate consumerDependencies fixture
+    feeds preserve archive fidelity without inventing target nuspec edges or
+    creating a Package/Verify acceptance cycle. Eight-package composition
+    isolates compiler tools/Roslyn from application and
+    normal analyzer assets. Document CI remains the existing diff/classification/
+    dependency runner; no native/database/product jobs or raw uploads were added.
+
+A final cross-contract review additionally closed the explicit-parameter boundary:
+ParameterValues exposes opaque frozen-token reads without another snapshot;
+BindingBoundaryPlan preserves the original Bind/RenderAndBind checks and single-use
+invocation origin; templates retain ListParameters even when arity zero emits no
+physical parameter; direct frame offsets carry per-occurrence NonNegativeInt64.
+One pure argument-validator delegate runs before codec/cache preparation, preserving
+error precedence without accessing provider state at an earlier source Bind.
+These are formal contract/fixture corrections, not additional claimed native or
+performance results. The earlier signature-only compilation also predates these
+final declarations; its results do not establish that the added protocol passed
+the harness. The published Design follow-up and final pin include the reviewed
+protocol and its required implementation fixtures.
+
+## Third-round delivery checkpoints
+
+The opening reverified Design #23 at
 `8962dceda119d66eba00425a0500bcfcdb93553b` and Plan #39 at
-`8eed7616c1965ba14d0674825ed2c74c7c87cc34`; both were open and unmerged. The new
-round must update the formal architecture and implementation packets, perform
-independent review, pin the final new Design commit in Plan and complete ordinary
-document CI on these same PRs. Source copies, generated source and all raw research
-remain scratch-only under the existing evidence policy.
+`8eed7616c1965ba14d0674825ed2c74c7c87cc34`, both open/unmerged. Plan opening commit
+`9685523279e98630d95b2c6a0569022350d22595` preserved the earlier work and recorded
+this round. Its normal local checks passed and
+[run 46187595823](https://github.com/IzuSharp/Plan/actions/runs/46187595823) succeeded.
+The initial third-round Design checkpoint is `e1696f4cbfa0bdc5eefbca84dc976b39d3926d40` with a reviewed tree
+identical to the local commit; normal local PR selection passed (registered prose,
+zero checks). Design GitHub [run 46194541863](https://github.com/IzuSharp/Korda-Design/actions/runs/46194541863)
+completed successfully. That checkpoint is superseded by the final follow-up below.
+Final third-round Design is published at `bf900cc93f6d0270244190376e97420f30a42ccb`, including the explicit
+binding/list-shape/constraint/pure-validator contract and the precise evidence
+qualification. Its published tree matches the reviewed local tree. Normal local
+PR selection passed with zero content checks; GitHub
+[run 46198435499](https://github.com/IzuSharp/Korda-Design/actions/runs/46198435499)
+completed successfully. The graph and current Design links pin this full revision.
+
+Substantive Plan observations are added after their actual checks; the latest PR
+head identifies any later handoff-only metadata commit.
 
 ## Retained runtime decision and second-round implementation specifications
 
@@ -71,7 +221,7 @@ alternatives. Their additional integration or ownership cost is unnecessary for
 the supported selected path. The comparison and unsuccessful alternatives retain
 precise limitations rather than claims of universal impossibility.
 
-All 30 packets are execution specifications. They fix file/module ownership,
+The second round made all 30 original packets execution specifications. They fix file/module ownership,
 shared/public/internal signatures, node fields, source/symbol inheritance, ordered
 algorithms, state transitions, error codes, fixtures/expected results, commands,
 acceptance inputs and stop gates. This includes otherwise easy-to-miss details:
@@ -93,7 +243,7 @@ The final Design pin and graph are the authority; an implementer returns a real
 contradiction to the contract owner rather than designing a second protocol.
 No throw-only declaration sample or research adapter is a production implementation.
 
-## Actual continuation evidence
+## Retained second-round actual evidence
 
 The principal environment was Debian13 Linuxx64, .NET SDK11.0.100 / C#15 / GCC14,
 using isolated official toolchains and fixed sources. Individual suites overlap;
@@ -152,7 +302,7 @@ runtime dependency group does not require Dapper; Dapper is a control dependency
 not a hidden default Execution dependency. Compiler/linker build tools and analyzer
 private dependencies are not misrepresented as application runtime requirements.
 
-## Independent review and repaired seams
+## Retained second-round independent review and repaired seams
 
 Independent execution, generation and Java/SQL owners reviewed other owners'
 authored specifications; the coordinator reconciled shared decisions and inspected
@@ -201,7 +351,7 @@ existing product CI read-only. Findings repaired during this continuation includ
 This is scoped independent research/specification review, not independent product
 acceptance or exhaustive coverage of the entire jOOQ implementation.
 
-## Revisions and document checks
+## Retained second-round revisions and document checks
 
 | Repository/milestone | Confirmed revision and observation |
 | --- | --- |
@@ -216,7 +366,7 @@ acceptance or exhaustive coverage of the entire jOOQ implementation.
 | Published detailed Plan checkpoint | `d99ee56b1ad2a8dc253df3d067d9224fdaa0da36`; all30 task packets replaced with concrete execution specifications |
 | Plan checkpoint local PR checks | All five passed in24.41s, including48 CI self-tests,114 historical IDs and30 ORM IDs |
 | Plan checkpoint GitHub CI | [Run46180878804](https://github.com/IzuSharp/Plan/actions/runs/46180878804) succeeded at d99ee56b |
-| Final Design revision | `8962dceda119d66eba00425a0500bcfcdb93553b`; closes snapshot/codec/finite-language seams and records the declaration checks; pinned from the final Plan graph |
+| Second-round final Design revision | `8962dceda119d66eba00425a0500bcfcdb93553b`; closes snapshot/codec/finite-language seams and records the declaration checks; pinned by that round's Plan graph |
 | Final Design local PR selection | Passed; zero checks selected for registered prose |
 | Final Design GitHub CI | [Run46182696083](https://github.com/IzuSharp/Korda-Design/actions/runs/46182696083) succeeded at `8962dceda119d66eba00425a0500bcfcdb93553b` |
 | Final substantive Plan revision | `5c6a646dabcef9a442de725d265af97b54056d43`; final Design pin, complete task seams and exact product-CI/package specifications |
@@ -247,7 +397,7 @@ and a bounded Dapper dynamic SQL/known DTO native check. These were not rerun me
 to increase counts. The first own-binder/projector architectural default is
 superseded by the current mature-runtime decision.
 
-## Completion and stop boundary
+## Completion and future product boundary
 
 The shared-surface corrections, independent consistency review, final Design
 publication/pin, substantive-head local/GitHub document checks and existing PR

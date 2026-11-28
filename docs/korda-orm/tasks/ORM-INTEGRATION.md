@@ -187,3 +187,27 @@ PostgreSQL/SQLite being the first validation wave grants no partial-release waiv
 Stop after the reviewed integration scope. Do not publish, cut over, merge or delete
 historical code. Any failed mandatory case returns to its actual owner and remains
 failed until its real implementation passes.
+
+
+## Third-round compiled/public product integration
+
+Final acceptance additionally requires ORM-LANGUAGE-EXPANSION,
+ORM-PRECOMPILE-COVERAGE, ORM-PRECOMPILE-BUILD and ORM-PRECOMPILE-VERIFY. Compose
+actual public packages and the normal compiler/mapping pipeline, not handwritten
+stand-ins for generated code. Keep the existing runtime lanes and add the same
+fixed query/DML/DDL families in Require-mode compiled lanes for every profile.
+
+For each supported case compare exact SQL/occurrence/result metadata, independent
+expected rows and the direct-provider control. Fixed, finite and intentional
+RuntimeDynamic sites have separate expected manifest classifications. AST/render/
+layout-discovery counters are faulted for compiled hot calls; cold static schema
+metadata is counted separately. A fallback cannot satisfy a compiled case.
+
+Add INT-PC01 fixed public query+DTO; PC02 four bounded optional predicate shapes;
+PC03 CTE source-order versus physical-parameter order; PC04 expanded family cases
+from the complete catalog; PC05 custom type/snapshot/codec and final-consumer roots;
+PC06 sync/async/stream/nonquery/DDL; PC07 normal archived NuGet local build/publish;
+PC08 same-obj Off→On→Off mode invalidation and real binary behavior; PC09 diagnostic
+and explicit runtime opt-out manifests; PC10 no runtime Roslyn/EF/build-host assets.
+The exact broad semantic/source-order/lifetime fixture inventory is owned by
+ORM-PRECOMPILE-VERIFY and consumed here without duplicating another test protocol.

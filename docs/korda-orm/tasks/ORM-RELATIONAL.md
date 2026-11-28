@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -162,18 +162,22 @@ captures. Query.Window appends that exact definition; it never installs a global
 name. OverNode has exactly one of InlineWindow/WindowName, retains the function's
 result type/conversion ID, and never loses an aggregate result conversion. Using
 an unregistered same-scope window name fails KORM-SCOPE-001. A repeated name fails
-KORM-SCOPE-002. Named-window inheritance has no public entry in this version.
+KORM-SCOPE-002. Named-window inheritance uses the exact extended declarations and legality rules
+in precompile-coverage section4.2.
 
 PartitionBy/OrderBy/frame builders replace their respective clause. A frame
 builder resets any previous exclusion to null; Exclude requires an existing frame
 and replaces only its exclusion. Null Exclusion emits no text; explicit NoOthers
 emits `EXCLUDE NO OTHERS` and participates in capability checks/fingerprinting.
-Frame offsets are nonnegative Int64 structural literals, not captured parameters.
-The three non-offset bounds require Offset=0. Compare conceptual positions
-`-infinity`, `-offset`, `0`, `offset`, `+infinity` without integer negation overflow;
-start must not be after end. UnboundedFollowing as start and UnboundedPreceding as
-end are invalid. Zero Preceding/Following compares at CurrentRow but keeps its
-explicit spelling in the node. GROUPS requires nonempty ORDER BY. RANGE with an
+The existing long frame offsets are nonnegative structural literals. Extended
+Param<long>/Field<long> bounds, captured sidecars and profile restrictions are fixed
+in precompile-coverage section4.2; do not apply the literal-only rule to those bounds.
+The three non-offset bounds require Offset=0. Validate bound-kind ordering as fixed
+in precompile-coverage, without comparing numeric offsets inside the same kind.
+ROWS preceding1 to preceding2 is legal and produces an empty frame on all four
+verified engines; it is not a construction error. UnboundedFollowing as start and
+UnboundedPreceding as end remain invalid. Zero Preceding/Following retains its
+explicit spelling and the profile's semantics. GROUPS requires nonempty ORDER BY. RANGE with an
 offset requires exactly one numeric order key; temporal/interval RANGE offsets
 have no implicit conversion in this initial long-offset surface.
 
@@ -217,8 +221,8 @@ a default. The lock surface and per-profile spellings are fixed in ORM-QUERY.
 5. Derived-table fields retain the derived RelationId and projection aliases.
    Lateral capture sees only preceding FROM bindings. Correlated scalar/EXISTS
    capture uses the parent lexical scope, not matching alias strings globally.
-6. Validate window function context and frame ordering. Negative offsets, start
-   after end, invalid unbounded positions and incompatible RANGE offset/order types
+6. Validate window function context and bound-kind ordering. Negative offsets,
+   invalid kind order/unbounded positions and incompatible RANGE offset/order types
    are KORM-QUERY-004. RANGE with an offset requires one compatible ORDER expression.
 7. Reuse named window definitions without retaining render-state counters. A window
    in WHERE or an aggregate nested in an illegal window context fails pure validation.
@@ -260,3 +264,26 @@ runs the recursive/set/window rows on each advertised profile. Register
 service is required for the pure node checks. Stop at this module's gate; optional
 Parser, nested materialization, provider execution and final integration remain
 separate owners.
+
+
+## Full relational coverage and compiler reuse
+
+Shared SqlSemanticBuilder owns the same scope/degree/type/conversion/volatility
+rules for runtime and compile-time trees. The extension declarations and algorithms
+in precompile-coverage are mandatory, including row9–22/N, named-window inheritance,
+Param/Field window-frame offsets where the profile permits, table functions,
+JSON_TABLE/XMLTABLE, grouping variants and further source-derived table grammar.
+The original literal frame overload stays compatible; it is not the full scope.
+
+Replace blanket named-window rejection with the specified inline expansion on
+MariaDB and any profile needing it. Cross-phase grouped aggregates used as window
+arguments are valid when their scopes/stages satisfy the shared phase rules.
+SEMI/ANTI joins lower to EXISTS/NOT EXISTS without changing left duplicates or
+exposing right-side fields. Nullable quantified comparisons use the exact three-
+valued recipe; unsupported volatile duplication/movement is rejected explicitly.
+
+Add REL-19 inherited named-window legality/cycle/order tests; REL-20 dynamic value
+frame offset versus structural frame mode classification; REL-21 legal/illegal
+aggregate phase nesting; REL-22 semi/anti duplicate preservation; and REL-23
+projection-visible ANY/ALL NULL truth tables. Runtime, build host and four-profile
+coverage consumers must exercise one semantic implementation.

@@ -135,7 +135,15 @@ execution. BindReader/BindDynamicReader share DBNull, conversion and storage pol
 
 ProviderServices.ValidateValue<T>(SqlType<T>,T,ParameterOccurrence) uses the same
 closed codec validation helper before session admission and command creation.
-It checks the actual immutable value against provider range/precision/storage
+The ordinary typed-value path and defensive Create first use the Contracts-owned
+ParameterConstraintValidator.Validate<T>(SqlType<T>, T, ParameterOccurrence).
+PreparedParameterWriter uses public ParameterCapture.Validate(in token, occurrence)
+to reach that same rule before codec validation. Do not implement a provider copy
+or turn the occurrence constraint into a global SqlType restriction. None permits
+ordinary values; direct-frame NonNegativeInt64 rejects a negative value with
+BIND-005, and an unknown constraint or incompatible carrier/descriptor with
+BIND-002. The pure helper invokes no codec, conversion, snapshot or user callback.
+The closed codec checks the actual immutable value against provider range/precision/storage
 requirements, with diagnostics containing type/facet context rather than values.
 Create<T> calls the same helper defensively; it never discovers layout or selects
 an unregistered fallback. Capture/freeze still owns mutable-value snapshotting.
@@ -373,3 +381,43 @@ services. Shared Execution/Schema/advanced contracts select this lane as real
 consumers. Package native-asset closure is checked again by ORM-PACKAGE's separate
 consumer. Stop after these adapter gates; do not create a native execution layer,
 publish packages or remove historical SQLite code.
+
+
+## Compiled typed-writer provider seam
+
+Implement ProviderServices.PrepareWriter<T>(SqlType<T>) using this service's exact
+immutable ProviderCodecCatalog. Call catalog.GetWrite<T>(type.Descriptor.Id) for the existing closed
+IProviderWriteCodec<T>, validate its declared SQL descriptor, and construct PreparedParameterWriter<T> via
+Execution's explicit provider friendship. No runtime generic construction or
+second codec registry is permitted. A result-only metadata SqlType used to prepare
+this writer need not have a snapshot policy; its incoming CapturedParameter token
+was already frozen by the original source's real type policy.
+
+Verify missing/wrong closed codec BIND-005, descriptor conflict BIND-002 and default
+token BIND-001 before CreateCommand. Parameter creation still uses the existing
+provider-specific typed parameter/boxing rules and preserves occurrence names,
+precision/size/null/array/JSON behavior. Compiled and runtime paths share provider
+validation and transport. Add tests for distinct service/catalog instances with
+the same Args type and for SQL occurrence order differing from capture order.
+The compiler host never loads this provider or opens a connection.
+
+The compiled endpoint's static CompiledArgumentValidator runs before preparing
+this provider's writer/catalog/mapper. Provider validation is later defensive
+validation, never the first replacement for an original explicit Bind failure.
+Preserve ParameterOccurrence.Constraint unchanged through typed writes. Frozen
+Param/ListParam extraction uses the original caller handle and the shared
+GetCaptured/GetCapturedElement/ValidateCapturedList APIs; the generated shape
+overload checks template ElementType and Count, including zero. No provider lookup
+may substitute a normalized template Slot for the caller's Id, resnapshot a value,
+or infer required empty-list presence from the absence of physical parameters.
+List-shape checks belong to binding before any provider preparation/command; the
+provider creates parameters only for actual physical occurrences.
+
+Add runtime and compiled fixtures for negative direct-frame parameters versus
+ordinary unconstrained negative values; invalid constraint/carrier; opaque frozen
+token reuse with snapshot/conversion counts unchanged; and Count=0 list shapes
+with missing, wrong-element-type and nonempty supplied values (BIND-001/002/003).
+Also prove an earlier Bind failure prevents the later session-expression effect
+and codec-factory call, and a valid empty list creates no placeholder parameter.
+These are new product acceptance cases, not additions to the research Native210
+results. Reuse the shared Execution/Verify fixtures instead of cloning validators.

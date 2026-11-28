@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -225,3 +225,59 @@ reference closure. Register module `orm-types` with dependency `orm-contracts`;
 no database service is installed for these checks. Return the accepted descriptor
 and converter fixtures to language/render/provider owners. Stop after this module's
 reviewed implementation; no provider codec, query executor or product switch.
+
+
+## Portable metadata identity and one capture implementation
+
+Implement compile-time-design section3 exactly. SqlTypeDescriptor has semantic
+ClrIdentity and optional non-semantic RuntimeClrType, uses explicit equality/hash,
+and overrides ToString so metadata-only instances never access ClrType. Runtime
+SqlType<T> still verifies exact typeof(T). Nullable lifting creates a new matching
+runtime descriptor; it must not mutate a cached portable identity independently.
+The frozen platform alias table and symbol/runtime framing have one owner and one
+set of golden vectors, including public forwarded and internal unregistered types.
+
+ParameterCapture.Capture<T> owns the existing null/facet/snapshot/null sequence;
+BoundValue<T>, Add/With and list capture call it. Generated CapturedParameter<T>
+uses the same algorithm and exposes no value getter. Default token is BIND-001,
+conflicting token descriptor BIND-002, null BIND-004, missing/throwing policy or
+invalid facet BIND-005. Render/Bind/provider execution never invoke the snapshot
+again. Metadata-only descriptors describe a type without pretending a snapshot
+callback or custom provider codec exists in the host.
+
+Add TYP-17 runtime identity codec versus the frozen canonical portable golden
+vectors; it does not depend on the later Roslyn frontend adapter. Real ITypeSymbol
+versus runtime Type parity belongs to Frontend/Verify after both exist. TYP-18 checks metadata-only
+semantic validation with a throwing runtime-Type getter; TYP-19 record equality,
+with-copy/hash/ToString equivalence; TYP-20 snapshot failure before a later source
+value expression; TYP-21 unknown/custom/internal platform type distinction; and
+TYP-22 row9–22/N descriptor/conversion identity. The final compiler conformance
+consumer uses these real contracts, not a compiler-private type system.
+
+### Frozen explicit values and occurrence constraints
+
+Use Contracts' exact ParameterValues.GetCaptured<T>(Param<T>),
+GetCapturedElement<T>(ListParam<T>,int expectedCount,int elementIndex), and
+ValidateCapturedList<T> overloads for int count or ListParameterShape. Their full
+semantics are compile-time-design section5.4. Return an initialized opaque token
+from the stored typed scalar/list cell; never expose T, call a snapshot again,
+re-enumerate a list or treat a normalized generated slot as the caller's ID.
+Missing/type/count failures retain BIND-001/002/003. The shape overload validates
+the template element descriptor even for zero items, while looking up the original
+slot handle's ID. The zero-count list is real frozen input, not a missing value.
+
+ParameterCapture.Validate<T>(in token,occurrence) is pure public infrastructure.
+It validates initialization/descriptor then calls the one internal
+ParameterConstraintValidator.Validate<T>(type,value,occurrence). None is a no-op
+value constraint. NonNegativeInt64 is valid only on the declared nonnullable long
+scalar occurrence and rejects negative data with BIND-005. Use a proven exact
+closed long branch and Unsafe.As only after checking typeof(T)==typeof(long),
+without boxing/reflection; never infer SQL representation from a runtime value.
+This use-site guard is not a mutable TypeFacets range and cannot affect another
+occurrence of the same parameter. Provider validation remains separate.
+
+Add TYP-23 frozen scalar/list token identity and zero repeat snapshots; TYP-24
+missing/type/count/list-index errors and zero-length shape validation; TYP-25
+direct long constraint -1/0, None and invalid enum/carrier; TYP-26 original slot ID
+lookup versus generated local ID and a wrong descriptor in a zero-count shape.
+These are pure data/helper tests, without a compiler, provider or database dependency.

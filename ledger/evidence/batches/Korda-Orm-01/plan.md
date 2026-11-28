@@ -1,12 +1,12 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **third-round Fluent SQL precompilation research in progress**. The earlier
-2026-11-28 continuation completed mature execution selection and detailed
-implementation specifications. The further instruction adds a build-time Fluent
-compiler with jOOQ-wide SQL coverage and the same requirement that implementers
-can follow the plan without designing another protocol. This task authorizes
-research, formal Design/Plan changes and necessary document CI only. Product
-implementation, merge, publication, cutover and deletion remain unauthorized.
+Status: **third-round research and implementation specification complete;
+paired delivery checks in progress**. The earlier two rounds retain their bounded
+source/native evidence and mature execution choice. This round fixes ordinary
+Fluent SQL precompilation across the full reviewed jOOQ SQL surface, with detailed
+contracts and task packets that leave no competing architecture to choose.
+Research, formal Design/Plan changes and ordinary document CI are authorized;
+product implementation, merge, publication, cutover and deletion remain unauthorized.
 
 ## Objective and fixed result
 
@@ -38,9 +38,10 @@ C++, Rust and Server task graphs provide context and do not govern the ORM DAG.
 The [single Linux handoff](handoff-linux.md) records actual revisions, results,
 reviews, CI and future product gates. The
 [implementation entry](../../../../docs/korda-orm/README.md) and
-[30-node graph](../../../../docs/korda-orm/implementation-graph.json) are the
+[36-node graph](../../../../docs/korda-orm/implementation-graph.json) are the
 implementation navigation and scheduling authority. The graph pins the immutable
-Design input, including ORM-C01–C06 version0.2.0 and implementation-spec.md.
+Design input, including ORM-C01–C08 version0.3.0, compile-time-design.md and the full
+precompile-coverage.md catalogue.
 
 Design contains architecture, exact common declarations and node layout, immutable
 capture/template protocols, profile/rule dispatch, execution ownership, generation,
@@ -50,6 +51,16 @@ transitions, error codes, positive/negative inputs and expected results, command
 arrays, integration seams and stop gates. The plan is intentionally more precise
 than a feature list. Any contradiction requires a coordinated contract correction;
 it is not an open implementation choice.
+
+The selected compiler is a separate Roslyn host using the same pure SQL semantic
+builder and renderer. It proves ordinary Fluent regions, preserves runtime value
+and grouped snapshot evaluation, and emits typed captures, static SQL/layouts and
+direct Dapper.AOT factory wiring into intermediate source copies. The normal
+mapping/registrar generator and final SDK Csc remain in place. Korda.Orm.Precompile
+is the eighth package; normal local build/publish needs no custom user command.
+The four new Design compiler/coverage/source/validation documents and six new task
+packets are part of the immutable implementation input, not optional follow-up
+architecture research.
 
 ## Completed research work and independent ownership
 
@@ -101,39 +112,46 @@ review and concrete authorization requirements.
 
 ## Third-round milestones and delivery gates
 
-1. **Complete:** reverify the same task branches and open PRs, preserve the prior
-   research and product read-only boundary, and reopen this plan and handoff.
-2. **In progress, parallel:** inspect fixed EF Core 11, Roslyn, ASP.NET Core,
-   ComputeSharp and jOOQ sources; derive a source-backed mechanism and full SQL
-   family inventory. The inventory combines DSL declarations, public Step
-   interfaces and rendering implementations; an incomplete QOM is not its sole
-   coverage denominator. Record commercial/unavailable implementation boundaries.
-3. **In progress, parallel:** compare complete-chain interception, build-time
-   source transformation and explicit compilation boundaries through actual
-   Linux prototypes. Prove original evaluation order, single evaluation and
-   exception/cancellation behavior as well as elimination of runtime AST/render
-   work. Run Native AOT, unmodified Dapper.AOT Runtime and a real database/DTO path.
-4. **Pending:** freeze a shared SQL semantics/type/rendering path, schema metadata
-   input, exact compiler stages, typed capture protocol, generated factories,
-   local build/publish behavior, diagnostics, finite-variant policy and explicit
-   runtime fallback. No user business code is executed by static analysis.
-5. **Pending:** reconcile all affected architecture/contracts/generation/schema/
-   execution/package/CI documents and detailed task packets. Add independent
-   compiler/coverage tasks and their real start/acceptance dependencies. Every
-   jOOQ family needs an explicit lowering or availability entry and acceptance
-   ownership; a representative prototype is not exhaustive feature acceptance.
-6. **Pending:** measure precompiled, pre-rendered and runtime paths separately
-   against direct-provider and hand-written Dapper.AOT controls. Report allocation,
-   timing variation, build/incremental costs and generated/native size within the
-   actually measured scope. Derive prospective product gates from evidence.
-7. **Pending:** independent review of other owners' specifications, formal source
-   attribution/license review, final immutable Design pin, normal local/GitHub
-   document CI and updates to the existing PRs and this maintained handoff.
+1. **Complete:** reverify and retain the existing branches and PRs, prior research
+   and product read-only boundary. Opening Plan revision is
+   `9685523279e98630d95b2c6a0569022350d22595`; its ordinary CI succeeded.
+2. **Complete:** inspect fixed EF Core 11, SDK/Roslyn, MSBuild, ASP.NET Core,
+   ComputeSharp and jOOQ sources. The SQL denominator combines 2,165 DSL declarations,
+   552 names, dialect DSL, public Step APIs, 433 nested QOM interfaces and concrete
+   renderers. Sixty-two families and exhaustive source-name appendices distinguish
+   usable implementation, source gaps and non-language APIs.
+3. **Complete:** execute full-DAG interception and whole-source transformation
+   alternatives. The selected actual SQLite Native AOT suite passed 210 assertions
+   across 26 compiled sites, with zero query AST/render/layout/visit/carrier work at
+   accepted sites, typed DTOs and unchanged Dapper.AOT Runtime. Preserve exact
+   boundaries: this is not full product/four-provider compiler acceptance.
+4. **Complete:** fix shared SQL/type/rendering semantics, portable CLR identity,
+   schema attributes, compiler stages, typed capture groups, public generated
+   factories, normal local build/publish, manifests, diagnostics, profiles, finite
+   variants and explicit dynamic fallback. No business-code execution or runtime
+   expression interpretation is part of static analysis.
+5. **Complete:** reconcile affected architecture/contracts/language/generation/
+   schema/execution/package/CI specifications. The 36-node graph separates start
+   from real acceptance dependencies and keeps all candidates unauthorized. Every
+   available mandatory SQL operation has owned implementation and compiler gates;
+   missing bindings cannot masquerade as dynamic structure or unsupported SQL.
+6. **Complete:** measure distinct compiled, pre-rendered and runtime paths against
+   matched provider and strict handwritten Dapper controls in two native campaigns.
+   Record allocations, variance, single-project build costs and generated/native
+   size honestly. Prospective product budgets and 16/128/1024-site scale fixtures
+   are specified, not claimed to have passed.
+7. **Complete specification review; delivery checks in progress:** independent
+   owners reviewed other packets, exact source/rights boundaries and dependency
+   seams. Publish the reviewed Design first, pin its full immutable commit in Plan,
+   run ordinary local/GitHub document CI and update the same PR descriptions and
+   maintained handoff. The handoff records the observed substantive revisions and
+   runs; its latest metadata-only head is checked separately by normal PR CI.
 
-Completion requires either an extensible, actually demonstrated route that merits
-implementation, or source-backed blockers after reasonable alternatives have
-been researched. A SELECT-only demonstration or the prior runtime-reuse result
-does not close this round. Do not implement, merge or publish the product.
+Research stop condition A is met for this round: an extensible, actually
+executed route merits implementation. The complete SQL catalogue, schema/build
+protocol and component/final-package gates are fixed for the executor. Further
+representative experiments are not a prerequisite for choosing the route. Product
+implementation, merge, publication, cutover and deletion remain outside this task.
 
 ## Source and evidence policy
 

@@ -4,7 +4,7 @@ Status: `planned_candidate`; product implementation is not authorized.
 
 ## Inputs, scope and dependency gate
 
-Use contracts v0.2.0 and implementation-spec sections 3–6 at the immutable Design
+Use contracts v0.3.0 and implementation-spec sections 3–6 at the immutable Design
 commit in implementation-graph.json. Read jOOQ 3.21.10 commit
 `3c58109e7ab69772de75e640852935ee7e284177`: DefaultRenderContext.visit0/scopeEnd0,
 DefaultVisitContext, AbstractContext, Val.accept, ParamCollector.bindInternal,
@@ -12,16 +12,19 @@ SelectQueryImpl and SortFieldImpl. Port traversal, scope and occurrence semantic
 do not reuse a name dictionary as a substitute for ordered binding.
 
 Start after Foundation. Accept the common pipeline against actual Types, Query,
-Expressions, DML and Relational implementations plus shared nodes and deterministic
+Expressions, DML, Relational and Language Expansion implementations plus shared nodes and deterministic
 IDialectRules fakes. Actual four-dialect SQL acceptance
 belongs to each dialect and Integration; a fake rules object cannot accept those
 leaves. Foundation creates all project interfaces so these workers can compile in
-parallel. Own `src/Orm/Rendering/` and `tests/Orm/Rendering/`; the common rules and
-writer interfaces are Contracts-owned. Do not edit provider or dialect folders.
+parallel. Own the common Rendering files listed below and
+`tests/Orm/Rendering/`; `src/Orm/Rendering/Expansion/` is owned by
+ORM-LANGUAGE-EXPANSION. The common rules and writer interfaces are Contracts-owned.
+Do not edit provider or dialect folders.
 
 | File | Exact responsibility |
 | --- | --- |
 | SqlRenderer.cs | Query<T>, ReturningMutation<T> and Mutation Render/RenderAndBind overloads from the specification |
+| SqlTemplates.cs | Declare and FromCompiled/FromCompiledCommand static template infrastructure; compiled startup performs no AST reconstruction |
 | RenderContext.cs | One StringBuilder, final occurrence/result builders, immutable profile, scope stack and precedence state per invocation |
 | CoreSqlWriter.cs | Exhaustive shared NodeKind switch; dialect callback for specialized grammar; no ToString fallback |
 | ScopeFrame.cs | RelationId/CTE bindings, parent capture policy, emitted names and projection alias context |
@@ -33,15 +36,18 @@ writer interfaces are Contracts-owned. Do not edit provider or dialect folders.
 
 ## Exact internal seams and call order
 
-Contracts declares internal `IDialectRules.Lower(SqlNode,SqlProfile):SqlNode` and
-`Write(SqlNode,ISqlWriter,int):void`. ISqlWriter exposes `SqlProfile Profile {get;}`,
+Contracts declares internal `IDialectRules.DescribeCapabilities(SqlProfile):DialectCapabilitySet`,
+`Lower(SqlNode,SqlProfile):SqlNode` and `Write(SqlNode,ISqlWriter,int):void`.
+Use the exact capability records/enums, closed operation/availability lookup and
+catalogue/profile/transport invariants in precompile-coverage section3.3. ISqlWriter exposes `SqlProfile Profile {get;}`,
 `void Write(string)`, `void Visit(SqlNode,int parentPrecedence=0)`,
 `void VisitCore(SqlNode,int parentPrecedence=0)`, `string Quote(SqlName)` and
-`string NextParameter(SlotId,int elementIndex,SqlTypeDescriptor)`. Each Profile.Create attaches its immutable static rules to SqlProfile.Rules.
+`string NextParameter(SlotId,int elementIndex,SqlTypeDescriptor)` and the overload
+with final `ParameterValueConstraint` (the old overload forwards None). Each Profile.Create attaches its immutable static rules to SqlProfile.Rules.
 Rendering references only Contracts/Types/Language and calls that interface;
 concrete dialects never reference Rendering. A metadata-only profile without Rules
 is valid for SqlTemplates.Declare but Fluent Render fails KORM-DIALECT-001. Each
-rules instance validates its family and fixed rules_version=0.2.0 setting.
+rules instance validates its family and fixed rules_version=0.3.0 setting.
 
 1. Reject null/default collections, unknown tags, descriptor inconsistencies and
    malformed identifiers. Snapshot-owned collections are already frozen; do not
@@ -49,8 +55,15 @@ rules instance validates its family and fixed rules_version=0.2.0 setting.
 2. Validate lexical relation/CTE scopes, projection degree/aliases, grouping and
    function context. Alias equality in the common pass is Ordinal; each profile
    additionally rejects collisions under its actual quoted-identifier rules.
-3. Invoke the profile's checked Lower. That implementation calls pure
-   NestedLowering(root,profile) before its own dialect transform. Neither lowerer
+3. Obtain DescribeCapabilities once and verify its complete profile, catalogue
+   hash and rules version. Call ExpansionLowering.BeforeDialect in the exact
+   ordered recipe from precompile-coverage section3.3: named-window inheritance,
+   QUALIFY before DISTINCT ON, then declared join/quantifier/aggregate/scalar rules.
+   Invoke the profile's checked Lower, which calls pure NestedLowering(root,profile)
+   before its own dialect transform. Call ExpansionLowering.AfterDialect only for
+   its admitted new-node closure. It cannot emit a node requiring an earlier
+   Nested/dialect stage. An unknown rule, failed guard or violated phase invariant
+   fails; there is no repeated rewrite-until-success loop. None of these passes
    receives request values, a connection or a RenderContext.
 4. Revalidate the lowered graph. Keep an immutable rule-ID list as template
    metadata for diagnostics; a missing or failed precondition produces no template.
@@ -100,11 +113,13 @@ Validate final physical count, not distinct logical slots, against max_parameter
 The same slot's descriptor must agree everywhere; equal user labels do not merge
 slots. An unused value in a known superset is ignored; a missing used slot fails.
 
-Fingerprint bytes use format version 1, little-endian fixed integers, UTF-8 strings
-prefixed by a UInt32 byte count, and explicit null markers. Encode NodeKind and
-ordered children, SQL type IDs/CLR assembly-qualified stable names/nullability/
+Fingerprint bytes use domain `korda-sql-shape-v2` (and `declared-sql-v2` for
+explicit SQL), little-endian fixed integers, UTF-8 strings prefixed by a UInt32
+byte count, and explicit null markers. Encode NodeKind and
+ordered children, SQL type IDs/portable canonical ClrIdentity/nullability/
 facets/conversion IDs, literal value bytes, profile family/version/settings sorted
-Ordinal, list cardinalities, result/nested shape and capability rule IDs. Renumber
+Ordinal, complete ListParameters (including zero arity), each occurrence Constraint,
+result/nested shape and capability rule IDs. Renumber
 relation/slot identities in first structural visit order; never hash process-local
 IDs. Encode floating literals by IEEE bits, decimals by decimal.GetBits and strings
 by UTF-8; preserve negative zero. Hash with SHA256 and lowercase hexadecimal.
@@ -137,3 +152,84 @@ consumer, with no execution/provider/generator dependency. Register orm-render a
 its actual project references in the existing module registry. Allocation probes
 separate new rendering from explicit template reuse; they do not assert zero GC.
 Stop after the common renderer gate; four database behavior lanes remain separate.
+
+
+## Compile-time rendering and generated template construction
+
+Add FromCompiled<T> and FromCompiledCommand with the exact public signatures and
+one-time metadata validation in compile-time-design section5.3. They retain the
+compiler-produced semantic TemplateId without reconstructing an AST. They do not
+parse or authenticate handwritten SQL declarations; the compiler/parity gate
+proves generated SQL/layout/result correspondence.
+
+Use the same renderer and dialect DLLs in the host and runtime. Metadata-only
+SqlTypeDescriptor.ClrIdentity must suffice; touching ClrType from a common rule is
+a failing test. Canonical shape format is korda-sql-shape-v2. Alpha-rename relation
+and slot identities in deterministic AST preorder, preserve shared-reference and
+scope relationships, serialize the exact portable type identity and exclude
+request values/runtime Type/snapshot callbacks. Neither global ID counters nor
+source paths may change equivalent template identities.
+
+ORM-LANGUAGE-EXPANSION owns Rendering/Expansion implementations against the shared
+writer/node seams. This renderer's final acceptance additionally requires that
+task: dispatch all required extended node kinds and call its pure lowering passes.
+Do not treat an unknown required kind as raw SQL or silently ignore its children.
+The four dialect owners implement their profile branches in their existing paths.
+
+Add RENDER-20 runtime/compiler identical SQL/layout/result/fingerprint for each
+required family; RENDER-21 source capture order differing from SQL occurrence order;
+RENDER-22 metadata-only descriptor rendering; RENDER-23 corrupted generated layout
+rejected before static plan publication; RENDER-24 alpha-renaming with repeated
+slots and correlated relation identity; and RENDER-25 no AST traversal on generated
+runtime plan construction. The full family matrix is an acceptance dependency,
+not an optional benchmark campaign.
+
+RENDER-26 exercises the one generated capability snapshot, exact profile/hash
+matching and deterministic phase order. RENDER-27 injects an unknown rule and an
+AfterDialect rule that reintroduces a Nested node; both fail before any template is
+published. RENDER-28 checks MySQL/Maria command_transport=mysqlconnector.text is
+preserved in frozen profile metadata and the shape-v2 hash; missing/altered values
+fail KORM-DIALECT-001. Common tests use complete contract fakes until concrete
+profile integration, never a second renderer-specific support registry.
+
+## Exact expanded-list and occurrence-guard metadata
+
+Use C03's public ParameterValueConstraint and ListParameterShape declarations.
+ParameterOccurrence retains its five positional constructor arguments and adds
+Constraint as an init property. Both RenderedTemplate<T> and
+RenderedMutationTemplate carry initialized immutable ListParameters. The original
+Declare overloads delegate an empty array; their new list-aware overloads and
+FromCompiled signatures are exact in implementation-spec section6 and
+compile-time-design section5.3. A list occurrence without its declared shape is
+invalid metadata. No SQL scan infers a missing shape.
+
+Collect distinct ListParam slots from the final logical graph in semantic preorder
+before lowering. Preserve their element descriptors and RenderShape counts even
+when Count=0 or lowering removes all occurrences. Validate missing/type/count in
+ListParameters order before visiting physical occurrences; an empty declared list
+requires a frozen empty value list. This pass reads the existing immutable cell
+metadata and never enumerates or snapshots elements again. A superseded clause
+is absent from the final logical graph and adds no unused shape requirement.
+
+When the entire frame-offset node is a direct scalar parameter, the window writer
+calls NextParameter with NonNegativeInt64. A normal occurrence of that same slot
+has None, as do parameter children of an SQL arithmetic offset. Validate the enum,
+scalar/-1 element form, nonnullable long/integral type and shared descriptor.
+Unknown/incompatible metadata is BIND-002; negative direct values are BIND-005
+through Contracts.ParameterConstraintValidator. Do not put that range on a global
+SQL type facet. ParameterCapture.Validate is the public opaque-token entry for a
+generated original Bind group; it needs no provider.
+
+Append previously unseen logical list slots to the canonical identity map after
+the existing node traversal, in ListParameters order. Encode normalized slot,
+portable element type and count; encode each Constraint as its stable Int32 value.
+Generated and runtime paths use the same mapping. A normalized template-local ID
+must never be used to look up an original Param handle in caller ParameterValues.
+
+| Case | Required result |
+| --- | --- |
+| RENDER-29 zero-list template | Count=0 yields no SQL parameters but retains a shape; missing list fails001, [] succeeds, one item fails003 |
+| RENDER-30 direct frame parameter | -1 fails005, 0 succeeds; same logical slot in a predicate has None while frame occurrence has NonNegativeInt64 |
+| RENDER-31 arithmetic offset | n=-2 in n+5 receives no per-child nonnegative guard; the database validates the resulting SQL offset |
+| RENDER-32 variant removes frame | The same negative scalar is legal when its selected final graph has no frame use; no global constraint leaks |
+| RENDER-33 metadata roundtrip | Render/Declare/FromCompiled preserve list shapes/constraints; invalid enum/type fails002; changing either changes the v2 fingerprint |

@@ -68,7 +68,10 @@ Own `src/Orm/Dialects/MySql/` and `tests/Orm/Dialects/MySql/`. Required files:
 ## Profile settings and capability decisions
 
 `Create` returns family MySql, minimum 8.4.0, maximum exclusive 8.5.0, named
-placeholders and `max_parameters=65535`. Settings fix `character_set_connection`
+placeholders, `max_parameters=65535`, `rules_version=0.3.0` and
+`command_transport=mysqlconnector.text`. The transport setting is part of the
+immutable profile identity; pure rendering rejects a missing/altered value with
+KORM-DIALECT-001. Settings fix `character_set_connection`
 to utf8mb4, `time_zone=+00:00` for the instant codec contract, `NO_BACKSLASH_ESCAPES=on`, `ONLY_FULL_GROUP_BY=on`,
 `STRICT_TRANS_TABLES=on`, `HIGH_NOT_PRECEDENCE=off`, and `lower_case_table_names` to an explicit observed
 value 0, 1 or 2. The renderer quotes identifiers and does not rely on ANSI_QUOTES
@@ -83,11 +86,11 @@ OrdinalIgnoreCase for catalog names.
 | Joins | INNER/LEFT/RIGHT/CROSS and declared LATERAL derived relations; FULL rejected |
 | Sets | UNION, INTERSECT, EXCEPT, each DISTINCT/ALL; preserve explicit tree grouping |
 | CTEs | SELECT/recursive SELECT and accepted read-only WITH preceding supported SELECT/UPDATE/DELETE; materialization hints rejected |
-| Windows | Registered ROWS/RANGE functions; GROUPS, EXCLUDE, unsupported IGNORE NULLS and QUALIFY rejected |
+| Windows | Registered ROWS/RANGE functions; GROUPS, EXCLUDE and unsupported IGNORE NULLS rejected; QUALIFY uses its checked shared lowering |
 | DML | Single-target INSERT/UPDATE/DELETE and explicit AnyUniqueKeyUpdate; no RETURNING and no implicit generated-key SELECT |
 | Comparison | `IS NOT DISTINCT FROM` -> `<=>`; `IS DISTINCT FROM` -> `NOT (a <=> b)` |
 | Sorting | Explicit NULL order lowered below; plain ordering retains server default |
-| Other | DISTINCT ON, MERGE and unknown hints rejected; locking follows ORM-QUERY: UPDATE/SHARE with Wait/NOWAIT/SKIP LOCKED, empty OF list |
+| Other | MERGE and unknown hints rejected; DISTINCT ON uses checked row-number lowering; extended locking/OF rules follow precompile-coverage section4.3 |
 
 The required modes are part of the profile fingerprint and offline fixtures.
 Application compatibility with arbitrary mode combinations is not claimed. Read
@@ -254,3 +257,45 @@ artifacts, never beside source. Run this packet's enumerated pure fixtures and
 report individual case failures with nonzero exit. The runner does not start a
 database, accept an absent peer as a passing stub, or claim live SQL correctness.
 Real four-server rows, faults and SQL execution remain ORM-INTEGRATION's gate.
+
+
+## Full jOOQ-derived coverage and precompilation
+
+This profile consumes the actual ORM-LANGUAGE-EXPANSION nodes and shared lowerers
+before final acceptance. The earlier inventory is an initial subset, not a final
+capability ceiling. Implement the exact precompile-coverage operation/profile
+ledger, sections4.2/4.3 and section7 recipes; every operation receives its own
+native/equivalent/unsupported entry with version, settings, volatility and codec
+preconditions. The compiler and runtime call this same rules implementation.
+
+DISTINCT ON and QUALIFY use their explicit native or checked derived/window
+lowerings; hidden columns never leak into visible result shape or DISTINCT.
+Aggregate FILTER is operation-specific, preserving NULL-retaining semantics.
+SEMI/ANTI preserves left duplicates, and nullable quantified rows preserve SQL
+TRUE/FALSE/UNKNOWN in projection as well as filtering. Named windows/frame offsets
+and lock clauses follow the extended profile-specific contract. PostgreSQL MERGE
+uses source-ordered actions; unsupported non-PostgreSQL MERGE remains an exact U
+cell, not a substitute upsert. DDL actions are separately classified with the real
+catalogue/grammar boundary.
+
+Add MYSQL-PC01 compile/runtime SQL/layout/result parity; PC02 the required
+DISTINCT ON/QUALIFY stable and unsafe-expression cases; PC03 FILTER/quantifier NULL
+truth tables; PC04 named-window/frame and lock/version/engine cases; PC05 ordinary
+DDL create-inspect-query-drop and unsupported ALTER; PC06 metadata-only descriptor
+rendering without its runtime Type getter; and PC07 known unsupported operation
+ORMPC009 propagation. Execute supported cases against this profile's real database
+at aggregate acceptance. Rendering-only text success does not accept a SQL family.
+
+Do not add build-time driver I/O, duplicate compiler render rules, a Java executor,
+or hidden SET/prelude/restore commands. A jOOQ emulation requiring session mutation
+or a multi-command protocol is recorded as structurally compilable but outside
+the current single-command execution contract, with its precise source and reason.
+
+The generated capability snapshot implements IDialectRules.DescribeCapabilities
+using precompile-coverage section3.3's exact records and the one reviewed catalogue.
+The common renderer owns ExpansionLowering; this dialect never references Rendering.
+For MySqlConnectorText, validate the literal complete-profile setting above; no
+request value or driver reflection chooses support. Add a missing/changed transport
+fixture expecting KORM-DIALECT-001 and no emitted template, plus the fixed-profile
+compiled/runtime parity fixture. Current execution always uses CanPrepare=false;
+future prepared transport requires a new reviewed capability/profile contract.

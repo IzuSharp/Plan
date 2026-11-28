@@ -5,7 +5,8 @@ Status: `planned_candidate`; product implementation is not authorized.
 ## Inputs and scope
 
 Start and accept registry scaffolding after Foundation. Read the graph-pinned
-Design architecture/contracts/validation and product `eng/ci/modules/README.md`,
+Design architecture/contracts 0.3.0 (ORM-C01–ORM-C08), full precompile coverage,
+compile-time design/build protocol and product `eng/ci/modules/README.md`,
 impact.py, catalog.py, worker.py and existing module JSON. The inspected product
 commit is 36bd5ba169b628ba4d61dd9fe260eaef5ff15599; reconcile any subsequently
 reviewed changes before applying the fixed entries. Do not create another runner.
@@ -30,12 +31,15 @@ their own ORM service resource through the exact extension below.
 | --- | --- | --- | --- |
 | orm-contracts | src/Orm/Contracts/ | tests/Orm/Contracts | none |
 | orm-types | src/Orm/Types/ | tests/Orm/Types | orm-contracts |
-| orm-language | Language project file only; includes next four modules | no duplicate aggregate test command | query/expressions/dml/relational includes |
+| orm-language | Language project file and shared src/Orm/Language/Semantics/; includes query/expressions/dml/relational/language-expansion | no duplicate aggregate test command | those five includes |
 | orm-query | src/Orm/Language/Query/ | tests/Orm/Query | contracts, types |
 | orm-expressions | src/Orm/Language/Expressions/ | tests/Orm/Expressions | contracts, types |
 | orm-dml | src/Orm/Language/Dml/ | tests/Orm/Dml | query, types |
 | orm-relational | src/Orm/Language/Relational/ | tests/Orm/Relational | query, expressions |
-| orm-render | src/Orm/Rendering/ | tests/Orm/Rendering | language, types |
+| orm-language-expansion | src/Orm/Language/Catalog/ and Language/Extended/ | generated API action below | query, expressions, dml, relational, types |
+| orm-render | src/Orm/Rendering/ except the more-specific Expansion owner | tests/Orm/Rendering | language, types; includes orm-render-expansion |
+| orm-render-expansion | src/Orm/Rendering/Expansion/ | lowering action below | language, types, advanced-types, nested; no reverse dependency on orm-render |
+| orm-language-expansion-tests | test-only tests/Orm/LanguageExpansion/ | tests/Orm/LanguageExpansion/verify.py | language-expansion, render and render-expansion |
 | orm-postgres-dialect | src/Orm/Dialects/PostgreSql/ | tests/Orm/Dialects/PostgreSql | contracts, types, language, advanced-types, nested |
 | orm-sqlite-dialect | src/Orm/Dialects/Sqlite/ | tests/Orm/Dialects/Sqlite | contracts, types, language, advanced-types, nested |
 | orm-mysql-dialect | src/Orm/Dialects/MySql/ | tests/Orm/Dialects/MySql | contracts, types, language, advanced-types, nested |
@@ -55,6 +59,17 @@ their own ORM service resource through the exact extension below.
 | orm-docs-render-only | samples/orm/01-render-only/; more-specific source ownership | samples/orm/check.sh --case render-only | actual pure Core dependencies; no provider/service |
 | orm-integration-{postgres,sqlite,mysql,mariadb} | test-only entries | tests/Orm/Integration/check.py --profile <profile-id> | only selected driver/dialect plus common language, generation, advanced/nested |
 | orm-performance | benchmarks/Orm/ | explicit manual command in performance packet | integration inputs; no ordinary PR timing run |
+| orm-compiler | src/Orm/Compiler/Korda.Orm.Compiler.csproj only | no duplicate aggregate test command | includes compiler-model, precompile-coverage, precompile-frontend, precompile-emit and precompile-host; actual pure ProjectReferences |
+| orm-compiler-model | src/Orm/Compiler/Model/ | consumed by compiler component checks | contracts, types, schema |
+| orm-precompile-protocol | src/Orm/Precompile.Build/Protocol/ | consumed by Build protocol checks | source-linked protocol only; no compiler/task dependency |
+| orm-precompile-coverage | src/Orm/Compiler/Catalog/ and eng/orm/catalog/ | tests/Orm/Precompile/Coverage/ | compiler-model, language-expansion, four dialects, advanced-types, nested |
+| orm-precompile-corpus-tests | test-only tests/Orm/Precompile/Corpus/ | Coverage validation plus all Verify/native Actions | precompile-coverage, precompile-build, precompile-verify |
+| orm-precompile-frontend | src/Orm/Compiler/Analysis/, Lowering/ and Metadata/ | tests/Orm/Precompile/Frontend/ | compiler-model, precompile-coverage, types, query, expressions, dml, relational, schema, render |
+| orm-precompile-emit | src/Orm/Compiler/Emission/ and Rewrite/ | tests/Orm/Precompile/Emission/ | compiler-model, precompile-frontend, types, render, execution, generator; generated public API inputs, not runtime compiler references |
+| orm-precompile-host | src/Orm/Compiler/Program.cs, Hosting/, Inputs/ and IO/ | consumed by Build and Verify checks | precompile-protocol, precompile-frontend, precompile-emit, schema, generator's linked neutral emitter, four pure dialects |
+| orm-precompile-build | src/Orm/Precompile.Build/ except more-specific Protocol/ | tests/Orm/Precompile/Build/ | precompile-protocol, compiler, schema, generator; host process dependency, not a task CLR reference |
+| orm-precompile-verify | tests/Orm/Precompile/Conformance/, Native/Shared/, Native/Models/, Native/Schema/ and verify.py, all test-only | exact aggregate Actions below | precompile-build, precompile-emit, precompile-coverage, execution, advanced-types, nested; provider edges belong to family lane modules |
+| orm-precompile-native-{sqlite,postgres,mysql} | test-only corresponding tests/Orm/Precompile/Native/{Sqlite,Postgres,MySql}/ | one profile Action; MySql directory selects both family Actions | precompile-verify and only its selected driver/dialect |
 
 In the dependencies column, short names expand to `orm-<name>`. Literal managed
 ProjectReferences are read from Git by the existing runner; add depends for linked,
@@ -67,6 +82,15 @@ language directory stays at the leaf. A leaf edit reaches real assembly consumer
 and package acceptance; it does not automatically run independent sibling test
 suites just because they share a shipped DLL. Register shared project-level inputs
 on the aggregate. Tests changing only a fixture select its owning check.
+
+Compiler and Rendering aggregates follow the same rule. The LanguageExpansion
+task has separate language and renderer module leaves because a Language aggregate
+must not depend back on Rendering. The compiler's shared Model and source-linked
+Protocol each have one owner. A host process dependency belongs in selection
+metadata but does not add a CLR reference from the lightweight task to Compiler.
+Use the more-specific directory rule above; no unsupported exclude field is added.
+Do not create a compiler/Build cycle by making the host depend on the task project
+merely to obtain the shared protocol source.
 
 The shared orm-mysql-driver source entry has two existing-runner Action records,
 one for mysql-8.4/KORDA_TEST_MYSQL and one for mariadb-11.8/KORDA_TEST_MARIADB. Each
@@ -118,6 +142,62 @@ Action resources, without a second dispatcher or a wrapper that silently runs bo
 | orm-integration-mysql | `["python3","tests/Orm/Integration/check.py","--profile","mysql","--mode","native","--cases","all","--connection-env","KORDA_TEST_MYSQL"]` |
 | orm-integration-mariadb | `["python3","tests/Orm/Integration/check.py","--profile","mariadb","--mode","native","--cases","all","--connection-env","KORDA_TEST_MARIADB"]` |
 | orm-performance, changed-harness correctness smoke only | `["python3","benchmarks/Orm/run.py","--profile","sqlite","--mode","smoke","--native","true","--workloads","W01","--output","artifacts/orm-perf-smoke"]` |
+
+### Exact expansion and precompile checks
+
+Use the existing recipes()/Action registration for modules requiring several
+commands. Every row below names one Action or one ordinary module run array;
+do not invent an unimplemented `--all` option for a component runner.
+
+| Module / Action ID | Exact command array | Resources |
+| --- | --- | --- |
+| orm-language-expansion | `["python3","tests/Orm/LanguageExpansion/verify.py","--generated-api","--all-families"]` | dotnet |
+| orm-render-expansion | `["python3","tests/Orm/LanguageExpansion/verify.py","--lowerings","--truth-tables"]` | dotnet |
+| orm-language-expansion-tests | `["python3","tests/Orm/LanguageExpansion/verify.py"]` | dotnet |
+| orm-precompile-coverage | `["python3","tests/Orm/Precompile/Coverage/verify.py"]` | dotnet |
+| orm.precompile.frontend.binding | `["python3","tests/Orm/Precompile/Frontend/verify.py","--suite","binding"]` | dotnet |
+| orm.precompile.frontend.evaluation | `["python3","tests/Orm/Precompile/Frontend/verify.py","--suite","evaluation"]` | dotnet |
+| orm.precompile.frontend.semantics | `["python3","tests/Orm/Precompile/Frontend/verify.py","--suite","semantics"]` | dotnet |
+| orm.precompile.frontend.coverage | `["python3","tests/Orm/Precompile/Frontend/verify.py","--suite","coverage"]` | dotnet |
+| orm-precompile-emit | `["python3","tests/Orm/Precompile/Emission/verify.py","--all"]` | dotnet |
+| orm.precompile.build.protocol | `["python3","tests/Orm/Precompile/Build/verify.py","--suite","protocol"]` | dotnet |
+| orm.precompile.build.schema-staging | `["python3","tests/Orm/Precompile/Build/verify.py","--suite","schema-staging"]` | dotnet |
+| orm.precompile.build.incremental | `["python3","tests/Orm/Precompile/Build/verify.py","--suite","incremental"]` | dotnet |
+| orm.precompile.build.failures | `["python3","tests/Orm/Precompile/Build/verify.py","--suite","failures"]` | dotnet |
+| orm.precompile.build.native | `["python3","tests/Orm/Precompile/Build/verify.py","--suite","native","--runtime","linux-x64"]` | dotnet, native |
+| orm.precompile.verify.catalog | `["python3","tests/Orm/Precompile/verify.py","--lane","catalog","--profile","all","--native","false","--configuration","Release","--output","artifacts/precompile-catalog"]` | dotnet |
+| orm.precompile.verify.semantics | `["python3","tests/Orm/Precompile/verify.py","--lane","semantics","--profile","sqlite","--native","true","--configuration","Release","--output","artifacts/precompile-semantics"]` | dotnet, native |
+| orm.precompile.verify.build | `["python3","tests/Orm/Precompile/verify.py","--lane","build","--profile","sqlite","--native","true","--configuration","Release","--output","artifacts/precompile-build"]` | dotnet, native |
+| orm.precompile.sqlite.native | `["python3","tests/Orm/Precompile/verify.py","--lane","native","--profile","sqlite","--native","true","--configuration","Release","--output","artifacts/precompile-sqlite"]` | dotnet, native |
+| orm.precompile.postgres.native | `["python3","tests/Orm/Precompile/verify.py","--lane","native","--profile","postgres","--native","true","--configuration","Release","--connection-env","KORDA_TEST_POSTGRES","--output","artifacts/precompile-postgres"]` | dotnet, native, pg-tools, orm-postgres-server |
+| orm.precompile.mysql.native | `["python3","tests/Orm/Precompile/verify.py","--lane","native","--profile","mysql","--native","true","--configuration","Release","--connection-env","KORDA_TEST_MYSQL","--output","artifacts/precompile-mysql"]` | dotnet, native, orm-mysql-server |
+| orm.precompile.mariadb.native | `["python3","tests/Orm/Precompile/verify.py","--lane","native","--profile","mariadb","--native","true","--configuration","Release","--connection-env","KORDA_TEST_MARIADB","--output","artifacts/precompile-mariadb"]` | dotnet, native, orm-mariadb-server |
+
+Frontend checks lists its four frontend Actions; Build lists its five Build
+Actions. Common Verify sources/tests list all seven Verify/native Actions, which
+the existing runner deduplicates. Profile-specific native directories select
+only their applicable Action. MySql shared sources select MySQL and MariaDB;
+more-specific Native/MySql/MySql/ and Native/MySql/MariaDb/ fixture owners select
+one family, using the same test-prefix technique as the existing driver lanes.
+The shared Verify harness does not add a dependency on every driver: each native
+lane owns its actual driver edge. Thus a PostgreSQL driver source change selects
+its precompile native Action, while a genuinely shared compiler/harness change
+selects all applicable lanes. Task-level Verify acceptance still requires every
+mandatory profile; fine-grained CI selection does not reduce that final gate.
+The shared Corpus test owner runs the Coverage validation array and lists those
+same Verify/native Actions: changing expected SQL/layout/results must exercise the
+consumers that use the corpus, even though the path is a test-only input and the
+runner correctly does not fan out every unrelated test change to product packages.
+Keep host-only catalogue/source binding checks free of service/native resources.
+Full catalogue completeness includes the entire mandatory jOOQ-derived signature,
+renderer and profile denominator; a short smoke corpus cannot replace it.
+
+The normal managed mapper generator keeps Roslyn 4.14 and its separate analyzer
+load-context gate. The Compiler host keeps its private Roslyn 5.12 and exact pure
+semantic closure. Register their distinct package/linked-source inputs so a host
+upgrade does not silently upgrade the analyzer or install either into a runtime
+application. Local SDK build/publish is the same precompile entry used by CI;
+the workflow must not add a separate generation step or database discovery stage.
 
 The orm-docs aggregate is the complete documentation acceptance command; it is
 not replaced by render-only. Source-scoped sample entries use the exact manifest
@@ -172,9 +252,11 @@ provider/integration/schema-acquisition/sample action has only its family's serv
 resource. Generic package checks request the actual services used by that package's
 consumer manifest; they do not start all databases by default.
 
-Action IDs are `orm.postgres.driver`, `orm.mysql.driver`, `orm.mariadb.driver`,
-`orm.<family>.integration` and `orm.<family>.acquire`, with family postgres/sqlite/
-mysql/mariadb as applicable. SQLite actions use no server resource. The shared
+Existing service Action IDs are `orm.postgres.driver`, `orm.mysql.driver`,
+`orm.mariadb.driver`, `orm.<family>.integration` and `orm.<family>.acquire`, with
+family postgres/sqlite/mysql/mariadb as applicable. SQLite actions use no server
+resource. Precompile native Action IDs use the exact table above and the same
+per-family resource/endpoint lifecycle. The shared
 orm-mysql-driver checks list names both driver actions; the family test-only entries
 name exactly one. A family Action's run calls ctx.call with the command table's
 argv and the already prepared endpoint environment. It does not start another
@@ -323,15 +405,18 @@ the real pinned servers; fake lifecycle tests alone are not database conformance
 
 ## Package entries and resource routing
 
-Create seven aggregate package entries named orm-package-core, execution, postgres,
-sqlite, mysql, generator and schema-tool. Use the IDs and include lists in
+Create eight aggregate package entries named orm-package-core, execution, postgres,
+sqlite, mysql, generator, schema-tool and precompile. Use the IDs and include lists in
 ORM-PACKAGE. Pack/consume are the exact no-argument arrays invoking
 eng/orm-package/pack.py and consume.py; they read the runner's NW variables rather
 than requiring an incompatible extra positional package key.
 Pack receives NW_PACKAGE/NW_VERSION/NW_FEED/NW_INPUTS,
 produces exactly one matching nupkg and embeds korda/public.json with inputs.
-Consume restores that exact candidate from NW_FEED into an isolated cache. Host-only
-analyzer/tool checks are declared; runnable AOT consumers execute the native binary.
+Consume restores that exact candidate from NW_FEED into an isolated cache. The
+first eight products share the accepted 0.3.0-contract cohort. Precompile's private
+pure implementation and catalogue hashes must match the explicit runtime packages;
+it introduces no hidden provider or runtime package edge. Host-only analyzer/tool
+checks are declared; runnable AOT consumers execute the native binary.
 
 Package README/license/description inputs use metadata, while API/signature/source
 inputs use sources. Ordinary `docs/orm/**/*.md` keeps the existing documentation
@@ -384,6 +469,32 @@ provider policy or create another dispatcher.
    product package transfer may use the existing CI mechanism; research artifacts
    are never introduced into it.
 
+For native analyzer/compiler/tool consumers, apply ORM-PACKAGE's separately
+declared consumerDependencies and consumerExternalDependencies. Extend the same
+stage_owned_dependencies helper with explicit fixture roots and the fixed
+consumer-fixtures manifest role; do not introduce another dispatcher or treat
+those roots as nuspec edges. Expand only each fixture root's real owned closure,
+not its own consumerDependencies. The helper writes NW_CONSUMER_FEED and
+NW_CONSUMER_MANIFEST in this invocation's temporary consumer directory. The
+target and its real dependency feeds retain their exact memberships.
+
+The version-1 consumer manifest fields are schema_version, role, target, roots,
+external_roots, contexts and packages, exactly as ORM-PACKAGE defines. The reviewed
+consumerContexts distinguish application from dotnet-tool restore and give each
+context its exact root IDs; compare each resolved closure independently and check
+the complete required-context union. A multi-provider staging feed is not a
+license to add unrelated drivers to each application. Package records add
+only the explicit target/dependency/consumer feed discriminator to the existing
+provenance/hash/real-edge fields. Validate the declared root sets, normalized ID
+uniqueness, exact versions/hashes/inputs, contained relative archive paths and the
+three-way set partition before constructing a consumer NuGet.Config. Only consume
+receives this extra feed; validate_public, release metadata and publication retain
+the target's real owned closure. Cleanup covers the invocation's fixture feed,
+manifest and isolated cache on success/failure/cancellation, without deleting
+borrowed target/dependency inputs. Candidate artifacts need actual validation,
+not a prior ORM-PACKAGE accepted state; Verify and Docs remain independently
+startable with real source/build assets or exact staged candidate archives.
+
 Add fixtures CI-15 through CI-21: fresh-cache Execution and provider consumers with
 candidate dependencies pass; missing/wrong-version/wrong-hash/undeclared dependency
 fails; cyclic owned graph fails; published unchanged dependency retains its actual
@@ -419,6 +530,32 @@ versions, rather than only inspecting a successful restore exit code.
 | CI-12 Language leaf versus aggregate project edit | Leaf consumers without sibling test fan-out; aggregate edit exercises included components |
 | CI-13 MySQL lane versus Maria lane | Shared driver change reaches both; family-specific fixture selects only that family |
 | CI-14 Benchmark-source edit | Build/correctness where applicable; long timing campaign remains explicit |
+
+The third-round additions use the same temporary-Git test mechanism:
+
+| Case | Expected selection or invariant |
+| --- | --- |
+| CI-33 Language/Catalog or Extended operation edit | Its generated API/corpus checks, actual renderer/compiler consumers and affected Core/Precompile package inputs; complete denominator remains enforced |
+| CI-34 Compiler frontend/emission source edit | Owning component Actions, host/build/Verify consumers and Precompile archive checks; no ordinary-generator Roslyn version change |
+| CI-35 Linked Protocol or neutral schema-emitter source edit | Both actual task/host consumers or generator/SchemaTool/host consumers respectively; no dependency cycle or copied divergent definition |
+| CI-36 Precompile props/targets/private asset manifest edit | Packaged ordinary build/publish, schema staging, Require/Off transitions, lease/cleanup and closure checks |
+| CI-37 Precompile MySql versus MariaDb-only fixture | Exactly the requested family Action/service; common MySql fixture reaches both, never PostgreSQL |
+| CI-38 Pure compiler/catalogue fixture | No database service; native compiler only when the selected Action actually publishes a native consumer |
+| CI-39 Precompile package description/license only | Metadata fingerprint/notice checks; no invented runtime dependency or full performance campaign |
+| CI-40 Consumer profile/configuration-only input | Owning sample/package build checks invalidate compiler/native outputs; runtime mismatch is KORM-EXEC-001, build identity mismatch stays ORMPC022 |
+| CI-41 All new task prose or Design/Plan evidence edit | Existing document CI only; no product, upstream source download, database, benchmark or research-artifact upload |
+| CI-42 Compiler aggregate/project edit | Included compiler leaves and actual private package consumers selected; a leaf-only edit does not fan out unrelated sibling unit checks |
+| CI-43 Eight-package initial cohort | Exact owned/private closures verified; target feed still contains one requested archive; no extra compiler micro-package or host asset enters app lib/runtime |
+| CI-44 Final sample or compiler corpus fixture changes | Scoped fixed/finite/policy samples and actual corpus consumers run; aggregate documentation acceptance includes all fourteen required cases |
+| CI-45 Valid Generators/Precompile fixture roots | Extra exact cohort packages stage only into NW_CONSUMER_FEED; consumers run, target feed/nuspec/release closure remain unchanged |
+| CI-46 Duplicate or case-colliding fixture ID; self-root; unlisted root/archive | Fail before restore without altering target or dependency feeds |
+| CI-47 Wrong fixture version/hash/input/provenance or conflict with real dependency | Fail before execution; no global-cache or same-version different-archive substitution |
+| CI-48 Fixture dependency's own test roots point back to the target | Expand only real owned edges; no recursive test-root staging or artificial package cycle |
+| CI-49 Consumer failure/cancel and final cohort-docs staging | Owned temporary inputs cleaned; verified borrowed archives preserved; all eight aggregate inputs checked, no fixture package published |
+
+Do not add product native/database checks to the current Plan/Design documentation
+workflow. Do not commit raw proof source, copied upstream trees, logs, binaries,+nupkgs or fixture data directories as CI inputs. Maintained future product tests
+and concise source-pinned evidence remain distinct from those scratch artifacts.
 
 Run the existing commands unchanged:
 

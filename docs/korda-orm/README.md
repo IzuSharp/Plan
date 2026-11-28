@@ -1,14 +1,15 @@
 # Korda.Orm implementation specification and task plan
 
-Status: **30 planned candidates; product implementation not authorized**. Research
-has selected a supported mature-runtime route. These packets fix implementation
+Status: **36 planned candidates; product implementation not authorized**. Research
+has selected a supported mature-runtime route and ordinary Fluent SQL precompilation.
+These packets fix implementation
 choices in enough detail to execute against one reviewed contract; they are not
 production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
 Its reviewed immutable Design input is
-[`8962dceda119d66eba00425a0500bcfcdb93553b`](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm),
-with **ORM-C01–ORM-C06 version 0.2.0**. Cross-file contract and packet review is
+[`bf900cc93f6d0270244190376e97420f30a42ccb`](https://github.com/IzuSharp/Korda-Design/tree/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm),
+with **ORM-C01–ORM-C08 version 0.3.0**. Cross-file contract and packet review is
 complete for this delivery. Branch links are navigation, not an immutable
 implementation input. Any later contract change must update the graph pin and
 affected packets together before starting or accepting its consumers.
@@ -24,21 +25,31 @@ scheduling prerequisite.
 The default is pure C# SQL semantics translated from reviewed jOOQ sources,
 unmodified **Dapper.AOT 1.1.0 Runtime**, a small typed-layout CommandFactory adapter,
 normal incremental generation of RowFactory subclasses, and mature .NET drivers.
+The selected build-time frontend analyzes ordinary strongly typed Fluent calls,
+uses the same SQL semantics/renderer, and replaces approved whole query regions
+in intermediate source copies with typed captures and static executable plans.
+The optional eighth package, Korda.Orm.Precompile, integrates this into ordinary
+local build/publish. Applications retain the normal public Fluent API.
 The plan does not delegate a new reader loop, connection pool, scheduler, retry
 engine or ORM architecture decision to an implementer. Original explicit-bag
-Dapper.AOT and stable prebuild generation remain demonstrated alternatives; they
+Dapper.AOT and the earlier physical Dapper-wrapper generation remain demonstrated
+alternatives; they
 do not create two competing default implementations.
 
 Read the pinned Design files in this order:
 
 1. `architecture.md` and `execution-aot.md`: selected route, alternatives and limits.
-2. `contracts.md`, `implementation-spec.md` and `language-surface.md`: exact shared
-   types, finite Fluent APIs, internal seams,
+2. `contracts.md`, `implementation-spec.md`, `language-surface.md` and
+   `precompile-coverage.md`: exact shared types, foundational APIs plus the complete
+   jOOQ-derived catalogue, internal seams,
    dependency direction, immutable values/templates, diagnostics and algorithms.
-3. `mature-execution.md`, `generation-integration.md` and the applicable source
+3. `compile-time-design.md`, `compile-time-sources.md` and
+   `compile-time-validation.md`: fixed compiler, capture/evaluation, profile,
+   source/build protocols and the precise actual research evidence.
+4. `mature-execution.md`, `generation-integration.md` and the applicable source
    mapping: actual upstream mechanisms to reuse, exact source adaptations and
    generator/driver ownership.
-4. The assigned task packet, its graph edges, the neighboring interface-owning
+5. The assigned task packet, its graph edges, the neighboring interface-owning
    packets and `validation.md`: concrete work and the evidence needed to accept it.
 
 Each packet fixes owned paths, API signatures, representations, ordered algorithms,
@@ -74,6 +85,8 @@ After Foundation, the following owners can work concurrently:
 | Parallel group | Packets | Interface and acceptance responsibility |
 | --- | --- | --- |
 | Language and types | [TYPES](tasks/ORM-TYPES.md), [QUERY](tasks/ORM-QUERY.md), [EXPRESSIONS](tasks/ORM-EXPRESSIONS.md), [DML](tasks/ORM-DML.md), [RELATIONAL](tasks/ORM-RELATIONAL.md) | Shared immutable nodes in Contracts; disjoint Language subdirectories; exact typed composition and validation |
+| Full language and catalogue | [LANGUAGE-EXPANSION](tasks/ORM-LANGUAGE-EXPANSION.md), [PRECOMPILE-COVERAGE](tasks/ORM-PRECOMPILE-COVERAGE.md) | Complete source denominator, shared SQL family recipes, exact MethodBindings and operation/profile cases; no silent compiler omissions |
+| Fluent compiler | [FRONTEND](tasks/ORM-PRECOMPILE-FRONTEND.md), [EMIT](tasks/ORM-PRECOMPILE-EMIT.md), [BUILD](tasks/ORM-PRECOMPILE-BUILD.md), [VERIFY](tasks/ORM-PRECOMPILE-VERIFY.md) | Exact Roslyn analysis, typed evaluation groups, full-source preservation, automatic SDK build and actual four-profile native acceptance |
 | Pure SQL | [RENDER](tasks/ORM-RENDER.md), [POSTGRES](tasks/ORM-POSTGRES-DIALECT.md), [SQLITE](tasks/ORM-SQLITE-DIALECT.md), [MYSQL](tasks/ORM-MYSQL-DIALECT.md), [MARIADB](tasks/ORM-MARIADB-DIALECT.md) | Rendering depends on a Contracts strategy seam; dialect factories attach rules; dialects accept actual advanced/nested lowerings |
 | Schema and generation | [SCHEMA](tasks/ORM-SCHEMA.md), [GENERATOR](tasks/ORM-GENERATOR.md), [SCHEMA-TOOL](tasks/ORM-SCHEMA-TOOL.md) | Offline portable schema and emitters; static factories/consumer roots; explicit provider-owned acquisition |
 | Execution and transport | [EXECUTION](tasks/ORM-EXECUTION.md), [POSTGRES](tasks/ORM-POSTGRES-DRIVER.md), [SQLITE](tasks/ORM-SQLITE-DRIVER.md), [MYSQL](tasks/ORM-MYSQL-DRIVER.md) | Mature runtime adaptation, exact admission/cleanup, strict codecs and provider catalog readers |
@@ -83,8 +96,11 @@ After Foundation, the following owners can work concurrently:
 [FOUNDATION](tasks/ORM-FOUNDATION.md) owns initial Contracts, node declarations,
 project files and module entries. After its acceptance, ORM-CI owns shared routing,
 registry, solution and root build files. Language owners edit separate Query,
-Expressions, Dml and Relational directories; facade partial files stay in one
-assembly. Packaging owns composition; leaf owners own their source/API baselines.
+Expressions, Dml, Relational and Extended directories; facade partial files stay in
+one assembly. Language Expansion owns Rendering/Expansion; Render owns the common
+files named in its graph entry. Compiler owners have separate Catalog,
+Analysis/Metadata/Lowering, Emission/Rewrite and Hosting/Inputs/IO directories.
+Packaging owns composition; leaf owners own their source/API baselines.
 Use one task/repository worktree per owner and return shared changes to that owner.
 
 No test double creates an alternative shipping interface. Rendering has no hard
@@ -97,11 +113,20 @@ cycles and leave the agreed independent work genuinely startable.
 PostgreSQL, SQLite, MySQL and MariaDB are all mandatory final profiles, as are the
 specified advanced and nested slices. PostgreSQL/SQLite may be the first live wave;
 that sequencing does not block other workers or authorize a smaller release.
-Parser remains an explicit optional module. Seven public products share one core
+Parser remains an explicit optional module. Eight public products share one core
 and one Execution assembly; provider packages do not copy either implementation.
 The exact dependency-feed staging and existing-runner extension are fixed in
 ORM-PACKAGE and ORM-CI, including hashes, exact versions and dependency-first
 publication. Packaging is not an invitation to redesign the existing dispatcher.
+
+The jOOQ coverage denominator combines complete core/dialect DSL declarations,
+public Step/model operations, QOM and actual renderers at the fixed source pin.
+All available required SQL families receive a shared semantic recipe, a compiler
+binding and owned profile fixtures. `unimplemented` is unfinished work; it cannot
+be renamed `unsupported` or hidden behind Auto fallback. Profile-specific syntax,
+single-command transport, unavailable source and genuinely dynamic C# structure
+retain distinct documented dispositions. DDL construction and compilation are
+included; automatic migration orchestration is not implied.
 
 ## Acceptance and migration
 

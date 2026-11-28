@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -266,3 +266,27 @@ owner; Integration executes them against real disposable databases, including
 transaction rollback and affected-row modes. Register `orm-dml` and only its actual
 shared Language inputs/consumers. Stop after the DML module; do not implement
 multi-command RETURNING, bulk loaders, legacy migrations or package publication.
+
+
+## Compile-time commands and expanded statement families
+
+Pure DML construction uses the same non-generic SqlSemanticBuilder as the compiler,
+with values snapshotted in original source order and rendered physical occurrences
+mapped separately. INSERT/UPDATE/DELETE, their CTEs, conflict clauses and RETURNING
+are compiled operations when structure/profile facts are known. DML is not a
+terminal-only optimization exception.
+
+ORM-LANGUAGE-EXPANSION owns additional MERGE and full DDL/control-statement syntax
+under Language/Extended. DdlCommand is a separate handle, sharing the nonrow
+RenderedMutationTemplate/BoundMutation infrastructure for compatibility; new
+compiled nonrow execution is CompiledCommand<TArgs>. DDL preserves the provider's
+nonquery result (including a sentinel), not a fabricated affected-row count.
+Available profile support and unsupported MERGE/multi-command behavior follow the
+coverage matrix. No migration runner, hidden transaction or multi-command
+emulation is introduced by a language node.
+
+Add DML-24 shared compile/runtime INSERT occurrence order; DML-25 source-ordered
+capture across UPDATE assignments and RETURNING projection; DML-26 command/query
+result endpoint distinction in generated code; and DML-27 DDL nonrow rendering
+and strict profile rejection. The general catalogue/family tests remain mandatory
+at expansion/coverage acceptance.

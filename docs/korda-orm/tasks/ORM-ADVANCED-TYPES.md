@@ -5,7 +5,7 @@ Status: `planned_candidate`; product implementation is **not authorized**.
 ## Fixed outcome and dependencies
 
 Provide explicit SQL identities, immutable values, statically registered conversion
-algorithms and a bounded advanced-expression family. Use Design
+algorithms and the advanced semantic adapters required by the full SQL catalogue. Use Design
 `implementation-spec.md`, `contracts.md`, `java-execution-options.md` and
 `mature-execution.md` at the immutable batch revision; consume ORM-C01 and
 ORM-C03–ORM-C06. Start: `ORM-FOUNDATION`; acceptance: `ORM-EXPRESSIONS` only.
@@ -254,6 +254,99 @@ on any provider, but retains a distinct conversion ID and validates labels. Nati
 PG enum/domain support is independently declared; lack of an AOT mapping feature
 is not permission to enable unmapped/dynamic types. Reuse the mature provider's
 supported closed mapping API and typed values.
+
+## Contract 0.3 compiler and full-catalogue integration
+
+Consume ORM-C07/C08, Design `compile-time-design.md` and
+`precompile-coverage.md`. The six initial convenience operations above establish
+their exact existing meaning; they are not the final E11/E12/E13/E14/N04/N05
+language limit. Language Expansion owns additional public SQL factories and
+shared renderer rules. This task owns advanced value/descriptor/conversion
+semantics and the pure adapters they call. Keep the existing start/acceptance
+edges: Coverage accepts the completed combined catalogue, so this packet must not
+wait on Coverage or Frontend and introduce a cycle.
+
+Implement the following steps in order:
+
+1. Add `AdvancedSemanticRecipes.cs` as this module's adapter to the shared
+   SqlSemanticBuilder used by both frontends. Contribute the existing advanced
+   nodes' pure construction/type/null/conversion rules to the Language-owned
+   builder through that owner; the builder receives only Contracts nodes and
+   descriptors and does not call back into AdvancedTypes. The module adapter
+   unwraps handles and supplies children/structural metadata to those same rules.
+   Neither path needs actual JSON/array/range/request values. No Language-to-
+   AdvancedTypes, Roslyn or Rendering reference is introduced.
+2. Add `AdvancedPortableMetadata.cs` for descriptor/conversion references emitted
+   by normal schema/type generation under the main compiler's versioned metadata
+   contract. Preserve qualified SQL identity, canonical ClrIdentity, nullable
+   element identity, rank, facets, conversion ID and snapshot-policy ID. A
+   descriptor reconstructed in the build host has no RuntimeType; generated runtime
+   metadata restores the exact typeof(T). Never execute AdvancedTypeCatalog,
+   DomainType factories, JsonTypeInfo getters or a user static initializer to
+   discover those fields.
+3. Supply exact symbol/argument/result/evaluation rows for each AdvancedSql and
+   type/path construction overload to Language/Catalog's owning task. Treat the
+   existing Property/Index path objects as closed structural constructors.
+   The narrow convenience path contract remains exact; the expanded JSON/XML
+   function families receive their own operation-specific path/passing/error
+   policy rows. Do not route every source JSON path through this six-operation
+   convenience validator or silently truncate unsupported syntax.
+4. Classify JsonText/JsonbText parsing, SqlArray.Create enumeration/snapshot,
+   domain validation and application conversion methods as runtime data work
+   when their outputs feed a typed value slot. Preserve their original once-only
+   evaluation and exception order. The compiler substitutes a typed placeholder;
+   it does not preparse a request document or call a conversion during the build.
+   Reusing an already captured Param reuses its slot identity and does not rerun
+   snapshots. Different source evaluations stay distinct.
+5. Reconcile every operation of E11/E12/E13/E14/N04/N05 to its specific descriptor,
+   semantic recipe and profile/codec requirement. Existing Arrays.Contains is
+   scalar `value = ANY(array)`; it is not an alias for jOOQ's two-array containment
+   operation. Existing Arrays.Element uses sequence position normalized through
+   array_lower; a native SQL-subscript operation keeps its own index/bounds rule.
+   Distinct operation IDs prevent these convenience contracts from changing the
+   inherited SQL meaning. JSON/JSONB and XML identities likewise remain distinct.
+6. For E12, support the pinned explicit `DSL.lambda(arg1,result)` model and its
+   inline callback convenience through SQLLambdaNode. Bind a lexical SQL-variable
+   ID to its declared element type, lower the body as registered SQL operations,
+   and retain captured values as typed slots. Runtime construction may invoke its
+   declared construction callback at the original point; the compiler analyzes
+   that known inline body without invoking it during the build. Preserve body
+   input/guard scheduling under ORM-C07. An unknown callback or business method is
+   the precise unsupported C# construction, not proof that array SQL is dynamic.
+   Escaping/cross-scope variables fail the common lexical validator.
+7. Close the type/codec ledger independently from SQL construction. A server-side
+   array/composite/XML/range operation with a supported scalar result can compile
+   without claiming a direct CLR reader for its intermediate SQL type. A bound
+   value or projected result requires the exact closed codec. The earlier rank-1
+   sequence and int4range/int8range carriers remain those specific representations;
+   they are not falsely relabeled as bounds-preserving multidimensional arrays or
+   every PostgreSQL range. Other available type/codec pairs have separate mandatory
+   catalogue rows and provider tasks; a missing codec has an explicit identity/
+   profile reason and negative case, not a successful generic string fallback.
+8. Hand the pure construction/metadata cases to Coverage. Its eventual real
+   Frontend/Native integration consumes the same cases, while this local runner
+   exercises the shared recipes with portable metadata directly. Do not add a
+   second compiler, serializer discovery path or provider registration table.
+
+Add these fixed fixtures to `AdvancedCompilerMetadataTests` and the existing
+advanced-expression fixtures; database results remain Integration's gate:
+
+| Case | Input and exact assertion |
+| --- | --- |
+| ADVPC-01 JSON captures | Compile Json.Value/Exists with structural Property("n") and runtime documents `{}`, `{"n":null}`, `{"n":"null"}`. One fixed SQL/layout is reused; results distinguish missing, JSON null and JSON string. SQL NULL is a fourth distinct input. |
+| ADVPC-02 Portable domain identity | Two Int64-backed domains public.invoice_id and public.customer_id retain different SQL identities, conversion/snapshot IDs and fingerprints; equal CLR carriers never merge them. Build-host descriptor has no RuntimeType. |
+| ADVPC-03 Owned array data | Capture an element-snapshotted `[1,2]` source, mutate its original buffer before await, and retain the captured `[1,2]`; two source captures call their copier twice, one reused Param only once. |
+| ADVPC-04 SQL lambda | On the PG array-capable profile, map `[1,2,NULL]` by +delta with delta2 to `[3,4,NULL]`; delta3 reuses SQL and yields `[4,5,NULL]`. A same-spelling foreign method and escaped variable fail their specific binding/scope checks. Other profiles report their array capability, not unsupported C#. |
+| ADVPC-05 Array semantic distinction | Scalar membership of 3 in `[1,NULL]` is SQL UNKNOWN, while two-array containment has its separate source-defined result. A stored non-1 lower bound uses the existing sequence Element rule only for that operation ID. |
+| ADVPC-06 Runtime failures and null policy | Instrument snapshot/ToStore/FromStore callbacks; malformed JSON, a null-rejecting domain and a converter returning an invalid store value fail at the original runtime stage, before dispatch, with no callback during compilation. |
+| ADVPC-07 Closed codec/profile | Project a known PG range value and its scalar Contains result; verify the former requires its declared codec. SQLite rejects the unsupported range operation by profile, and a missing PG codec is a distinct descriptor/codec error. |
+| ADVPC-08 Expanded document functions | Register JSON construction/update and XML construction/serialization rows from the complete catalogue; runtime/portable construction yields identical nodes, argument roles, conversion IDs and profile outcomes without adding a Roslyn visitor branch. |
+| ADVPC-09 Fixed metadata, dynamic data | Changing document text, array elements or range endpoints preserves SQL/shape; changing a type identity, structural path, array constructor degree or XML mode selects a different static plan or the explicit dynamic-construction classification. |
+
+The final coverage gate fails if an implemented advanced SQL factory has no exact
+MethodBinding or if the available mandatory family is reduced to these fixtures.
+These examples test the integration seam; the source-signature ledger still
+determines the complete required operation set.
 
 ## Exact diagnostics and acceptance fixtures
 

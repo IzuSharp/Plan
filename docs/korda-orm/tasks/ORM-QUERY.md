@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -244,7 +244,7 @@ native forms”; it is not a claim that a server lacks other locking syntax.
 
 | ID | Input | Required node/result |
 | --- | --- | --- |
-| QRY-13 | Select(Id).DistinctOn(Department).OrderBy(Department.Asc(), Id.Desc()) | One On key; PG native DISTINCT ON; other profiles KORM-DIALECT-001 |
+| QRY-13 | Select(Id).DistinctOn(Department).OrderBy(Department.Asc(), Id.Desc()) | One On key; PG native DISTINCT ON; other profiles use the required checked ROW_NUMBER lowering from precompile-coverage |
 | QRY-14 | DistinctOn(a,b), order a / order b,a,c / order a,c / order a,c,b | PG accepts first two and rejects last two; follow the pinned PG sort-group algorithm |
 | QRY-15 | Qualify(RowNumber().Over(w).Ge(1L)) | Qualify node retained; all four profile renders fail before a template is returned |
 | QRY-16 | ForUpdate(users).NoWait() and ForShare().SkipLocked() | Exact PG lock text above; second form also native MySQL; SQLite/Maria wait forms rejected |
@@ -254,3 +254,27 @@ native forms”; it is not a claim that a server lacks other locking syntax.
 | QRY-20 | CrossJoin(table) vs Join(table, condition, Cross) | First has no ON; second KORM-QUERY-002 |
 | QRY-21 | Cast(Int16) through alias, CTE, derived table, then Select | Every resulting column retains cast.int16.checked; MySQL/SQLite use the closed checked reader |
 | QRY-22 | Union ordinary int16 column with cast.int16.checked column | KORM-QUERY-002 at Set.Columns[0].ConversionId; explicitly cast both branches to the same representation to admit it |
+
+
+## Shared construction and mandatory full-language continuation
+
+Extract node construction/validation into the non-generic SqlSemanticBuilder
+seams in compile-time-design. Runtime typed wrappers keep their public signatures,
+sidecars and original capture/guard boundaries; the build host calls the same pure
+operations with portable descriptors. This task supplies the compatible basic
+surface; ORM-LANGUAGE-EXPANSION adds the full catalogue, row9–22/N and advanced
+query grammar in disjoint Extended/Catalog paths. Do not hard-code the initial
+surface as the only accepted compiler operations.
+
+QRY-13 now requires native PostgreSQL DISTINCT ON and the precise source-derived
+ROW_NUMBER lowering on SQLite/MySQL/MariaDB when its safety preconditions hold.
+The visible shape excludes the ranking column, order/limit apply in the specified
+phase, and volatile/unsafe cases receive their explicit diagnostic. QUALIFY and
+SEMI/ANTI semantics follow precompile-coverage section7; an old blanket profile
+rejection no longer overrides those required lowerings.
+
+Add QRY-27 compile/runtime shared node and descriptor equivalence; QRY-28 a
+replaced Where whose obsolete capture still throws in original source order;
+QRY-29 finite local if/switch rebindings versus intentional runtime escape; and
+QRY-30 declared row9–22/N projections. Final SQL/profile execution joins through
+ORM-PRECOMPILE-COVERAGE and VERIFY, not by a second query implementation here.

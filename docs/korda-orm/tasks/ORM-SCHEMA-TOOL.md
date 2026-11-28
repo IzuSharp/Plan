@@ -226,3 +226,14 @@ provider lane's service requirements. Ordinary prose changes select no tool buil
 Stop at the reviewed implementation PR and declared checks. Do not add migrations,
 a live-build connection, arbitrary plugins, publication, product cutover or legacy
 removal.
+
+
+## Physical output used by the compiler
+
+The CLI emits the same CompiledSchema metadata envelope/chunks and symbol map as
+the normal generator, using the exact shared emitter described in compile-time-design.
+It does not add a build-time database requirement. Physical schema output can be
+consumed by the compiler without a second acquisition or application assembly load.
+Test physical output plus Precompile with AdditionalFiles None, renamed namespaces,
+custom SqlType members and referenced schema assemblies; invalid/double ownership
+must retain ORMGEN009/ORMPC024 rather than generate two declarations.

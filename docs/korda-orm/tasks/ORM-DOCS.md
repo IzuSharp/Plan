@@ -5,8 +5,10 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Document the graph-pinned Design API and behavior in `implementation-spec.md`,
-`contracts.md` ORM-C01–ORM-C06, `generation-integration.md`, `mature-execution.md`
-and the source-linked language/dialect specifications. The selected execution
+`contracts.md` ORM-C01–ORM-C08 version 0.3.0, `generation-integration.md`,
+`mature-execution.md`, `compile-time-design.md`, `compile-time-validation.md`,
+`precompile-coverage.md` and the source-linked language/dialect specifications.
+The selected execution
 backend is Dapper.AOT runtime with generated/static factories. Do not describe an
 unimplemented custom executor or original-Dapper interception as the default.
 
@@ -16,10 +18,17 @@ surface. Final acceptance requires the actual query, generator, execution, diale
 provider, schema-tool and mandatory advanced/nested inputs named by the graph:
 `ORM-QUERY`, `ORM-GENERATOR`, `ORM-EXECUTION`, all four dialect tasks,
 `ORM-POSTGRES-DRIVER`, `ORM-SQLITE-DRIVER`, `ORM-MYSQL-DRIVER`,
-`ORM-SCHEMA-TOOL`, `ORM-ADVANCED-TYPES` and `ORM-NESTED`.
+`ORM-SCHEMA-TOOL`, `ORM-ADVANCED-TYPES`, `ORM-NESTED`,
+`ORM-LANGUAGE-EXPANSION`, `ORM-PRECOMPILE-COVERAGE`, `ORM-PRECOMPILE-BUILD`
+and `ORM-PRECOMPILE-VERIFY`. Frontend and Emit arrive through Build's acceptance
+dependencies; the complete mandatory SQL denominator remains Coverage's input.
 A missing implementation keeps the corresponding sample pending; prose cannot
 mark it compiled. The package task later repeats sample consumption against exact
 archives, so this task does not depend on packaged archive acceptance.
+Samples may use actual public product projects with the real Build assets, or
+exact cohort candidate archives not yet accepted by ORM-PACKAGE. Record which
+mode passed. Fake implementations and copied prototype factories cannot satisfy
+a runnable example; final Package/Integration archive rechecks use the same samples.
 
 ## Owned files and required contents
 
@@ -28,23 +37,30 @@ public signatures, and the CI owner owns shared module registration. Produce:
 
 | Path | Required content |
 | --- | --- |
-| `docs/orm/README.md` | Seven product entry points, supported profiles, local workflow and explicit evidence labels |
+| `docs/orm/README.md` | Eight product entry points, supported profiles, local workflow and explicit evidence labels |
 | `getting-started.md` | Pure SQL first; provider execution, DTO annotation, build/publish/run and expected rows |
 | `api/` | Compiled public signatures, type/member summaries, parameters/defaults, nullability, exceptions, ownership and XML links |
-| `guides/sql-language.md` | Fields/parameters/literals, dynamic conditions, aliases/scope, rows, joins, CTE/set/window/DML and capability failures |
+| `guides/sql-language.md` | The complete mandatory source-derived family catalogue: typed scalar/aggregate/document/array/SQL-lambda operations, rows/joins/CTE/set/windows, DML/DDL/MERGE/routine/control forms, scope and capability failures |
 | `guides/execution.md` | Rendered template/value split, typed binding, default and manual mapping, async/streaming/transaction ownership |
 | `guides/generation.md` | `[DbRow]`, `[DbConstructor]`, compiled registrar roots, Tables/TableRefs/Rows/Types output names, schema-only use, exact diagnostics and host boundaries |
+| `guides/precompilation.md` | Ordinary Fluent package setup, fixed/finite/runtime classifications, typed capture semantics, profiles, Auto/Require/Off, source opt-outs, diagnostics, manifests, source mapping and build/cache ownership |
 | `guides/schema-tool.md` | Exact acquire/validate/generate commands, credentials by environment name, filtering, external FKs and output safety |
 | `guides/providers.md` | Separate PostgreSQL/SQLite/MySQL/MariaDB profiles, codecs, native dependencies, async/cancel limits |
 | `guides/native-aot.md` | SDK/RID/native linker prerequisites, local publish/run, actual generated code inspection and no fallback policy |
 | `guides/errors-and-lifetimes.md` | Stable errors, first-row shape checks, empty results, early stream disposal, cancellations and unknown commit outcome |
 | `guides/packages-and-compatibility.md` | Fixed dependency/asset closure, API/semantic compatibility and proposed migration boundary |
-| `samples/orm/manifest.json` | Case ID, project, profile, dependencies, expected result, evidence state and native requirement |
+| `samples/orm/manifest.json` | Case ID, project, exact profile/configuration, dependencies, expected result, evidence state, precompile mode/classification and native requirement |
 | `samples/orm/check.sh` | Build/run one named case; accepts explicit candidate feed/version for archive rechecks |
 
 Each public reference entry states what is checked at compilation, pure semantic
 validation, binding, first materialized row and database execution. Do not imply
 all invalid SQL is a C# compile error or every empty result detects schema drift.
+Import operation and profile states from the accepted catalogue rather than
+maintaining a shorter documentation support list. Source-unavailable, unsupported
+profile, unimplemented compiler binding and deliberately dynamic C# structure
+remain different outcomes. An unimplemented mandatory family is unfinished work;
+the research prototype's 26 sites and 210 assertions do not establish product
+coverage. Keep build diagnostics ORMPC001–025 separate from runtime KORM errors.
 
 ## Exact sample suite
 
@@ -69,6 +85,9 @@ Do not invent a second users/orders fixture for the documentation.
 | `manual-mapping` / `09-manual-mapping` | No generator package; explicit static mapping overload | Same DTO values through packaged execution runtime; default global mapping is not replaced |
 | `advanced-nested` / `10-advanced-nested` | Accepted JSON/array/domain/enum and nested presence/order slice for the selected profile | Exact JSON/array/range/presence/duplicate subcases below; unsupported profile cells fail before send |
 | `negative-contracts` / `11-negative-contracts` | Wrong generic operand, missing mapping, ambiguous constructor, unsupported profile, unexpected NULL/reader shape | Exact compile/runtime diagnostic IDs; no reflection or vanilla Dapper fallback |
+| `precompile-fixed` / `12-precompile-fixed` | Ordinary Fluent with the real Precompile/Generators/provider products in the declared source or candidate-archive mode, offline schema and Require; sync/async SELECT and typed INSERT/DELETE | Active age>=20 returns IDs1/4; insert ID6 and delete each affect1; compiler manifest says Compiled, full query AST/render/layout fault hooks remain untouched; normal DTO registrar is present |
+| `precompile-finite` / `13-precompile-finite` | Require with one bounded optional-age selector and separate fixed branches | Selector runs once; selected true branch returns1/4, false returns1/2/4/5; unselected values never run; both plans remain typed/precompiled |
+| `precompile-policy` / `14-precompile-policy` | SQLite-only Auto/Require/Off, reasoned source opt-out, explicit profiles and same-obj mode transitions | Escaped/mutable-query fixture records ORMPC003 in Auto and fails it in Require; build Off executes the runtime route without a Compiled claim; enabled-build source Off retains its reasoned manifest record; unknown profile fails ORMPC006; runtime wrong session profile fails KORM-EXEC-001 before command creation |
 
 The advanced-nested project contains four fixed subcases, routed by profile:
 
@@ -92,6 +111,105 @@ The manifest records these exact integration/feature IDs and expectations.
 Examples may be shortened in prose only after their maintained project has passed
 its full case; a prose excerpt does not replace executable coverage.
 
+The fixed and finite compiler samples run on each applicable four-profile lane.
+Their exact expressions and expected rows are shared with Integration/Verify;
+full catalogue conformance remains mandatory outside this small tutorial suite.
+The policy project additionally preserves an unchanged fixed query as a behavioral
+sentinel through Require → Off → Require without Clean and with old generated
+timestamps. Check the actual native result/counters and compiler-input state,
+not merely host-cache output or a successful publish exit.
+
+## Exact ordinary project setup and profile guide
+
+Show one complete, copyable consumer project using the following property and
+item block, with the accepted exact cohort version substituted for the token:
+
+```xml
+<PropertyGroup>
+  <TargetFramework>net11.0</TargetFramework>
+  <KordaOrmCohortVersion>ACCEPTED_EXACT_CANDIDATE_VERSION</KordaOrmCohortVersion>
+  <KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode>
+  <KordaOrmProfilesFile>korda-orm.profiles.json</KordaOrmProfilesFile>
+</PropertyGroup>
+<ItemGroup>
+  <PackageReference Include="Korda.Orm.Sqlite" Version="$(KordaOrmCohortVersion)" />
+  <PackageReference Include="Korda.Orm.Generators" Version="$(KordaOrmCohortVersion)" PrivateAssets="all" />
+  <PackageReference Include="Korda.Orm.Precompile" Version="$(KordaOrmCohortVersion)" PrivateAssets="all" />
+  <AdditionalFiles Include="schema/app.korda-schema.json" KordaOrmGeneration="Incremental" />
+</ItemGroup>
+```
+
+Its project-relative `korda-orm.profiles.json` is exactly:
+
+```json
+{
+  "formatVersion": 1,
+  "defaultProfiles": ["sqlite-main"],
+  "profiles": [
+    {
+      "name": "sqlite-main",
+      "family": "Sqlite",
+      "minimumVersion": "3.45.0",
+      "maximumExclusive": "4.0.0",
+      "placeholders": "Named",
+      "settings": {
+        "rules_version": "0.3.0",
+        "max_parameters": "32766",
+        "json": "required",
+        "returning": "required",
+        "double_quoted_string_literals": "disallowed"
+      }
+    }
+  ]
+}
+```
+
+Explain exact profile matching and per-method/type/assembly ProfileNames subsets,
+including independently resolved policy/profile inheritance. Build Require cannot
+be weakened by source Auto; a source Off needs a nonempty reason. Build Off leaves
+source unrewritten regardless of attributes. Missing/invalid/ambiguous profile
+configuration is ORMPC006, not guessed from an installed driver. A changed profile
+file invalidates compiled output even when source SQL text is otherwise unchanged.
+The MySQL and MariaDB examples use their own complete profile settings from the
+accepted catalogue, including rules_version=0.3.0 and
+`command_transport="mysqlconnector.text"`. This is an existing SqlProfile setting,
+carried by compiled templates and cache identities, not a new public execution
+contract field. Show missing/changed-transport negative cases that fail profile
+validation/preflight before command creation; no fallback can silently select
+server preparation. Explain ORMPC006 for invalid build configuration,
+KORM-DIALECT-001 for invalid pure capability profiles and KORM-EXEC-001 for runtime
+mismatch/unsupported-transport preflight; none is a missing-SQL-capability ORMPC009.
+The SQLite example above intentionally uses its SQLite map.
+
+Each query-bearing project opts in directly with PrivateAssets=all. Referenced
+models retain normal schema metadata and DTO generation, and the final application
+retains explicit generated registrar roots. The net11 host uses isolated Roslyn
+5.12 and exact shared semantics; ordinary portable Generators keeps its 4.14 pin.
+No user script, database connection, EF Runtime, handwritten Dapper interceptor or
+application execution is needed to build. The build tool emits intermediate
+copies; original source files remain the editable/debugger-facing documents.
+
+Document the full fixed-query claim precisely: supported complete invocation DAGs
+lose per-query AST/carrier construction, rendering and layout discovery. Parameter
+evaluation, conversions, typed snapshots/guards and schema initialization keep
+their original order and exception timing. Runtime codecs, ADO.NET parameters,
+session lifetime and materialization still run.
+
+Explicit Param/ListParam bindings read already frozen opaque tokens without a
+second snapshot. Even a list lowered to zero placeholders retains its required
+list shape: missing is not an empty list. Explain that explicit Bind/RenderAndBind
+checks occur at their original source point before later session expressions;
+implicit terminal binding runs its pure validator before codec preparation, and
+reusing a bound invocation still fails EXEC-006. Occurrence-specific frame guards
+are not restrictions on every value of that SQL type.
+
+Fixed SQL in CommandText does not
+promise identical wire bytes; MySqlConnector's ordinary parameter transport can
+support MariaDB frame offsets that its server-prepared grammar rejects. Preserve
+the selected transport condition in examples and supported-profile tables. On
+the admitted MySQL/MariaDB profiles the generated factory keeps CanPrepare=false;
+DescribeCapabilities and provider preflight validate the declared transport.
+
 ## Authoring and implementation sequence
 
 1. Copy public signatures from the compiled API baseline and XML output supplied
@@ -106,7 +224,9 @@ its full case; a prose excerpt does not replace executable coverage.
    the final application so the latter emits explicit referenced-registrar roots;
    do not rely on a library-only initializer surviving Native AOT trimming. Show the explicit manual-mapping overload separately for deliberate
    custom mappings. Explain that generator tooling executes during build and is
-   absent from application runtime dependencies.
+   absent from application runtime dependencies. Precompile is a separate optional
+   package and never disables attributed DTO/registrar generation; only its owned
+   schema inputs are staged to physical generation during the real enabled build.
 4. Write resource ownership beside each relevant call: who opens/disposes the
    connection/transaction, when a stream begins, and what early disposal releases.
    State SQLite's actual synchronous async behavior/cancellation limitations;
@@ -139,11 +259,14 @@ bash samples/orm/check.sh --case render-only
 bash samples/orm/check.sh --case dto-query --profile sqlite-3.45
 bash samples/orm/check.sh --case dto-query --profile postgres-18
 bash samples/orm/check.sh --case schema-offline
+bash samples/orm/check.sh --case precompile-fixed --profile sqlite-3.45
+bash samples/orm/check.sh --case precompile-finite --profile postgres-18
+bash samples/orm/check.sh --case precompile-policy --profile sqlite-3.45
 bash samples/orm/check.sh --case dto-query --profile sqlite-3.45 \
   --feed <candidate-feed> --version <exact-candidate-version>
 ```
 
-`--all` is mutually exclusive with --case and --profile. It iterates all eleven
+`--all` is mutually exclusive with --case and --profile. It iterates all fourteen
 manifest cases, every applicable profile, required negative cases and all fixed
 advanced subcases, building each distinct native consumer once per profile. A
 missing required network fixture endpoint is a configuration failure, not a skip
@@ -161,6 +284,15 @@ The Native AOT guide includes `dotnet publish -c Release -r linux-x64` and the
 actual executable invocation; it names required native linker/system prerequisites
 and only the verified RID/OS support. It must not suggest that ordinary
 `dotnet build` proves native execution.
+
+The precompilation guide also runs the ordinary SDK commands directly from the
+copyable project: `dotnet build -c Release`,
+`dotnet publish -c Release -r linux-x64 -p:PublishAot=true`, and the emitted native
+executable. Show `-p:KordaOrmPrecompileMode=Off` as an explicit runtime route,
+without requiring source regeneration or file deletion. Explain the intermediate
+coverage/manifest paths, source-mapped diagnostics, no-op preservation, separate
+concurrent build roots and same-root ORMPC018 failure. Clean is an explicit owned
+output cleanup boundary, not a mandatory step to make mode changes work.
 
 ## CI, acceptance and stop
 

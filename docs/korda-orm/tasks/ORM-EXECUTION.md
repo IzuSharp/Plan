@@ -5,8 +5,9 @@ Status: `planned_candidate`; product implementation is not authorized by this pl
 ## Fixed decision, inputs and dependencies
 
 Implement the graph-pinned Design `implementation-spec.md` section 7 and contracts
-ORM-C01/C03/C04/C06, using Dapper.AOT **1.1.0** runtime unchanged. Read
-`mature-execution.md` and `generation-integration.md`. Do not implement a Korda
+ORM-C01/C03/C04/C06/C07/C08 version 0.3.0, using Dapper.AOT **1.1.0** runtime unchanged.
+Read `mature-execution.md`, `generation-integration.md` and
+`compile-time-design.md` section 5. Do not implement a Korda
 command execution loop, row iteration loop, worker pool, connection pool, retry
 policy or reflection mapper. Original DynamicParameters interception is a proved
 control/optional compatibility route; the default consumes typed layout cells.
@@ -37,7 +38,7 @@ contract owner before editing consumers.
 | `QueryExecutionExtensions.cs` | Query/BoundCommand/ReturningMutation typed result terminals and explicit mapping overloads below |
 | `MutationExecutionExtensions.cs` | Nonquery Mutation/BoundMutation Execute and ExecuteAsync, using the same lease/consumption protocol |
 | `MappingAttributes.cs` | Exact DbRow/DbColumn/DbConstructor/DbIgnore/DbCompileRow/CompiledRow/DbNested declarations from generator/nested packets |
-| `ScalarCompiledMapping.cs`, `BuiltInMapping.cs`, `RowMappings.cs`, `DynamicRecordCompiledMapping.cs` | Closed scalar, explicit dynamic-record and Row1–8 registration below |
+| `ScalarCompiledMapping.cs`, `BuiltInMapping.cs`, `RowMappings.cs`, `DynamicRecordCompiledMapping.cs` | Closed scalar, explicit dynamic-record and Row1–22/N registration below |
 | `SingleUseStream.cs` | Lazy forwarding wrapper, one enumerator, no overlapping MoveNextAsync, exactly-once forwarded disposal |
 | `Mapping.cs` | Generic static registration slot, immutable CompiledMapping and RowMember contracts |
 | `Metadata/ISchemaCatalogReader.cs`, `Metadata/SchemaReadOptions.cs` | The schema acquisition interface agreed with ORM-SCHEMA; reference the neutral Schema types without allowing discovery inside the generator |
@@ -388,7 +389,7 @@ constructs one owned DynamicCell array and freezes it into DynamicRecord with it
 immutable shape. Nested dynamic members are outside this initial entry and fail
 explicitly. The same mature Dapper row loop executes it.
 
-Known Row arities1–8 have `RowMappings<T1,...,TN>.EnsureRegistered()`. A single
+Known Row arities1–22 have `RowMappings<T1,...,TN>.EnsureRegistered()`. A single
 static constructor for each closed helper calls Mapping<Row<...>>.Register once;
 EnsureRegistered triggers it and is otherwise empty. Consumer generated module
 initializers call these helpers, allowing the same Row closure in several consumer
@@ -477,6 +478,18 @@ invocations. In the cleanup catch, attaching a second Dispose exception is
 best-effort: if `primary.Data` itself rejects the attachment, keep the original
 binding exception and stack rather than replacing it with that metadata failure.
 
+Pure Bind validation precedes this provider visitor. Preserve the five-argument
+ParameterOccurrence constructor and its additional init Constraint metadata.
+Use the Contracts-owned ParameterConstraintValidator.Validate<T>(SqlType<T>, T,
+ParameterOccurrence); do not copy its rules into Execution or providers. None
+adds no value restriction. NonNegativeInt64 applies only to the marked direct
+frame parameter occurrence: a negative value is BIND-005, an unknown constraint
+or incompatible carrier/descriptor is BIND-002. The same slot may also occur
+without that constraint. No snapshot, conversion, codec or user callback runs in
+this pure check. Ordinary Bind runs it at the original binding boundary;
+execution/provider checks may repeat it defensively but cannot become its first
+later validation point.
+
 The catch covers failures inside LayoutCommandFactory.GetCommand only. Upstream
 Command<T>.GetCommand subsequently sets Connection, Transaction and CommandTimeout
 before handing ownership to its query state; a failure in those later setters is
@@ -524,12 +537,17 @@ sequence is fixed:
    pre-cancelled caller token without consuming the invocation.
 2. For Query<T> or ReturningMutation<T>, RenderAndBind using the session profile
    and captured/explicit values. For BoundCommand<T>, use its existing immutable template unchanged.
-3. Validate profile/version/settings, contiguous physical layout, slots/types,
-   list arities, nullable/facet policies, codecs and the connection/transaction
-   association. A typed visitor walks the validated occurrence layout and calls
+3. Validate profile/version/settings and basic immutable metadata. Complete the
+   pure binding phase before resolving/preparing codecs or result mapping: check
+   every template.ListParameters shape first, including Count=0, then scalar and
+   element occurrences with their Constraint metadata. Check slots/types, exact
+   list counts and nullable/facet policies. A typed visitor then walks the
+   validated occurrence layout and calls
    services.ValidateParameter(type.Descriptor), then ValidateValue<T>(type,value,
    occurrence) before admission/CreateCommand. Each provider shares its closed
-   codec validation helper with Create<T>; this adds no SQL scan or command. Bind the explicit/default CompiledMapping to the result descriptor.
+   codec validation helper with Create<T>; this adds no SQL scan or command.
+   Validate the connection/transaction association and bind the explicit/default
+   CompiledMapping to the result descriptor.
 4. Acquire the session lease. TryConsume the BoundCommand once. If consumption
    fails, release the session lease and throw KORM-EXEC-006; never retry or silently
    recreate the invocation. Errors before admission leave an unused command usable.
@@ -541,6 +559,20 @@ sequence is fixed:
    QueryBufferedAsync(args, boundFactory, cancellationToken: token). Await the
    upstream operation without replacing its loop. Release the session lease in
    finally after the runtime has cleaned up its operation.
+
+An explicit source Bind or RenderAndBind has already performed its pure list and
+occurrence checks before any later terminal argument/session expression. Preserve
+that earlier exception boundary. TerminalInternalBind retains the sequence above,
+including session/disposed/pre-cancel checks before its pure validation. These
+are different source boundaries; moving all validation to one late provider call
+does not preserve them.
+
+ListParameterShape(Slot, ElementType, Count) is retained by every rendered/static
+template even when lowering an empty list removes every SQL placeholder. Its
+ListParameters array and each occurrence Constraint participate in layout identity,
+FromCompiled metadata and template hashing. BoundArguments still receives the
+already validated physical occurrences/values; do not invent an empty-list
+DbParameter or infer required list presence only from physical occurrences.
 
 Passing a transaction associated with another connection is KORM-EXEC-001 before
 command creation. Provider exceptions propagate unchanged unless a specified
@@ -569,11 +601,15 @@ await the move then dispose. Disposal is idempotent after successful terminal cl
 ### Declared SQL without Fluent composition
 
 The Rendering-owned SqlTemplates.Declare<T>(sql,profile,occurrences,result) and
-DeclareMutation(sql,profile,occurrences) supply validated value-free templates to
-these same endpoints. They validate structural layout/profile/result metadata;
+DeclareMutation(sql,profile,occurrences), plus the exact overloads accepting
+listParameters after occurrences, supply validated value-free templates to these
+same endpoints. The original overloads pass an empty ListParameters array; list
+occurrences require an explicit matching shape, including zero arity. They
+validate structural layout/profile/list-shape/result metadata;
 the exact SQL text is a caller-declared escape and is not parsed or claimed to
-match its placeholder/statement semantics. A declared-sql-v1 fingerprint domain
-includes the exact SQL bytes. A no-Fluent/no-generator consumer can Bind such a
+match its placeholder/statement semantics. The declared-sql-v2 fingerprint domain
+includes exact SQL bytes, profile, layout, ListParameters, each occurrence's
+Constraint and result metadata. A no-Fluent/no-generator consumer can Bind such a
 template and pass a deliberate handwritten CompiledMapping to ToList/ToListAsync/
 StreamAsync. Do not add a competing raw SQL binder or bypass the session lease.
 
@@ -659,7 +695,8 @@ registry in the test harness.
 
 Create `tests/Orm/Execution/Korda.Orm.Execution.Tests.csproj` as an executable
 contract/fault runner and `tests/Orm/Execution/check.py` accepting `--mode managed`
-and `--mode native`. Both modes run EX01–EX15; native publishes net11.0/linux-x64 with
+and `--mode native`. Both modes run all cases specified here, including EX01–EX15,
+EX24–EX40; native publishes net11.0/linux-x64 with
 PublishAot and warnings-as-errors, runs the produced executable and asserts dynamic
 code is unsupported. `--mode managed` supports fast local development; it is not
 substituted for native acceptance.
@@ -679,3 +716,108 @@ Stop after the specified adapter, generic mapping, lifecycle and fault gates pas
 Do not introduce an alternative execution engine, publish packages, cut over or
 remove historical code. A contradiction in the shared interface is a contract
 change, not permission for an implementer to redesign a parallel module.
+
+
+## Compiled argument factories and common execution lifecycle
+
+Implement the exact compile-time-design section5 declarations under
+src/Orm/Execution/Compiled/: PreparedParameterWriter.cs,
+CompiledArgumentValidator.cs, CompiledArgumentFactory.cs, CompiledQuery.cs, CompiledCommand.cs and
+CompiledPreparedEntry.cs. Add ProviderServices.PrepareWriter<T>(SqlType<T>) and
+its existing-catalog resolution seam. The compiler emits subclasses through public
+APIs; consumer friendship is forbidden. These are closed adapters to original
+Dapper.AOT, not a new execution loop.
+
+Prepared writers consume private CapturedParameter<T> through Execution's existing
+Contracts friendship. Default token BIND-001, descriptor conflict BIND-002, missing
+codec BIND-005; all direct Validate calls precede session admission/CreateCommand.
+PreparedParameterWriter.Validate calls public ParameterCapture.Validate(in token,
+occurrence) before its closed codec's ValidateValue. That helper delegates to the
+same pure constraint validator used by ordinary Bind. It never captures again.
+Add creates one parameter per fixed occurrence without resnapshotting. The factory
+base reuses the local GetCommand cleanup, forwards UnifiedCommand.Command without
+calling its internal constructor, and keeps CanPrepare/TryRecycle false.
+
+OrmSession owns the exact weak-key compiled-plan metadata cache in the Design.
+Keys identify the actual immutable profile/layout plan and services/catalog, never
+TArgs alone. Prepared entries retain no request values/reader/command. A metadata
+lock serializes cache preparation only; database concurrency still fails at the
+existing lease, with no new queue. Disposal drops the table.
+
+Implement the exact public delegate
+`CompiledArgumentValidator<TArgs>(in TArgs args) where TArgs : struct`.
+CompiledQuery's constructor is `(template, validateArguments, createFactory,
+mapping = null)` and CompiledCommand's is `(template, validateArguments,
+createFactory)`, with the exact types from Design. The generated static validator
+contains only pure typed-token/occurrence checks; it requires no ProviderServices.
+After session/disposed/pre-cancel checks, profile selection and basic metadata,
+invoke it before any prepared-entry cache/factory/mapper preparation. Only then
+resolve prepared writers, bind mapping and call the factory's provider validation,
+followed by admission. A missing codec must not outrank an earlier pure Bind
+constraint failure. The plan retains the static delegate, never invocation values.
+
+For explicit Param/ListParam inputs, consume the public frozen-cell API at the
+original binding point: ParameterValues.GetCaptured<T>(Param<T>),
+GetCapturedElement<T>(ListParam<T>, expectedCount, elementIndex), and
+ValidateCapturedList<T>(ListParam<T>, ListParameterShape). The shape overload
+checks the template's ElementType as well as exact frozen count; its normalized
+shape.Slot is not the caller lookup key. Always retain and use the original
+handle.Id. The count-only ValidateCapturedList overload remains public, but
+generated binding uses the shape overload. Missing/type/count failures retain
+BIND-001/002/003. Count=0 still requires a present frozen empty list and performs
+no element read. No method exposes raw T, enumerates again or snapshots again.
+
+Only a proved complete single-use binding region can replace an original
+BoundCommand/BoundMutation with the compiled endpoint's fresh private invocation.
+Escaped, reused or unproved ownership retains the original bound object and its
+EXEC-006 consumption semantics; Auto records ORMPC003 and Require rejects it.
+Execution must not provide a shortcut that silently grants those objects a fresh
+invocation. The source boundary's earlier pure checks may repeat later because
+they are side-effect-free; snapshot/user callbacks may not repeat.
+
+Both ordinary and compiled buffered/nonquery Task facades use a non-async outer validation/admission
+method and one shared async completion helper. Capture/preflight exceptions remain
+synchronous; the returned Task covers upstream asynchronous completion and finally
+cleanup. Buffered compiled calls have a fresh private invocation. Streaming keeps
+lazy first-MoveNext admission, frozen tokens, one enumerator, overlap rejection,
+linked cancellation and exactly-once forwarded cleanup.
+
+Add DdlExecutionExtensions.Execute/ExecuteAsync for DdlCommand using the existing
+nonrow template/bound command contract; CompiledCommand is its generated endpoint.
+Return the driver's nonquery integer/sentinel unchanged. Extend closed Row1–22/N
+mapping as the coverage contract requires, without changing DTO reflection policy.
+
+Add EX24 public generated factory consumer signatures; EX25 default/mismatched
+capture before CreateCommand; EX26 profile/layout/catalog cache separation;
+EX27 no captured-value retention; EX28 compiled and ordinary synchronous preflight
+versus async completion failures; EX29 compiled lazy stream lifetime/overlap;
+EX30 original command-initialization/Dispose fault through the compiled factory;
+EX31 DDL sentinel; EX32 no runtime AST/render/layout discovery in a compiled call.
+Accept the runtime infrastructure with real Types/Rendering/Schema, not a dependency
+on the completed compiler frontend; compiler integration joins in its own tasks.
+
+| Added case | Required observation |
+| --- | --- |
+| EX33 | Direct frame Param=-1 fails BIND-005 during pure binding before codec preparation or CreateCommand; unknown/wrong-carrier Constraint fails BIND-002; the same value with Constraint=None remains ordinarily valid |
+| EX34 | Prepared writer and ordinary typed Bind use the shared pure validator; repeated pure checks run no snapshot/conversion/codec callback |
+| EX35 | GetCaptured/GetCapturedElement reuse existing frozen tokens; original handles identify cells, repeated SQL occurrences retain one snapshot, mutation of original source does not change stored data |
+| EX36 | ListParameters Count=0 requires a present correctly typed frozen empty list even when Parameters is empty; missing/type/nonempty actual count fail BIND-001/002/003 before provider preparation |
+| EX37 | Shape-overload ElementType mismatch fails BIND-002 despite matching list count; normalized template Slot is never used to look up the original caller cell |
+| EX38 | Explicit Bind/RenderAndBind failure prevents a later side-effectful session argument from running; TerminalInternalBind keeps its original pre-cancel-before-bind order |
+| EX39 | Pure validator failure precedes a missing/throwing codec factory; result mapper/cache preparation and command count stay zero |
+| EX40 | Reusing/aliasing/escaping a BoundCommand cannot gain fresh ownership through compilation; original second consumption fails EXEC-006, and only proved single-use regions may eliminate its wrapper |
+
+These are new implementation acceptance obligations. They were not executed by
+the bounded research prototype's previously recorded 210 Native assertions.
+
+### Fixed transport identity in template preflight
+
+MySQL/Maria profiles require the literal setting
+`command_transport=mysqlconnector.text` together with `rules_version=0.3.0`.
+The existing immutable SqlProfile carries it through normal and compiled templates;
+no new template member or runtime dialect dependency is introduced. Validate the
+complete profile and the provider's fixed fresh-command/CanPrepare=false contract
+before admission, connection command creation or parameter writes. Missing or
+changed transport is KORM-EXEC-001. Add positive runtime/compiled frame-parameter
+fixtures and negative missing/changed-setting fixtures with command-create count
+zero. A caller cannot enable Prepare while retaining the same accepted profile.

@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.2.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -477,3 +477,26 @@ runs the pure semantic native consumer. Real SQL truth/data cases are shared wit
 ORM-ORACLE and later Integration; do not mark them database-tested from evaluator
 unit tests. Register `orm-expressions` and true model/type consumers. Do not edit
 Query/DML/Relational folders or add an executor. Stop at the expression module gate.
+
+
+## Compiler/shared semantics and complete operation catalogue
+
+Every operator factory delegates its pure node/type/null/conversion work to
+SqlSemanticBuilder; runtime capture uses ParameterCapture at the original operation
+boundary. MethodBinding maps exact overloads into those same recipes. Runtime
+value expressions are never interpreted by an expression-tree engine.
+
+The finite arithmetic/CASE/row declarations in this packet are compatible initial
+work. ORM-LANGUAGE-EXPANSION supplies the full scalar, aggregate, JSON/XML, array,
+SQL-lambda, ordered-set and row9–22/N catalog from precompile-coverage. Aggregate
+modifier legality and NULL retention are per operation; MySQL/MariaDB FILTER uses
+only the proved CASE rewrite for that operation. The general nullable ANY/ALL row
+result must preserve TRUE/FALSE/UNKNOWN, not blindly use EXISTS from a filter-only
+rewrite. Legal grouped-aggregate then window-aggregate phases are distinct and
+must not be rejected as an illegal same-phase nesting.
+
+Add EXP-29 portable-descriptor versus runtime-descriptor construction parity;
+EXP-30 exact nullable quantified truth table in projection and filter positions;
+EXP-31 NULL-retaining aggregate FILTER negative cases; and EXP-32 source/SQL
+parameter-order independence for nested expressions. Broader overload generation
+and the full family fixtures are required in the expansion/coverage tasks.
