@@ -1,7 +1,7 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **third-round research and implementation specification complete;
-paired delivery checks in progress**. The earlier two rounds retain their bounded
+Status: **third-round research and implementation specification delivered;
+substantive paired local and GitHub checks passed**. The earlier two rounds retain their bounded
 source/native evidence and mature execution choice. This round fixes ordinary
 Fluent SQL precompilation across the full reviewed jOOQ SQL surface, with detailed
 contracts and task packets that leave no competing architecture to choose.
@@ -140,11 +140,11 @@ review and concrete authorization requirements.
    Record allocations, variance, single-project build costs and generated/native
    size honestly. Prospective product budgets and 16/128/1024-site scale fixtures
    are specified, not claimed to have passed.
-7. **Complete specification review; delivery checks in progress:** independent
+7. **Complete:** independent
    owners reviewed other packets, exact source/rights boundaries and dependency
-   seams. Publish the reviewed Design first, pin its full immutable commit in Plan,
-   run ordinary local/GitHub document CI and update the same PR descriptions and
-   maintained handoff. The handoff records the observed substantive revisions and
+   seams. Published the reviewed Design first, pinned its full immutable commit in
+   Plan, passed ordinary local/GitHub document CI and updated the same PR descriptions
+   and maintained handoff. The handoff records the observed substantive revisions and
    runs; its latest metadata-only head is checked separately by normal PR CI.
 
 Research stop condition A is met for this round: an extensible, actually

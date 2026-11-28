@@ -1,7 +1,7 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **third-round research and implementation specification completed for
-paired review**. The selected ordinary Fluent precompiler reuses one SQL semantic
+Status: **third-round research and implementation specification delivered on
+the existing paired PRs; substantive local and GitHub checks passed**. The selected ordinary Fluent precompiler reuses one SQL semantic
 pipeline and the retained mature execution runtime. The source-wide catalogue,
 contracts 0.3 and 36 detailed task packets are formal implementation inputs;
 product implementation, merge, package publication, cutover and deletion remain
@@ -201,8 +201,21 @@ PR selection passed with zero content checks; GitHub
 [run 46198435499](https://github.com/IzuSharp/Korda-Design/actions/runs/46198435499)
 completed successfully. The graph and current Design links pin this full revision.
 
-Substantive Plan observations are added after their actual checks; the latest PR
-head identifies any later handoff-only metadata commit.
+Substantive Plan is published at `0519ab7251b05d189e5d1d016418c6cba9934e3d`.
+Its 40-file formal-document/graph tree matches the reviewed local tree and pins
+the final Design revision above. Normal local PR routing selected and passed all
+five registered checks: 48 CI self-tests, current historical/independent schemas,
+114 historical task IDs and 36 ORM task IDs. Start, acceptance and combined ORM
+dependency graphs are acyclic. Relative document links, fenced blocks and
+whitespace checks passed. GitHub
+[run 46198594907](https://github.com/IzuSharp/Plan/actions/runs/46198594907)
+completed successfully at that substantive revision.
+
+Both existing PR titles and descriptions were updated for this full precompilation
+delivery. They remain open and unmerged on the original branches. This follow-up
+changes only the maintained handoff and research-plan completion status; the
+latest PR head identifies that metadata revision and its normal CI independently.
+The product checkout remains clean at the read-only revision recorded above.
 
 ## Retained runtime decision and second-round implementation specifications
 
