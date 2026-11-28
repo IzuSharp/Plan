@@ -11,8 +11,8 @@ not the EF Core ORM. The pure profile is `sqlite-3.45`, engine interval [3.45,4.
 Read the graph-pinned Design implementation-spec, mature-execution and generation-
 integration documents, ORM-C01/C03–C06, ORM-ADVANCED-TYPES and ORM-NESTED.
 
-Start after ORM-FOUNDATION; acceptance requires ORM-EXECUTION, ORM-SCHEMA and the
-accepted neutral advanced types. Work independently of network providers. The
+Start after ORM-FOUNDATION; acceptance requires ORM-EXECUTION, ORM-SCHEMA,
+ORM-ADVANCED-TYPES and ORM-SQLITE-DIALECT. Work independently of network providers. The
 research engine was SQLite 3.53.4; the final module must validate the actual loaded
 library instead of assuming the NuGet package version is the SQLite engine version.
 
@@ -52,7 +52,23 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
     public Task<SchemaSnapshot> ReadAsync(DbConnection connection,
         SchemaReadOptions options, CancellationToken cancellationToken = default);
 }
+public sealed class SqliteServices : ProviderServices
+{
+    public static ProviderCodecCatalog DefaultCodecs { get; }
+    public SqliteServices(SqlProfile profile, ProviderCodecCatalog codecs);
+    // Implement every ProviderServices abstract member exactly as ORM-EXECUTION.
+}
 ```
+
+OpenAsync/BorrowAsync use SqliteServices.DefaultCodecs. The public infrastructure
+constructor takes an already verified SQLite profile and complete immutable
+ProviderCodecCatalog and performs no hidden I/O. Advanced callers copy DefaultCodecs
+into ProviderCodecCatalogBuilder, add known closed codecs and Build once, then
+use these services with OrmSession.Own/Borrow and that verified profile. Defaults
+cannot be overwritten. Reader/parameter services use this one catalog and the
+Execution IProviderReadCodec<T>/IProviderWriteCodec<T> contracts, not a SQLite-only
+parallel registry. The constructor validates family/settings structurally; actual
+DQS/version/connection checks remain the explicit profile acquisition protocol.
 
 ## Mature source map and session algorithm
 
@@ -171,6 +187,16 @@ An ordinary Int64 expression declared as int16 without an explicit Cast does not
 gain a logical type-conversion edge. An INTEGER arithmetic result remains Int64;
 overflow promoted by SQLite to REAL still fails MAP-002. A different non-null
 member ConversionId conflicts with the cast ID and fails MAP-002 before sending.
+
+Register the dedicated read ID `nested.payload.utf8` for the TEXT-backed physical
+collection descriptor and closed ReadOnlyMemory<byte>. Require TEXT on every row,
+apply the one required-DBNull check, call GetString and strictly encode with
+`new UTF8Encoding(false,true)` into owned bytes. Wrong storage is MAP-002, required
+DBNull MAP-003, and invalid Unicode conversion TYPE-005. The generated bounded
+decoder owns JSON token/shape/budget checks; this codec does not create DTOs or
+reclassify ordinary TEXT as JSON. Optional presence is explicitly CAST AS INTEGER
+with logical Int64 and the ordinary Int64 reader. The accepted-payload byte limit
+does not promise avoidance of provider/string buffering before that check.
 
 Canonical decimal formatting is `value.ToString("G29", InvariantCulture)` followed
 by the exact p/s validation from AdvancedTypes; negative zero is normalized to 0.
@@ -332,6 +358,7 @@ CREATE TABLE fk_value(tenant INTEGER,id INTEGER,
 | SQ10 | Quoted commas/parentheses/keywords and comments in DDL do not confuse scanner; an unsupported/unbalanced form is ORMSCHEMA007, not a fabricated descriptor |
 | SQ11 | Mutation injected between metadata passes→ORMSCHEMA008; metadata reads never change schema_version or execute DDL themselves |
 | SQ12 | Borrow with DQS_DML/DDL enabled fails EXEC-001 without changing them; factory-created DQS is off and a missing quoted column errors; actual loaded version/source ID and native asset loading are asserted in a published Native AOT executable; test missing asset fails as dependency failure |
+| SQ13 | Run explicit cast Int16/Int32 boundary/null/overflow, ordinary storage strictness and effective-ID cases above |
 
 ```sh
 python3 tests/Orm/Providers/Sqlite/check.py --mode managed
@@ -341,7 +368,7 @@ python3 eng/ci/impact.py origin/main --output artifacts/orm-sqlite-plan.json
 
 Both modes run the named fixtures; native publishes net11.0/linux-x64 with
 warnings-as-errors and checks dynamic code is unsupported. The product CI module
-is orm-sqlite-provider; SQLite leaf changes do not require network database
+is orm-sqlite-driver; SQLite leaf changes do not require network database
 services. Shared Execution/Schema/advanced contracts select this lane as real
 consumers. Package native-asset closure is checked again by ORM-PACKAGE's separate
 consumer. Stop after these adapter gates; do not create a native execution layer,

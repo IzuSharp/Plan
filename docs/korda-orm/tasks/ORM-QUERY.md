@@ -147,6 +147,8 @@ public enum SetOperationKind { Union, UnionAll, Intersect, IntersectAll, Except,
 
 // Contracts/Nodes/Query.cs: ordered immutable data, no capture sidecars
 internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls);
+internal sealed record ColumnNode(RelationId Relation, SqlName Name,
+    SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys);
 internal sealed record LockClauseNode(LockStrength Strength,
     ImmutableArray<RelationId> Of, LockWait Wait);
@@ -176,6 +178,19 @@ clauses use null; absent lists use ImmutableArray.Empty, never default arrays.
 Initial Distinct is `(All, [])`. Limit permits only Int32 ParameterNode or the
 explicit nonnegative LimitLiteral node; Offset permits only Int32 ParameterNode.
 
+The existing two-argument physical Table.Column starts with null ConversionId.
+Contracts also declares `public Field<T> Column<T>(string name, SqlType<T> type,
+string conversionId)` on Table for explicitly declared/schema-generated bindings.
+That overload requires a nonempty ID, stores it unchanged, and preserves the
+supplied type's attached snapshot policy; actual codec availability is Execution's
+preflight check, never driver discovery in Contracts. CTE/derived Column<U>
+copies the selected ResultColumn's conversion ID into its ColumnNode; Alias keeps
+that metadata through the underlying expression. ProjectionItem/ResultColumn
+construction reads the effective ID before discarding any public Field wrapper.
+A type/carrier-compatible set with different effective IDs fails KORM-QUERY-002,
+path `Set.Columns[i].ConversionId`, before profile lowering. Do not choose one
+branch's reader because the first actual row happens to match it.
+
 Distinct() replaces the specification with `(Distinct, [])`; DistinctOn replaces
 it with `(On, copied keys)` and requires at least one key. It does not modify
 ORDER BY. PostgreSQL applies its exact sort-group validation in the dialect packet;
@@ -192,7 +207,8 @@ reviewed rule without an untyped raw clause today.
 
 Union/UnionAll/Intersect/IntersectAll/Except/ExceptAll construct a binary SetNode,
 freeze both operand snapshots, preserve the left result aliases, and verify equal
-degree, logical member layout, SQL identity, facets, nullability and CLR carriers.
+degree, logical member layout, SQL identity, facets, nullability, CLR carriers and
+effective per-column conversion IDs/physical representations.
 There is no implicit common-type widening. Its initial tail is empty. Subsequent
 OrderBy/Limit/LimitLiteral/Offset/With modify the set's tail, not either operand.
 OrderBy on a compound requires an output alias or an exact projected expression
@@ -236,3 +252,5 @@ native forms”; it is not a claim that a server lacks other locking syntax.
 | QRY-18 | A.IntersectAll(B).OrderBy(projectedAlias.Asc()).Limit(2) | IntersectAll binary node, root order/limit, unchanged operands; SQLite rejects ALL |
 | QRY-19 | A.Union(B).Where(predicate) | KORM-QUERY-001; explicit outer AsTable variant is accepted |
 | QRY-20 | CrossJoin(table) vs Join(table, condition, Cross) | First has no ON; second KORM-QUERY-002 |
+| QRY-21 | Cast(Int16) through alias, CTE, derived table, then Select | Every resulting column retains cast.int16.checked; MySQL/SQLite use the closed checked reader |
+| QRY-22 | Union ordinary int16 column with cast.int16.checked column | KORM-QUERY-002 at Set.Columns[0].ConversionId; explicitly cast both branches to the same representation to admit it |

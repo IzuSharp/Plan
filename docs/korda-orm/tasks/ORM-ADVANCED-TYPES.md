@@ -41,13 +41,13 @@ Required files and types:
 | --- | --- |
 | `JsonText.cs` | readonly `JsonText`, `Parse(string)`, `ParseUtf8(ReadOnlySpan<byte>)`, `Utf8`, `ToString`; privately owned validated UTF-8 |
 | `JsonbText.cs` | readonly `JsonbText` wrapping validated JSON bytes with a different SQL identity; no promise of textual equality after server normalization |
-| `SqlArray.cs` | readonly `SqlArray<T>`, `Create(IEnumerable<T>)`, `Count`, indexer; snapshot once to ImmutableArray<T> with registered element snapshotting |
+| `SqlArray.cs` | readonly `SqlArray<T>`, `Create(SqlType<T> elementType,IEnumerable<T> values)`, ElementType/Count/indexer; owned ImmutableArray<T> with explicit element snapshotting |
 | `SqlRange.cs` | `RangeBound<T>`, `SqlRange<T>.Empty`, `Create(lower,upper,comparer)` and explicit infinite/inclusive flags |
 | `EnumMap.cs` | `EnumMap<TEnum>.Create`, `ToLabel`, `FromLabel` using supplied exact pairs, not Enum.Parse/GetValues |
 | `DomainType.cs` | `DomainType<T>.Create(SqlName,SqlType<T>,validator)` with distinct identity, store type and static validation |
-| `StaticConversion.cs` | `StaticConversion<TStore,TUser>`, `NullConversionPolicy` and `ConvertToStore`/`ConvertFromStore` |
-| `JsonCodec.cs` | `JsonCodec<T>.Create(JsonTypeInfo<T>)`, `Snapshot`, `Read`; always call metadata-taking System.Text.Json overloads |
-| `AdvancedTypeCatalog.cs` | Closed registration entries keyed by SqlTypeId and conversion ID; immutable after construction, no runtime generic-type construction |
+| Types-owned `StaticConversion.cs` dependency | Consume StaticConversion<TStore,TUser>, NullConversionPolicy, ConvertToStore/ConvertFromStore and Compose from ORM-TYPES; do not duplicate these types in AdvancedTypes |
+| `JsonCodec.cs` | `JsonCodec<T>.Create(JsonTypeInfo<T>)`, `Snapshot(T):T`, `Write(T):JsonText`, `Read(JsonText):T`; always metadata-taking System.Text.Json overloads |
+| `AdvancedTypeCatalog.cs` | Pure typed descriptor/value/conversion factories and constants only; no registration table, driver reference or runtime generic-type construction |
 | Shared `Contracts/Nodes/Advanced.cs` plus local `AdvancedSql.cs` | `JsonPathNode`, `JsonValueNode`, `JsonTextNode`, `JsonExistsNode`, `ArrayElementNode`, `ArrayContainsNode`, `RangeContainsNode`; named methods below |
 | `AdvancedTypeValidator.cs` | Identity/facet/nullability/path/rank/precision validation before render/bind |
 | Tests | `JsonNullTests`, `ArraySnapshotTests`, `EnumDomainTests`, `RangeTests`, `TemporalPrecisionTests`, `ConversionOrderTests`, `AdvancedExpressionTests`, `NativeConsumer` |
@@ -79,15 +79,26 @@ baseline; larger data requires an explicit revised type/shape budget. Default
 uninitialized JsonText/JsonbText values are invalid, not SQL NULL. Exposed memory
 is read-only and no provider/reader-owned buffer is retained.
 
-A `JsonCodec<T>` snapshots T by serializing immediately with supplied
-JsonTypeInfo<T>; the captured immutable JSON payload is what ParameterValues owns.
-It does not keep a mutable T reference across await. Reading calls the matching
-metadata-taking Deserialize overload. SQL NULL is handled by the declared null
-policy; JSON token null follows the serializer's T contract. No call may use
-reflection-only JsonSerializer overloads or Npgsql EnableDynamicJson.
+A `JsonCodec<T>.Snapshot(T)` serializes immediately with supplied JsonTypeInfo<T>,
+validates the resulting JSON budget, and deserializes using that same metadata to
+produce a privately owned T graph. Attach this exact Func<T,T> through
+SqlTypes.Define<T>(descriptor, codec.Snapshot). ParameterValues continues to own a
+BoundValue<T> and dispatch Visit<T>; it does not secretly replace T with JsonText.
+At write time the selected closed provider codec calls Write on that private graph,
+serializing it again into JsonText. This baseline therefore pays two serializations,
+one deserialization and their owned allocations; it is not the one-serialization
+preencoded optimization. No caller-owned mutable T is retained across await.
+Serializer/custom-converter callbacks must honor the declared pure, owned-result
+contract. Reading calls the same metadata-taking Deserialize overload. SQL NULL is
+handled by the declared null policy; JSON token null follows the serializer's T
+contract. No call may use reflection-only JsonSerializer overloads or Npgsql
+EnableDynamicJson. Byte/depth acceptance is checked before retaining the graph;
+SerializeToUtf8Bytes may allocate its output before the byte limit is checked.
 
-SqlArray enumerates input once and snapshots mutable elements through their
-registered converter. An array of a non-null element type rejects a null element;
+SqlArray.Create requires the element SqlType<T>, including its attached snapshot
+policy. It enumerates input once and snapshots each element through that policy.
+A missing element snapshot fails KORM-BIND-005; an arbitrary struct containing
+references is not guessed immutable. An array of a non-null element type rejects a null element;
 a nullable element descriptor preserves null elements at their original positions.
 Default uninitialized SqlArray/SqlRange values are invalid (KORM-TYPE-001); use
 Create or SqlRange<T>.Empty explicitly. Array values are scalar slots and never silently expanded as IN lists. A list
@@ -100,21 +111,69 @@ Do not claim the normal int[] getter can detect and reject a discarded lower bou
 A bounds-preserving/multidimensional SQL-array representation is outside this
 initial identity and cannot be enabled without a separate codec contract.
 
+Keep ElementType and the owned ImmutableArray<T> private/read-only in the value.
+The public ElementType property exposes its immutable SqlType<T>. The indexer
+returns the same policy's snapshot of the selected element, bypassing the copier
+for an allowed null. Thus a mutable element returned to the caller cannot mutate
+the retained array. No public span or mutable backing array escapes. Built-in
+immutable elements have an explicit identity snapshot, so indexing them adds no
+element allocation. A validated SqlArray wrapper may itself use an explicitly
+attached identity policy; its owned elements are never exposed mutably. Default
+uninitialized wrappers fail before that policy returns them as usable values.
+
+The exact creation/access surface is:
+
+```csharp
+public readonly struct SqlArray<T>
+{
+    public static SqlArray<T> Create(SqlType<T> elementType, IEnumerable<T> values);
+    public SqlType<T> ElementType { get; }
+    public int Count { get; }
+    public T this[int index] { get; }
+}
+```
+
+The underlying element snapshot is the Types/Contracts policy attached to
+SqlType<T>, never a second AdvancedTypes registry. For ordinary T[] values outside
+SqlArray, Types supplies ValueSnapshots.Array<T>(SqlType<T>) and the same explicit
+Define overload. Generated schema refinements use the public
+SqlTypes.Define<T>(descriptor, SqlType<T> snapshotSource) overload to preserve that
+policy; they must not recreate a custom SqlType from its descriptor alone.
+
 RangeBound has either IsInfinite=true (no value, IsInclusive=false) or a finite
 value with an explicit inclusion flag. Empty range has no meaningful bounds.
 Create rejects lower>upper and turns equal finite endpoints into Empty unless
-both are inclusive. The supplied comparer is a known static comparer for the
-registered element type. Do not perform guessed PostgreSQL discrete-range
+both are inclusive. Initial finite endpoints support only int and long, matching
+the accepted int4range/int8range adapters. These are immutable value copies;
+arbitrary mutable/custom range element types are excluded with KORM-TYPE-006.
+The Create(lower,upper,comparer) argument must be the corresponding known
+Comparer<T>.Default for these two carriers; reject a different comparator rather
+than invent a server-compatible ordering. Empty has no meaningful endpoints.
+Do not perform guessed PostgreSQL discrete-range
 canonicalization in this neutral module; server canonicalization is checked by
 provider round-trip fixtures. A server result with unsupported bound/type/rank
 fails explicitly instead of becoming a string.
 
 ## Conversion order, null policy and numerical precision
 
-A registration fixes a unique conversion ID, typed ToStore/FromStore delegates,
-store/user SqlType descriptors, snapshot function and one NullConversionPolicy.
+A typed conversion value fixes a unique conversion ID, typed ToStore/FromStore
+delegates, store/user SqlType descriptors, snapshot function and one
+NullConversionPolicy. StaticConversion and the policy enum are declared by Types.
 The delegates are static method groups or explicit generated calls; no assembly
 scan, reflected method lookup or Expression.Compile is allowed.
+
+ProviderCodecCatalog in Execution is the only execution registry. Its explicit
+AddWrite<T>(SqlTypeId, IProviderWriteCodec<T>) and
+AddRead<T>(SqlTypeId, conversionId, IProviderReadCodec<T>) builder entries supply
+the closed runtime adapters. PostgreSqlServices(profile,catalog),
+SqliteServices(profile,catalog) and MySqlServices(profile,catalog) consume the frozen
+catalog; a custom registrar adds known closed instances. AdvancedTypeCatalog only
+returns neutral types/conversions/JsonCodec values for those callers to adapt; it
+neither references Execution interfaces nor maintains another global table. Domain
+factories retain the base SqlType<T>'s snapshot via Define(descriptor,snapshotSource).
+Enum and privately immutable wrapper factories attach explicit identity policies;
+custom CLR values always require their declared copier. Nullable helpers lift the
+existing policy and bypass it on allowed nulls, rather than reselecting by typeof(T).
 
 1. Validate source identity and nullability before invoking a conversion.
 2. `Reject` fails on NULL. `Propagate` carries NULL without calling the delegate
@@ -131,8 +190,9 @@ scan, reflected method lookup or Expression.Compile is allowed.
    diagnostics. Already typed Korda diagnostics retain their original code.
 
 Integer narrowing is checked and requires a registered explicit conversion.
-Decimal(p,s) validates p in 1..28 and s in 0..p for the CLR decimal baseline; values
-must fit the declared precision/scale exactly. Reject excess fractional digits
+Decimal(p,s) validates the shared model's p in 1..38 and s in 0..p; each value must
+also fit CLR decimal and the declared precision/scale exactly. A p>28 descriptor
+does not promise that every value in its SQL domain fits CLR decimal. Reject excess fractional digits
 unless they are zero and therefore lose no value. Binary floating values are not
 an implicit substitute. SQLite's decimal TEXT transport is explicit and does not
 claim its SQL numeric affinity provides exact arithmetic/order.

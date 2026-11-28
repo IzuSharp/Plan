@@ -21,8 +21,10 @@ No historical database/Rust/Server graph or acceptance state is rewritten.
 Use these module IDs, not dotted variants. Source and test roots are repository
 relative; an entry ending `/` is a directory prefix. The exact command arrays below override any inferred filename; do not generate
 verify.py wrappers for modules whose packet fixes check.py or check.sh. Resources
-for ordinary managed/AOT checks are `["dotnet"]`; database lanes additionally
-request only their own declared service resource through existing Action support.
+for checks that publish/run Native AOT are `["dotnet","native"]`; genuinely
+host-only checks use `["dotnet"]`. The existing workflow prepares its pinned
+native compiler only for the native resource. Database lanes additionally request
+their own ORM service resource through the exact extension below.
 
 | Module ID | Source root / special ownership | Test root / command | Extra semantic dependencies |
 | --- | --- | --- | --- |
@@ -50,6 +52,7 @@ request only their own declared service resource through existing Action support
 | orm-parser | src/Orm/Parser/ | tests/Orm/Parser | language, render, schema; optional |
 | orm-oracle | eng/orm-oracle/ | tests/Orm/Conformance | contracts; native conformance consumers also declare the modules actually used |
 | orm-docs | samples/orm/ executable samples only | samples/orm/check.sh | actual package/source dependencies per sample |
+| orm-docs-render-only | samples/orm/01-render-only/; more-specific source ownership | samples/orm/check.sh --case render-only | actual pure Core dependencies; no provider/service |
 | orm-integration-{postgres,sqlite,mysql,mariadb} | test-only entries | tests/Orm/Integration/check.py --profile <profile-id> | only selected driver/dialect plus common language, generation, advanced/nested |
 | orm-performance | benchmarks/Orm/ | explicit manual command in performance packet | integration inputs; no ordinary PR timing run |
 
@@ -70,28 +73,60 @@ one for mysql-8.4/KORDA_TEST_MYSQL and one for mariadb-11.8/KORDA_TEST_MARIADB. 
 action invokes the packet's single-profile check.py and requests only its service.
 Family-only fixtures live in separate MySql and MariaDb subdirectories under the
 driver test root, owned by test-only orm-mysql-driver-tests and
-orm-mariadb-driver-tests entries respectively. Exclude those subdirectories from
-the shared test-prefix ownership; keep common test sources on the shared module.
+orm-mariadb-driver-tests entries respectively. Their more-specific directory
+prefixes win over the shared test root using the existing ownership rule; do not
+add an unsupported exclude field. Keep common test sources on the shared module.
 A shared source/common-test edit reaches both actions; a family fixture reaches
 only its owning action. Use the existing registry source/test distinction and
 Action resources, without a second dispatcher or a wrapper that silently runs both.
 
 ### Exact ordinary command arrays
 
-| Modules | run array |
+| Module or selected Action lane | Exact command array |
 | --- | --- |
-| contracts/types/query/expressions/dml/relational/render | `["python3","tests/Orm/<Contracts|Types|Query|Expressions|Dml|Relational|Rendering>/verify.py"]`, choosing the listed matching directory |
-| four dialects | The corresponding packet's `python3 tests/Orm/Dialects/<family>/verify.py` command; preserve its exact fixture flags |
+| orm-contracts | `["python3","tests/Orm/Contracts/verify.py"]` |
+| orm-types | `["python3","tests/Orm/Types/verify.py"]` |
+| orm-query | `["python3","tests/Orm/Query/verify.py"]` |
+| orm-expressions | `["python3","tests/Orm/Expressions/verify.py"]` |
+| orm-dml | `["python3","tests/Orm/Dml/verify.py"]` |
+| orm-relational | `["python3","tests/Orm/Relational/verify.py"]` |
+| orm-render | `["python3","tests/Orm/Rendering/verify.py"]` |
+| orm-postgres-dialect | `["python3","tests/Orm/Dialects/PostgreSql/verify.py"]` |
+| orm-sqlite-dialect | `["python3","tests/Orm/Dialects/Sqlite/verify.py"]` |
+| orm-mysql-dialect | `["python3","tests/Orm/Dialects/MySql/verify.py"]` |
+| orm-mariadb-dialect | `["python3","tests/Orm/Dialects/MariaDb/verify.py"]` |
 | orm-execution | `["python3","tests/Orm/Execution/check.py","--mode","native"]` |
 | orm-postgres-driver | `["python3","tests/Orm/Providers/PostgreSql/check.py","--mode","native","--connection-env","KORDA_TEST_POSTGRES"]` |
 | orm-sqlite-driver | `["python3","tests/Orm/Providers/Sqlite/check.py","--mode","native"]` |
-| orm-mysql-driver | One owned check.py wrapper invokes its exact mysql-8.4 and mariadb-11.8 native lanes; family-specific test entries invoke only the matching `--profile`/connection-env |
+| orm-mysql-driver, MySQL Action; orm-mysql-driver-tests | `["python3","tests/Orm/Providers/MySql/check.py","--profile","mysql-8.4","--mode","native","--connection-env","KORDA_TEST_MYSQL"]` |
+| orm-mysql-driver, MariaDB Action; orm-mariadb-driver-tests | `["python3","tests/Orm/Providers/MySql/check.py","--profile","mariadb-11.8","--mode","native","--connection-env","KORDA_TEST_MARIADB"]` |
 | orm-schema | `["bash","tests/Orm/Schema/check.sh"]` |
 | orm-generator | `["bash","tests/Orm/Generation/check.sh"]` |
-| orm-schema-tool | `["bash","tests/Orm/SchemaTool/check.sh","--offline"]`; four explicit acquisition entries use `--provider postgresql|sqlite|mysql|mariadb` and only their service |
-| orm-docs | `["bash","samples/orm/check.sh","--case","render-only"]` plus separately registered real sample lanes from ORM-DOCS |
+| orm-schema-tool, offline | `["bash","tests/Orm/SchemaTool/check.sh","--offline"]` |
+| orm-schema-tool, PostgreSQL acquisition | `["bash","tests/Orm/SchemaTool/check.sh","--provider","postgresql"]` |
+| orm-schema-tool, SQLite acquisition | `["bash","tests/Orm/SchemaTool/check.sh","--provider","sqlite"]` |
+| orm-schema-tool, MySQL acquisition | `["bash","tests/Orm/SchemaTool/check.sh","--provider","mysql"]` |
+| orm-schema-tool, MariaDB acquisition | `["bash","tests/Orm/SchemaTool/check.sh","--provider","mariadb"]` |
+| orm-docs, aggregate acceptance | `["bash","samples/orm/check.sh","--all"]`; resources dotnet, native, pg-tools, orm-postgres-server, orm-mysql-server, orm-mariadb-server |
+| orm-docs-render-only, scoped source check | `["bash","samples/orm/check.sh","--case","render-only"]`; resources dotnet, native only |
 | orm-oracle | `["python3","tests/Orm/Conformance/verify.py"]`; Java regeneration remains explicit |
-| advanced-types/nested/parser | Exact verify command from its owning packet; native/data lanes remain separate from network Integration |
+| orm-advanced-types | `["python3","tests/Orm/AdvancedTypes/verify.py"]` |
+| orm-nested | `["python3","tests/Orm/Nested/verify.py"]` |
+| orm-parser | `["python3","tests/Orm/Parser/verify.py"]` |
+| orm-integration-sqlite | `["python3","tests/Orm/Integration/check.py","--profile","sqlite","--mode","native","--cases","all"]` |
+| orm-integration-postgres | `["python3","tests/Orm/Integration/check.py","--profile","postgres","--mode","native","--cases","all","--connection-env","KORDA_TEST_POSTGRES"]` |
+| orm-integration-mysql | `["python3","tests/Orm/Integration/check.py","--profile","mysql","--mode","native","--cases","all","--connection-env","KORDA_TEST_MYSQL"]` |
+| orm-integration-mariadb | `["python3","tests/Orm/Integration/check.py","--profile","mariadb","--mode","native","--cases","all","--connection-env","KORDA_TEST_MARIADB"]` |
+| orm-performance, changed-harness correctness smoke only | `["python3","benchmarks/Orm/run.py","--profile","sqlite","--mode","smoke","--native","true","--workloads","W01","--output","artifacts/orm-perf-smoke"]` |
+
+The orm-docs aggregate is the complete documentation acceptance command; it is
+not replaced by render-only. Source-scoped sample entries use the exact manifest
+case/profile and command `bash samples/orm/check.sh --case <caseId> --profile
+<profileId>`, omitting --profile only for the manifest's profile-independent cases.
+Register their more-specific sample project directories independently and give each
+only its actual family service resource. Whole documentation acceptance and the
+package recheck select --all and all three services; a local render-only/sample
+source edit selects its scoped entry. Ordinary prose still selects no product run.
 
 Generator links portable Schema Model/Format/Generation source; it does not
 ProjectReference net11 SchemaModel. SchemaTool references net11 SchemaModel and
@@ -99,6 +134,192 @@ links the neutral emitter source subset, excluding analyzer/type-symbol frontend
 it does not reference the analyzer DLL containing duplicate schema type identities.
 These linked-source inputs are explicit selection dependencies. They are not
 runtime cycles or a requirement for product applications to load Roslyn.
+
+## Exact ORM service lifecycle extension
+
+The inspected runner does not already support MySQL/MariaDB service resources.
+Catalog currently recognizes dotnet/native/pg-tools/pg-server and the existing
+documentation/emulation resources; worker.postgres exports legacy URL variables,
+not the three ADO.NET endpoint variables used by these packets. Implement this
+narrow extension in the existing runner, without inventing another dispatcher or
+changing the legacy native-provider service/package behavior.
+
+| File | Exact change |
+| --- | --- |
+| `eng/ci/catalog.py` | Admit only the three new resource IDs below; extend Catalog.resources closure as specified |
+| `eng/ci/modules/orm.py` | recipes() returns the new Action records and exact argv from the command table; use runner.Action/Command |
+| `eng/ci/database_plan.py` | all_recipes() merges database.recipes() and orm.recipes(), rejects duplicate names, and is used by catalog_steps; do not add ORM families to legacy PROVIDERS |
+| `eng/ci/impact.py` | Include indirect ORM consumers that have checks in the Action selection, and detect changed checks/api_checks/resources/depends in registry comparison as specified below |
+| `eng/ci/worker.py` | check_index uses all_recipes; both module-check/module-pack and action-group branches enter orm_services alongside the existing legacy postgres context |
+| `eng/ci/orm_services.py` | prepare CLI, verified tool/cache resolution and the one contextmanager specified below |
+| `eng/ci/orm-services.lock.json` | The fixed archive identities/URLs/digests below, platform linux-x64, schema_version1 |
+| `.github/workflows/build.yml` | Conditional prepare calls/cache inputs for the selected new resources; retain its existing worker invocation |
+| `tests/Tooling/test_orm_services.py` | Resource selection, process/environment ownership and bounded startup/cleanup faults CI-22..30 below |
+
+Use these exact resources, including their complete Action resource tuples:
+
+| Family / profile | Service resource | Action resources | Endpoint variable |
+| --- | --- | --- | --- |
+| PostgreSQL / postgres-18 | orm-postgres-server | dotnet, native, pg-tools, orm-postgres-server | KORDA_TEST_POSTGRES |
+| MySQL / mysql-8.4 | orm-mysql-server | dotnet, native, orm-mysql-server | KORDA_TEST_MYSQL |
+| MariaDB / mariadb-11.8 | orm-mariadb-server | dotnet, native, orm-mariadb-server | KORDA_TEST_MARIADB |
+| SQLite / sqlite-3.45 | none | dotnet, native | none; disposable file owned by its runner |
+
+Catalog.resources adds pg-tools/native for orm-postgres-server and native for
+either other service. Action tuples explicitly include the full closure because
+database_plan's action-resource union does not call Catalog.resources. A selected
+provider/integration/schema-acquisition/sample action has only its family's service
+resource. Generic package checks request the actual services used by that package's
+consumer manifest; they do not start all databases by default.
+
+Action IDs are `orm.postgres.driver`, `orm.mysql.driver`, `orm.mariadb.driver`,
+`orm.<family>.integration` and `orm.<family>.acquire`, with family postgres/sqlite/
+mysql/mariadb as applicable. SQLite actions use no server resource. The shared
+orm-mysql-driver checks list names both driver actions; the family test-only entries
+name exactly one. A family Action's run calls ctx.call with the command table's
+argv and the already prepared endpoint environment. It does not start another
+server or interpret a connection string. Other ordinary offline checks can keep
+their module run array. The existing runner executes each selected Action once.
+
+Do not lose consumer checks at the existing run/Action seam. make_plan already
+uses `direct | consumers` for module run arrays but currently passes only direct
+to plan_actions. Compute `action_direct = direct | {name for name in consumers
+if name.startswith("orm-") and catalog.modules[name].get("checks")}` and pass
+action_direct into that existing call. Keep the actual direct set unchanged for
+run-step/API/test ownership decisions and leave legacy provider selection rules
+unchanged. During classify's old/new registration comparison, include checks,
+api_checks, resources and depends alongside run/integration/pack/consume/includes;
+changing one selects the affected module's current checks. Reuse the current
+previous/current dependency graphs for changed edges; do not invent a second
+consumer traversal or require an unrelated provider's Action to run.
+
+### Pinned tool preparation
+
+PostgreSQL reuses `NW_POSTGRES_BIN` or
+`artifacts/postgres-tools/install/bin`, populated by the existing pinned
+eng/postgres-tools.sh. Its current PostgreSQL18.0 installation is inside the
+postgres-18 contract; record that actual version and do not relabel it18.7 because
+the research used18.7. Do not change the historical PostgreSQL tool build/cache.
+
+For the other families, add `python3 eng/ci/orm_services.py prepare --family mysql`
+and `... --family mariadb`. Workflow runs only the selected prepare commands.
+Their fixed lock entries are:
+
+| Archive ID / URL | Exact bytes | SHA-256 |
+| --- | ---: | --- |
+| mysql-8.4.11; `https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.11-linux-glibc2.28-x86_64-minimal.tar.xz` | 79777440 | `383f54e124d5f325d67f0c6912a8f96814eedc761a17ea30112e52fa4cc6b143` |
+| mariadb-11.8.10; `https://archive.mariadb.org/mariadb-11.8.10/bintar-linux-systemd-x86_64/mariadb-11.8.10-linux-systemd-x86_64.tar.gz` | 413068258 | `15ca40274597af84fa8f89f8248b37740c5a712c003df80b4c7b32a4486e2027` |
+| libaio1_0.3.113-4; `https://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb` | 13360 | `d1476e4beab3d85f8a7d31de94c27472711ed3ef399ce70708e24b259426125b` |
+
+These three URLs were independently checked for successful responses and exact
+Content-Length matching these local research archives; the digests are from the
+archives themselves. This is not a claim that original download logs were recovered.
+Keep downloads/installations under artifacts/orm-service-tools, with separate
+downloads/mysql-8.4.11, downloads/mariadb-11.8.10 and installed family directories.
+Verify exact byte count and SHA-256 before extraction; reject path traversal or
+archive links escaping the installation root. Cache only verified tools and their
+lock/input fingerprint, never databases, endpoint values or initialization files.
+
+The MySQL binary needs libaio.so.1. Reuse KORDA_ORM_LIBAIO_ARCHIVE or the exact
+verified archive in the tool download cache, otherwise download only its locked
+URL above. Verify its digest, then use dpkg-deb --extract into the private
+artifacts/orm-service-tools/libaio-root. Use only that directory's libaio.so.1 via
+the child process's LD_LIBRARY_PATH. Ubuntu24's differently named libaio1t64 is
+not assumed ABI/SONAME-equivalent, and no guessed symlink or system installation
+is permitted. An unavailable/invalid locked dependency is a configuration failure
+before starting a server, not a passing skip or permission to select another ABI.
+
+Prepare validates server/client --version against 8.4.11 or 11.8.10 and verifies
+all required binaries exist. Local overrides are KORDA_ORM_MYSQL_HOME and
+KORDA_ORM_MARIADB_HOME; validate them by the same version/dependency gates and
+record the actual tool paths. The worker never discovers a system service or
+silently substitutes another installed server. All owned services use the current
+nonprivileged account; do not invoke sudo, systemctl or a machine-wide installer.
+
+### Ownership, health and cleanup algorithm
+
+Implement `@contextmanager orm_services(ctx, resources)` and enter it around the
+existing worker action/module operation. It uses ExitStack and a fixed startup
+order PostgreSQL, MySQL, MariaDB; reverse cleanup is automatic. For each requested
+family, do exactly this:
+
+1. If its KORDA_TEST_* endpoint is already supplied, treat it as borrowed: preserve
+   its exact value, do not spawn/stop a process, delete data or change server modes.
+   The selected runner's mandatory provider-profile preflight validates its actual
+   version/modes/connection before creating the named disposable fixture. Never
+   print the connection string or infer a production default endpoint.
+2. Otherwise allocate a private TemporaryDirectory and an ephemeral loopback TCP
+   port using bind(127.0.0.1,0). Keep the chosen family/data/log/PID paths solely
+   inside that directory. A startup collision/error fails with cleanup; do not
+   connect to an unrelated process occupying the port or retry arbitrary SQL.
+3. PostgreSQL: initdb with `-D <data> -U korda_orm -A trust --no-locale
+   --encoding=UTF8`, then launch its postgres binary with `-D <data> -h127.0.0.1
+   -p<port> -c unix_socket_directories= -c max_connections=20
+   -c shared_buffers=32MB -c standard_conforming_strings=on`. Health uses psql
+   `--no-psqlrc -h127.0.0.1 -p<port> -Ukorda_orm -dpostgres -Atc
+   "SELECT version()"`. Create only the owned database korda_orm after readiness.
+4. MySQL: initialize the empty data directory with `mysqld --no-defaults
+   --initialize-insecure --basedir=<home> --datadir=<data>`.
+   MariaDB: use `scripts/mariadb-install-db --no-defaults --basedir=<home>
+   --datadir=<data> --auth-root-authentication-method=normal --skip-test-db`.
+   Initialization has a 120-second subprocess timeout. Start the respective server
+   with --no-defaults, explicit basedir/datadir, bind-address=127.0.0.1, the selected
+   port, `--socket=`, private pid/log/init-file paths, `--max-connections=20`,
+   `--innodb-buffer-pool-size=64M`, `--performance-schema=OFF`, `--skip-name-resolve`,
+   `--sql-mode=NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES`,
+   `--default-time-zone=+00:00`, `--character-set-server=utf8mb4` and
+   `--collation-server=utf8mb4_bin`. MySQL additionally uses `--mysqlx=0`.
+5. The private init file creates database korda_orm with utf8mb4/utf8mb4_bin,
+   user `'korda_orm'@'127.0.0.1'` with the fixed disposable password
+   `korda_orm_fixture`, and grants that user ALL only on korda_orm.*. It is not a
+   credential for any existing service. MySQL/Maria health uses the pinned client
+   with --no-defaults, --protocol=TCP, loopback/port/user, --batch,
+   --skip-column-names and `SELECT VERSION(),CURRENT_USER(),@@sql_mode,@@time_zone`.
+   Supply the disposable password in child MYSQL_PWD, not command-line output.
+   Verify exact owned-server version, required modes and +00:00 before yielding.
+6. Start processes with subprocess.Popen, start_new_session=True, and stdout/stderr
+   directed to the private family log. After launch, poll the SQL health command
+   every 100 ms, with each health subprocess capped at 3 seconds and an absolute
+   45-second readiness deadline. Detect early server exit immediately. Readiness
+   requires a successful SQL response and expected server identity, not merely an
+   open TCP port or a matching log substring.
+7. Export these exact owned ADO.NET endpoint forms for the duration of the worker
+   scope: PostgreSQL `Host=127.0.0.1;Port=<port>;Database=korda_orm;
+   Username=korda_orm;SSL Mode=Disable;Pooling=false`; MySQL/Maria
+   `Server=127.0.0.1;Port=<port>;Database=korda_orm;User ID=korda_orm;
+   Password=korda_orm_fixture;SslMode=None;Pooling=false;AllowPublicKeyRetrieval=True;
+   TreatTinyAsBoolean=false;GuidFormat=None;DateTimeKind=Unspecified;
+   AllowZeroDateTime=false;ConvertZeroDateTime=false;IgnoreCommandTransaction=false`.
+   The semicolon-separated values are assembled without the visual line breaks.
+   Save and restore prior environment values; do not set legacy NW_TEST_POSTGRES
+   or KORDA_TEST_POSTGRES_URL as a side effect of an ORM service.
+8. On normal completion, failed health, failed test, cancellation or exception,
+   stop only PIDs/process groups created by this context: SIGTERM, wait 10 seconds,
+   then SIGKILL and wait 5 seconds if necessary. Reap processes, close log handles,
+   restore the exact environment and remove only the private temporary directory.
+   A cleanup failure fails the job; if a primary test/startup exception exists,
+   retain it and attach cleanup context instead of replacing it. Never kill a
+   process solely by an executable name/port or remove a caller's data directory.
+
+Keep setup SQL in this fixture context; provider adapters still never issue hidden
+SET/DDL. Separate family checks may share one owned family instance within the
+same worker scope, but their fixture runners reset only their owned schema/tables.
+Do not cache initialized data or let a failed test make a later worker appear healthy.
+
+Required CI fixtures extend the existing temporary-Git/process tests: CI-22 rejects
+unknown resources/check names; CI-23 host-only/Markdown selection starts no service;
+CI-24 each family-only change starts exactly its requested service; CI-25 borrowed
+endpoint leaves process/data/environment ownership with the caller; CI-26 early
+exit/failed health cleans up; CI-27 a failing selected command still restores and
+stops owned services; CI-28 timeout escalates only an owned process group;
+CI-29 wrong archive length/hash prevents extraction/execution; CI-30 merged Action
+names/resources and family-specific prefix ownership select the exact argv above;
+CI-31 a shared Execution source edit selects its indirect ORM driver/integration
+checks while a family-only fixture still selects one family; CI-32 changed
+checks/api_checks/resources/depends registrations select the current owning checks
+with the new resource/edge closure even if no product source file changed.
+Actual driver/integration acceptance subsequently exercises these contexts with
+the real pinned servers; fake lifecycle tests alone are not database conformance.
 
 ## Package entries and resource routing
 

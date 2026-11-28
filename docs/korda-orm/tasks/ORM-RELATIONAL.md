@@ -46,7 +46,9 @@ function or named window definition. Named windows are scoped per query.
 Contracts owns Cte (abstract), Cte<T>, CteReference<T>, DerivedTable<T>, WindowSpec,
 NamedWindow and WindowBound data. CteReference<T>/DerivedTable<T> derive TableLike;
 Column<U>(string alias,SqlType<U> type) returns Field<U> after exact shape lookup.
-No CLR member reflection is involved. Language supplies the following methods:
+The lookup retains the ResultColumn.ConversionId in the new ColumnNode; it does not
+erase a built-in cast/aggregate conversion when rebinding a relation. No CLR member
+reflection is involved. Language supplies the following methods:
 
 ```csharp
 // Sql partial facade

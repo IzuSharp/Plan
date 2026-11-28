@@ -17,7 +17,8 @@ are consumed, not redefined. Inputs: ORM-C01/C03/C06, implementation-spec §§3�
 | --- | --- |
 | `SqlTypes.cs` | Static predefined descriptors and explicit custom/domain creation |
 | `SqlType.cs` | Descriptor compatibility, CLR carrier/nullability and facet validation |
-| `ConversionCatalog.cs` | Immutable explicit converter IDs, snapshot/read/write policy; no runtime type discovery |
+| `ValueSnapshots.cs` | Exact typed deep-copy helpers used by Contracts capture through SqlType<T>.Snapshot |
+| `StaticConversion.cs`, `ConversionComposition.cs` | Pure typed conversion values/composition; no global or provider registry |
 | `LiteralValue.cs` | Typed literal canonical data used by fingerprinting; not bound values |
 | `tests/Orm/Types/Program.cs` | Native semantic assertions |
 | `tests/Orm/Types/CompileCases/` | Matching/mismatched/nullability generic consumers |
@@ -52,7 +53,13 @@ nullability. Unknown nullability cannot be silently promoted to NonNull.
 ## Exact public construction and static conversion policy
 
 `SqlTypes.Define<T>(SqlTypeDescriptor):SqlType<T>` validates exact typeof(T), SQL ID,
-nullability and facets. `Nullable<T>(SqlType<T>) where T:struct` returns SqlType<T?>;
+nullability and facets. The overload `(descriptor, Func<T,T> snapshot)` attaches an
+explicit nonnull copy policy; `(descriptor, SqlType<T> snapshotSource)` copies that
+source's policy after validating the new descriptor. Unknown/custom descriptors
+may be constructed for reading without a policy, but their nonnull input capture
+fails KORM-BIND-005. These overloads have the same exact closed T; generated custom
+nullable columns provide a matching nullable static binding rather than runtime
+class/struct discovery. `Nullable<T>(SqlType<T>) where T:struct` returns SqlType<T?>;
 `NullableReference<T>(SqlType<T>) where T:class` returns SqlType<T?> while preserving
 the runtime typeof(T). No provider encoding is invented by either factory. Include
 Int16/Int32/Int64/UInt64/Boolean/Float32/Float64/Decimal/Text/Binary/Uuid/Date/Time/
@@ -64,6 +71,27 @@ Text input length validation uses strict Rune.DecodeFromUtf16 iteration, rejects
 an unpaired surrogate and never counts UTF-16 code units as SQL characters. Provider
 input Size remains unset/0 after this validation; do not truncate text/binary to
 satisfy a facet or let Npgsql's Substring-based Size split a surrogate pair.
+Contracts.SqlType<T> owns `internal Func<T,T>? Snapshot { get; }`; its constructor
+is `(SqlTypeDescriptor descriptor, Func<T,T>? snapshot = null)`. Types accesses it
+through the declared friend seam. Define without an explicit callback installs
+identity only for short/int/long/ulong/bool/float/double/decimal/Guid/DateOnly/TimeOnly/
+DateTime/DateTimeOffset, their nullable value forms and string; byte[] gets a copy.
+Do not use IsValueType, reflected fields or an array's CLR element type to guess a
+safe policy. Unknown structs and arrays keep null. Nullable lifts the original
+callback with null bypass, and NullableReference preserves it with the same bypass;
+if the original callback is null, the lifted callback stays null. Policy delegates
+are not part of SQL descriptor equality or fingerprints.
+
+Capture happens at With/Add/Eq-value, before a value crosses an await. Validate
+input NULL/facets, invoke its policy once for a nonnull value, validate the returned
+value, then store private T. WithList/AddList enumerate once and do this per item.
+Required input/output null is BIND-004; absent/throwing policy is BIND-005 with the
+original exception. Merge/Bind/RenderAndBind never recopy frozen cells. ParameterValues
+has no public value getter. Array helper below allocates one same-length array and
+applies the element type's declared policy/null checks in order, including deep
+copies for mutable reference elements. Default byte[] copying is a special known
+scalar policy, not an arbitrary-array exception.
+
 Converters and snapshots have fixed closed input/output types. Conversion bodies
 must be deterministic, pure and free of observable side effects. Preflight and
 parameter creation may validate through the same converter; no per-invocation
@@ -72,6 +100,71 @@ first, before asynchronous execution or repeated validation. Unsupported source
 symbols/declarations fail generation; a codec absent from the selected runtime
 provider fails preflight. Do not claim a build-time symbol check proves a runtime
 codec registration exists.
+
+### Exact pure helper declarations
+
+The following declarations live in Types under namespace Korda.Orm. They do not
+register execution codecs; the sole runtime catalog is the Execution-owned
+ProviderCodecCatalog. AdvancedTypes uses these declarations without re-declaring
+StaticConversion or NullConversionPolicy.
+
+```csharp
+public enum NullConversionPolicy { Reject, Propagate, Invoke }
+public static class ValueSnapshots
+{
+    public static Func<TElement[], TElement[]> Array<TElement>(SqlType<TElement> elementType)
+        => throw new NotImplementedException();
+}
+public sealed class StaticConversion<TStore, TUser>
+{
+    public string Id { get; }
+    public SqlType<TStore> StoreType { get; }
+    public SqlType<TUser> UserType { get; }
+    public NullConversionPolicy NullPolicy { get; }
+    private StaticConversion() => throw new NotImplementedException();
+    public static StaticConversion<TStore, TUser> Create(string id,
+        SqlType<TStore> storeType, SqlType<TUser> userType,
+        Func<TUser, TStore> toStore, Func<TStore, TUser> fromStore,
+        NullConversionPolicy nullPolicy = NullConversionPolicy.Reject)
+        => throw new NotImplementedException();
+    public TStore ConvertToStore(TUser value) => throw new NotImplementedException();
+    public TUser ConvertFromStore(TStore value) => throw new NotImplementedException();
+}
+public static class SqlConversions
+{
+    public static StaticConversion<TStore, TUser> Compose<TStore, TMiddle, TUser>(
+        string id, StaticConversion<TStore, TMiddle> first,
+        StaticConversion<TMiddle, TUser> second) => throw new NotImplementedException();
+}
+```
+
+Create requires a nonempty ID, nonnull descriptors/delegates and a defined policy.
+Propagate and Invoke require nullable store and user descriptors/carriers; Reject
+permits nullable descriptors but fails on an actual NULL. A nullable reference
+annotation is not proof of SQL nullability. ConvertToStore validates the user
+input, applies the fixed null policy, calls toStore and validates the resulting
+store value; ConvertFromStore does the reverse. Propagate bypasses callbacks on
+NULL. Invoke passes NULL through the declared nullable closed type. Reject fails
+before calling the callback. Invalid declarations fail TYPE-001; actual conversion
+failures fail TYPE-005 with ID and original exception. Runtime provider adapters
+add parameter/column context without including payloads.
+
+Compose requires first.UserType.Descriptor to equal second.StoreType.Descriptor
+by SQL identity/CLR/nullability/facets, and both null policies to match. Failure is
+TYPE-001 at composition. Its resulting endpoints are first.StoreType and
+second.UserType. Write order is second.ConvertToStore then first.ConvertToStore;
+read order is first.ConvertFromStore then second.ConvertFromStore. The result has
+the one explicit supplied ID and never registers itself. Binding two different
+member/projection IDs does not implicitly invoke this composition; that conflict
+is MAP-002. ProviderCodecCatalogBuilder.AddRead/AddWrite installs a deliberate
+closed codec that invokes the specified conversion.
+
+Advanced JsonCodec<T>.Snapshot uses metadata-taking serialize and deserialize to
+create a private T graph; provider transport serializes that graph again. The
+snapshot is not misrepresented as JsonText stored inside BoundValue<T>. The extra
+capture/transport work belongs in the actual public-path performance measurements.
+Known immutable JSON/array/range wrappers receive explicit static identity policies
+from their typed factories, outside Define's BCL whitelist.
 
 ## Ordered implementation
 
@@ -85,15 +178,18 @@ codec registration exists.
 3. Implement compatibility as exact SQL type identity/facets unless an explicit
    conversion edge is declared. Cast nodes represent SQL casts; a CLR codec alone
    does not change SQL comparison semantics.
-4. Store registered converter IDs in immutable metadata. A converter has fixed
-   typed input/output, forward/write, reverse/read, null handling and snapshot
-   policy. Compose forward converters in declaration order and read converters in
-   reverse order. Verify the declared endpoints before accepting the composition.
+4. Implement the exact pure StaticConversion and SqlConversions helpers above.
+   Conversion values retain closed delegates and typed endpoints; only the
+   Execution-owned provider catalog registers codecs. Apply the specified write/
+   read composition order and matching-policy/endpoint checks, without a Types
+   global registry or an automatic member/projection ID chain.
 5. Required input NULL fails KORM-BIND-004. Nullable input NULL retains declared SQL
    type and bypasses non-null converter bodies unless their explicit policy says
    otherwise. Required result NULL is KORM-MAP-003, not a default value.
-6. Snapshot mutable arrays/bytes once. Immutable scalar/string values use identity
-   snapshot. Custom mutable references without a declared copier fail KORM-BIND-005.
+6. Attach the fixed snapshot policies and implement ValueSnapshots.Array. Contracts
+   invokes them once when capturing a cell. Keep unknown custom types without a
+   policy usable only for results until the caller supplies an explicit policy;
+   do not copy the same frozen cell again during binding or conversion.
 7. Implement explicit typed-literal encoding for the canonical fingerprint, using
    invariant UTF-8/decimal/numeric/date representations. Driver-specific SQL literal
    spelling remains a dialect responsibility. Distinguish Literal(1) from Literal(2).
@@ -114,6 +210,12 @@ codec registration exists.
 | TYP-08 | Byte array mutated after capture | Bound snapshot unchanged |
 | TYP-09 | Culture tr-TR/fr-FR vs invariant | Same identity/facets/canonical literal bytes |
 | TYP-10 | SqlType<T> descriptor with wrong ClrType | Reject before usable descriptor |
+| TYP-11 | Custom struct containing a mutable List with no explicit policy | Result-only descriptor allowed; nonnull input capture fails BIND-005, never shallow identity |
+| TYP-12 | Explicit mutable DTO copier; capture, mutate source, Merge/Bind/render | Frozen private graph unchanged; callback called once per captured nonnull value |
+| TYP-13 | Nullable lifting, accepted NULL, missing policy, callback returning invalid NULL | NULL bypasses; missing policy remains missing for nonnull capture; required returned NULL fails BIND-004 |
+| TYP-14 | Array helper with mutable T[] elements; separately pass a one-shot IEnumerable to WithList/AddList | Ordered deep element copies; list path enumerates once; later caller mutations do not change frozen values; no new IEnumerable array-helper overload |
+| TYP-15 | Define(descriptor,snapshotSource) with matching T but changed valid facets | Policy retained, new facets enforced; a missing source policy is not invented |
+| TYP-16 | Compose mismatched middle facets/policies or bind two different nonnull read IDs | TYPE-001 at composition; MAP-002 at Bind; one explicitly composed codec ID is the supported route |
 
 ## Validation and stop
 

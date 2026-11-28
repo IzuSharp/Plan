@@ -15,7 +15,7 @@ small research probe's permissive UserRows implementation.
 Start after ORM-FOUNDATION supplies the frozen source signatures and fixture types.
 The fixture runner and profile routing can be authored immediately against its test
 doubles. Acceptance requires the real mandatory modules listed in the graph:
-language/types, renderers and four dialect profiles, schema/generator, execution and
+language/types, renderers and four dialect profiles, schema/schema-tool/generator, execution and
 three provider leaves, advanced/nested, oracle, CI and exact package outputs. Parser
 remains optional. No provider waits for another provider's implementation to start.
 

@@ -243,6 +243,18 @@ Primary references: [SELECT](https://www.sqlite.org/lang_select.html),
 [JSON](https://www.sqlite.org/json1.html),
 [3.44 aggregate ordering](https://www.sqlite.org/releaselog/3_44_0.html).
 
+## Nested physical transport contract
+
+NestedLowering emits optional-row presence as `CAST(CASE ... END AS INTEGER)`;
+its physical ResultColumn and generated synthetic leaf use required Int64/long,
+not Int32. This profile's collection lowering has physical SQL identity `text`
+and CLR transport ReadOnlyMemory<byte>, with explicit result conversion ID
+`nested.payload.utf8`. Keep that actual identity when building the final shape.
+The provider's closed reader returns owned strict UTF-8 to Nested's existing bounded
+decoder; it does not map the outer ImmutableArray<T> through a scalar reader or
+change the ordinary JSON/text codec. The source's cast/aggregate conversion IDs
+remain on nested scalar leaves as fixed in ORM-NESTED.
+
 ## Exact local runner contract
 
 This task owns `tests/Orm/Dialects/Sqlite/verify.py`,

@@ -209,7 +209,14 @@ null is retained when resolution needs an override. `ClrTypeName` is a fully
 qualified C# type name, `SqlTypeMember` is a fully qualified static field/property
 of `SqlType<T>`, and `CodecId` identifies the explicit conversion when required.
 The generator resolves those symbols and requires exact T compatibility; arbitrary
-C# expressions, invocation text and unregistered conversion IDs are rejected.
+C# expressions and invocation text are rejected. A codec ID is a declaration;
+actual provider registration is checked during execution preflight. For an
+explicit custom column binding, ClrTypeName and SqlTypeMember describe its final
+column carrier/nullability. A nullable custom column uses an explicit column
+override pointing at an already nullable static member. Generation preserves
+that member's snapshot policy through SqlTypes.Define<T>(descriptor, source);
+it does not infer immutability from a struct declaration or inspect runtime
+callbacks. These rules add no field to the version-1 wire format.
 SchemaBindingResolver.Resolve accepts a column or type ID. It first selects a
 column-specific TypeBinding override, then its type's override, then the type's
 stored Binding; unsupported/absent bindings remain null. A type-ID request skips

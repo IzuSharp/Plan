@@ -79,7 +79,7 @@ public sealed record ResultMember(string Name, int FirstOrdinal, int Width,
     NestedShapeDescriptor? Nested = null);
 public sealed record NestedJsonMember(int CellIndex, string Name,
     ResultMemberKind Kind, SqlTypeDescriptor LogicalType,
-    NestedShapeDescriptor? Nested = null);
+    NestedShapeDescriptor? Nested = null, string? ConversionId = null);
 public sealed record NestedShapeDescriptor(string Id,
     ImmutableArray<ResultColumn> RowColumns,
     ImmutableArray<ResultMember> RowMembers,
@@ -107,6 +107,42 @@ read delegate. ValidateReaderColumn uses the physical descriptor to validate act
 provider representation. Do not globally reject the logical child because the
 physical joined column is nullable; only presence=1 reaches that child's non-null
 reader and DBNull then fails KORM-MAP-003.
+
+For each physical ordinal, Tokenize uses a leaf-specific synthetic RowMember,
+never the enclosing NestedRow<T>/ImmutableArray<T> CLR carrier. A presence leaf is
+required Int64/long. A collection payload leaf is required ReadOnlyMemory<byte>
+with read conversion ID `nested.payload.utf8`; generated code binds exactly
+`services.BindReader<ReadOnlyMemory<byte>>(physical.Type, "nested.payload.utf8")`
+for an outer required collection and passes the owned bytes to the fixed decoder.
+Inside an optional row, bind with the leaf's logical NonNull carrier descriptor
+(same identity/facets/conversion ID), while ValidateColumn still receives the
+physical nullable descriptor. Presence=0 skips that payload delegate entirely.
+The original collection's logical member remains ImmutableArray<T> and is matched
+to the generated child decoder, not to a scalar provider catalog entry.
+
+| Profile | Physical collection SQL identity | Closed payload reader |
+| --- | --- | --- |
+| PostgreSQL jsonb_agg lowering | pg.jsonb | Native jsonb textual result to owned strict UTF-8; ordinary JsonbText reader unchanged |
+| SQLite json_group_array lowering | text | Require TEXT storage on each row, then owned strict UTF-8 |
+| MySQL JSON_ARRAYAGG lowering | json | Native JSON textual result to owned strict UTF-8; ordinary JsonText reader unchanged |
+| MariaDB JSON_ARRAYAGG lowering | text | Native text result to owned strict UTF-8; no binary-JSON assumption |
+
+Each provider registers that physical identity, `nested.payload.utf8` and closed
+ReadOnlyMemory<byte> exactly once in the shared ProviderCodecCatalog. This adapter
+checks actual representation, required DBNull and strict UTF-8, but does not parse
+JSON, deserialize T or inspect a DTO. Required DBNull is KORM-MAP-003. Nested's
+existing decoder enforces the shape/item/byte/depth limits before accepting DTOs;
+driver string/field buffering can precede those checks. Do not route this transport
+through JsonText.Parse and accidentally substitute its unrelated JSON type budget.
+
+Conversion metadata is not lost at a nesting boundary. Each RowColumns entry keeps
+its effective ResultColumn.ConversionId. Each Scalar JsonMember copies the matching
+effective expression conversion ID; non-Scalar members require ConversionId=null
+and use their child descriptor. Alias/CTE/derived references retain the ID before
+this shape is built. The generator binds logical row readers from the physical
+column ID plus any declared member conversion using the common effective-conversion
+rule. For JSON it selects the fixed scalar wire encoder/reader from LogicalType and
+ConversionId together; it does not call a DbDataReader converter against JSON text.
 
 Execution owns the attribute declaration (no reference from Contracts to Nested):
 
@@ -186,7 +222,7 @@ JsonText after a bounded TrySkip. Nothing borrowed escapes the decoder call.
 ## Nested row layout and presence algorithm
 
 A required row flattens its cells depth-first into the outer SELECT projection.
-An optional row adds one physical Int32 discriminator immediately before that
+An optional row adds one physical Int64 discriminator immediately before that
 row's flattened payload. Physical result ordinals are consecutive. Use aliases
 `__korda_n{nodeIndex}_p` for presence and `__korda_n{nodeIndex}_c{cellIndex}` for
 payload, reserving these names against user output aliases. Node indices are
@@ -198,7 +234,9 @@ splitting a returned SQL alias on dots.
 before outer-join null extension. A base primary/unique non-null column qualifies;
 a nullable expression or an arbitrary COALESCE does not. It must belong to the
 same nullable relation scope as the child payload. Emit
-`CASE WHEN key IS NULL THEN 0 ELSE 1 END` for the discriminator. A present child
+`CAST(CASE WHEN key IS NULL THEN 0 ELSE 1 END AS <int64-type>)` for the discriminator,
+where int64-type is BIGINT on PG, INTEGER on SQLite and SIGNED on MySQL/Maria.
+The explicit cast makes the physical reader's long carrier unambiguous. A present child
 whose projected nullable values are all NULL still has discriminator 1.
 
 `NullOnAllNull(child)` is a separate explicit policy. Emit discriminator 0 only
@@ -206,6 +244,7 @@ when every flattened child value is SQL NULL, otherwise 1. Require stable cells
 under the shared expression-stability rule because the SQL null tests repeat the
 payload expressions. It intentionally treats a present all-null payload as absent;
 callers choosing it accept that meaning. Do not infer it from T's CLR nullability.
+Cast this policy's CASE discriminator to the same profile Int64 type as well.
 
 The generated row-factory recipe is fixed:
 
@@ -214,7 +253,7 @@ The generated row-factory recipe is fixed:
    presence/payload ordinals from the invocation's expected result shape. Empty
    outer results follow Dapper's no-Tokenize behavior and do not promise a schema
    drift exception without a row.
-2. Read discriminator with a non-null typed Int32 getter. Values other than 0/1
+2. Read discriminator with a non-null typed Int64 getter. Values other than 0/1
    fail `KORM-NESTED-002`.
 3. For 0, assign NestedRow<T>.None and skip reading/constructing that child payload.
    This prevents non-nullable child members from throwing on an absent join row.
@@ -266,10 +305,10 @@ never participate in positional decoding.
 
 | Cell type | Wire representation and read algorithm |
 | --- | --- |
-| Int32/Int64 | JSON integer token; TryGetInt32/TryGetInt64 with range checks, never convert through Double |
+| Int16/Int32/Int64 | JSON integer token; TryGetInt64 then checked Int16/Int32 narrowing, or TryGetInt32/TryGetInt64 as appropriate; never convert through Double |
 | Boolean | JSON true/false; Use the explicit 0/1-to-JSON-Boolean construction below for SQLite/MySQL/Maria; PG keeps its native Boolean |
 | Text | JSON string; decode JSON escapes, including Unicode/embedded NUL, into an owned string |
-| Decimal | Invariant decimal string in every dialect, with declared p/s; parse checked decimal without exponent/thousands separators, then exact facet validation |
+| Decimal | Invariant decimal string in every dialect; parse checked decimal without exponent/thousands separators, then enforce p/s only when declared; an arithmetic/aggregate descriptor may have no p/s |
 | UUID | Lowercase canonical D-format string; parse exact D form |
 | Binary | Uppercase hexadecimal string; even-length and valid-digit checks, then owned bytes |
 | Date/time/instant | Fixed ISO string from the registered advanced codec; enforce declared precision and temporal kind, never local-time parsing |
@@ -295,7 +334,7 @@ implementation at integration time.
 
 | Value | PostgreSQL | SQLite | MySQL / MariaDB |
 | --- | --- | --- | --- |
-| Decimal | `CAST(x AS text)` | Existing validated decimal TEXT x; NUMERIC/REAL-backed source rejected for lossless nested decimal | `CAST(x AS CHAR CHARACTER SET utf8mb4)` |
+| Decimal | `CAST(x AS text)` | Existing validated decimal TEXT x; the explicit aggregate.int-sum.decimal variant uses `CAST(x AS TEXT)` from native INTEGER; other NUMERIC/REAL-backed sources rejected | `CAST(x AS CHAR CHARACTER SET utf8mb4)` |
 | Binary | `upper(encode(x,'hex'))` | `CASE WHEN x IS NULL THEN NULL ELSE hex(x) END` | `HEX(x)` |
 | UUID | `lower(CAST(x AS text))` | `lower(x)` for declared canonical UUID TEXT | `lower(x)` for declared CHAR(36) transport; binary UUID cell encoding is outside this baseline |
 | Date | `to_char(x,'YYYY-MM-DD')` | Canonical date TEXT x | `DATE_FORMAT(x,'%Y-%m-%d')` |
@@ -308,6 +347,23 @@ transport (zero-pad lower precision), date-only has none; decode to the declared
 p<=6 precision and reject nonzero discarded digits. SQLite provider storage for
 these nested-enabled identities uses that exact canonical text convention.
 Do not route arbitrary legacy timestamp strings through this identity.
+
+The initial nonidentity scalar JSON conversion set is closed: cast.int16.checked,
+cast.int32.checked and the four aggregate conversion IDs fixed in ORM-EXPRESSIONS.
+Cast IDs encode a JSON integer and decode with the target's checked integral range;
+overflow is KORM-TYPE-005 with the conversion ID/path. The three decimal aggregate
+IDs use the decimal-string rule; aggregate.floating.double requires a finite JSON
+number and TryGetDouble. A nonnumber token is KORM-NESTED-003; a numeric token that
+overflows the finite Double contract is KORM-TYPE-005. A native server JSON encoding
+error remains that server error; nonfinite values never become an accepted DTO.
+A different/custom ID
+without a statically supplied encoding in this baseline fails KORM-NESTED-006 in
+shape preflight, never a guessed ordinary-type decoder. Required JSON null/wrong
+token/arity still follows KORM-NESTED-003; physical required DBNull remains MAP-003.
+The known cast/aggregate conversion exception keeps TYPE-005 instead of being
+rewrapped as a generic cell error. Collection source projections containing an
+aggregate directly are excluded with KORM-NESTED-004; a typed CTE/derived relation
+may project an already computed aggregate column with its preserved conversion ID.
 
 For SQLite/MySQL/Maria Boolean x, build a JSON fragment from
 `CASE WHEN x=0 THEN 'false' WHEN x=1 THEN 'true' ELSE

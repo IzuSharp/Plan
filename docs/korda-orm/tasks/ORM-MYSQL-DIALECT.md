@@ -224,6 +224,18 @@ Primary references: [8.4 INSERT](https://dev.mysql.com/doc/refman/8.4/en/insert.
 [aggregate/window JSON](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html),
 [SQL modes](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html).
 
+## Nested physical transport contract
+
+NestedLowering emits optional-row presence as `CAST(CASE ... END AS SIGNED)`;
+its physical ResultColumn and generated synthetic leaf use required Int64/long,
+not Int32. This profile's collection lowering has physical SQL identity `json`
+and CLR transport ReadOnlyMemory<byte>, with explicit result conversion ID
+`nested.payload.utf8`. Keep that actual identity when building the final shape.
+The provider's closed reader returns owned strict UTF-8 to Nested's existing bounded
+decoder; it does not map the outer ImmutableArray<T> through a scalar reader or
+change the ordinary JSON/text codec. The source's cast/aggregate conversion IDs
+remain on nested scalar leaves as fixed in ORM-NESTED.
+
 ## Exact local runner contract
 
 This task owns `tests/Orm/Dialects/MySql/verify.py`,

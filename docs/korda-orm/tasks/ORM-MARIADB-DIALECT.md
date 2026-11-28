@@ -202,6 +202,18 @@ Primary references: [MariaDB statement reference](https://mariadb.com/docs/serve
 [INSERT RETURNING](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/inserting-loading-data/insertreturning),
 [DELETE](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/delete).
 
+## Nested physical transport contract
+
+NestedLowering emits optional-row presence as `CAST(CASE ... END AS SIGNED)`;
+its physical ResultColumn and generated synthetic leaf use required Int64/long,
+not Int32. This profile's collection lowering has physical SQL identity `text`
+and CLR transport ReadOnlyMemory<byte>, with explicit result conversion ID
+`nested.payload.utf8`. Keep that actual identity when building the final shape.
+The provider's closed reader returns owned strict UTF-8 to Nested's existing bounded
+decoder; it does not map the outer ImmutableArray<T> through a scalar reader or
+change the ordinary JSON/text codec. The source's cast/aggregate conversion IDs
+remain on nested scalar leaves as fixed in ORM-NESTED.
+
 ## Exact local runner contract
 
 This task owns `tests/Orm/Dialects/MariaDb/verify.py`,

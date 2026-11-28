@@ -215,6 +215,18 @@ Primary semantics: [PostgreSQL SELECT](https://www.postgresql.org/docs/18/sql-se
 [WITH](https://www.postgresql.org/docs/18/queries-with.html),
 [lexical structure](https://www.postgresql.org/docs/18/sql-syntax-lexical.html).
 
+## Nested physical transport contract
+
+NestedLowering emits optional-row presence as `CAST(CASE ... END AS BIGINT)`;
+its physical ResultColumn and generated synthetic leaf use required Int64/long,
+not Int32. This profile's collection lowering has physical SQL identity `pg.jsonb`
+and CLR transport ReadOnlyMemory<byte>, with explicit result conversion ID
+`nested.payload.utf8`. Keep that actual identity when building the final shape.
+The provider's closed reader returns owned strict UTF-8 to Nested's existing bounded
+decoder; it does not map the outer ImmutableArray<T> through a scalar reader or
+change the ordinary JSON/text codec. The source's cast/aggregate conversion IDs
+remain on nested scalar leaves as fixed in ORM-NESTED.
+
 ## Exact local runner contract
 
 This task owns `tests/Orm/Dialects/PostgreSql/verify.py`,

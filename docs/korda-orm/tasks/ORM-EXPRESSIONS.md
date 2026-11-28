@@ -327,6 +327,13 @@ public static Condition IsNull<T1,T2>(this RowExpression<T1,T2> row);
 public static Condition IsNotNull<T1,T2>(this RowExpression<T1,T2> row);
 ```
 
+Row component compatibility includes each effective conversion ID/physical
+representation. Distinct IDs, even with equal CLR/SQL identities, fail KORM-TYPE-003
+at `Row.Items[i].ConversionId`; callers explicitly cast both expressions to one
+common representation. RowValueNode below records that metadata in a parallel
+immutable array; a value-row RHS uses the left descriptor's ordinary parameter
+representation and is rejected when that cannot match a nonidentity conversion.
+
 For N>=2 emit native row constructors/comparisons and row-subquery IN on the four
 profiles; for N=1 emit the scalar operation without a one-element SQL tuple. Row
 IS NULL is the ordered conjunction of component IS NULL; row IS NOT NULL is the
@@ -370,7 +377,8 @@ internal sealed record CaseNode(CaseKind CaseKind, SqlNode? Operand,
 internal sealed record LikeNode(SqlNode Value, SqlNode Pattern, char Escape,
     bool Negated) : SqlNode(NodeKind.Like);
 internal sealed record RowValueNode(ImmutableArray<SqlNode> Items,
-    ImmutableArray<SqlTypeDescriptor> Types) : SqlNode(NodeKind.RowValue);
+    ImmutableArray<SqlTypeDescriptor> Types, ImmutableArray<string?> ConversionIds)
+    : SqlNode(NodeKind.RowValue);
 internal sealed record RowCompareNode(ComparisonKind Comparison,
     RowValueNode Left, RowValueNode Right) : SqlNode(NodeKind.RowCompare);
 internal sealed record RowNullTestNode(RowValueNode Row, bool Negated)
@@ -381,7 +389,7 @@ internal sealed record RowInNode(RowValueNode Row, QueryNode Query, bool Negated
 
 Arithmetic Right is null only for Negate/Abs. Case Operand is null only for Searched;
 its tests are conditions. Simple stores one operand and typed match tests. A row
-has 1..8 Items and equally many Types. RowCompare accepts only Eq/Ne/Lt/Le/Gt/Ge.
+has 1..8 Items and equally many Types/ConversionIds. RowCompare accepts only Eq/Ne/Lt/Le/Gt/Ge.
 FunctionId's initial closed built-ins are Count, Sum, Min, Max, Avg, Coalesce,
 NullIf, Concat, Lower, Upper, Length, RowNumber, Rank, DenseRank; Count's empty
 Arguments means `*`, Distinct is allowed only for one-argument Count. Function
@@ -460,6 +468,7 @@ SQLite integer-SUM decimal conversion distinct from ordinary decimal TEXT.
 | EXP-24 | Explicit Cast Int64 value 32767/32768 to Int16 on SQLite/MySQL/Maria | 32767 / KORM-TYPE-005 through cast.int16.checked; ordinary Int16 reader remains strict |
 | EXP-25 | Same explicit narrowing on PG | Native SMALLINT result or preserved server range error; no client promise that the server first returns Int64 |
 | EXP-26 | Alias/Over/scalar wrapper over a converted result | ResultColumn retains its conversion ID; incompatible CASE branch converters fail KORM-TYPE-003 |
+| EXP-27 | Row(cast-int16, ordinary-int32) compared to Row(ordinary-int16, ordinary-int32) | KORM-TYPE-003 at Row.Items[0].ConversionId before lowering; matching explicit casts are accepted |
 
 ## Validation and stop
 

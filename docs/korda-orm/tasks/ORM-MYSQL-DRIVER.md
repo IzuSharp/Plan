@@ -14,7 +14,8 @@ servers were MySQL 8.4.11 and MariaDB 11.8.10.
 Read the graph-pinned implementation-spec, mature-execution, generation-integration
 and contracts ORM-C01/C03–C06, plus the two pure dialect packets and
 ORM-ADVANCED-TYPES/ORM-NESTED. Start after ORM-FOUNDATION; acceptance requires
-ORM-EXECUTION, ORM-SCHEMA and accepted advanced value contracts. Scalar work can
+ORM-EXECUTION, ORM-SCHEMA, ORM-ADVANCED-TYPES, ORM-MYSQL-DIALECT and
+ORM-MARIADB-DIALECT. Scalar work can
 start from shared fixtures without waiting for another provider.
 
 ## Files, public endpoints and source reuse
@@ -53,7 +54,23 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
     public Task<SchemaSnapshot> ReadAsync(DbConnection connection,
         SchemaReadOptions options, CancellationToken cancellationToken = default);
 }
+public sealed class MySqlServices : ProviderServices
+{
+    public static ProviderCodecCatalog DefaultCodecs(DatabaseFamily family);
+    public MySqlServices(SqlProfile profile, ProviderCodecCatalog codecs);
+    // Implement every ProviderServices abstract member exactly as ORM-EXECUTION.
+}
 ```
+
+DefaultCodecs accepts only MySql/MariaDb and returns that family's immutable closed
+catalog; OpenAsync/BorrowAsync pass it to MySqlServices. The infrastructure
+constructor accepts an already verified profile plus a complete catalog, checks
+family/settings structurally and performs no I/O. Advanced callers copy the
+matching DefaultCodecs(family) into ProviderCodecCatalogBuilder, add known closed
+instances, Build once and use OrmSession.Own/Borrow with the same verified profile.
+Defaults cannot be overwritten. The encoder/read services consume only this
+injected registry and Execution's exact write/read codec interfaces. Do not reuse
+the other family's catalog merely because both services wrap MySqlConnection.
 
 The only admitted family arguments are MySql and MariaDb. Missing/other family is
 an argument error carrying KORM-EXEC-001; do not infer it solely from the driver
@@ -158,7 +175,7 @@ The driver's object Value boundary boxes value types; no no-boxing claim is made
 | boolean / bool | Byte, stored sbyte 0/1 | Read the declared integral storage and require 0/1; TINYINT(1) alone is not metadata proof of Boolean intent |
 | text / string | VarChar or Text according to declared type/length | GetString, validated character length and charset; do not infer Guid |
 | binary / byte[] | VarBinary/Blob according to descriptor | Owned byte[]; no text conversion |
-| decimal(p,s) / decimal | NewDecimal | GetDecimal, p<=28 and exact p/s fit; reject larger unsupported decimal metadata until an explicit codec exists |
+| decimal(p,s) / decimal | NewDecimal | GetMySqlDecimal().ToString plus the exact checked parse below; p<=28 and exact p/s fit for declared facets; unknown-result facets do not permit rounding |
 | float32 / float; float64 / double | Float; Double | Closed typed getter for declared floating identity only |
 | UUID / Guid | String transport of canonical lowercase D text into CHAR(36) | GetString then ParseExact D; binary UUID/byte-order variants outside this baseline |
 | JSON / JsonText on MySQL | JSON, validated string transport | Read JSON text and validate neutral JsonText; compare decoded structure |
@@ -194,6 +211,55 @@ Boundary values pass; the three out-of-range results fail TYPE-005. A plain BIGI
 column mapped as short without the explicit cast ID fails MAP-002, even when its
 current value would fit. Equal member/column IDs execute the conversion once;
 different non-null IDs fail before CreateCommand.
+
+Each family's default catalog also registers `nested.payload.utf8` closed over
+ReadOnlyMemory<byte> for its declared physical collection identity: native JSON
+for MySQL and the declared text/JSON-alias transport for MariaDB. ValidateColumn
+uses the actual family representation, never the outer ImmutableArray<T> member.
+The delegate requires non-DBNull, gets the provider JSON text, strictly encodes
+with `new UTF8Encoding(false,true)` into newly owned bytes and returns their
+ReadOnlyMemory<byte>. Required DBNull is MAP-003, wrong storage MAP-002 and invalid
+Unicode conversion TYPE-005; the generated bounded decoder owns JSON shape and
+budget errors. Ordinary JSON/text mappings are unchanged. Optional presence is
+explicitly CAST AS SIGNED with logical Int64, so its synthetic member uses the
+ordinary Int64 reader without an Int32 conversion. MaxBytes constrains accepted
+payload and does not promise no larger intermediate provider buffer.
+
+Decimal result descriptors from promoted arithmetic have no inferred p/s. Do not
+copy operand facets or emit a lossy default CAST AS DECIMAL to manufacture them.
+The pinned driver's DecimalColumnReader uses Utf8Parser.TryParse into decimal;
+successful parsing alone cannot certify that every original digit survived.
+Fix the scalar and aggregate/arithmetic decimal read path as follows, retaining
+the mature public MySqlDataReader.GetMySqlDecimal transport:
+
+1. After the single DBNull policy and native DECIMAL representation check, call
+   `GetMySqlDecimal(ordinal).ToString()` for the original value text. Do not call
+   MySqlDecimal.Value or GetDecimal and treat its result as proof of exactness.
+2. Admit exactly ASCII `-?[0-9]+(\.[0-9]+)?`. No exponent, plus sign, grouping,
+   whitespace, missing integer/fraction digits, NaN or Infinity is accepted. Reject
+   any other grammar with TYPE-005; never pass through float/double.
+3. Canonicalize the original text by removing leading integer zeroes (leaving one
+   zero), removing trailing fractional zeroes and an empty decimal point, and
+   removing a negative sign when both portions are zero. Preserve every other
+   digit and the sign. This normalization does not round or truncate a nonzero
+   digit.
+4. Parse with decimal.Parse and exactly NumberStyles.AllowLeadingSign |
+   NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture. Format the parsed
+   value with `"0.############################"` and the same culture, normalize
+   zero, and require Ordinal equality with step3's canonical original. A range
+   failure or unequal text is TYPE-005, retaining the underlying exception or a
+   deliberate precision-loss exception without including the value in its message.
+5. Apply declared p/s validation when present; absent result facets add no guessed
+   constraint. Return that exact decimal/decimal? value. Unknown facets do not grant
+   arbitrary-precision representation or relax input facet checks.
+
+Add fixtures with exact text1.2300→decimal1.23 and negative/leading-zero
+normalization; decimal.MaxValue and1e-28 expressed in plain decimal syntax pass
+when the descriptor has no facets. The plain decimal
+`0.123456789012345678901234567891` must fail TYPE-005 if parsing would round it.
+An exponent-form raw string is a negative helper fixture, not a new accepted
+MySQL numeric wire form. PG/MySQL/Maria server arithmetic behavior remains native;
+this read check prevents a second silent CLR precision loss after the server result.
 
 The common portable instant baseline is 1970-01-01T00:00:01Z through
 2038-01-19T03:14:07.499999Z, subject to declared precision. MariaDB may support a
@@ -371,6 +437,7 @@ the adapter must not do it secretly. No test touches unrelated databases/service
 | MY10 | Catalog preserves composite order, unsigned/decimal/time facets, effective default NULL versus absence, generated/hidden/identity flags and separate family version |
 | MY11 | Metadata pass mutation→ORMSCHEMA008; unresolved mapping→ORMSCHEMA007; denied catalog access never yields accepted partial output |
 | MY12 | Maria nested byte guard succeeds exactly at budget and returns the prescribed error envelope one byte below; MySQL ordered-window JSON lane uses its distinct SQL |
+| MY13 | Run explicit cast Int16/Int32 boundary/null/overflow, ordinary native-width strictness and effective-ID cases on each family |
 
 ```sh
 python3 tests/Orm/Providers/MySql/check.py --profile mysql-8.4 --mode native --connection-env KORDA_TEST_MYSQL
@@ -382,7 +449,7 @@ python3 eng/ci/impact.py origin/main --output artifacts/orm-mysql-plan.json
 Both native lanes are mandatory, use explicit environment-variable names instead
 of command-line credentials, publish with warnings-as-errors and assert native
 execution. Missing configured service is a configuration error, not a passing
-skip. Register orm-mysql-provider with separate MySQL/MariaDB check nodes and its
+skip. Register orm-mysql-driver with separate MySQL/MariaDB check nodes and its
 actual prerequisites; an isolated leaf change does not select PostgreSQL/SQLite.
 Stop after the specified transport/catalog/lifetime/declared-codec gates. Do not
 add protocol code, retries, a scheduler, package publication or product cutover.

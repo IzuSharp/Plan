@@ -179,16 +179,40 @@ are errors. Known scalar mappings come from Execution's fixed BCL/nullable list,
 with degree one and alias from the actual ResultShape, never a hard-coded Value
 alias. This does not advertise a provider codec that the chosen profile lacks.
 
-Source-generated type descriptors call the public
-`SqlTypes.Define<T>(SqlTypeDescriptor)` entry point. The descriptor CLR type must
-be exactly typeof(T), its nullability must agree with nullable value types, and
-facets must be valid. Column nullability is represented in the emitted descriptor;
-no application calls an internal SqlType constructor. An explicit type binding
-names an existing static SqlType<T> member and the generator applies the validated
-column facets/nullability to a copied descriptor. Complete physical identity is
+Source-generated type descriptors call the public SqlTypes factories from
+ORM-TYPES. The descriptor CLR type must be exactly typeof(T), its nullability must
+agree with nullable value types, and facets must be valid. Built-in scalar types
+use `Define<T>(descriptor)`, whose fixed policies include owned byte-array copies.
+For an explicit binding, use
+`Define<TColumn>(descriptor, declaredStaticSqlTypeMember)` to preserve that
+SqlType<TColumn>'s snapshot policy while applying the validated column metadata.
+The generated consumer never reads internal Snapshot or calls an internal
+SqlType constructor. A generated enum is known immutable and uses
+`Define<TEnum>(descriptor, static value => value)`; this is not permission to
+assign identity snapshots to arbitrary structs. Complete physical identity is
 retained in schema metadata; generated SQL qualifies PostgreSQL/MySQL/MariaDB and
 SQLite names with the profile's schema/database alias plus local name. It never
 blindly renders all catalog/schema/name identity segments.
+
+An explicit custom binding names a static SqlType<TColumn> member for the final
+column carrier/nullability. A nullable custom column supplies a column override
+whose ClrTypeName and static member already represent that nullable type; the
+application may initialize it with SqlTypes.Nullable or NullableReference. The
+offline emitter does not guess whether an unknown CLR name is a struct or class,
+generate a runtime generic adapter, or erase nullable-value identity. Built-in
+carrier lifting follows the fixed Types table. A mismatched custom closed type is
+ORMGEN004; a statically known nullable-to-required mismatch is ORMGEN005. Offline
+physical output still requires its ordinary consuming C# compilation; the CLI
+does not load application assemblies to perform symbol checks.
+
+Validate the accessible static member's exact closed SqlType<TColumn> declaration.
+Do not execute its getter, inspect a callback body, or claim its value contains a
+non-null snapshot policy. A valid declaration with a missing runtime policy is
+accepted for read-only use; capturing a non-null custom value fails KORM-BIND-005.
+The same code applies when a declared snapshot throws; preserve InnerException.
+Required input/output null fails KORM-BIND-004. A custom struct containing mutable
+references is subject to this rule. Array bindings use an explicitly supplied
+typed element snapshot; default array-clone/IsValueType heuristics are forbidden.
 
 ## Implement in this order
 
@@ -265,8 +289,14 @@ generated DTO and nested scalar leaf. Preserve the projection's ID even when a
 DTO member has no DbColumn.ConversionId: explicit Cast projections carry
 `cast.int16.checked` or `cast.int32.checked`, and aggregates carry their fixed
 `aggregate.*` IDs. For a nested scalar leaf, assemble its logical column with the
-leaf's conversion ID before validation/binding; actual reader validation still
-uses its physical column descriptor. Equal IDs do not create two conversion
+leaf's conversion ID before validation/binding; copy it from the corresponding
+RowColumns entry for a flattened row or NestedJsonMember.ConversionId for a JSON
+cell. The latter selects ORM-NESTED's fixed typed JSON decoder/conversion; it is
+not lost when a collection is wrapped in another nested shape. Its built-in cast
+IDs use checked integer decoding, and aggregate decimal IDs use the declared
+decimal-string wire representation. An unknown custom JSON wire conversion is
+KORM-NESTED-006 at preflight, not a guessed ordinary scalar decoder. Actual reader
+validation still uses its physical column descriptor. Equal IDs do not create two conversion
 steps. A custom composed codec requires one explicitly registered ID; two
 different metadata IDs never imply composition or precedence. A null effective
 ID selects the ordinary strict reader.
@@ -299,6 +329,11 @@ case. For relation name R:
   property per visible column, a public `R As(string alias)` method, and a public
   static get-only SchemaRelation Metadata property. As creates a new wrapper over
   Table.As(alias); it keeps every field on the alias's new RelationId.
+- Each field is initialized with Table.Column<TColumn>(sqlColumnName, columnType,
+  effectiveBinding.CodecId). Preserve the same declared ID in a generated row's
+  RowMember; the effective-read rule executes an equal column/member ID once.
+  The three-argument Column overload writes ColumnNode.ConversionId, preserving
+  custom schema conversions for scalar, Row and derived-table projections too.
 - Its default instance calls `Table.Define(qualifiedSqlName, keys)`. Emit each
   real primary/unique column key as TableKeyDefinition(ordered SQL column names,
   IsPrimary, AllNotNull, IsPartial=false). Schema v1 emits only complete simple-column
@@ -339,9 +374,11 @@ through Enum.GetValues or Enum.Parse. Provider conversion still requires its
 explicitly declared static binding.
 
 Emit column descriptors through a private generated generic helper that calls
-SqlTypes.Define<TColumn> and uses typeof(TColumn). This allows the offline emitter
-to express a nullable custom type as `CustomType?` without guessing whether the
-CLR symbol is a struct or class; the consuming compiler closes TColumn correctly.
+SqlTypes.Define<TColumn> and uses typeof(TColumn). Its explicit-binding form takes
+a SqlType<TColumn> source and calls Define<TColumn>(descriptor, source), retaining
+the declared policy. For a custom binding, emit its final ClrTypeName unchanged;
+do not append a second nullable marker or infer a different closed type. The
+consuming compiler closes TColumn and checks the static member's matching type.
 Use the bound static member's declared base descriptor, then apply the schema's
 validated facets/nullability and the advanced contract's exact domain/enum/range
 identity encoding. A domain does not collapse to the base type's SQL ID just
@@ -371,6 +408,26 @@ getters. Call NestedJsonDecoder with a generated static element reader for the
 single collection payload. No runtime member scan or object JSON deserializer is
 introduced.
 
+The bound plan contains a validator RowMember for each physical leaf. A presence
+discriminator uses the synthetic metadata
+`new RowMember(physicalOrdinal, physicalColumn.Alias, typeof(long), false)`.
+Its fixed Int64 transport is emitted as an explicit BIGINT/INTEGER/SIGNED cast
+according to the profile; the logical presence values remain 0 and 1.
+A flattened child column uses that child's scalar CLR type/nullability and
+effective conversion ID. Tokenize passes these leaf entries to
+ValidateReaderColumn with the unchanged physical ResultColumn. It never supplies
+an outer NestedRow<T> or ImmutableArray<T> member as a scalar codec request.
+The collection payload binds
+`services.BindReader<ReadOnlyMemory<byte>>(physicalColumn.Type, "nested.payload.utf8")`
+and uses a synthetic RowMember with that carrier, required nullability and the
+same conversion ID for physical validation. Preserve the profile's actual
+json/jsonb/text SQL identity in physicalColumn.Type. Its closed provider codec
+returns privately owned strict UTF-8 bytes to NestedJsonDecoder; required DBNull
+fails KORM-MAP-003. The decoder's byte limit bounds accepted payloads, not the
+provider's earlier text/buffer allocation. Logical
+nonnull child binding does not replace the nullable physical descriptor used to
+validate an outer-joined payload.
+
 Generation validates a custom SqlTypeMember's static symbol, its closed SqlType<T>
 type, the target CLR type, and the explicit conversion declaration's syntax. It
 cannot prove an arbitrary runtime ProviderServices configuration contains that
@@ -390,10 +447,16 @@ generator/schema tool to manufacture a compile-time guarantee.
 | `PrivateNested`, `AbstractRow`, `OpenGenericRow` | ORMGEN001, no executable mapper |
 | `WrongCodecSymbol`, `NullableToRequired`, `DuplicateAlias` | Static SqlType<T>/CLR mismatch gives ORMGEN004; known nullable-to-required mismatch gives ORMGEN005; duplicate alias gives ORMGEN003 |
 | `MissingRuntimeReadCodec` | Declared fixture.missing conversion compiles; BindReader lookup fails exactly KORM-MAP-002 before CreateCommand |
+| `SchemaSnapshotPolicy` | Generated custom column uses Define<TColumn>(descriptor, declared member); mutate the original mutable object/array after capture and observe the copied value. Snapshot counter is 1 per captured non-null element and remains unchanged through Render/Bind/Execute. |
+| `CustomSnapshotMissing`, `StructWithMutableReference`, `SnapshotThrows` | A valid static SqlType<T> declaration without a policy compiles for result-only use; non-null capture fails KORM-BIND-005 even for a struct. A throwing policy retains its exception as InnerException; CreateCommand calls=0. |
+| `NullableCustomSnapshotBinding`, `WrongSnapshotBindingSymbol` | An explicit final SqlType<Money?> member preserves the lifted Money policy and bypasses it for null. A missing/inaccessible/wrong closed static type member fails ORMGEN004; a known nullability mismatch fails ORMGEN005. |
+| `SchemaColumnReadConversion` | A declared binding ID reaches ColumnNode, ResultColumn and generated RowMember. Scalar, closed Row, DTO and a derived-column projection receive the same effective ID; the DTO path does not execute it twice. |
 | `ProjectionReadConversion` | An ordinary DTO with short Small/int Medium and no member conversion IDs consumes projection IDs cast.int16.checked/cast.int32.checked; each BindReader receives the corresponding ID and reads values 123/456. Repeat through supported scalar, closed Row and generated nested scalar-leaf plans; no custom member annotation is required. |
 | `AggregateReadConversion` | A nullable decimal DTO member without a conversion ID receives projection ID aggregate.int-sum.decimal; BindReader receives that exact ID once, and an all-NULL integer SUM remains null. |
 | `MemberOnlyReadConversion`, `MatchingReadConversions`, `OrdinaryReadWithoutConversion` | A registered fixture.identity.int64 codec receives member-only ID or equal member/column IDs; its counter increments exactly once for each materialized value. With both IDs null, BindReader receives null and uses the ordinary reader. |
-| `ConflictingReadConversions` | Column ID cast.int16.checked and member ID fixture.other.int16 fail exactly KORM-MAP-002 in Bind, even when both codecs are individually registered; BindReader calls=0 and CreateCommand calls=0. Run for DTO and nested scalar-leaf bindings. |
+| `ConflictingReadConversions` | A single scalar leaf with column ID cast.int16.checked and member ID fixture.other.int16 fails exactly KORM-MAP-002 in Bind, even when both codecs are individually registered; BindReader calls=0 and CreateCommand calls=0. Run for a one-member DTO and a nested one-member row. |
+| `NestedJsonReadConversion` | A collection's Int32 scalar cell retains cast.int32.checked in NestedJsonMember.ConversionId and decodes 456 through the fixed checked decoder. Wrapping that collection in another nested row preserves the ID; an unknown custom JSON wire conversion fails KORM-NESTED-006 before CreateCommand. |
+| `NestedPhysicalTransport` | The generated plan binds the presence leaf as long and the collection payload as ReadOnlyMemory<byte> with nested.payload.utf8. No scalar codec is requested for NestedRow<T>/ImmutableArray<T>; payload SQL NULL fails KORM-MAP-003, and presence 0 skips every child getter. |
 | `PhysicalAndIncrementalSameSchema` | ORMGEN009; no duplicate C# types/factories emitted |
 | `MissingMappingTerminal`, `RuntimeTypeTerminal` | ORMGEN006 and ORMGEN010; no vanilla Dapper fallback |
 | `SchemaNoExecution` | Pure table/field/DTO generation compiles with core only; requesting mappings fails ORMGEN008 |

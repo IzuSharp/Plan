@@ -56,8 +56,12 @@ Contracts and its own implementation; integration waits for real peers.
 4. Implement typed `BoundValue<T>` cells and the generic visitor protocol from
    ORM-EXECUTION. ParameterValues.Build consumes a builder once and freezes its
    lookup/array; With returns an independent replacement snapshot; Add rejects a
-   duplicate. List and mutable byte/array inputs are copied once. Never store an
-   active DbCommand, reader, driver type or unbounded runtime type factory here.
+   duplicate. SqlType<T> carries the exact nullable snapshot callback from Design;
+   Contracts calls it at capture and never resolves a Types registry. Input and
+   returned NULL checks precede/follow that one call. Missing/throwing policy is
+   BIND-005; required NULL is BIND-004. Frozen cells are not recopied by Bind/Merge.
+   List inputs enumerate once and copy each element through its declared policy.
+   Never store an active DbCommand, reader, driver type or unbounded runtime type factory here.
 5. Put one shared atomic InvocationState inside each BoundCommand. Expose only the
    internal admission seam to Execution; copying a public record must not create a
    second token. Templates remain reusable, and Bind creates a new invocation.
@@ -90,6 +94,7 @@ Contracts and its own implementation; integration waits for real peers.
 | FND-10 | All declared project edges | No cycle; unrelated provider absent from each leaf closure |
 | FND-11 | Table.Define with a nonpartial key; alias twice; mutate input key array | Aliases have distinct RelationIds and equal frozen key metadata; original array mutation has no effect |
 | FND-12 | Empty/duplicate key columns or two primary keys | KORM-TYPE-001 before exposing a Table; manual keys remain declared assertions, never an implicit database query |
+| FND-13 | External `new Table(...)` or a user subclass of TableLike | Compile failure; only Contracts-owned handles can create relation identity and immutable nodes |
 
 ## Local validation, integration and stop
 

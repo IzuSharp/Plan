@@ -1,7 +1,7 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **mature-runtime route selected; substantive specifications complete;
-final cross-file corrections and paired PR checks in progress**. Research stop
+Status: **mature-runtime route selected; detailed specifications and independent
+cross-review complete; final paired-PR checks and delivery in progress**. Research stop
 condition A is met: the verified route merits implementation. Product implementation,
 merge, package publication, cutover and deletion remain unauthorized. This is the
 single maintained continuation and result record for Korda-Orm-01.
@@ -11,8 +11,8 @@ single maintained continuation and result record for Korda-Orm-01.
 - [Research and specification plan](plan.md).
 - Existing review PRs: [Korda-Design #23](https://github.com/IzuSharp/Korda-Design/pull/23) and [Plan #39](https://github.com/IzuSharp/Plan/pull/39); both remain open and unmerged.
 - [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 30 detailed task packets.
-- [Published Design checkpoint](https://github.com/IzuSharp/Korda-Design/tree/b67317b2a89245fe82337b9b69e2748626ac67cb/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md.
-- [Execution selection and alternatives](https://github.com/IzuSharp/Korda-Design/blob/b67317b2a89245fe82337b9b69e2748626ac67cb/docs/korda-orm/execution-aot.md), [mature-runtime analysis](https://github.com/IzuSharp/Korda-Design/blob/b67317b2a89245fe82337b9b69e2748626ac67cb/docs/korda-orm/mature-execution.md) and [bounded validation](https://github.com/IzuSharp/Korda-Design/blob/b67317b2a89245fe82337b9b69e2748626ac67cb/docs/korda-orm/validation.md).
+- [Final published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md.
+- [Execution selection and alternatives](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/execution-aot.md), [mature-runtime analysis](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/mature-execution.md) and [bounded validation](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/validation.md).
 
 Only IzuSharp/Korda-Design and IzuSharp/Plan are writable, on the existing
 `task/Korda-Orm-01-linux` branches in separate worktrees. IzuSharp/Korda was inspected
@@ -78,7 +78,7 @@ the following counts must not be added into an invented total.
 | Native Java/JDBC bridge | C# Native AOT → GraalVM shared library → SQLite JDBC → typed DTO passed27 assertions, without a JVM/JIT process. The shared library was16.38MiB plus about1.1MiB SQLite native library; build1m26s/peakRSS1.32GiB, Java heap128MiB. One Xerial deprecated-argument warning remains explicitly recorded. |
 | Java boundary-only timing | About22.78–24.32ns per bridge ping versus3.27ns C# noinline control. This measures a boundary, not database throughput or Java heap allocation. |
 | Additional real SQL cases | Ordered nested SQL was exercised on PostgreSQL/MySQL/MariaDB. MariaDB46-byte budget succeeded at46 and rejected45; a UTF-8/quote/NUL case succeeded at88 and rejected87. SQLite multirow scalar returned its first row, and qualified RETURNING failed while unqualified target columns worked. |
-| Common signature checks | Split Contracts/Types/Language/Rendering/Nested/dialect declarations and extended positive consumers compiled with zero warnings; incompatible operands failed CS1503. Throw-only declarations check accessibility/type shape, not behavior. Final added surfaces retain Foundation's full compile gate. |
+| Common signature checks | Split Contracts/Types/Language/Rendering/Nested/dialect declarations and extended positive consumers compiled with zero warnings; incompatible operands failed CS1503. The final finite language check expanded694 methods with numeric/CASE/row/lock/window/DML-CTE positive coverage and two expected numeric negative failures. Exact Types snapshot/conversion helpers, nullable-lifting friend expressions and an independent consumer also compiled with zero diagnostics. These are declaration checks, not executed algorithms or production implementations. |
 | Actual runtime signature checks | Dapper.AOT CommandFactory/RowFactory and selected sync/async/stream/nonquery methods compiled. Contracts/metadata had zero warnings; bare csc with net11 references plus Dapper's net10 reference emitted two visible CS1701 framework-unification warnings, made nonfatal only in this signature experiment. It is not new native proof or a zero-warning overall claim. |
 | LINQ alternatives | EF's runtime QueryCompiler path has an explicit native compilation gate. Three LinqToDB6.4.0 attempts respectively failed strict trim/AOT diagnostics, trimmed SqliteTransaction reflection, then trimmed SqlExt/AsyncFactory initialization after an explicit SQLite assembly root. Later diagnostic builds retained254 IL2026 and106 IL3050 warnings each. No successful LinqToDB native query is claimed and no universal impossibility is inferred. |
 
@@ -152,6 +152,18 @@ existing product CI read-only. Findings repaired during this continuation includ
 8. The graph separates start from acceptance, adds actual rendering/schema/nested/
    provider/package inputs, and leaves all four mandatory profiles independently
    startable after Foundation. Packet commands and scopes are reconciled with it.
+9. SqlType<T> carries its snapshot policy into Contracts capture, eliminating an
+   impossible reverse Types dependency. Generated consumers preserve it through a
+   public snapshotSource overload. Unknown structs are not assumed immutable, and
+   mutable JSON T is privately copied with explicit serialization cost.
+10. Execution owns one immutable closed-generic codec catalog; custom registrars
+    copy provider defaults explicitly. Generated columns preserve read conversion
+    IDs, optional presence uses Int64, and collection transport has a fixed owned
+    UTF-8 carrier. No reader type is inferred from the first returned row.
+11. Read-only inspection found that existing CI lacked MySQL/MariaDB service
+    resources and could omit indirect ORM Action consumers after shared-source
+    changes. ORM-CI now specifies exact resource/setup/cleanup, selection and
+    classification patches plus regression fixtures; no product CI was changed.
 
 This is scoped independent research/specification review, not independent product
 acceptance or exhaustive coverage of the entire jOOQ implementation.
@@ -168,7 +180,13 @@ acceptance or exhaustive coverage of the entire jOOQ implementation.
 | Published mature-reuse Design checkpoint | `b67317b2a89245fe82337b9b69e2748626ac67cb`; twelve formal Markdown files, no product code |
 | Checkpoint Design local PR selection | Passed; zero checks selected for registered prose |
 | Checkpoint Design GitHub CI | [Run46179904662](https://github.com/IzuSharp/Korda-Design/actions/runs/46179904662) succeeded at the b67317b2 checkpoint |
-| Current final-delivery checks | Pending final cross-file edits, exact final Design pin and the resulting Plan/Design heads; do not reuse checkpoint results as new-head evidence |
+| Published detailed Plan checkpoint | `d99ee56b1ad2a8dc253df3d067d9224fdaa0da36`; all30 task packets replaced with concrete execution specifications |
+| Plan checkpoint local PR checks | All five passed in24.41s, including48 CI self-tests,114 historical IDs and30 ORM IDs |
+| Plan checkpoint GitHub CI | [Run46180878804](https://github.com/IzuSharp/Plan/actions/runs/46180878804) succeeded at d99ee56b |
+| Final Design revision | `8962dceda119d66eba00425a0500bcfcdb93553b`; closes snapshot/codec/finite-language seams and records the declaration checks; pinned from the final Plan graph |
+| Final Design local PR selection | Passed; zero checks selected for registered prose |
+| Final Design GitHub CI | [Run46182696083](https://github.com/IzuSharp/Korda-Design/actions/runs/46182696083) succeeded at `8962dceda119d66eba00425a0500bcfcdb93553b` |
+| Final delivery CI | Awaiting the final Plan commit and exact-head GitHub runs; checkpoint results above are not substituted for them |
 
 The first delivery's Plan full/PR checks passed five registered checks, including
 48 CI self-tests,114 historical task IDs and30 ORM IDs. Historical GitHub runs
@@ -193,10 +211,10 @@ superseded by the current mature-runtime decision.
 
 ## Next action and stop boundary
 
-Finish the final shared-surface corrections and independent consistency review,
-publish Design, pin its exact head from Plan, run normal local and GitHub document
-checks on both heads, update the existing PR descriptions and this handoff, then
-stop for the user's paired review. No further equivalent Native AOT experiment is
+The shared-surface corrections, independent consistency review and final Design
+publication/pin are complete. Publish the final Plan changes, run normal local and
+GitHub document checks on both exact heads, update the existing PR descriptions
+and this handoff, then stop for the user's paired review. No further equivalent Native AOT experiment is
 needed to choose a route. No hidden product implementation should be started.
 
 After later explicit product authorization, read the then-current Korda rules and

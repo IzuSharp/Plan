@@ -1,7 +1,7 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **research selection complete; final specification consistency and paired
-PR delivery in progress**. The user's 2026-11-28 continuation reopened the earlier
+Status: **research selection, detailed specifications and cross-review complete;
+final paired-PR checks and delivery in progress**. The user's 2026-11-28 continuation reopened the earlier
 own-executor choice and required instructions detailed enough for implementation
 without another architecture design phase. This task authorizes research, formal
 Design/Plan changes and necessary document CI only. Product implementation, merge,
@@ -78,12 +78,13 @@ closure protocol. The handoff records the final repairs and evidence boundaries.
 4. **Complete:** compare attributable costs/maintenance and select the supported
    Dapper.AOT Runtime route. Research stop condition A is met: a route merits
    implementation. Further equivalent runtime experiments are not a prerequisite.
-5. **Substantive authoring complete, final seam review in progress:** replace all
-   30 generic task packets with concrete execution specifications; reconcile exact
-   contracts, dependency direction, conversion propagation and package ownership.
-6. **In progress:** publish final Design corrections, pin that exact revision from
-   Plan, perform final independent consistency/file-purpose review and run normal
-   local/PR document CI on the resulting heads.
+5. **Complete:** replace all 30 generic task packets with concrete execution
+   specifications; reconcile exact contracts, snapshots, conversion propagation,
+   provider catalog injection, dependency direction and package/CI ownership.
+6. **Final-head CI in progress:** final Design is published at
+   `8962dceda119d66eba00425a0500bcfcdb93553b` and pinned from Plan; independent
+   consistency/file-purpose review is complete. Run normal local/PR document CI
+   on the resulting Plan/Design heads.
 7. **Pending only final delivery:** update this same handoff and existing PR bodies,
    report the supported decision and limits, and stop for paired review without
    implementing, merging, publishing or deleting the product.

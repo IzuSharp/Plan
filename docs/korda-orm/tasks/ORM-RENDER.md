@@ -11,8 +11,9 @@ DefaultVisitContext, AbstractContext, Val.accept, ParamCollector.bindInternal,
 SelectQueryImpl and SortFieldImpl. Port traversal, scope and occurrence semantics;
 do not reuse a name dictionary as a substitute for ordered binding.
 
-Start after Foundation. Accept the common pipeline against actual Types, shared
-nodes and deterministic IDialectRules fakes. Actual four-dialect SQL acceptance
+Start after Foundation. Accept the common pipeline against actual Types, Query,
+Expressions, DML and Relational implementations plus shared nodes and deterministic
+IDialectRules fakes. Actual four-dialect SQL acceptance
 belongs to each dialect and Integration; a fake rules object cannot accept those
 leaves. Foundation creates all project interfaces so these workers can compile in
 parallel. Own `src/Orm/Rendering/` and `tests/Orm/Rendering/`; the common rules and
@@ -55,11 +56,17 @@ rules instance validates its family and fixed rules_version=0.2.0 setting.
    metadata for diagnostics; a missing or failed precondition produces no template.
 5. Create RenderContext and traverse once for SQL, parameter occurrences and final
    physical result columns. Parameter order is the SQL text's final order, including
-   repeated expressions introduced by a supported lowering.
+   repeated expressions introduced by a supported lowering. Preserve the final
+   projection's declared read ConversionId through Alias, CTE/derived outputs and
+   nested scalar-leaf metadata. ResultColumn and NestedJsonMember carry it; type
+   descriptors alone do not replace it. Arithmetic promotion replaces its own
+   output type/conversion as fixed by Expressions, without applying a child's
+   cast conversion to the outer result.
 6. Check profile limits, compute the canonical fingerprint, freeze SQL/layout/result
    arrays, copy profile metadata with Rules cleared and publish the template atomically. Any failure discards local builders.
-7. RenderAndBind merges query captures and explicit values, snapshots each mutable
-   value once, derives ListParam arities, calls Render and Bind. Bind on a reusable
+7. RenderAndBind merges already frozen query captures and explicit ParameterValues,
+   derives ListParam arities, calls Render and Bind. It never invokes a snapshot
+   callback again; capture already copied mutable values exactly once. Bind on a reusable
    template does not visit the AST, regenerate SQL or enumerate a caller list again.
 
 Visit delegates to rules.Write. A dialect override writes a special node or calls

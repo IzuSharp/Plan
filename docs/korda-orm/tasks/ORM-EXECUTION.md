@@ -28,6 +28,8 @@ contract owner before editing consumers.
 | `Korda.Orm.Execution.csproj` | net11.0/C#15; references Contracts, Types, Language, Rendering, SchemaModel and Dapper.AOT 1.1.0; no provider, Java/C++/Rust or Roslyn reference |
 | `CommandOptions.cs` | Immutable timeout record from implementation-spec; validation helper |
 | `ProviderServices.cs` | Infrastructure declarations below, provider capability and codec validation boundary |
+| `ProviderCodecCatalog.cs`, `ProviderCodecCatalogBuilder.cs`, `ProviderCodecs.cs` | The one immutable execution codec registry and exact closed interfaces below; no parallel registry in Types or AdvancedTypes |
+| `AssemblyInfo.cs` | Explicit InternalsVisibleTo for Korda.Orm.PostgreSql, Korda.Orm.Sqlite and Korda.Orm.MySql; no wildcard or friendship granted to consumer-generated assemblies |
 | `BoundArguments.cs` | The immutable runtime argument carrier below; no SQL parser or untyped required object[] |
 | `LayoutCommandFactory.cs` | One derived Dapper CommandFactory; typed value visitor, exact occurrence binding and defensive local-command cleanup |
 | `OrmSession.cs` | Owned/borrowed connection context, immutable provider/profile/options, session lease and disposal |
@@ -90,6 +92,39 @@ public abstract class ParameterEncoder
         T value, ParameterOccurrence occurrence);
 }
 
+public interface IProviderWriteCodec<T>
+{
+    void ValidateType(SqlTypeDescriptor type);
+    void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence);
+    DbParameter Create(DbCommand command, SqlType<T> type, T value,
+        ParameterOccurrence occurrence);
+}
+
+public interface IProviderReadCodec<T>
+{
+    void ValidateType(SqlTypeDescriptor sourceType);
+    void ValidateColumn(DbDataReader reader, int ordinal,
+        ResultColumn expected, RowMember member);
+    Func<DbDataReader, int, T> Bind(SqlTypeDescriptor sourceType);
+}
+
+public sealed class ProviderCodecCatalog
+{
+    internal ProviderCodecCatalog(
+        ImmutableDictionary<SqlTypeId, ImmutableArray<ProviderWriteEntry>> writes,
+        ImmutableDictionary<ProviderReadKey, ImmutableArray<ProviderReadEntry>> reads);
+}
+
+public sealed class ProviderCodecCatalogBuilder
+{
+    public ProviderCodecCatalogBuilder(ProviderCodecCatalog? basis = null);
+    public ProviderCodecCatalogBuilder AddWrite<T>(SqlTypeId id,
+        IProviderWriteCodec<T> codec);
+    public ProviderCodecCatalogBuilder AddRead<T>(SqlTypeId id,
+        string? conversionId, IProviderReadCodec<T> codec);
+    public ProviderCodecCatalog Build();
+}
+
 public sealed class LayoutCommandFactory : Dapper.CommandFactory<BoundArguments>
 {
     public LayoutCommandFactory(ParameterEncoder encoder);
@@ -129,6 +164,93 @@ its concrete typed cell. Scalar occurrences use ElementIndex=-1; expanded lists 
 their zero-based frozen element index. The encoder returns a fully configured,
 not-yet-added DbParameter. LayoutCommandFactory adds it once to the command.
 
+ProviderCodecCatalog is the only execution registry. Its internal constructor takes
+the two already frozen entry maps produced by Build. ProviderWriteEntry and
+ProviderReadEntry are the internal abstract closed-wrapper bases in ProviderCodecs.cs;
+ProviderReadKey is the internal readonly record struct `(SqlTypeId Id,
+string? ConversionId)`. It has no public mutation or
+runtime assembly discovery. Builder is single-owner and may be built only once;
+Add/Build after Build fails InvalidOperationException carrying KORM-TYPE-001.
+An empty/invalid SQL ID, an empty non-null conversion ID, null codec, duplicate
+registration or otherwise inconsistent entry fails during construction with
+KORM-TYPE-001. Do not replace an existing entry. A basis copies the immutable
+entries; it never changes the original catalog or a running session.
+
+Implement write storage as a map from SqlTypeId to an immutable array of closed
+entry wrappers, and read storage from `(SqlTypeId, string? ConversionId)` to such
+an array; compare ID strings Ordinal. Each AddWrite<T>/AddRead<T> constructs a
+closed wrapper and checks existing bucket entries with the invariant matching
+generic interface. Register T and Nullable<T> separately when both are supported;
+reference nullable annotations share the same runtime T and the codec uses the
+descriptor's logical nullability. Each wrapper records typeof(T) solely as declared
+carrier metadata and implements its validation/Bind adapters statically. There is
+no dictionary keyed by Type, MakeGenericType, assembly scan or untyped value
+conversion. A duplicate same-kind `(SQL ID, conversion ID if read, closed T)`
+fails even when the codec instance is identical. Build freezes owned arrays/maps;
+registered codec objects must themselves be immutable and thread-safe.
+
+The internal wrapper protocol is fixed as follows. Implement sealed WriteEntry<T>
+and ReadEntry<T> subclasses with readonly Codec fields/properties; ClrType returns
+typeof(T), and ValidateDescriptor/ValidateColumn forward to that closed codec.
+ReadEntry<T>.BindDynamic first requires sourceType.ClrType==typeof(T), binds the
+typed delegate once, constructs the already validated SqlType<T>, then returns
+`(reader,ordinal) => DynamicCells.Create(type,read(reader,ordinal))`.
+
+```csharp
+internal readonly record struct ProviderReadKey(SqlTypeId Id, string? ConversionId);
+internal interface IWriteEntry<T> { IProviderWriteCodec<T> Codec { get; } }
+internal interface IReadEntry<T> { IProviderReadCodec<T> Codec { get; } }
+internal abstract class ProviderWriteEntry
+{
+    internal abstract Type ClrType { get; }
+    internal abstract void ValidateDescriptor(SqlTypeDescriptor type);
+}
+internal abstract class ProviderReadEntry
+{
+    internal abstract Type ClrType { get; }
+    internal abstract void ValidateDescriptor(SqlTypeDescriptor sourceType);
+    internal abstract void ValidateColumn(DbDataReader reader, int ordinal,
+        ResultColumn expected, RowMember member);
+    internal abstract Func<DbDataReader, int, DynamicCell> BindDynamic(
+        SqlTypeDescriptor sourceType);
+}
+```
+
+Add the following exact internal catalog methods: `GetWrite<T>(SqlTypeId)` returns
+IProviderWriteCodec<T>; `GetRead<T>(SqlTypeId,string?)` returns
+IProviderReadCodec<T>. Both first look up their ID bucket, then accept exactly one
+matching invariant IWriteEntry<T>/IReadEntry<T> and return its Codec. Missing write
+is BIND-005; missing/wrong-closed read is MAP-002. Also implement non-generic
+`GetWrite(SqlTypeDescriptor)` returning ProviderWriteEntry and
+`GetRead(ResultColumn,RowMember)` returning ProviderReadEntry: scan the same selected
+bucket for its declared ClrType, with the effective read ID rule below. These are
+descriptor preflight/Tokenize dispatch helpers, not runtime generic construction.
+The three named provider leaves are explicit friend assemblies of Execution;
+application-generated factories continue to use
+public ProviderServices methods. ValidateParameter/ValidateResult use the same
+closed wrappers and their declared carrier metadata before binding; they do not
+build another registry. Codecs implement ValidateType/ValidateValue and Bind;
+the leaf only supplies driver/family/transaction/profile policy around them.
+
+BindDynamicReader uses the chosen read wrapper's statically constructed dynamic
+adapter, admissible only when its closed T equals the scalar descriptor carrier.
+It calls the same cached typed read delegate and then DynamicCells.Create with
+that typed descriptor. Custom converters to a different DTO carrier are not an
+implicit DynamicRecord representation. ValidateReaderColumn dispatches the selected
+wrapper's ValidateColumn once per physical ordinal during Tokenize. There is no
+registry lookup in per-row Read. SQLite retains its required per-row storage
+validation inside the delegate.
+
+Types supplies typed immutable StaticConversion values and explicit Compose;
+AdvancedTypes supplies neutral typed value/conversion factories, including its
+JsonCodec<T>, and never references Execution's provider-codec interfaces. Provider
+leaves wrap those known conversions in their closed execution codecs. Neither
+Types nor AdvancedTypes owns another mutable
+execution registration table. Provider default catalogs register the documented
+closed scalar/nullable/advanced families directly; custom registrars add known
+closed instances through this builder. All values reaching a write codec have
+already passed the SqlType-attached snapshot policy in Contracts.
+
 Fix the internal Contracts seam as `internal interface IParameterValueVisitor`
 with `void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)`.
 ParameterValues exposes `internal void Accept(ParameterOccurrence occurrence,
@@ -167,6 +289,23 @@ or cast ID therefore works with an ordinary DTO member that has no attribute ID.
 For nested scalar leaves use the logical column assembled by ORM-NESTED while
 retaining that leaf's explicit conversion metadata; outer physical validation
 continues to inspect the actual column representation.
+
+The nested transport seam is fixed: an optional-row presence column is logical
+Int64 and its lowering emits an explicit BIGINT/INTEGER/SIGNED cast for the
+profile. Validate it with a synthetic scalar RowMember whose CLR type is long,
+not the outer NestedRow<T>. A collection's physical column keeps its actual
+profile json/jsonb/text SQL identity and uses the result read ID
+`nested.payload.utf8`. Its synthetic RowMember is required ReadOnlyMemory<byte>
+with that same ID; the generated factory binds
+`BindReader<ReadOnlyMemory<byte>>(physical.Type,"nested.payload.utf8")` once.
+The dedicated provider codec returns owned strictly encoded UTF-8 and does not
+construct DTOs or change ordinary JSON/JSONB codec acceptance. The generated
+bounded decoder then consumes those bytes. Required DBNull is MAP-003, malformed
+Unicode conversion is TYPE-005, and malformed JSON/budget/shape errors retain
+the exact NESTED diagnostics. MaxBytes limits accepted payload, not an assertion
+that the provider avoided buffering the server's larger response beforehand.
+Tokenize uses synthetic per-physical-leaf metadata, never an outer collection
+or nested-row CLR type as the physical scalar validator member.
 
 The built-in result IDs `cast.int16.checked` and `cast.int32.checked` are fixed
 for explicit Cast expressions targeting logical int16/short or int32/int, including
@@ -502,12 +641,19 @@ as Native AOT, because typed visitors and generic registration are part of the s
 | EX07 | Borrowed open/closed and owned connection behavior matches the state machine; no caller transaction is disposed |
 | EX08 | Busy session→EXEC-002, active Dispose→EXEC-003, repeated enumerator→EXEC-004, overlapping MoveNext/Dispose→EXEC-005, repeated BoundCommand→EXEC-006 |
 | EX09 | Pre-cancel leaves command unused; early break consumes it and releases the session; rebinding the same template creates a new executable invocation |
-| EX10 | Duplicate/missing Mapping<T>→MAP-001; reordered valid projection binds its own factory; width/alias/type mismatch→MAP-002 before wrong row; required NULL→MAP-003 |
+| EX10 | Duplicate/missing Mapping<T>→MAP-001; reordered valid projection binds its own factory; width/alias/type mismatch→MAP-002 before wrong row; required NULL→MAP-003; column cast/aggregate ID is used without a member ID, equal IDs run once, different non-null IDs fail MAP-002 before CreateCommand |
 | EX11 | Stream never enumerated/disposed before first move: zero CreateCommand; complete/early/error streams release exactly once and permit next fresh invocation |
 | EX12 | Assembly references contain no provider driver, generator/Roslyn runtime, old native engine or reflection fallback |
 | EX13 | Mutation/BoundMutation Execute and ExecuteAsync invoke actual mature nonquery runtime, preserve affected count/transaction and consume once; ReturningMutation uses the typed query path only |
 | EX14 | Scalar alias follows ResultShape; nullable scalar NULL remains NULL; unsupported T fails; two assemblies EnsureRegistered for the same Row closure succeed once while duplicate DTO Register fails |
 | EX15 | DynamicRecord with runtime-selected known scalar columns uses typed cells and strict alias/order; unsupported cell/nested shape fails; one logical nested member spans several physical columns; optional presence0 skips strict child getter, presence1 required NULL fails MAP-003; collection physical width1 differs from JSON element arity |
+
+EX01/EX03 also cover catalog construction: duplicate write/read closed entries
+fail TYPE-001; short and short? entries coexist; a wrong closed read T fails
+MAP-002 rather than falling back; a derived catalog leaves its basis unchanged;
+Build consumes the builder; configured callbacks remain static known generic
+closures in the native consumer. These cases do not create a second execution
+registry in the test harness.
 
 ## Commands, routing and stop
 

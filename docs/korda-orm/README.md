@@ -6,13 +6,12 @@ choices in enough detail to execute against one reviewed contract; they are not
 production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
-Its current immutable Design input is
-[`b67317b2a89245fe82337b9b69e2748626ac67cb`](https://github.com/IzuSharp/Korda-Design/tree/b67317b2a89245fe82337b9b69e2748626ac67cb/docs/korda-orm),
-with **ORM-C01–ORM-C06 version 0.2.0**. Final consistency corrections are being
-reviewed in the same paired PRs; update this exact pin when those corrections are
-published, before accepting this delivery. Branch links are navigation, not an
-immutable implementation input. Any later contract change must update the graph
-pin and affected packets together.
+Its reviewed immutable Design input is
+[`8962dceda119d66eba00425a0500bcfcdb93553b`](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm),
+with **ORM-C01–ORM-C06 version 0.2.0**. Cross-file contract and packet review is
+complete for this delivery. Branch links are navigation, not an immutable
+implementation input. Any later contract change must update the graph pin and
+affected packets together before starting or accepting its consumers.
 
 The [research plan](../../ledger/evidence/batches/Korda-Orm-01/plan.md) and single
 [Linux handoff](../../ledger/evidence/batches/Korda-Orm-01/handoff-linux.md) record
@@ -33,7 +32,8 @@ do not create two competing default implementations.
 Read the pinned Design files in this order:
 
 1. `architecture.md` and `execution-aot.md`: selected route, alternatives and limits.
-2. `contracts.md` and `implementation-spec.md`: exact shared types, internal seams,
+2. `contracts.md`, `implementation-spec.md` and `language-surface.md`: exact shared
+   types, finite Fluent APIs, internal seams,
    dependency direction, immutable values/templates, diagnostics and algorithms.
 3. `mature-execution.md`, `generation-integration.md` and the applicable source
    mapping: actual upstream mechanisms to reuse, exact source adaptations and

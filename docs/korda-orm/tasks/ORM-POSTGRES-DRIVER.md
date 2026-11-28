@@ -11,8 +11,8 @@ runtime and ORM-EXECUTION's LayoutCommandFactory. Follow the graph-pinned Design
 ORM-C01/C03–C06. The SQL profile is `postgres-18`, PostgreSQL [18.0,19.0); the research server was
 18.7. Do not turn its successful subset into a claim that all future codecs passed.
 
-Start after ORM-FOUNDATION. Acceptance requires ORM-EXECUTION, ORM-SCHEMA and
-ORM-ADVANCED-TYPES. Implement scalar transport and catalog fixtures against shared
+Start after ORM-FOUNDATION. Acceptance requires ORM-EXECUTION, ORM-SCHEMA,
+ORM-ADVANCED-TYPES and ORM-POSTGRES-DIALECT. Implement scalar transport and catalog fixtures against shared
 contracts first; advanced acceptance waits for the real neutral values. Other
 providers are not startup dependencies. This task owns no SQL rendering or query
 iteration engine.
@@ -52,7 +52,22 @@ public sealed class PostgreSqlCatalogReader : ISchemaCatalogReader
     public Task<SchemaSnapshot> ReadAsync(DbConnection connection,
         SchemaReadOptions options, CancellationToken cancellationToken = default);
 }
+public sealed class PostgreSqlServices : ProviderServices
+{
+    public static ProviderCodecCatalog DefaultCodecs { get; }
+    public PostgreSqlServices(SqlProfile profile, ProviderCodecCatalog codecs);
+    // Implement every ProviderServices abstract member exactly as ORM-EXECUTION.
+}
 ```
+
+OpenAsync/BorrowAsync construct PostgreSqlServices with DefaultCodecs. The public
+infrastructure constructor accepts an already verified `postgres-18` profile and
+one complete immutable catalog; it performs structural validation but no I/O.
+Advanced callers extend `new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs)`
+with known closed codec instances, Build once, then pass the constructed services
+to OrmSession.Own/Borrow using their already verified profile. Defaults cannot be
+overwritten. The leaf's encoder/read services use only this injected catalog and
+the exact IProviderWriteCodec<T>/IProviderReadCodec<T> protocol from Execution.
 
 Read these pinned source symbols before translating the small adapters:
 [NpgsqlCommand.ProcessRawQuery](https://github.com/npgsql/npgsql/blob/4d174200ed48e3e3ab16419dbf84dd655da59de6/src/Npgsql/NpgsqlCommand.cs),
@@ -169,6 +184,39 @@ accepts its declared floating aggregate representation. A non-null result outsid
 CLR decimal fails TYPE-005; an empty aggregate returns null. Do not CAST a numeric
 SUM to bigint or use Convert.ChangeType. Ordinary decimal getters do not acquire
 these wider source-representation permissions accidentally.
+
+Also register `cast.int16.checked` for logical int16 with short/short?, and
+`cast.int32.checked` for logical int32 with int/int?. PostgreSQL renders explicit
+casts as SMALLINT/INTEGER and returns those native widths, so the closed readers
+use GetInt16/GetInt32 after the one DBNull check. Tokenize requires that matching
+native type; these IDs do not accept a BIGINT result on PostgreSQL. Follow the
+Execution effective-ID rule so ordinary DTO members consume column cast IDs,
+equal IDs run once and conflicting non-null IDs fail MAP-002 before SQL.
+Required DBNull is MAP-003; any executed closed conversion failure is TYPE-005.
+Server overflow during CAST remains the original PostgreSQL exception. Native
+casts of 32767/-32768 to SMALLINT and 2147483647 to INTEGER pass, nullable NULL
+remains null, while 32768/-32769/2147483648 to their respective narrow native
+types fail with SQLSTATE 22003. An unrelated BIGINT projection cannot use this
+codec to bypass ordinary width validation. Promoted arithmetic remains Int64/
+Double/Decimal with its ordinary reader and null ConversionId.
+
+Register `nested.payload.utf8` closed over ReadOnlyMemory<byte> for the physical
+json/jsonb identities selected by PostgreSQL nested lowering. ValidateColumn
+requires the corresponding native json/jsonb representation. Bind reads the
+provider's JSON text, encodes it with `new UTF8Encoding(false,true)` into a new
+owned byte array, and returns its ReadOnlyMemory<byte>; required DBNull is MAP-003
+and an invalid Unicode conversion is TYPE-005. It does not deserialize application
+objects or relax ordinary JsonText/JsonbText identity. The generated decoder owns
+JSON shape/budget validation. Optional presence is explicitly CAST AS BIGINT and
+uses the ordinary Int64 codec. This fixes transport only; it makes no claim about
+provider allocation before the accepted-payload byte limit is checked.
+
+For decimal result descriptors without Precision/Scale, including promoted
+arithmetic results, do not copy the operands' facets or ask PostgreSQL to cast to
+a guessed numeric(p,s). Use the registered checked decimal result reader and its
+supported CLR range. Declared facets still apply when present. A server error
+propagates unchanged; a failed known CLR conversion is TYPE-005. This does not
+extend the CLR decimal representation to arbitrary PostgreSQL numeric values.
 
 ### Initial advanced closures
 
@@ -368,6 +416,7 @@ CREATE TABLE child_key(id bigint GENERATED ALWAYS AS IDENTITY,
 | PG09 | Early stream break disposes reader/command and permits next fresh invocation; borrowed connection remains open |
 | PG10 | Catalog has enum order sad/ok/happy, domain identity, varchar length12, nullable default NULL, stored expression, identityAlways and ordered composite FK; excluded parent stays external |
 | PG11 | Profile version/mode mismatch→EXEC-001; denied catalog access or unsupported relation/type never emits a silently partial accepted snapshot |
+| PG12 | Run all explicit cast boundary/null/native-overflow and effective-ID cases above; wrong BIGINT storage stays MAP-002 |
 
 ```sh
 python3 tests/Orm/Providers/PostgreSql/check.py --mode managed --connection-env KORDA_TEST_POSTGRES
@@ -379,7 +428,7 @@ The checker publishes/runs the actual net11.0 Linux x64 Native AOT consumer with
 warnings-as-errors and dynamic-code-disabled assertion; it does not substitute
 mock success for a server lane. Missing explicit test connection is a configuration
 error. It initializes only its owned fixture schema and cleans it in finally.
-Register orm-postgres-provider and its PostgreSQL metadata lane with only its true prerequisites;
+Register orm-postgres-driver and its PostgreSQL metadata lane with only its true prerequisites;
 shared Execution/Schema changes select it, an unrelated provider leaf does not.
 Stop after its scalar, declared advanced, catalog and lifetime gates pass. Package
 publication, whole-product performance and cutover are separate tasks.
