@@ -1,7 +1,7 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **research selection, detailed specifications and cross-review complete;
-final paired-PR checks and delivery in progress**. The user's 2026-11-28 continuation reopened the earlier
+Status: **research selection, detailed specifications, cross-review and paired-PR
+delivery complete**. The user's 2026-11-28 continuation reopened the earlier
 own-executor choice and required instructions detailed enough for implementation
 without another architecture design phase. This task authorizes research, formal
 Design/Plan changes and necessary document CI only. Product implementation, merge,
@@ -81,13 +81,14 @@ closure protocol. The handoff records the final repairs and evidence boundaries.
 5. **Complete:** replace all 30 generic task packets with concrete execution
    specifications; reconcile exact contracts, snapshots, conversion propagation,
    provider catalog injection, dependency direction and package/CI ownership.
-6. **Final-head CI in progress:** final Design is published at
-   `8962dceda119d66eba00425a0500bcfcdb93553b` and pinned from Plan; independent
-   consistency/file-purpose review is complete. Run normal local/PR document CI
-   on the resulting Plan/Design heads.
-7. **Pending only final delivery:** update this same handoff and existing PR bodies,
-   report the supported decision and limits, and stop for paired review without
-   implementing, merging, publishing or deleting the product.
+6. **Complete:** final Design is published at
+   `8962dceda119d66eba00425a0500bcfcdb93553b` and pinned by substantive Plan
+   `5c6a646dabcef9a442de725d265af97b54056d43`. Independent consistency/file-purpose
+   review and normal local/GitHub document CI passed; exact runs are in the handoff.
+7. **Complete:** this same handoff and the existing PR descriptions record the
+   supported decision, actual results, review fixes and limits. Stop for paired
+   review without implementing, merging, publishing or deleting the product.
+   Metadata-only follow-ups are identified and checked by the latest PR head.
 
 Start dependencies are separate from acceptance dependencies. Foundation provides
 compiled shared contracts and ownership, then language/rendering/dialects,

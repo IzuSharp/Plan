@@ -1,7 +1,7 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **mature-runtime route selected; detailed specifications and independent
-cross-review complete; final paired-PR checks and delivery in progress**. Research stop
+Status: **research, detailed implementation specifications, independent cross-review
+and paired-PR delivery complete**. Research stop
 condition A is met: the verified route merits implementation. Product implementation,
 merge, package publication, cutover and deletion remain unauthorized. This is the
 single maintained continuation and result record for Korda-Orm-01.
@@ -186,7 +186,12 @@ acceptance or exhaustive coverage of the entire jOOQ implementation.
 | Final Design revision | `8962dceda119d66eba00425a0500bcfcdb93553b`; closes snapshot/codec/finite-language seams and records the declaration checks; pinned from the final Plan graph |
 | Final Design local PR selection | Passed; zero checks selected for registered prose |
 | Final Design GitHub CI | [Run46182696083](https://github.com/IzuSharp/Korda-Design/actions/runs/46182696083) succeeded at `8962dceda119d66eba00425a0500bcfcdb93553b` |
-| Final delivery CI | Awaiting the final Plan commit and exact-head GitHub runs; checkpoint results above are not substituted for them |
+| Final substantive Plan revision | `5c6a646dabcef9a442de725d265af97b54056d43`; final Design pin, complete task seams and exact product-CI/package specifications |
+| Final Plan local PR checks | All five passed in24.61s, including48 CI self-tests,114 historical task IDs and30 ORM IDs |
+| Final substantive Plan GitHub CI | [Run46182875587](https://github.com/IzuSharp/Plan/actions/runs/46182875587) succeeded at `5c6a646dabcef9a442de725d265af97b54056d43` |
+| PR descriptions | Both existing PR titles/bodies updated with the selected route, concrete specification content, bounded evidence, exact Design input and scope |
+| Final file-purpose and link review | Design15 changed Markdown files; Plan42 changed formal Markdown/graph/schema/document-CI files. Relative links/fences valid; no raw research or product implementation files |
+| Handoff-only follow-up | Records these observed substantive-head results without changing the accepted Design input or any task/graph/CI implementation; the latest [Plan PR Checks](https://github.com/IzuSharp/Plan/pull/39/checks) identifies its own exact head and result |
 
 The first delivery's Plan full/PR checks passed five registered checks, including
 48 CI self-tests,114 historical task IDs and30 ORM IDs. Historical GitHub runs
@@ -209,13 +214,15 @@ and a bounded Dapper dynamic SQL/known DTO native check. These were not rerun me
 to increase counts. The first own-binder/projector architectural default is
 superseded by the current mature-runtime decision.
 
-## Next action and stop boundary
+## Completion and stop boundary
 
-The shared-surface corrections, independent consistency review and final Design
-publication/pin are complete. Publish the final Plan changes, run normal local and
-GitHub document checks on both exact heads, update the existing PR descriptions
-and this handoff, then stop for the user's paired review. No further equivalent Native AOT experiment is
-needed to choose a route. No hidden product implementation should be started.
+The shared-surface corrections, independent consistency review, final Design
+publication/pin, substantive-head local/GitHub document checks and existing PR
+descriptions are complete. This maintained handoff records the final delivery;
+its metadata-only follow-up is checked on the latest PR head. Research condition A
+is satisfied, and no unresolved research/specification blocker remains. The task
+stops at the user's paired review. No further equivalent Native AOT experiment is
+needed to choose a route, and no product implementation is authorized by this result.
 
 After later explicit product authorization, read the then-current Korda rules and
 begin ORM-FOUNDATION from the accepted immutable Design/Plan revisions. Complete
