@@ -1,0 +1,145 @@
+# JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
+
+Status: `planned_candidate`; implementation authorization: `not_authorized`.
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+complete Design public contracts and `interop-implementation.md`.
+
+## Dependencies and exclusive scope
+
+Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-BINDING-GENERATOR,
+JS-INTEROP, JS-DOM, JS-NODE and JS-MODULE-LINK. Frozen real-package graphs and
+native oracles allow early development. Final acceptance must regenerate bindings
+with the actual generator and execute consumer C# through the real compiler,
+interop, module linker and host packages. Do not accept a model or native-only
+control as that chain.
+
+Own `tests/JavaScript/Npm/`,
+`tests/JavaScript/Conformance/Fixtures/npm-conformance/`, and the private test
+workspace `packages/javascript/npm-conformance/`. It contains package locks,
+fixture modules and version/hash-scoped correction tests, not a parallel binding
+compiler. JS-REACT-ECOSYSTEM owns rendered component-library tests. JS-INTEGRATION
+owns shared product lockfiles/registration; this task owns only its private test
+workspace lock. JS-PACKAGES owns local packing/provenance, and public publication
+requires separate authorization. JS-VALIDATION owns the runner and evidence schema.
+Do not change any runtime/library implementation to special-case fixture names.
+
+## Inputs and provenance
+
+The initial verified package set is TypeScript 6.0.3/7.0.2, Node 24.22.3,
+Zustand 5.1.0, Redux Toolkit 2.15.0, Zod 4.6.7, TanStack React Table 9.3.1,
+TanStack React Router 1.170.46, React Router 8.5.3, React Hook Form 7.92.0,
+MUI 9.6.0, AntD 6.7.2 and Recharts 3.11.2. Resolve exact registry integrities
+from the maintained lock; runtime and declaration versions are separate identities.
+An npm gitHead is not asserted to prove the published tarball's exact source build.
+
+Inspect and cite the actual package declaration/runtime symbols used, including
+Zustand `createStore`/StoreApi/StateCreator, Redux Toolkit `createAction` and thunk
+configuration, Zod schema input/output and parse results, Table `constructTable`
+and row/column generics, route path-parameter inference, form value/path/error
+types and chart callback/Props intersections. The current Table package uses
+`constructTable`; old-version examples cannot define the fixture's contract.
+
+Upstream declaration checking uses TypeScript's pinned official public Checker
+and strict settings with `skipLibCheck:false`. The initial broad corpus exposed
+nineteen real declaration diagnostics. Record them individually. Corrections must
+match package version, input content hash, exact declaration symbol and expected
+shape, preserve changed-source provenance and fail closed after an upstream
+change. Uncorrected roots remain quarantined; they do not become a clean graph by
+filtering diagnostics or substituting any/object.
+
+## Algorithms and fixture organization
+
+1. For each package, record a source root, chosen export/closed type arguments,
+   all resolver conditions and inputs, expected projected relationships and the
+   native control. Run extraction, normalization, projection and C# emission as
+   separate artifacts with linked hashes. A declaration-only result is a named
+   evidence lane, not generated runtime success.
+2. Compile actual consumer code using typed initializers, generic callbacks,
+   readonly/optional fields and key witnesses. Run positive and individually
+   failing negative sources through actual C#; compare TS assignability where
+   applicable. The generated native adapter is selected from metadata, not the
+   consumer or package name.
+3. Execute the compiled consumer against the installed original library. Preserve
+   receiver, overload/arity, arrays/views, callback identity, exception boundaries,
+   Task/Promise and lifetimes. Compare results, trace and identity against a
+   separately labelled native consumer of the same API and inputs.
+4. A configured application TS module may close a library's generics or select a
+   schema/route. Its implementation must actually call the upstream library and
+   its declarations must be extracted by Checker. Record that adapter boundary;
+   it does not prove the complete open library API and cannot conceal a
+   library-specific compiler lowering.
+5. Test conditional exports with independent import/require/browser/Node roots,
+   NodeNext versus supported Bundler configuration, package subpaths, declaration
+   augmentation/merging and paths mappings. Persist selected declaration and
+   runtime entry identities. A resolution-config change invalidates extraction
+   and dependent bindings even if source text is unchanged.
+6. Validate peer ranges with their native ecosystem semantics, including disjoint
+   OR ranges and prereleases. Changed package/hash/correction or unsupported host
+   requirements produce actionable failures before successful publication.
+7. Run both generated variants and required Linux hosts. Clean listeners, stores,
+   streams, temporary files, servers and promises. Host/lifecycle instrumentation
+   and zero EH activation checks are part of the comparator, not optional logs.
+
+## Required real-package results
+
+| Family | Required typed and runtime obligations |
+| --- | --- |
+| Zustand store | StateCreator generic preserved; get/set/subscribe, previous state, unsubscribe and callback identity; wrong state/callback type rejected |
+| Redux Toolkit action/reducer/thunk | Payload inference, literal action type, reducer/state result, async success/error/cancel; invalid payload/constraint rejected |
+| Zod/form validation | Distinct schema input/output, valid parse, structured failure and optional/null differences; invalid consumer type rejected |
+| TanStack Table | Row/column/value generic relations, actual constructTable row access and computed cell values; wrong accessor key/value callback rejected |
+| TanStack/React Router | Typed route params/search, actual matching/navigation and lifecycle; missing/wrong parameter/search type rejected |
+| Generic mapped/conditional npm surface | Real closed extraction and key witnesses with runtime callback/result; no Any fallback after resource/constraint failure |
+| Browser-native capability | Actual DOM event identity/removal and abortable fetch through generated native imports |
+| Node-native capability | fs async content/abort, EventEmitter identity/removal and Buffer view-versus-copy through generated imports |
+| Conditional exports and augmentation | Actual import/require entries match their declaration branches; augmented member is typed and present at runtime |
+| Versioned upstream correction | Exact input accepted and tested; modified hash/out-of-range version rejected; original diagnostics retained in evidence |
+| Peer range gap/prerelease and host mismatch | Exact compatibility diagnostic; no permissive interval flattening or browser Node-polyfill injection |
+
+MUI, AntD, form and chart declaration constructs can be shared fixtures here;
+their real React mounting, events, focus/layout, SSR and hydration are accepted by
+JS-REACT-ECOSYSTEM. Do not count the same scenario twice merely because it appears
+in both reports. Every report supplies DistinctScenarioId, lane and lineage.
+
+## Final connected research inputs
+
+Reconstruct R2-N11's six runtime scenarios and R2-N14's five separate callable/
+index/server-condition scenarios in both variants. R2-N15 adds four Node cases,
+eighteen resolver/config compile executions and three native condition controls.
+The expanded npm C# compile corpus is thirty-three units (eight positive,
+twenty-five negative); the original twenty are a subset. Keep the structural
+thirty-case corpus and React rendering lanes separate. Hash compiler publication,
+IR/binding/helper inputs and browser bundles before any runtime claim. The actual
+router-core 1.171.39 conditional package is a separately pinned transitive input;
+its server and client guards are intentional host semantics.
+
+Include wrong index-read/write domains, same-prototype/different-receiver methods,
+distinct-but-equivalent on/off callback declarations, and unrelated export
+insertion as regressions. Only source-compiled consumers count in that lane.
+The current scratch graph normalization/projection/runtime adapter is finite
+research evidence; the canonical C07 protocol, incremental watchers and all
+remaining open library APIs must pass their separate real implementation gates.
+
+## Commands, acceptance and costs
+
+```bash
+npm --workspace @korda/npm-conformance ci --ignore-scripts
+node tests/JavaScript/Npm/verify-declarations.mjs
+python3 tests/JavaScript/Npm/compile-consumers.py
+node tests/JavaScript/Npm/compare-runtime.mjs
+node tests/JavaScript/Conformance/run.mjs --suite npm-conformance --configuration Release --require-generated
+```
+
+The private workspace must use the repository's actual lock/install protocol;
+the command above is the intended scoped script interface, not permission to
+install arbitrary latest versions. Source-generated JS provenance includes source,
+compiler/runtime, binding input and helper closure hashes, semantic/lowered IR
+and final artifacts. Failed compilation leaves no successful publication marker.
+
+Report extraction/projection counts separately from compiled/runtime scenario
+counts, and optimization/engine reruns separately from distinct capabilities.
+Measure helper bytes, adapter allocation and callback/subscription retention
+against direct native controls. Compatible calls add no per-call dictionary or
+reflection lookup; explicit copy/validation/nominal/identity adapters have stated
+costs. No-op regeneration changes zero files. A single passing library or store
+does not accept the whole npm matrix; unresolved roots remain visible work.

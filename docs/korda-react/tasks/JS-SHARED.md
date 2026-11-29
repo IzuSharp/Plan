@@ -1,8 +1,10 @@
 # JS-SHARED — Compile shared business rules and enforce platform/source closure
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C03, JS-C04, JS-C11, JS-C13 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Full-stack.md section 8 fixes the algorithm. Runtime `deae2e32bf0e018e09d64597b7
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-FRONTEND, JS-MODULE-LINK, JS-JS-AST, JS-NUMERICS, JS-VALIDATION .
+Start: JS-FOUNDATION. Final acceptance: JS-FRONTEND, JS-MODULE-LINK, JS-JS-AST, JS-NUMERICS, JS-VALIDATION.
 Use real JS-C03 identities and the linker's dependency graph; do not maintain a second guessed call graph. Unit tests can begin with explicit edges. Final acceptance uses real frontend/lowering/emitter components in memory; JS-BUILD later wires the guard into MSBuild, so this task must not depend back on JS-BUILD.
 
 | Files | Responsibility |
@@ -47,6 +49,20 @@ node tests/JavaScript/Conformance/run.mjs --suite shared --configuration Release
 ```
 
 Memoize by canonical symbol/context plus capability requirements; test repeated diamond graphs and cycles for bounded traversal. Diagnostics retain shortest useful traces without copying a full path per graph edge. Source-exposure filtering is build-time work and adds no runtime sandbox/interpreter.
+
+## Round-two canonical closure and ownership
+
+Own the single `Korda.JavaScript.Contracts/Portability/SharedContracts.cs` unit
+after Foundation. Consume verified canonical IR/dependency reasons from the hybrid
+frontend and module linker; neither public IOperation alone nor a syntax grep is
+a complete executable closure after Roslyn synthesis. Native source plans,
+compiler-generated methods, exact metadata retention and serializer writer
+predicates all contribute edges before admission.
+
+Cache semantic capability closure and debug/source exposure separately. Two modules
+with equal local IDs remain distinct, and identical logical profile IDs with
+different resolved content invalidate the relevant result. Linux host scope does
+not authorize a Browser root to reach Node/ServerOnly/native process APIs.
 
 ## Delivery and coordination
 

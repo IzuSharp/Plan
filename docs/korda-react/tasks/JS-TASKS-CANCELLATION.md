@@ -1,0 +1,121 @@
+# JS-TASKS-CANCELLATION — implement Task, value-task sources and cancellation
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependency boundary
+
+Implement the proposed 0.2.0 contracts from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+`public-contracts-core.md`, `public-contracts-backend.md`,
+`compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
+and `language-validation-round2.md` define the shared data and experimental limits.
+Contracts: JS-C01, JS-C03, JS-C05, JS-C06, JS-C13. Linux is the only build-host scope.
+
+Start dependency: **JS-FOUNDATION**. Foundation seeds the actual declaration
+assembly, project registrations and fixture protocols; it implements no domain
+algorithm. Work may begin using those real interfaces and independently verified
+frozen inputs. No duplicate BoundModule/TypeId/runtime ABI is permitted.
+Acceptance dependencies: **JS-TYPE-DISPATCH, JS-LOCATIONS, JS-EXCEPTIONS, JS-VALIDATION**. Acceptance consumes their actual
+modules. A mock run cannot establish generated C# language coverage.
+
+JS-ASYNC owns import/lowering of actual Roslyn synthesized state machines and
+suspension semantics. This packet owns Task/value-task/cancellation/context library
+algorithms and exact member adapters. No task/async acceptance dependency cycle is
+permitted; low-level tests use the frozen canonical state-machine fixtures.
+
+## Exclusive files
+
+- `packages/javascript/runtime/tasks/**`
+- `packages/javascript/runtime/cancellation/**`
+- `packages/javascript/runtime/execution-context/**`
+- `src/JavaScript/Korda.JavaScript.Library/Tasks/**`
+- `tests/JavaScript/TasksCancellation/**`
+- `tests/JavaScript/Conformance/Fixtures/tasks-cancellation/**`
+
+The shared contract declaration files retain their separately named original
+owners. This packet does not edit project/solution registration, another domain's
+algorithms, graph, conformance runner or registry. JS-INTEGRATION owns final joins.
+
+## Mature source and adaptation
+
+Runtime deae2e32 Task/TaskOfT, AsyncTaskMethodBuilderT.SetException,
+ManualResetValueTaskSourceCore.GetStatus/GetResult/OnCompleted,
+CancellationToken.Register and CancellationTokenSource.Register/
+ExecuteCallbackHandlers are algorithm authorities. Use the actual version/late
+registration/LIFO/copy behavior, not a Promise-only approximation. AsyncLocal,
+ExecutionContext and SynchronizationContext are separate pinned source obligations.
+
+## Concrete algorithm and handoff
+
+1. Implement typed pending/succeeded/faulted/canceled state and exactly-once
+   completion. GetAwaiter.IsCompleted is synchronous state inspection; completed
+   GetResult returns/throws without an unconditional microtask. TaskCompletionSource
+   TrySet returns false after completion while Set variants throw.
+2. Builders use the exact generated protocol. SetException recognizes the managed
+   OperationCanceledException hierarchy and preserves original token/exception.
+   Before-first-await faults are caught by the generated completion activation;
+   no caller filter runs until the fault is observed.
+3. ValueTask distinguishes direct result, Task, and IValueTaskSource plus Int16
+   version token. ManualReset sources validate token, reject a second pending
+   continuation, preserve captured error ordering, and schedule late registration
+   asynchronously where the pinned source requires it. Source interface calls
+   use actual constructed interface slots.
+4. CancellationToken copies preserve source identity. Register after cancellation
+   executes immediately; Cancel marks state first and invokes live registrations
+   in LIFO order. Disposal removes roots. Linked sources release child registrations.
+   Callback failures run through an owned managed catch, aggregate or propagate
+   according to Cancel's selected overload, and cannot run outer filters early.
+5. Model logical ExecutionContext/AsyncLocal flow, suppression and continuation
+   capture explicitly. SynchronizationContext/TaskScheduler select documented host
+   queues. Browser/Node use no synchronous blocking wait that freezes the host;
+   blocking APIs require an explicitly capable host path and exact diagnostic.
+6. The native pending adapter returns Task identity and completes through ForeignEntry.
+   Register token -> AbortController before I/O, preserve original token on OCE,
+   and unregister in every completion/cleanup branch. AbortError text alone is
+   insufficient. Async-void routes failures to its explicit context/host contract.
+7. Expose cancellation registration/requested/operation-canceled helpers to clients
+   through the runtime helper catalog; clients must not inspect private token fields.
+
+## Required positive, negative and combination fixtures
+
+| Input / operation | Required result / observation |
+| --- | --- |
+| Completed await versus pending Yield | No extra turn for completed result; pending continuation runs after caller progress |
+| Set/TrySet after completion | Set throws, TrySet false; original completion stays unchanged |
+| Reset/version wrap and stale IValueTaskSource token | Correct version wrapping and InvalidOperationException for stale operation |
+| Register1,2,9; dispose9; cancel; late register3 | Trace213, no retained registrations |
+| Async canceled body | Original token; IsCanceled=true and IsFaulted=false |
+| Callback throws while caller has filter | Owned cancellation handler/aggregation runs before caller search |
+| Actual pending fetch cancellation | Abort read, release lock/registration, preserve managed token; generated finally runs |
+
+Each generated case records original source, .NET control, compiler/profile/body
+hashes, canonical IR verification, emitted output and actual runtime/provider
+closure. Preserve failure observations before repair. Record method/member IDs
+and scenario IDs separately from input permutations, variants and assertion count.
+The component lane may validate an owned artifact; only the generated lane may
+claim C# -> IR -> JS behavior. Negative input must produce a structured diagnostic
+at the responsible boundary, not an unexpected host exception.
+
+Future commands:
+
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/TasksCancellation/TasksCancellation.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite tasks-cancellation --configuration Release --require-generated
+```
+
+These are implementation acceptance commands, not a claim the product projects
+already exist. Use the named pinned upstream tests and add the adversarial
+combinations below; do not substitute only the research happy-path examples.
+
+## Costs and completion gate
+
+Completed Task/ValueTask fast paths avoid forced Promise scheduling; report actual
+Task/source allocations and continuation registrations. Completion clears callback
+roots. Context-flow and async-void tests are independent gates, not implied by a
+Task.Yield example. Use bounded stack/reentrancy safeguards preserving the selected
+scheduling contract and reviewed same-fixture regression budgets.
+
+Completion requires source/license mapping, exact implemented symbols/shapes,
+actual command results, unresolved branch/member inventory and independent peer
+review. Research experiments do not authorize product implementation. Any real
+platform constraint requires a precise failing operation plus tested alternate
+routes; difficulty is not evidence of impossibility.

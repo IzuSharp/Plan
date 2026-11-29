@@ -6,8 +6,9 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react),
-JS-C01–JS-C15 version 0.1.0. Do not substitute moving main or infer a product pass
+[IzuSharp/Korda-Design at 95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react),
+JS-C01–JS-C15 candidate version 0.2.0. Current operating-system scope is Linux only;
+other OS ports are not pending acceptance requirements. Do not substitute moving main or infer a product pass
 from these documents.
 
 ## 1. Before any future product execution
@@ -51,27 +52,43 @@ be counted as a C#-source-to-JS pass under --require-generated.
 
 ## 3. File ownership and foundation handoff
 
-JS-FOUNDATION seeds public declaration files in their final module directories,
-without semantic algorithms. It records the file, owner, contract version and
+JS-FOUNDATION instantiates the already determined 16 complete declaration files in
+one pure Korda.JavaScript.Contracts assembly, without semantic algorithms. It does
+not reopen unresolved architecture or design missing records. It records the file, owner, contract version and
 hash, then transfers the file to that domain when Foundation is accepted.
 The broad foundation setup scope therefore does not create concurrent writers.
 
 After handoff:
 
 - A domain owner edits only its packet's production/test directories.
-- JS-IR owns its model, verifier, visitors and serialization.
+- JS-IR owns the sole Identity/IrModel declaration files, verifier, visitors and serialization.
 - JS-LOWERING owns scheduling/analysis framework, while numeric, value, exception,
   async, pattern and other pass owners edit separate subdirectories.
 - JS-C06/C07 owns native/binding metadata; React consumes those seams without a
   React dependency in the compiler core.
 - BCL implementation shards own their own runtime algorithms; JS-BCL owns the
-  compatibility manifest/resolver and coverage gate.
+  RuntimeContracts declaration file, compatibility manifest/resolver and coverage gate.
+- JS-FRONTEND captures source plans and official Emit output; JS-STATIC-IL-IMPORT
+  owns verification and canonical body freezing. JS-PORTABLE-IL owns the separate
+  dynamic domain. Exact pre-Emit carrier identities survive into validated canonical
+  anchors; PDB/source span guesses cannot substitute for that join.
+- JS-JSON-READER and JS-JSON-WRITER own token algorithms; JS-WIRE-MATERIALIZATION
+  owns ordinary managed read/write schedules; JS-WIRE-CODECS joins typed roots and
+  context generation. JS-WIRE-MODEL alone owns WireContracts.
+- JS-SOURCE-MAPS owns original/generated origin projection and map composition;
+  JS-DEBUG owns debugger sessions and typed variable storage views.
 - JS-BUILD owns SDK targets/service, JS-INCREMENTAL owns semantic cache decisions,
   and JS-VITE owns the bundler/dev adapter.
 - JS-INTEGRATION is the sole writer for final solution/dependency/suite registration
   and shared npm lockfiles after the foundation setup.
 - JS-VALIDATION owns runner/protocol machinery; fixture authors cannot weaken
   the comparator or provenance checks to make their suite pass.
+
+Foundation's independent projects live under `tests/JavaScript/ContractProtocols/`
+and run directly before the central runner exists. That fixture directory transfers
+to JS-VALIDATION; the seeded `tests/JavaScript/Conformance/Suites/registry.json`
+transfers to JS-INTEGRATION. Their temporary creation scopes and permanent owners
+are both explicit in the graph.
 
 A packet's parent directory does not confer authority to overwrite another
 explicitly assigned subtree. Submit a precise registration/contract-change request
@@ -89,6 +106,9 @@ second root or permission outside those scopes.
 | Compiler/... in JS-WIRE-MODEL | src/JavaScript/Korda.Contracts.Compiler/... |
 | Extraction/... or Validation/... in JS-WIRE-MODEL | src/JavaScript/Korda.Contracts.Compiler/Extraction/... or src/JavaScript/Korda.Contracts.Compiler/Validation/... |
 | CodeGeneration/... in JS-WIRE-CODECS | src/JavaScript/Korda.Contracts.Codecs/CodeGeneration/... |
+| Registry/... or ScalarPolicies/... in JS-WIRE-CODECS | src/JavaScript/Korda.Contracts.Codecs/ followed by that directory |
+| Reader/..., Writer/..., Materialization/..., Serialization/... in their named JSON/wire tasks | src/JavaScript/Korda.Contracts.Codecs/ followed by that directory |
+| Maps/... in JS-SOURCE-MAPS | src/JavaScript/Korda.JavaScript.Debugging/Maps/... |
 | Build/..., Cli/..., Sdk/... | src/JavaScript/Korda.JavaScript.Build/..., src/JavaScript/Korda.JavaScript.Cli/..., src/JavaScript/Korda.JavaScript.Sdk/... respectively |
 | Portability/..., Debugging/... | src/JavaScript/Korda.JavaScript.Portability/..., src/JavaScript/Korda.JavaScript.Debugging/... respectively |
 | Fixtures/<suite>/... | tests/JavaScript/Conformance/Fixtures/<suite>/... |
@@ -127,6 +147,14 @@ Product artifacts are staged and published atomically by manifest. Tests record
 their provenance and hashes. Raw output, dependency caches, profiles, generated
 bindings, binaries and temporary prototypes never belong in Design or Plan.
 This document CI must not run product suites or upload their artifacts.
+
+Require a complete publication/run/manifest identity before executing generated
+code. Check output and transitive runtime/provider/binding content hashes; a failed
+compile may leave old files on disk but cannot make them eligible for a new pass.
+Count features, scenarios, input permutations and output variants separately.
+Exact registered helpers, static references and attempted runtime calls are not
+interchangeable with asserted per-overload behavior. Preserve arbitrary native
+UTF-16 names/literals using their typed code-unit payload, not lossy UTF-8/SerString.
 
 ## 5. Performance and semantic responsibility
 

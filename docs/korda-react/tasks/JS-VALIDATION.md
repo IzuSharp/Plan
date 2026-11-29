@@ -1,8 +1,10 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C13, JS-C15 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Use C13's exact observation model. Roslyn oracle package/source is 5.12.0 / `132
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-FOUNDATION .
+Start: JS-FOUNDATION. Final acceptance: JS-FOUNDATION.
 The harness can be implemented against declared executable/component doubles. Acceptance proves that false output/provenance is rejected; it does not require every future compiler feature to exist. Domain fixture directories are not owned here. JS-INTEGRATION owns final central suite registration changes after initial setup.
 
 | Files | Responsibility |
@@ -23,6 +25,7 @@ The harness can be implemented against declared executable/component doubles. Ac
 | `Harness/{DotNet,Node,Browser,TypeScript}.mjs` | Actual tool adapters with captured identities and deterministic environment |
 | `Schemas/{case,report,suite-registry}.json` | Versioned protocol and suite-map schema; read the registry seeded by Foundation and owned by Integration |
 | `tests/JavaScript/Oracle/` | Same-source .NET compilation/execution and tagged observations |
+| `tests/JavaScript/ContractProtocols/` | Independent frozen-contract producer/consumer fixtures, transferred from Foundation after its direct build/run gate |
 
 ## Concrete implementation
 
@@ -49,6 +52,25 @@ node tests/JavaScript/Conformance/run.mjs --suite harness --configuration Releas
 ```
 
 Harness overhead is outside runtime timers. Bound case output and process time/memory; streaming reports cannot retain every raw trace in memory. A 1,000-case protocol campaign must have storage growth proportional to retained summaries. No benchmark acceptance is inferred from the harness's own speed.
+
+## Round-two evidence and provenance protocol
+
+Own the single `Korda.JavaScript.Contracts/Validation/ValidationContracts.cs`
+declaration after Foundation. Compile every producer/consumer against that unit.
+The maintained harness uses feature/case/input/variant/observation as separate
+identities; a 65,536-code-unit campaign is one algorithm domain, not that many
+language features. Compile-time binding/diagnostic cases, raw algorithm ports,
+actual generated bodies, native imports, TS exports and real package consumers
+remain independent lanes with explicit entry boundaries.
+
+Before executing a generated module, require a complete publication marker with
+matching run ID and manifest hash. Validate all artifact and transitive runtime,
+provider, binding-configuration and source hashes. A failed rebuild cannot leave
+old generated code eligible for a new pass. The isolated compiler's stale-output
+checks are a concrete reconstruction control, not production harness acceptance.
+Record actual attempted member invocations separately from declared replacement
+registrations and static reference closure. An attempted call alone does not prove
+all overload branches; each admitted member still needs positive/negative tests.
 
 ## Delivery and coordination
 

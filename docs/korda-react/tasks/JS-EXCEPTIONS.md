@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Implement JS-C03/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -48,6 +48,11 @@ the shared descriptors, not task-local duplicate contracts.
 1. Register dynamic EH activations with unique invocation ID, lexical region,
    parent, phase and ordered typed handlers/filter callbacks. Recursion cannot
    identify a handler solely by its lexical region number.
+   Definition.Owner and PendingTransfer.Owner are exact PlanOwner values;
+   resolve local regions/handlers/types/blocks and closed method arguments there.
+   Qualified diagnostic origins remain separate, including after inlining.
+   Reject stale body/schema owners on restore; runtime activation IDs identify
+   instances independently of the shared plan and source location.
 2. Before **every generated C# finally** unwinds, an inner catch normalizes a raw
    exception and searches the currently active managed handlers. This includes a
    finally in a callee whose matching filter is in a caller. Existing dispatch
@@ -98,15 +103,21 @@ the shared descriptors, not task-local duplicate contracts.
 | Original exception selects outer filter, inner finally throws replacement | Original filter first, finally next, replacement search/filter next, replacement catch; original selected token is abandoned |
 | Recursive invocation of the same protected method | Only the selected activation handles; no lexical-ID collision |
 | Return/break/goto across using/finally | Result/target evaluated once; each cleanup exactly once in reverse nesting |
-| Two overlapping async tasks, one suspended | One task's throw cannot trigger the other's inactive filter; restored task sees its own handler state |
+| Two component activation segments, one explicitly detached under the suspension contract | A throw cannot trigger the detached segment's filter; reattachment retains its logical ID/phase and uses the current parent chain |
 | Managed caller filter -> native catch/finally -> generated callback throw | Native swallow runs no caller filter; native rethrow runs caller filter only after native finally; original exception mapping preserved |
-| Async body throws synchronously before an incomplete await | Body cleanup then faulted Task; caller filter waits until caller actually awaits/GetResult throws |
+| Component AsyncCompletion activation encloses a throwing body and cleanup, with a real completion callback boundary | First pass selects completion before caller filter, cleanup runs, then completion callback receives the original exception; callback failure searches only after that activation is removed |
 | Invalid Leave enters a protected region or skips required cleanup | KJSIR0004 with source/target/exit path; no emitted program |
 
 Future commands: `dotnet test tests/JavaScript/Exceptions/Exceptions.Tests.csproj
 -c Release --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs
 --suite exceptions --configuration Release --require-generated`. Helper/model
 fixtures have separate evidence lanes; generated cases must trace to real output.
+The two suspension/completion rows execute this task's actual EH implementation
+using shared contract fixtures and declared callback boundaries. They do not mock
+the EH algorithm and do not claim Task/MoveNext implementation. JS-ASYNC consumes
+the accepted component and must pass real generated fault-before-await, overlapping
+Task, detach/resume and GetResult traces; JS-LANGUAGE-COVERAGE owns the full source
+compiler matrix. No upstream dependency on JS-ASYNC is introduced here.
 
 Resource gates: O(active protected regions) live activation state; search is
 linear in examined handlers plus user filter work. Counters prove one filter

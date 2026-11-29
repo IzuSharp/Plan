@@ -1,112 +1,98 @@
-# JS-DECLARATIONS — preserve managed types, synthesis and dispatch
+# JS-DECLARATIONS — normalize source and emitted managed declarations
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C02/03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
-`compiler-frontend.md`, `runtime-semantics.md` and `language-coverage.md` F04/05/07/08/09.
-Use shared generic bodies with required type dictionaries, explicit semantic
-slots and synthesized-member recipes. React native Props specialization remains
-JS-C08; ordinary C# class/struct/union semantics cannot change to simplify it.
+Implement proposed contracts0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+The authoritative declarations are `public-contracts-core.md`,
+`public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
+architecture is `compiler-frontend.md` and `language-implementation.md`.
+Product implementation remains unauthorized. Linux is the build-host scope.
 
-Start after JS-FOUNDATION with test doubles implementing its actual frozen
-symbol/IR and CopyValue interfaces; do not copy their definitions. Acceptance
-requires JS-FRONTEND, JS-IR and JS-VALIDATION. Final integration with actual location,
-metadata and backend implementations belongs to JS-LANGUAGE-COVERAGE and
-JS-INTEGRATION; mocks cannot count as generated-program language coverage.
+Start after **JS-FOUNDATION**, which seeds real contract types and project/fixture
+registration without domain algorithms. Acceptance requires **JS-IR, JS-VALIDATION**.
+Use frozen real interface fixtures to begin in parallel; substitute components
+cannot establish emitted C# language coverage. This packet owns no graph, registry,
+solution-wide edits or another module's source.
 
-## Owned files and exact sources
+## Exclusive paths
 
-| Owned path | Responsibility |
-| --- | --- |
-| `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Synthesis/` | Constructor/property/event/record/union/anonymous/delegate recipes |
-| `src/JavaScript/Korda.JavaScript.Lowering/Declarations/` | Recipe expansion, constructor/initializer ordering and extension normalization |
-| `src/JavaScript/Korda.JavaScript.Lowering/Generics/` | Type dictionaries, static context, constrained dispatch and optional specialization inputs |
-| `src/JavaScript/Korda.JavaScript.Lowering/Closures/` | Capture-cell plan, function lifting and delegate identity |
-| `packages/javascript/runtime/types/`, `packages/javascript/runtime/delegates/` | Type descriptors, slots, initialization state and multicast delegates |
-| `tests/JavaScript/Declarations/`, `tests/JavaScript/Conformance/Fixtures/declarations/` | Synthesis/dispatch/identity fixtures |
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Declarations/**`
+- `src/JavaScript/Korda.JavaScript.Lowering/Declarations/**`
+- `tests/JavaScript/Declarations/**`
+- `tests/JavaScript/Conformance/Fixtures/declarations/**`
 
-Foundation owns shared contracts/project files. Source DS-06/07/11/13/14 is Roslyn
-`1324e1d34a0490454837a22370e75bbaeecffb87`: compound assignment, object/with creation,
-ClosureConversion, SynthesizedRecordEquals/CopyCtor/GetHashCode and
-SynthesizedUnionCtor/ValuePropertySymbol. Runtime DS-16 uses
-`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`. Reuse public bound symbols; port selected
-MIT synthesis rules into owned IR and record each adapted upstream test.
-DS-34 adds Runtime TypeDesc.TypeEquivalence, EcmaType.ComputeTypeIdentifierData,
-CastingHelper.IsEquivalentToDefType/structure/delegate checks, and the
-ILCompiler.TypeSystem.Tests TypeEquivalenceTests matching/nonmatching/generic/
-loadability fixtures. Those are metadata semantics, independently of an OS COM
-service's availability.
+## Ownership and mature sources
 
-## Implementation sequence
+Roslyn1324e1d34a0490454837a22370e75bbaeecffb87 MethodCompiler,
+SynthesizedRecordEquals/CopyCtor/GetHashCode, union symbols and closure/state-machine
+symbols explain actual emitted declarations. The main route consumes their real
+synthesis. Runtime deae2e32 Ecma metadata/type-system algorithms define declaration
+and signature interpretation. Preserve MIT attribution and adapted test names.
 
-1. Generate recipe records for implicit members, including constructor chains,
-   backing fields, init/required semantics, primary-constructor captures and
-   partial definitions. Preserve source/parameter/initializer order.
-2. Expand records with the actual runtime equality contract, base/field equality,
-   comparer/hash behavior, copy constructor, clone/with, deconstruction and
-   PrintMembers/ToString. Struct and class recipes have different copy behavior.
-3. Expand C# 15 unions with their generated Value storage and identity/reference/
-   boxing conversions. Default and null cases follow the selected compiler.
-   Closed hierarchies store case dependencies for exhaustive analysis/cache
-   invalidation. Do not invent IsUnion/IsClosed public symbol properties.
-4. Build interned constructed-type descriptors. Share generic bodies but pass
-   only the required descriptor/copy/default/new/equality/interface/static slots.
-   Generic static fields and initialization are keyed by constructed type.
-5. Assign semantic virtual/interface slots including default implementations,
-   explicit implementations, generic virtual methods and covariant returns.
-   Emit selected extension methods/indexers/operators as exact bound calls.
-6. Lower closures to shared mutable cells; foreach iteration captures receive a
-   fresh cell, for captures retain the original. Static functions avoid capture.
-   Delegate equality/invocation lists preserve target/method identity and event
-   add/remove semantics; callback adapters are a separate interop boundary.
-7. Implement static-init state transitions uninitialized -> initializing ->
-   initialized/failed, recursion behavior and cached TypeInitializationException.
-   Module initializer execution is distinct from per-type initialization.
-8. Emit dependency facts for synthesis, constructed slots, metadata and generic
-   static state. Remove dictionaries/allocations only with explicit proof.
-9. Preserve embedded interop TypeIdentifier data and implement a separate
-   AreEquivalentTypes relation using DS-34: explicit scope/name or eligible GUID
-   derivation, category/visibility/nesting eligibility, exact delegate signature
-   and struct/enum field/layout/marshalling comparison, with visited type pairs.
-   Generic interfaces require the same definition and equivalent arguments;
-   generic classes/structs do not inherit this equivalence rule. Keep loadability
-   checks distinct from signature comparison and canonical identity unchanged.
-   JS-DYNAMIC calls this relation for IsEquivalentTo; native COM execution remains
-   an explicit host service. Ordinary JS object shape cannot opt into equivalence.
+JS-TYPE-DISPATCH now owns constructed descriptors, generic dictionaries, slots,
+static storage and type equivalence. JS-CLOSURES-DELEGATES owns capture preservation
+and delegate algorithms. This packet supplies their exact definitions; it does not
+resynthesize records or maintain another runtime type registry.
+
+## Ordered implementation
+
+1. Join source symbols to actual TypeDef/MethodDef/Field/Property/Event metadata.
+   Include implicit constructors, accessors/backing fields, primary captures,
+   record/union members, delegate members, display classes and state machines.
+   Record generated-parent/source relationships and exact accessibility.
+2. Normalize TypeShape, base/interfaces, ordered generic parameters/constraints,
+   MethodImplementation pairs and execution flags. Keep custom modifiers ordered
+   at their signature paths, including nested generic/function/ref positions;
+   they do not become a different runtime TypeId merely by being annotations.
+3. Preserve initializers and constructor chain/body identity from actual Emit.
+   Mark static initialization triggers and module initializers explicitly.
+   An extern/internal-call/runtime body must resolve to an exact registered
+   implementation; absent IL is not a legitimate no-op.
+4. Preserve record equality/copy/PrintMembers, unions' ordinary managed storage/
+   boxing and closed-hierarchy case dependencies. No automatic native union
+   erasure or invented Roslyn IsUnion/IsClosed API. React native types are
+   explicitly marked C08 policies applied after ordinary declaration semantics.
+5. Store type layout/inline-array length, immutable FieldRvaData, constants,
+   required/init/nullable annotations, properties/events/attributes and exact
+   accessor identity. Do not execute custom attributes to extract their data.
+6. Emit signature/type-shape/generic/static-init dependency facts. A private body
+   change does not rename symbols; public shape/constraint/case changes invalidate
+   actual dependent clients. Reject conflicting binary identities in one scope.
 
 ## Acceptance
 
-| Positive/negative fixture | Required result |
+Compile the declaration fixtures directly with the pinned public Roslyn API and
+read their emitted PE through the real declaration normalizer. This test host is
+independent of the JS-FRONTEND orchestration: it passes actual Compilation/PE
+inputs, compares source and emitted metadata, and exercises the canonical symbol
+resolver. It does not replace the normalizer with expected JSON. The declaration
+module can therefore be accepted before JS-STATIC-IL-IMPORT; that importer then
+uses these real symbols, and JS-FRONTEND accepts the complete marker-to-import
+path. This is the actual validation chain, not a deferred integration waiver.
+
+| Input | Expected fact |
 | --- | --- |
-| `record Base(int X); record Derived(int X,int Y):Base(X);` | Base/derived equality honors EqualityContract; same fields do not erase runtime type distinction |
-| `record R(List<int> Values); var b=a with {}; b.Values.Add(2);` | With-copy retains the list alias; ordinary record fields do not deep-clone |
-| `union U(int,string); U u=42; object value=u.Value;` | Value case is boxed according to Roslyn recipe; native TS union erasure cannot change observable identity/type |
-| `Cache<int>.Value=1; Cache<string>.Value=2;` | Independent static storage and cctor invocation per constructed type |
-| `T M<T>() where T:new()=>new T();` plus default/typeof/equality | Dictionary supplies the correct constructor/default/type/comparer without recompiling inference |
-| Explicit interface method plus same-named public method | Calls select distinct semantic slots |
-| for/foreach closures and `event += handler; event -= equivalentHandler` | `[3,3,3]` versus `[0,1,2]`; correct invocation-list removal |
-| Cctor throws then two accesses | Initialization not repeated; failure wrapper/cause retained |
-| Two admitted NoPIA definitions with equal TypeIdentifier/layout; mismatched field or generic class | Separate canonical identities, correct equivalence only for eligible matching definitions; explicit nonmatching/loadability outcomes |
-| Invalid closed derivation, required member omission or illegal static-abstract call | Roslyn diagnostic before emission |
+| Record class and record struct with with-expression | Distinct real copy/equality bodies and correct nominal type |
+| C#15 union with int case | Actual Value/boxing/constructor metadata, not TS-style erasure |
+| Partial field-backed property and required init member | One final accessor/body, original binding errors retained |
+| Explicit I<int>/I<string> implementation | Two declaration/body pairs with exact instantiated contexts |
+| readonly ref return with modreq and nested function signature | Ordered modifier paths survive normalization |
+| InlineArray and Char RVA containing U+D800 | Exact count/layout and bytes, no scalar replacement |
+| Unknown extern/internal-call target | Exact-member diagnostic, no fabricated body |
 
-Future commands: `dotnet test tests/JavaScript/Declarations/Declarations.Tests.csproj
--c Release --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs
---suite declarations --configuration Release --require-generated`.
-Adapt the specifically relevant Roslyn record, union,
-closure, interface and constructor tests rather than merely citing directories.
+Future commands:
 
-Resource gates: one interned descriptor/static context per closed type; no
-unbounded duplicate descriptors from repeated calls. A noncapturing delegate must
-not allocate a capture cell. Unused reflection metadata must remain separately
-reachable. Static descriptor lookup and dispatch use constant-time keyed/slot
-access after initialization. Record copy cost is linear in its value fields and
-does not traverse referenced object graphs. Measure claimed erasure with emitted
-code and allocation/identity tests; no blanket zero-allocation claim.
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Declarations/Declarations.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite declarations --configuration Release --require-generated
+```
 
-## Result and review
-
-Record recipe/symbol coverage, exact ports and licenses, test results and unresolved
-cases. This packet's Plan task-path registration is maintained by the coordinator.
-No production implementation or acceptance is established by the research models.
+One canonical declaration per logical key; preserve source order only where it is
+semantic. Metadata normalization is linear in retained declarations/signatures.
+Compare complete positive/negative declaration shapes from real source/PE inputs,
+including the actual synthesized record/union/state-machine definitions and
+bodies referenced by exact metadata identity. Execution of those bodies belongs
+to the importer, semantic modules and language-coverage gates. This declaration
+result alone does not accept runtime dispatch or all language features.

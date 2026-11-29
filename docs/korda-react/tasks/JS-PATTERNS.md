@@ -4,14 +4,14 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C02/03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Implement JS-C02/03/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `compiler-frontend.md`, `compiler-ir.md`, `language-coverage.md` F09/F10 and
 `runtime-semantics.md`. Preserve the bound pattern tests, conversions, member
 selections, variable scopes and legal evaluation order. C# patterns are not
 textual JavaScript `typeof` substitutions.
 
 Start after JS-FOUNDATION with typed decision fixtures and descriptor mocks.
-Acceptance requires JS-FRONTEND, JS-IR and JS-VALIDATION. Actual record/union/type
+Acceptance requires JS-FRONTEND, JS-STATIC-IL-IMPORT, JS-IR and JS-VALIDATION. Actual record/union/type
 runtime integration is required later by JS-LANGUAGE-COVERAGE; mock descriptors
 prove only the pass's decision semantics.
 
@@ -36,13 +36,15 @@ license policy for specification text.
 1. Reuse Roslyn binding for selected types, conversions, Length/Count/indexer/
    Slice/Deconstruct methods, diagnostics and variable scopes. Keep nullable,
    generic and union case information; do not re-resolve a method by name.
-2. Construct typed decision nodes for null/type/value/relational tests, property
-   and positional extraction, logical combinators, list length/index/slice and
-   guard evaluation. Retain input temporaries and source effects.
+2. In the hybrid main route, consume actual Roslyn-emitted decision branches,
+   temporaries and exact protocol calls through JS-STATIC-IL-IMPORT. Verify the
+   corresponding null/type/value/relational/list/guard effects and scope facts.
+   Optional targeted SourceOperations import may construct canonical decision
+   nodes directly, but does not require duplicating the full Roslyn DAG builder.
 3. Share a test/extraction only when the source/compiler semantics allow it;
    preserve mutable getters and guard effects. Track branch-specific bindings
    and don't evaluate later branch expressions after a match.
-4. Expand deconstruction declarations/assignments in their bound order, including
+4. Preserve emitted deconstruction declarations/assignments in their bound order, including
    mixed existing/new variables, discards, tuples and user-defined methods.
 5. Lower decisions to structured conditional/switch regions with exact managed
    type/comparer operations. Native switch is allowed only for compatible
@@ -68,8 +70,8 @@ Future commands: `dotnet test tests/JavaScript/Patterns/Patterns.Tests.csproj -c
 Release --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs
 --suite patterns --configuration Release --require-generated`.
 
-The decision representation is a memoized DAG, not exponential recursive text
-duplication. Record node/test counts for overlapping-pattern stress inputs and
+Imported branch/decision graphs retain shared subgraphs without exponential text
+duplication; targeted direct-import DAGs use memoized nodes. Record node/test counts for overlapping-pattern stress inputs and
 fail accidental superlinear duplication relative to the source decision DAG.
 Simple constant/type switches should not allocate runtime decision objects;
 those are compiler data. Getter/guard execution counts are correctness gates,

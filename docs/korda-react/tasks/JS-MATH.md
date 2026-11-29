@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, target profile
+Implement JS-C05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -30,7 +30,9 @@ System.Runtime.Numerics `Complex.cs`, `Complex.Generic.cs` and vector/matrix/
 quaternion sources, with corresponding tests and SpecialValues/GenericMath data.
 Some methods delegate to runtime/platform math intrinsics; those calls are not
 portable algorithm bodies and need an explicit host mapping or portable kernel.
-Record which route each member uses and preserve MIT notices on ports.
+Record which route each member uses and preserve its actual notices. In particular,
+Double/Single Hypot includes an AMD BSD-3-Clause notice in addition to the surrounding
+Runtime licensing; do not flatten every selected body into a blanket MIT attribution.
 
 ## Ordered implementation
 
@@ -58,6 +60,13 @@ Record which route each member uses and preserve MIT notices on ports.
    value copy/equality, row/column conventions, transforms and inversion failure.
    Vector<T> hardware acceleration reports the real host capability; scalar
    fallback remains available for the advertised types.
+   Freeze MultiplyAddEstimate separately from explicit FusedMultiplyAdd: the
+   fused estimate helper uses one final rounding; the unfused Single helper rounds
+   the product and then the sum. Bind the selected implementation and its hash in
+   LibraryManifest/SemanticContent, not ambient JS hardware detection. Preserve
+   the source's reduction order and logical lane width independently. Float32Array
+   storage and raw `a*b+c` do not select the correct contract. A software-emulated
+   fused result does not imply hardware acceleration is available.
 6. Publish independently trimmable mappings and prohibit dead intrinsic paths from
    pulling in a native runtime. Compile-time folding uses the same exact policy.
 
@@ -72,12 +81,24 @@ Record which route each member uses and preserve MIT notices on ports.
 | Complex branch cuts, NaN/infinities, equality versus Equals | Selected .NET value/API behavior |
 | Matrix inversion singular/non-singular; quaternion rotations | Correct success flag/result and numeric tolerance/bit policy |
 | Vector<T> unsupported hardware instruction | Portable fallback or exact member/profile diagnostic, never illegal host instruction |
+| Exact FMA cancellation/subnormal/overflow/signed-zero corpus | One rounding at declared width; BigInt decomposition kernel matches explicit Math/MathF FMA oracle |
+| Matrix Multiply under fused and unfused estimate manifests | Each matches its named .NET hardware-control oracle; changing helper policy changes semantic content/cache identity |
 
 Future commands: `dotnet test tests/JavaScript/Math/Math.Tests.csproj -c Release
 --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs --suite math
 --configuration Release --require-generated`. Test integral/decimal outputs
 exactly, IEEE special cases by bits where the contract permits, and explicitly
 document ULP tolerances for platform-dependent transcendental functions.
+
+Use the BCL R2-E17 source-port corpus as a retained reconstruction recipe: 52,243
+inputs per generated variant include Complex/Hypot/matrix/FMA plus 9,850 adapted
+official SpecialValues inputs. Non-NaN outputs are compared by bits, including
+signed zero; NaNs in that corpus compare by classification, so R2-L17 owns the
+separate payload/signaling obligations. Two actual oracle controls,
+`DOTNET_EnableHWIntrinsic=0` and `DOTNET_EnableAVX=0`, each change 996 matrix
+observations among 12,193 comparisons and leave all 10,592 explicit FMA observations
+unchanged. The unfused helper passes its own 12,193-input no-hardware oracle.
+Do not use an unrecognized environment variable as evidence that fusion was disabled.
 
 Value algorithms must not allocate per element when fixed scalar/typed storage
 suffices. Vector operations cannot deep-copy unrelated objects. An Int32 Add

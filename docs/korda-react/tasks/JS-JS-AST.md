@@ -4,7 +4,14 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome and dependencies
 
-Implement JS-C03/04 v0.1.0 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -14,7 +21,10 @@ Start dependency: **JS-FOUNDATION**. Acceptance dependencies: **JS-IR,
 JS-LOWERING, JS-EMITTER**. Foundation seeds the frozen shapes and hands off
 their final-owner files. Domain semantic tasks can provide versioned fixtures
 while being implemented; actual combined source execution is accepted through
-JS-LANGUAGE-COVERAGE/JS-INTEGRATION. The emitter can finish independently first.
+JS-LANGUAGE-COVERAGE/JS-INTEGRATION. The emitter can finish independently first. JS-STATIC-IL-IMPORT is a real
+   producer used by JS-INTEGRATION; this task's structural fixture acceptance
+   deliberately does not depend on that consumer of the shared IR. The backend
+   cannot accept the research stack/CFG format as a substitute for RegionBody.
 
 ## Owned files and source provenance
 
@@ -22,12 +32,13 @@ Own `src/JavaScript/Korda.JavaScript.Backend/` subdirectories:
 
 | Directory/file | Responsibility |
 |---|---|
-| `Ast/JsNode.cs`, `JsStatements.cs`, `JsExpressions.cs`, `DeclarationNodes.cs`, `AstVerifier.cs` | Typed syntax graph and exhaustive validation |
+| `src/JavaScript/Korda.JavaScript.Contracts/Backend/JavaScriptAst.cs` | Sole post-Foundation owner of provider-independent syntax declaration unit |
+| `Ast/AstVerifier.cs`, `AstVisitor.cs`, `AstFactory.cs` | Exhaustive validation/visiting/construction of those shared declarations |
 | `Lowering/JsReadyOperationVisitor.cs`, `RuntimeCallLowerer.cs`, `ExternalCallLowerer.cs` | Already semantic-lowered operations to syntax |
 | `Structuring/ControlFlowPlanner.cs`, `RegionEmitter.cs`, `DispatcherEmitter.cs` | Structured control planning and legal local dispatch emission |
 | `Names/BindingAllocator.cs`, `NameTable.cs` | Deterministic scope-safe internal/public names |
 | `Declarations/PublicAbiSyntaxWriter.cs` | Frozen PublicAbiModel to declaration syntax, with no semantic widening |
-| `Origins/OriginProjector.cs`, `AstWireWriter.cs` | Original C# locations and exact emitter wire format |
+| `Origins/OriginAttachments.cs`, `AstWireWriter.cs` | Preserve node origins within their EmissionUnit module and exact emitter wire format; source coordinate projection belongs to JS-SOURCE-MAPS |
 | `tests/JavaScript/Backend/`, `tests/JavaScript/Conformance/Fixtures/js-ast/` | Input IR, expected semantic behavior, emitted syntax and diagnostics |
 
 Kotlin 2.4.21 source pin
@@ -71,9 +82,12 @@ precedence/escaping remains in the mature Babel adapter (BS-01–04).
    temporaries. Key's third-argument placement cannot reorder effects. Existing
    Props uses the declared snapshot; fresh Props omits only the proven redundant
    copy. Do not recognize React by an unqualified method name.
-8. Project SourceOrigin into line/column/name data using cached line-start tables.
-   Columns are UTF-16 units; synthesized nodes use parent/unmapped policy. Keep
-   inline chains in debug metadata without inventing original source positions.
+8. Retain each node's local OriginId under its exact EmissionUnit module/origin
+   table, and use QualifiedOrigin whenever a reference leaves that scope. Keep
+   inline/generated parentage without inventing source coordinates. JS-SOURCE-MAPS
+   alone resolves documents, UTF-16 line/column/name data and synthetic map regions;
+   the actual printer receives that projection at the downstream build/map join.
+   This packet does not implement a second OriginProjector.
 9. Convert PublicAbiModel types/members mechanically to declaration nodes.
    Required/optional/nullable/readonly and callback/ref/opaque policies are
    already semantic decisions. An unresolved node raises KJSBE0008; never emit
@@ -84,6 +98,13 @@ precedence/escaping remains in the mature Babel adapter (BS-01–04).
 
 ## Specific acceptance fixtures
 
+This module gate consumes frozen valid already-lowered IR/ABI/element plans,
+executes the actual AST builder and emitter, and checks their emitted operations.
+It does not require frontend-dependent exception, numeric or React producers to
+exist first. JS-LANGUAGE-COVERAGE and JS-INTEGRATION join those actual producers
+to the same fixtures with source-to-JS provenance; a fixture-supplied semantic
+plan is never counted as that end-to-end pass.
+
 | IR input | Required output/observation |
 |---|---|
 | Unchecked Int32 add/multiply already lowered by its provider | `(a+b)\|0` / Math.imul-equivalent native operations; no Decimal/Task/reflection import |
@@ -93,7 +114,7 @@ precedence/escaping remains in the mature Babel adapter (BS-01–04).
 | Natural loop and labeled break/continue | Ordinary structured loop; no fallback switch state machine |
 | Three-block irreducible region with legal exits | Deterministic dispatcher, same result/trace as independent .NET fixture |
 | Leave through finally without prepared cleanup plan | KJSBE0001 with origin and JS-EXCEPTIONS owner, no output |
-| Filter plan supplied by actual exception lowering | No filter evaluation moved after finally; selected activation/token operations retained |
+| Frozen valid lowered filter plan | No filter evaluation moved after finally; selected activation/token operations retained; actual JS-EXCEPTIONS producer joins in JS-LANGUAGE-COVERAGE/JS-INTEGRATION |
 | Props writes Key→A→Spread→Children with counters | Exactly one evaluation each in original order; separate key parameter; snapshot rules respected |
 | Same source content under a different worktree root | Same code, normalized maps and symbol names |
 | Identifier keywords, Unicode, duplicate readable bases | Valid parser result and collision-free binding references |

@@ -4,59 +4,69 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Canonical declaration source: Design `public-contracts.md` and its core/backend/ecosystem units.
+Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier draft records.
+Foundation seeds the specified interfaces in final owner files and hands them off before
+parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
+
+Implement JS-C03/05 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `runtime-semantics.md`, B07–B12 in `csharp-target-profile.md` and
 `language-coverage.md` F15. Preserve element copy semantics, comparer/hash behavior,
 enumerator invalidation, deferred execution and exception timing.
 
-Start after JS-FOUNDATION with actual frozen type/copy/numeric/enumerator
-interfaces and test doubles. Acceptance dependencies: JS-DECLARATIONS,
-JS-LOCATIONS, JS-NUMERICS, JS-DECIMAL, JS-ITERATORS and JS-VALIDATION. Do not wait
-for those implementations to design collection storage or write the oracle
-fixtures. Full emitted integration is also gated by JS-LANGUAGE-COVERAGE.
+Start after **JS-FOUNDATION** with the frozen exact member, generic, copy and
+collection-lowering interfaces. Final acceptance dependencies: **JS-FRONTEND,
+JS-DECLARATIONS, JS-LOCATIONS, JS-ITERATORS, JS-SEQUENCE-COLLECTIONS,
+JS-HASH-COLLECTIONS, JS-ORDERED-COLLECTIONS, JS-PERSISTENT-COLLECTIONS,
+JS-CONCURRENT-COLLECTIONS, JS-LINQ, JS-JS-AST, JS-VALIDATION**.
+The algorithm children start independently with contract fixtures. This task
+assembles their actual contributions and accepts the joint public facade.
 
-## Owned files and source basis
+## Exclusive ownership and delegated algorithms
 
 | Owned path | Responsibility |
-| --- | --- |
-| `src/JavaScript/Korda.JavaScript.Lowering/Collections/` | Bound collection builders/arguments/spreads and query-to-member lowering |
-| `packages/javascript/runtime/collections/` | Arrays/adapters, List, hash/sorted/immutable/frozen and specialized collection families |
-| `packages/javascript/runtime/linq/` | Enumerable operators, ordered/grouped/lazy pipelines and numeric aggregates |
-| `tests/JavaScript/Collections/`, `tests/JavaScript/Conformance/Fixtures/collections/` | API manifest, comparer, mutation, lazy/disposal and aggregate fixtures |
+|---|---|
+| `src/JavaScript/Korda.JavaScript.Lowering/Collections/` | Bound collection builders/constructor arguments/spreads and evaluation order |
+| `src/JavaScript/Korda.JavaScript.Library/Collections/Facade/` | Public facade mappings and exact API contribution aggregation |
+| `packages/javascript/runtime/collections/facade/` | Interface/view adaptation and domain registration only |
+| `packages/javascript/runtime/collections/manifests/` | Aggregate collection manifest, algorithm/data policy versions and closure |
+| `tests/JavaScript/Collections/`, `tests/JavaScript/Conformance/Fixtures/collections/` | Combined public API, source lowering and closure tests |
 
-Use Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, CoreLib
-System/Collections/Generic List/Dictionary/HashSet/EqualityComparer and
-`src/libraries/System.Linq/src/System/Linq`/tests, plus the immutable/frozen
-library projects for their declared members. Roslyn DS-02/07/09 supplies bound
-construction/enumeration order. Kotlin KS-17/18 is source-confirmed comparison:
-it uses wrappers/copies and hash implementations, not blanket JS Map identity.
-Preserve MIT and any inherited notices on selected ports.
+| Algorithm implementation | Exclusive owner |
+|---|---|
+| Array APIs, List, Queue, Stack, LinkedList | JS-SEQUENCE-COLLECTIONS |
+| Dictionary, HashSet, default comparer dispatch, KeyValuePair | JS-HASH-COLLECTIONS |
+| SortedSet, SortedDictionary, SortedList | JS-ORDERED-COLLECTIONS |
+| Immutable builders/collections and Frozen layouts | JS-PERSISTENT-COLLECTIONS |
+| Concurrent collection algorithms and storage policy | JS-CONCURRENT-COLLECTIONS |
+| Enumerable operators, specialization/fusion and reductions | JS-LINQ |
 
-## Ordered implementation
+There is no ownership of `runtime/collections/` or `runtime/linq/` as a broad
+parent directory. Parent edits never reach into child algorithm directories.
+Use Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT), the child packets'
+exact source/test anchors, and Roslyn's already-bound construction/enumeration
+facts. Kotlin KS-17/18 remains a comparison baseline, not a replacement C# contract.
 
-1. Register exact managed member signatures in this family's manifest, including
-   constructors, interfaces, overloads and exceptions. A type name without its
-   implemented members cannot be advertised as compatible.
-2. Implement array rank/bounds/type-store checks through JS-LOCATIONS, then List
-   capacity/count/version/element-copy semantics. Native typed arrays are an
-   internal representation only when element layout and API behavior match.
-3. Port Dictionary/HashSet bucket/hash/equality rules using selected comparer
-   dictionaries. Null checks, duplicate-key behavior and mutation/enumerator rules
-   are explicit. JS Map/Set specializes only a proven compatible concrete case.
-4. Implement Queue/Stack/sorted and immutable/frozen families using their portable
-   algorithms and per-member tests. Thread-safe collections separately declare
-   single-agent versus shared-buffer guarantees; don't invent worker-shared
-   object semantics.
-5. Lower collection expressions with selected constructor/builder arguments,
-   spread protocol, target type and exact source evaluation order. Include C#15
-   `[with(comparer), ...]`, params collections and span targets.
-6. Implement LINQ as deferred operators with correct validation timing and
-   disposal, not unconditional JS Array methods. Preserve ordering/ThenBy
-   stability, comparer selection, grouping/lookups, multiple enumeration and
-   overflow behavior of aggregates.
-7. Implement native collection import/export adapters as explicit copy/live-view
-   operations with ownership and alias policy from JS-C06. IQueryable and
-   expression-tree execution remain JS-DYNAMIC/provider work.
+## Ordered facade and lowering implementation
+
+1. Join every algorithm contribution by full assembly/load scope/canonical member,
+   exact helper ABI and closed generic requirement. A missing overload is a named
+   dependency error, never a type-wide native array/Map fallback.
+2. Lower collection expressions using the bound target constructor/builder,
+   C#15 constructor arguments, spread/enumerator protocol, source order and
+   ref/copy constraints. Consume official Roslyn synthesis under the selected
+   hybrid route, retaining source-specific construction facts when required.
+3. Preserve generic/nongeneric interfaces and views, default/empty identity,
+   covariance/boxing and copied enumerators. Obtain implementations from child
+   registries rather than reimplementing them in this facade.
+4. Resolve source callback/comparer/default-value/type-initializer dependencies
+   into the same managed closure. A parent's BinarySearch test must exercise the
+   child managed catch and real generated comparer, not an aggregate test double.
+5. Keep IQueryable/provider translation separate from Enumerable. Publish the
+   explicit numeric reduction and shared-storage profiles selected by children.
+6. Integrate native copy/live-view adapters only through C06 contracts; actual
+   interop acceptance occurs in INTEROP/INTEGRATION and does not become a reverse
+   dependency of the collection algorithm kernels.
 
 ## Acceptance
 

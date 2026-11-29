@@ -1,105 +1,106 @@
-# JS-FRONTEND — bind stable C# and adapt complete semantic bodies
+# JS-FRONTEND — bind C# and preserve semantic plans through official Emit
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
-## Fixed outcome and inputs
+## Fixed outcome and dependencies
 
-Implement JS-C02 version 0.1.0 from Korda-Design commit
-`35a2f96fd5d0f567671989b9daf4d0eb426846ad`: `docs/korda-react/compiler-frontend.md`,
-`csharp-target-profile.md`, `language-coverage.md`, `dotnet-sources.md` and
-`compiler-ir.md`. Consume JS-C01/03/13; retain the single Props extension seam.
-This packet authorizes no current product change and does not select a new
-compiler architecture. The selected dependency is public Roslyn
-Microsoft.CodeAnalysis.CSharp 5.12.0, matching source
-`1324e1d34a0490454837a22370e75bbaeecffb87`.
+Implement proposed contracts0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+The authoritative declarations are `public-contracts-core.md`,
+`public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
+architecture is `compiler-frontend.md` and `language-implementation.md`.
+Product implementation remains unauthorized. Linux is the build-host scope.
 
-Start after JS-FOUNDATION, using frozen reference-pack, syntax and IR fixtures.
-Acceptance dependencies: JS-IR and JS-VALIDATION. Domain lowering and final emitted
-execution are accepted by JS-LANGUAGE-COVERAGE/JS-INTEGRATION; their unfinished
-implementations must not block work on binding and adaptation.
+Start after **JS-FOUNDATION**, which seeds real contract types and project/fixture
+registration without domain algorithms. Acceptance requires **JS-STATIC-IL-IMPORT, JS-IR, JS-VALIDATION**.
+Use frozen real interface fixtures to begin in parallel; substitute components
+cannot establish emitted C# language coverage. This packet owns no graph, registry,
+solution-wide edits or another module's source.
 
-## Ownership and source reuse
+## Exclusive paths
 
-| Owned path | Implementation |
+- `src/JavaScript/Korda.JavaScript.Contracts/Frontend/FrontendContracts.cs`
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Binding/**`
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/SourcePlans/**`
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Operations/**`
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Diagnostics/**`
+- `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Frontend.cs`
+- `tests/JavaScript/Frontend/**`
+- `tests/JavaScript/Conformance/Fixtures/frontend/**`
+
+## Source and selected route
+
+Use Microsoft.CodeAnalysis.CSharp5.12.0, Roslyn source
+1324e1d34a0490454837a22370e75bbaeecffb87 (MIT). Public SemanticModel/IOperation,
+GetForEachStatementInfo/GetAwaitExpressionInfo, body-level CFG and actual
+CSharpCompilation.Emit are the selected route. SourceOperations is a targeted
+analysis/direct-import option; a second full record/closure/async synthesizer is
+not an acceptance requirement. JS-STATIC-IL-IMPORT owns the real binary importer.
+
+## Implementation sequence
+
+1. Build CSharpCompilation from FrontendRequest's exact sources, references,
+   settings and tracked generator output. Run generators once in the managed
+   build/generator host. Original errors stop publication; keep warning IDs/spans.
+2. Bind explicit and implicit symbols, but keep Roslyn objects provider-private.
+   Stable keys contain assembly/load scope and canonical declaration signatures;
+   content hashes are separate revisions. Declaration shapes are normalized by
+   JS-DECLARATIONS, not guessed from display strings.
+3. Obtain supported executable roots, then public operation/CFG facts. Preserve
+   selected overload/conversion/foreach/awaiter/deconstruction, checked mode,
+   definite assignment/nullability/ref escape and exact source evaluation order.
+   Unknown projection gaps matter only to a required source plan/direct adapter;
+   the main Emit route is not rejected merely because an operation projects None.
+4. Before Emit, capture NativeSourceCallSite with exact target/containing method,
+   parameter versus source ordinals, Explicit/DefaultValue/ExpandedParams presence,
+   bound types/ref kinds/defaults and source snapshot hash. Retain imported binding
+   identity; a native argument omitted in source differs from an explicit default.
+5. Introduce durable unique marker/trampoline symbols for plans erased by IL.
+   Rebind the original argument list under the chosen exact signature so named
+   evaluation remains unchanged. Emit attributed carrier metadata; validate the
+   .NET pre/post-rewrite oracle equivalence. No PDB-span or source-text heuristic
+   correlates plan to emitted operation.
+6. Run official Emit once, producing PE/PDB and compiler/source hashes. Supply
+   SourceSemanticPlans plus carrier uses to IStaticIlFrontend. SourcePlanConsumption
+   requires exact marker/payload/hash matching and a real canonical owner/node.
+   Missing/duplicate/stale/unconsumed plans fail closed. Generic/ref/conditional
+   shapes require concrete adapters and tests; unsupported experiment shapes stay
+   in the implementation backlog, not permanent exclusions.
+7. Preserve original PDB/debug origins and generated-source parentage. Do not
+   assign fictional C# spans to generated control code. Record schema/package/
+   profile revisions; no partial artifacts on cancel/error.
+8. Track the complete stable language/syntax/operation inventory. The pinned
+   package-upgrade gate classifies new shapes and source-only semantic obligations.
+
+## Acceptance inputs
+
+| Case | Required output |
 | --- | --- |
-| `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Binding/CompilationFactory.cs` | Exact source/reference/options/generator-output snapshot |
-| `Binding/SymbolKeyBuilder.cs`, `Binding/SymbolIndexBuilder.cs` | Canonical assembly-qualified symbols and deterministic local IDs |
-| `Binding/ExecutableRootReader.cs`, `Binding/SpecialOperationAdapter.cs` | Body-level operations and explicit typed None/null projection adapters |
-| `Operations/CoreOperationAdapter.cs`, `Operations/OperationCoverage.cs` | Typed operation dispatch, exact calls/conversions/effects and complete inventory |
-| `Diagnostics/FrontendDiagnostics.cs`, `Frontend.cs` | ISourceFrontend result, source diagnostics, cancellation and no partial artifacts |
-| `tests/JavaScript/Frontend/` | Frontend tests and package-upgrade inventory checks |
-| `tests/JavaScript/Conformance/Fixtures/frontend/` | Positive/negative source, expected diagnostics and owned IR expectations |
+| checked(a+b) under method-body operation | Checked bound fact and exact emitted arithmetic |
+| F(b:Next(b),a:Next(a)) | Source trace b,a with formal positions a,b |
+| Native Foo() versus Foo(explicitDefault) | Equal pre/post-rewrite .NET result, distinct presence plans and exact canonical marker consumption |
+| Same-line repeated native calls | Different call occurrence IDs and no PDB ambiguity |
+| Marker deleted/duplicated or source hash changed | Structured source-plan diagnostic and no accepted module |
+| Missing required/init/ref-escape/ambiguous overload | Original Roslyn diagnostic and origin |
+| Record/union/closure/async body | Actual official emitted synthesis imported, no fake empty member |
 
-JS-FOUNDATION owns shared contracts, project files and solution registration.
-Other semantic tasks own their distinct adapter/synthesis directories. Consume
-their registered recipes through the frozen registry; do not edit their files.
-Reuse package APIs directly. DS-01–04 reference LanguageVersion,
-CSharpOperationFactory, semantic pattern methods and ControlFlowGraph. DS-05
-MethodCompiler is ordering guidance, not code that can be redirected to JS by
-changing a printer. Preserve MIT notices on any selected algorithm port.
+Compile/run positive and negative generated source under the pinned .NET control.
+The existing34 compile-time snippets remain compile-time evidence; actual
+11native-presence cases are distinct C06 generated evidence. This packet's final
+gate ends at actual source binding/Emit and independently verified canonical
+artifacts, using its accepted importer/IR dependencies. JS-INTEROP owns the real
+native arity0/1 execution gate; JS-LANGUAGE-COVERAGE owns the full language/EH/
+numeric execution join with the real backend/runtime. Both consume these exact
+source/marker fixtures. Do not add a cyclic dependency or a private replacement
+emitter/runtime to report those downstream observations as frontend acceptance.
+The runner records the module lane and actual source/Emit/IR provenance. Future commands:
 
-## Ordered implementation
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Frontend/Frontend.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite frontend --configuration Release --require-generated
+```
 
-1. Build CSharpCompilation from the resolved snapshot using C# 15.0 and exact
-   .NET 11 reference assemblies. Run ordinary generator integration once through
-   the build host; consume generated source. Retain all Roslyn error/warning
-   identities and source spans. Binding errors stop module emission.
-2. Enumerate explicit and implicit declarations. Canonical keys include assembly,
-   containing types, metadata name, arity, parameter/ref/calling-convention shape
-   and explicit-interface identity. Freeze IDs by sorted keys without reordering
-   semantic initializers. Keep Roslyn objects only inside this project.
-3. Obtain method/constructor/initializer/accessor executable roots. Preserve
-   structured regions; derive CFG only for analysis. Obtain exact foreach,
-   awaiter and deconstruction selections through public semantic information.
-4. Adapt operations with type, checked mode, value/location/ref category,
-   effects, source origin, generic context and exact selected MethodRef. Preserve
-   argument source order separately from parameter ordinal. Never rerun overload
-   resolution in the emitter.
-5. Handle verified public API gaps through SpecialOperationAdapter. The whitelist
-   includes stackalloc, pointer indexing/dereference, TypedReference and managed
-   vararg packs. Combine bound child operations, TypeInfo/SymbolInfo and validated
-   syntax under the containing executable body. Unknown None nodes are errors,
-   not ignored syntax. SV-07 is the initial projection fixture.
-6. Emit synthesis recipes for members without ordinary source bodies. Domain
-   owners expand records/unions/constructors later; no fake empty method bodies.
-7. Produce FrontendResult with BoundModule, diagnostics, dependency summary and
-   compiler/package provenance. Cancellation discards incomplete results. Cache
-   keys include references, options, generated output and public shape facts.
-8. Generate operation/syntax/synthesis inventories from the pinned package and
-   compare with committed classifications. A package upgrade must classify every
-   new shape before passing the gate.
-
-## Acceptance and resource gates
-
-| Input | Expected observable result |
-| --- | --- |
-| `int F(int a,int b) => checked(a+b);` | Returned binary IR IsChecked is true even when the checked wrapper has no direct operation |
-| `F(b: Next("b"), a: Next("a"))` | IR source-order trace b then a, formal argument order a then b; resolved method identity is fixed |
-| `unsafe int P(){int* p=stackalloc int[2];p[0]=7;return *p;}` | Valid explicit arena/location IR with typed children; not an unsupported-language diagnostic solely because public Operation is None |
-| `TypedReference r=__makeref(x); return __refvalue(r,int);` | Typed-reference node retains the original storage and Int32 descriptor |
-| Overload ambiguity, illegal ref escape, missing required member | Original Roslyn error and span, no semantic module marked successful |
-| Two referenced assemblies containing the same namespace/type name | Different canonical type IDs; a reference hash change invalidates the affected dependency |
-| An injected unclassified operation/synthesis kind | Structured KJS frontend diagnostic naming origin/kind/owner, normal nonzero exit, no partial emitted artifact |
-
-Future commands: `dotnet test tests/JavaScript/Frontend/Frontend.Tests.csproj -c
-Release --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs
---suite frontend --configuration Release --require-generated`; the suite checks
-serialized IR and negative diagnostics. Run with telemetry disabled. The exact
-future commands are execution requirements, not claims that these projects exist
-or ran during research.
-
-Adaptation work should scale with visited semantic nodes and symbols; do not
-create a SemanticModel or rebind the compilation per operation. Assert one symbol
-interning result per canonical key, bounded per-body working storage and
-deterministic outputs under different worker orders. Performance tests report
-binding and adaptation separately and fail a >15% adaptation-time/allocation
-regression against the accepted same-fixture baseline unless reviewed. No adapter
-may execute user constructors, property getters or initializers at build time.
-
-## Result and review
-
-Record classified operation coverage, selected upstream test methods, package
-provenance, actual commands and remaining gaps. SV-02's numeric success and SV-07's
-projection observation are starting evidence, not task acceptance. This packet
-is registered under the Plan React task-packet path rule; the coordinator owns
-the graph/registry and final Design pin. Product implementation remains pending.
+Use one semantic model per source snapshot and bounded per-body traversal. Do not
+rebind per operation or execute user constructors/getters during compilation.
+Measure binding/Emit/import separately; reject unreviewed15% same-fixture time or
+allocation regressions. JS-FRONTEND uniquely owns FrontendContracts.cs after the
+Foundation seed; StaticIL/PortableIL consume that same file.

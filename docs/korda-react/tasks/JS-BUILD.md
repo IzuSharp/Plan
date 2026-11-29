@@ -1,8 +1,10 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C02, JS-C04, JS-C10, JS-C11, JS-C12, JS-C14 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Toolchain.md is authoritative. Kotlin `9180ce6a7a7d3627f88b424717583f28ddca052d`
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-FRONTEND, JS-LOWERING, JS-INCREMENTAL, JS-JS-AST, JS-DCE, JS-NUMERICS, JS-SHARED, JS-BINDING-GENERATOR, JS-WIRE-MODEL.
+Start: JS-FOUNDATION. Final acceptance: JS-FRONTEND, JS-LOWERING, JS-INCREMENTAL, JS-JS-AST, JS-NUMERICS, JS-SHARED, JS-BINDING-GENERATOR, JS-WIRE-MODEL, JS-DCE, JS-STATIC-IL-IMPORT, JS-SOURCE-MAPS.
 Begin with the seeded build service and fake component adapters. Final ordinary compilation/cache/binding/capability cases use the real accepted modules listed above. Generic pre-generation orchestration may use an explicit fixture generator to test phase order; actual Code First client/server plugin integration is separately required by JS-INTEGRATION.
 
 | Files | Responsibility |
@@ -29,7 +31,7 @@ Begin with the seeded build service and fake component adapters. Final ordinary 
 
 1. Read evaluated Compile/ReferencePath/Analyzer/AdditionalFiles/editorconfig items and semantic options; canonicalize paths and hash all declared inputs. Do not parse csproj XML independently.
 2. Resolve pinned NuGet/npm metadata, run KordaGenerateBindings, build the Contracts unit, run KordaGenerateContracts, then re-freeze the final consumer input snapshot.
-3. Run consumer source generators and binding once on that final snapshot, then semantic compile/link/optimize/emit according to the recorded build mode. Use the real DCE implementation for optimized acceptance; reject generation cycles, same-driver sibling-output assumptions and hidden network installation inside semantic passes.
+3. Run consumer source generators and public Roslyn binding on that final snapshot; capture exact source plans, use official Emit synthesis and verified static IL import, then canonical IR/link/optimize/emit according to the recorded build mode. Use the real DCE implementation for optimized acceptance; reject generation cycles, same-driver sibling-output assumptions and hidden network installation inside semantic passes.
 4. Implement IJavaScriptBuildService and a length-framed UTF-8 worker protocol. Validate protocol/package/AST versions before work; use stdout for protocol only.
 5. Batch modules through reusable workers, not one process per AST node/method. Cancellation owns staging directories and cannot publish partial JS/declarations/maps.
 6. Assign monotonic generation IDs; older completion may fill immutable caches but cannot overwrite newer output. Publish manifest last with atomic rename.
@@ -50,6 +52,22 @@ node tests/JavaScript/Conformance/run.mjs --suite build --configuration Release 
 ```
 
 C13's no-op zero-recompile/zero-write and dependency-slice gates apply. Record clean/no-op/edit timings and peak memory for 16/128/1024-file corpora, preserving all phase counters. Worker reuse must be bounded and release completed project snapshots. Absolute product speed is measured, not inferred from research timings.
+
+## Round-two hybrid pipeline and atomic manifests
+
+Own `Korda.JavaScript.Contracts/Build/BuildContracts.cs` after Foundation. Bind and
+analyze final C# source with public Roslyn APIs, capture exact native/React source
+plans before Emit, reuse official Roslyn synthesis, import verified static IL and
+produce canonical owned IR. Direct IOperation analysis remains a targeted adapter;
+it is not a second mandatory implementation of every closure/async/iterator feature.
+Consume C02's exact source-plan marker/consumption protocol, not PDB span guessing.
+
+Include resolved profile content, complete effective TypeScript resolution/strict
+configuration, provider versions, generated source, bindings, roots, origins and
+observed dependencies in the appropriate immutable cache keys. A partially staged
+or failed generation never replaces the latest complete manifest. Test complete
+run lineage plus modified runtime/provider/binding content as independent stale
+artifact failures, including an old success file left beside a failed compile.
 
 ## Delivery and coordination
 

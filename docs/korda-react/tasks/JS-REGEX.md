@@ -4,14 +4,20 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, target profile
+Canonical declaration source: Design `public-contracts.md` and its core/backend/ecosystem units.
+Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier draft records.
+Foundation seeds the specified interfaces in final owner files and hands them off before
+parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
+
+Implement JS-C05 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, target profile
 B20 and the regex source additions in `dotnet-sources.md`. The default route is
 the portable .NET parser -> typed regex program -> interpreter/runner, with a
 symbolic nonbacktracking engine for that option. Native JS RegExp is a verified
 subset optimization, not the universal implementation.
 
 Start after JS-FOUNDATION with UTF-16/culture/time-provider contract fixtures.
-Acceptance dependencies: JS-TEXT, JS-TIME-GLOBALIZATION and JS-VALIDATION. Generated
+Acceptance dependencies: JS-TEXT, JS-TIME-GLOBALIZATION, JS-REGEX-PARSER,
+JS-REGEX-ENGINE, JS-EXCEPTIONS, JS-JS-AST and JS-VALIDATION. Generated
 Regex source enters the normal Roslyn pipeline; its code must resolve to the same
 runner/member contract, not a separate incompatible engine.
 
@@ -19,8 +25,10 @@ runner/member contract, not a separate incompatible engine.
 
 | Owned path | Work |
 | --- | --- |
-| `packages/javascript/runtime/regex/` | Parser/tree/opcodes, interpreter/runner, captures/replacement, symbolic matcher and timeout/cache policy |
-| `src/JavaScript/Korda.JavaScript.Library/Regex/` | Member/intrinsic mappings and generated-regex recognition |
+| `packages/javascript/runtime/regex/facade/` | Regex/Match/Group/Capture public objects and overload validation |
+| `packages/javascript/runtime/regex/cache/` | Pattern/options/culture/data-version cache and ownership |
+| `packages/javascript/runtime/regex/replacement/` | Apply parsed replacement/evaluator plans with managed callback timing |
+| `src/JavaScript/Korda.JavaScript.Library/Regex/Facade/` | Exact public member/intrinsic mapping and aggregate closure |
 | `tests/JavaScript/Regex/`, `tests/JavaScript/Conformance/Fixtures/regex/` | Engine/option/capture/timeout/native-subset fixtures |
 
 Use Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`,
@@ -33,32 +41,35 @@ otherwise can fall back from Compiled to RegexInterpreterFactory. The interprete
 checks timeout during backtracking. Port MIT algorithms and the corresponding
 System.Text.RegularExpressions tests with exact source-method records.
 
-## Ordered implementation
+## Present research boundary
 
-1. Parse .NET regex syntax/options/capture naming and replacement grammar into
-   typed nodes, with culture-aware case handling and original error positions.
-   Support right-to-left, lookarounds/backreferences, balancing/conditional groups
-   and other advertised engine constructs according to their .NET contracts.
-2. Compile the tree to owned versioned opcode/data records using RegexWriter's
-   semantic control flow. FindFirstChar/FindOptimizations chooses the next
-   candidate without skipping valid matches. No JavaScript source string/eval is
-   required for execution.
-3. Implement runner state: text bounds/start/current, stack/track/crawl arrays,
-   capture/uncapture history, backtracking and timeout checks. Preserve all
-   captures in repeated groups and Match/Group/Capture collection behavior.
-4. Implement replacement/split/match enumeration, zero-length advancement,
-   start/count ranges and lazy/error timing. The replacement language is not
-   JavaScript String.replace's token language.
-5. Implement NonBacktracking using the symbolic matcher/derivative-state route,
-   with its actual supported/unsupported constructs and option restrictions.
-   Do not silently run a potentially exponential backtracking engine after the
-   user requests NonBacktracking.
-6. Treat RegexOptions.Compiled as an implementation hint with the documented
-   interpreter fallback; no mandatory dynamic code generation under CSP.
-   Source-generated regex may emit portable runner operations during the build.
-7. Recognize a conservative native-RegExp subset only after proving syntax,
-   options, character/capture/replacement/error/timeout observability equivalent.
-   All other valid expressions use the managed engine; no scope reduction.
+BCL-R2-E10/E11 now demonstrate compiled upstream parser/writer/interpreter and
+capture algorithms, including 2,564 dynamic match/parse requests, with the exact
+source adaptation and exclusions in Design `bcl-validation.md`. They do not accept
+this public facade. Constructor/overload validation, options/cache, replacement/
+split/next-match, symbolic mode, GeneratedRegex closure and production timeout
+remain the explicit joint acceptance obligations below. Selected managed source
+bodies use the common source-compilation route, not a second ordinary-code VM.
+
+## Ordered facade implementation
+
+1. Bind exact Regex constructors/static/instance overloads and validate options,
+   pattern/null/start/length/timeout arguments in source order. Resolve the real
+   JS-REGEX-PARSER program and JS-REGEX-ENGINE runner; no facade-owned second parser.
+2. Cache immutable programs by pattern UTF-16 units, options, culture/data/schema
+   identity and source revision. Runner state is per execution; cache eviction or
+   reuse cannot share mutable captures/track/crawl stacks across matches.
+3. Expose Match/Group/Capture histories, named/numbered lookup, zero-length and
+   next-match behavior using the child engine's exact ranges. Managed String
+   identities/substring behavior come from JS-TEXT.
+4. Apply parsed replacement plans and source MatchEvaluator callbacks in exact
+   order with the BCL-owned exception scopes. The parser owns grammar; this facade
+   owns public output construction and callback invocation.
+5. Route NonBacktracking and GeneratedRegex to the matching child contract.
+   Generated C# still goes through the ordinary compiler. `Compiled` is a policy
+   selection, not permission to eval arbitrary JavaScript.
+6. Publish exact member/helper/type/data roots and test the joint real parser +
+   engine + text/culture path. Kernel tests alone do not accept this public facade.
 
 ## Acceptance and resource gates
 

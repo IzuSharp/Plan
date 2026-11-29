@@ -1,8 +1,10 @@
 # JS-PERFORMANCE — Measure attributable compiler, runtime, React and client costs
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C04, JS-C05, JS-C08, JS-C10, JS-C12, JS-C13, JS-C14 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ C13 fixes workloads, two-process/nine-round protocol and candidate budgets. Reus
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-INTEGRATION, JS-VALIDATION .
+Start: JS-FOUNDATION. Final acceptance: JS-INTEGRATION, JS-VALIDATION.
 Harness/fixtures can start early from immutable definitions. Timing acceptance requires the real integrated product and passed correctness on identical workload inputs. Do not change production source or its direct control inside this benchmark task to force a desired ratio.
 
 | Files | Responsibility |
@@ -49,6 +51,20 @@ node benchmarks/JavaScript/run.mjs --campaign all --mode campaign --processes 2 
 ```
 
 Report actual distributions, environment and limits; never claim no browser GC. Initial absolute compiler latency/size is measured and frozen, not fabricated from tiny research probes. Stop finite campaigns after valid evidence and attributable fixes; do not run indefinite profilers or repeat until a favorable ranking appears.
+
+## Round-two measurement boundaries
+
+Record generated versus direct control-flow structure, reachable helper/metadata
+closure, exact immutable compiler/provider hashes and all required value/identity
+work. Keep output-size improvements separate from runtime latency evidence. The
+research's bounded structured-CFG and linking experiments do not satisfy the
+product performance gates and must not change the frozen comparator afterward.
+
+Real npm/React/codec scenarios consume their actual packages and generated bodies.
+Repeated input values, chunk sizes and ordinary/optimized variants remain samples
+of the same capability rather than extra coverage. Do not broaden a finite
+campaign merely to search for a favorable result or build a new medium application
+as a research acceptance proxy.
 
 ## Delivery and coordination
 

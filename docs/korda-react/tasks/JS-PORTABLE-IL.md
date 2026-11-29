@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C02/03/04/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Implement JS-C02/03/04/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `runtime-semantics.md` portable dynamic-code route, profile B32 and SV-10.
 Source compilation remains primary. A secondary portable IL lane handles binary
 methods and Reflection.Emit bodies through the same managed types, locations,
@@ -12,8 +12,9 @@ arithmetic, calls and EH contracts. Runtime-created bodies use an independently
 linked no-eval executor; ordinary source output remains static JavaScript.
 
 Start after JS-FOUNDATION with frozen token/type/IR/loader contracts. Acceptance
-requires JS-DECLARATIONS, JS-LOCATIONS, JS-NUMERICS, JS-EXCEPTIONS, JS-IR and
-JS-VALIDATION. JS-DYNAMIC consumes this component; this component does not depend
+requires JS-STATIC-IL-IMPORT, JS-DECLARATIONS, JS-TYPE-DISPATCH,
+JS-CLOSURES-DELEGATES, JS-LOCATIONS, JS-MEMORY-SPANS, JS-NUMERICS,
+JS-EXCEPTIONS, JS-IR and JS-VALIDATION. JS-DYNAMIC consumes this component; this component does not depend
 on JS-DYNAMIC. Reflection's public MemberInfo APIs are not prerequisites for typed
 metadata tokens. Final source/linker/public-API integration is independently
 required by JS-BCL and JS-LANGUAGE-COVERAGE.
@@ -22,8 +23,6 @@ required by JS-BCL and JS-LANGUAGE-COVERAGE.
 
 | Owned path | Responsibility |
 | --- | --- |
-| `src/JavaScript/Korda.JavaScript.Frontend.IL/` | .NET build-host metadata/body reader, stack/CFG verification and typed IR import |
-| `src/JavaScript/Korda.JavaScript.Runtime.Contracts/PortableIL/` | Foundation-seeded token, load-scope, builder and executor boundary declarations after ownership transfer |
 | `packages/javascript/runtime/portable-il/` | Portable PE/metadata/body decoder, verified program executor, builders and synchronous load registry |
 | `src/JavaScript/Korda.JavaScript.Library/PortableIL/` | Exact Reflection.Emit/assembly-load member mappings and RuntimeFeature reports |
 | `tests/JavaScript/PortableIL/`, `tests/JavaScript/Conformance/Fixtures/portable-il/` | Emit/PE/oracle inputs, verifier failures and dynamic retention cases |
@@ -78,7 +77,9 @@ and identify adapted upstream Reflection.Emit/Metadata tests by method/data set.
    returns a typed managed delegate over the verified executor. AssemblyBuilder/
    ModuleBuilder/TypeBuilder record definitions; CreateType freezes layout, generic
    constraints, slots, interfaces, constructors and static initialization using
-   JS-DECLARATIONS. Mutation after the corresponding freeze follows the selected
+   JS-DECLARATIONS/JS-TYPE-DISPATCH. CreateDelegate uses the real
+   JS-CLOSURES-DELEGATES typed delegate representation; arena/constrained-storage
+   execution uses JS-MEMORY-SPANS. Mutation after the corresponding freeze follows the selected
    API's error contract. Collectible scopes track outstanding instances/delegates;
    do not claim deterministic GC or premature unloading.
 7. Interpret genuinely runtime-created bodies using typed frames/locals/stack and
@@ -141,3 +142,15 @@ all dependency retention decisions and actual generated/interpreted execution.
 SV-10 validates only a small Int32 mechanism. Shared registration, graph changes
 and cross-component acceptance are coordinator-owned; no production work is
 authorized by this research packet alone.
+
+## Round-two static-import split
+
+JS-STATIC-IL-IMPORT uniquely owns the build-host Frontend.IL implementation and
+untrusted decoded-input verification/canonical region freeze. Add it as an actual
+acceptance dependency here. This packet consumes that service and owns the
+optional runtime portable loader/executor plus Reflection.Emit builders. Ordinary
+source compilation uses the static importer without retaining this executor.
+Public records remain in the pure Contracts assembly under their named owner;
+no competing Runtime.Contracts assembly or duplicate TypeId/MethodReference is
+introduced. Existing synchronous prepared-load and open-dispatch obligations above
+are unchanged.

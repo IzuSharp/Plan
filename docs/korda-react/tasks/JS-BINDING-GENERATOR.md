@@ -6,21 +6,28 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C07 v0.1.0 in
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and ownership
 
 Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-BINDING-IR and
-JS-TS-EXTRACT. Start with frozen real-package graph fixtures; final acceptance
+JS-TS-EXTRACT and JS-BINDING-PROJECTION. Start with frozen real-package graph fixtures; final acceptance
 must regenerate them through both actual services and compile the results.
 
-Own `src/JavaScript/Korda.JavaScript.BindingGenerator/{Projection,Naming,Emission,
-Specialization,Extensions,Manifests,Diagnostics}/`, its incremental generator and
+Own `src/JavaScript/Korda.JavaScript.BindingGenerator/{Naming,Emission,Extensions,Manifests,Diagnostics}/`, its incremental generator and
 offline driver, `tests/JavaScript/Bindings/Generation/`,
 `tests/JavaScript/Conformance/Fixtures/binding-generator/`, and binding package author
-documentation. Foundation/JS-BUILD own shared project and build orchestration;
-JS-PACKAGES owns the workspace-wide lock and publishing. Keep library-specific
+documentation. Foundation seeds shared projects and transfers their registration
+and the workspace-wide lock to JS-INTEGRATION; JS-BUILD owns build orchestration.
+JS-PACKAGES owns local packing and package provenance. Public publication requires
+separate authorization. Keep library-specific
 React/DOM/Node patches in their owning packages, not this general generator.
 
 ## Exact mature code
@@ -42,7 +49,7 @@ React/DOM/Node patches in their owning packages, not this general generator.
 
 ## Interfaces and implementation steps
 
-Implement `ProjectBindings(BindingGraph, ProjectionRequests) -> CsSources +
+Implement `EmitBindings(VerifiedProjectionModel, EmissionPolicy) -> CsSources +
 BindingManifest + Diagnostics`. The manifest pins package identity/integrity,
 peers, target conditions, graph/generator/extension hashes, C# symbol mappings,
 native signatures, exact write types, adapters and provenance.
@@ -50,8 +57,9 @@ native signatures, exact write types, adapters and provenance.
 1. Build a deterministic naming table with namespace/type/member/overload identity,
    escaped C# keywords and collision diagnostics. Renames must be explicit and
    reversible in metadata; do not key symbols by their displayed TS string.
-2. Project primitives, literal values, typed unions, intersections, signatures,
-   generics, tuples/indexers and readonly/optional forms using JS-C07 rules.
+2. Consume JS-BINDING-PROJECTION's verified primitive/literal/union/intersection,
+   signature/generic/tuple/indexer and readonly/optional projections. Do not
+   reimplement conditional/mapped/index/template inference in this emitter.
    Generate `required` for mandatory presence even if the value admits undefined.
    Emit `init` Props, native property names, CanOmit/ReadType/WriteType metadata and
    typed delegates. Optional callbacks use the actually compiling `new(lambda)`
@@ -59,10 +67,10 @@ native signatures, exact write types, adapters and provenance.
 3. Retain overlapping union alternatives and discriminants; generate typed
    narrowing/views with explicit guards. Ordinary C# 15 unions are not automatically
    native TS unions. Reject invalid exhaustive matches or ambiguous literal names.
-4. For open generative TS relations, request actual Checker specializations for
-   declared closed arguments, then generate exact named facades or a verified
-   generic projection. Preserve symbolic relations not yet requested. An unresolved
-   relationship returns KJSB12xx with the relation and projection route, never object.
+4. Pass required closed requests to JS-BINDING-PROJECTION and emit only its
+   verified result. Preserve its origin/constraint/diagnostic chain and typed key
+   witnesses. A deferred or rejected relation cannot become an Any/Object stub
+   merely to let source generation complete.
 5. Run package-level extensions in a deterministic declared order. Each extension
    specifies symbols/version range/reason/test/hash; prohibit untyped fallbacks.
    Fail if a correction no longer matches the upstream declaration.
@@ -88,6 +96,23 @@ native signatures, exact write types, adapters and provenance.
 | Required key copied from verified source Props | Correct SetsRequiredMembers; unverified/incomplete copy source cannot claim it |
 | Extension input changed or package version outside range | Extension applicability failure and no successful package publication |
 | Clean checkout and no-op rerun | Byte-identical output; zero rewritten generated files on no-op |
+
+## Native text and stable names
+
+Use the canonical UTF-16-unit payload for native observable text. The C# regular
+string token writer escapes controls, NEL, line/paragraph separators and every
+surrogate unit. Actual metadata attributes with isolated surrogate names use a
+ushort-array carrier; a source escape alone does not make CLI SerString lossless.
+Validate the original twelve-unit R2-N12 negative and corrected generated getter,
+initializer and native property in both variants. Never delimiter-join arbitrary
+literal payloads in an attribute string.
+
+Public names use the chosen canonical semantic fingerprint/qualified nominal
+identity, with full-key collision validation. Do not hash snapshot-local tN IDs,
+source offsets or TS __@symbol@N spellings. R2-N16's three actual insertion/change
+programs and six graph controls are mandatory regression inputs; exact C# consumer
+compilation follows regeneration. Private research compact graphs are not a
+substitute for the canonical C07 producer/consumer wire gate.
 
 ## Commands, costs and acceptance boundary
 

@@ -4,8 +4,15 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement the common JS-C03 v0.1.0 pass framework and P00–P10 schedule from
-Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `docs/korda-react/compiler-ir.md` and
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
+Korda-Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -18,8 +25,8 @@ Ordinary structured/goto JS control emission belongs to JS-JS-AST.
 ## Exclusive files and exact sources
 
 Own `src/JavaScript/Korda.JavaScript.Lowering/Pipeline/`:
-`PassRegistry.cs`, `PassScheduler.cs`, `PassDescriptor.cs`, `PipelineRunner.cs`,
-`AnalysisCache.cs`, `PassContext.cs`, `CapabilitySet.cs`, `PassDiagnostics.cs`,
+`PassRegistry.cs`, `PassScheduler.cs`, `PipelineRunner.cs`,
+`AnalysisCache.cs`, `PassContextFactory.cs`, `CapabilityOperations.cs`, `PassDiagnostics.cs`,
 `DefaultPipeline.cs`, plus `tests/JavaScript/Lowering/Pipeline/` and
 `tests/JavaScript/Conformance/Fixtures/lowering-pipeline/`.
 
@@ -38,13 +45,10 @@ specified by JS-C03/05 and their domain packets, not copied from Kotlin.
 
 ## Algorithm and interface
 
-The frozen interface is:
-
-```csharp
-PassResult Run(BoundModule module, PassContext context, CancellationToken token);
-PassDescriptor(Id, ImplementationVersion, Requires, Provides, Removes, Invalidates);
-PassResult(Module, Diagnostics, DependencyUpdates, ProofRecords, Metrics);
-```
+Use the canonical `IIrPass.Run(BoundModule, PassContext, CancellationToken)`
+and `PassDescriptor` / `PassResult` in the JS-IR-owned `IR/IrModel.cs`.
+`PassResult` fields are Module, Diagnostics, Dependencies, Proofs and Metrics.
+This worker implements scheduling/cache services, not duplicate declarations.
 
 1. Registry entries use unique stable PassIds and owning contract/task versions.
    Reject duplicate providers that claim incompatible representations. A domain
@@ -60,7 +64,11 @@ PassResult(Module, Diagnostics, DependencyUpdates, ProofRecords, Metrics);
 4. Preserve public ABI extraction before destructive representation/DCE work;
    order storage/capture before filter environments, EH preparation before
    suspension conversion, and final representations before JS AST generation.
-   Domain-declared early constant folds must use typed semantic helpers.
+   Official Roslyn.Emit synthesis already present in imported method bodies must
+   not be repeated by closure/pattern/async synthesis passes. A source-route
+   high-level node still requires its declared lowering. The schedule records this
+   capability distinction; source-plan/presence joins happen before destructive
+   normalization. Domain-declared folds use typed semantic helpers.
 5. AnalysisCache keys are immutable body identity + analysis kind + implementation
    version/config. Tree edits invalidate CFG/dominance/liveness/alias summaries
    declared by the pass. An analysis entry can be reused only when its semantic
@@ -97,6 +105,7 @@ returns its dependencies/proof; the outer pipeline still has a bounded schedule.
 | Rewrite a body while retaining stale CFG | Cache invalidated; recomputed CFG describes new successors |
 | Different thread counts / randomized completion order | Identical output sections, diagnostics and dependency summaries |
 | Cancellation after body result but before commit | Neither output nor dependency update published |
+| Imported synthesized async/record/closure body plus retained source-route high-level node | Existing synthesis preserved once; only the high-level node is expanded; both reach the same verified capabilities |
 | Optional no-op optimizer on/off | Same observable fixture results; no runtime/library imports introduced |
 | Nested Props intrinsic and ordinary method with same source name | Only registered qualified intrinsic recognized; no name-based React rewrite |
 

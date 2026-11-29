@@ -1,107 +1,83 @@
-# JS-ASYNC — lower C# awaiters and compatible task state
+# JS-ASYNC — preserve actual synthesized async bodies and suspension state
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
-`runtime-semantics.md` async/cancellation sections, `compiler-ir.md` P04/P05 and
-`language-coverage.md` F13. Task/ValueTask are managed facades with explicit Promise
-interop; completed C# awaits must not gain an unconditional microtask suspension.
+Implement proposed contracts0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+The authoritative declarations are `public-contracts-core.md`,
+`public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
+architecture is `compiler-frontend.md` and `language-implementation.md`.
+Product implementation remains unauthorized. Linux is the build-host scope.
 
-Start after JS-FOUNDATION using frozen awaiter/IR/EH contracts. Acceptance requires
-JS-EXCEPTIONS, JS-IR and JS-VALIDATION. Location/generic interfaces can use frozen
-fixtures for isolated acceptance; actual generated struct/ref/custom-builder
-integration is a JS-LANGUAGE-COVERAGE requirement.
+Start after **JS-FOUNDATION**, which seeds real contract types and project/fixture
+registration without domain algorithms. Acceptance requires **JS-STATIC-IL-IMPORT, JS-TASKS-CANCELLATION, JS-CLOSURES-DELEGATES, JS-LOCATIONS, JS-EXCEPTIONS, JS-VALIDATION**.
+Use frozen real interface fixtures to begin in parallel; substitute components
+cannot establish emitted C# language coverage. This packet owns no graph, registry,
+solution-wide edits or another module's source.
 
-## Owned files and source basis
+## Exclusive paths
 
-| Owned path | Work |
-| --- | --- |
-| `src/JavaScript/Korda.JavaScript.Lowering/Async/` | Awaiter protocol, liveness/spill plan, state machine and builder calls |
-| `packages/javascript/runtime/tasks/`, `packages/javascript/runtime/cancellation/` | Task/ValueTask/source tokens, continuations, cancellation and linked registrations |
-| `packages/javascript/runtime/execution-context/` | Logical ExecutionContext/AsyncLocal/SynchronizationContext and scheduler integration |
-| `tests/JavaScript/Async/`, `tests/JavaScript/Conformance/Fixtures/async/` | Async/custom-await/cancel/context/differential fixtures |
+- `src/JavaScript/Korda.JavaScript.Lowering/Async/**`
+- `tests/JavaScript/Async/**`
+- `tests/JavaScript/Conformance/Fixtures/async/**`
 
-Roslyn `1324e1d34a0490454837a22370e75bbaeecffb87`: AsyncRewriter,
-VerifyPresenceOfRequiredAPIs, async spill/EH/builder tests. Runtime
-`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: Task.cs, ValueTask.cs,
-IValueTaskSource interfaces, CancellationTokenSource.Register/
-NotifyCancellation/ExecuteCallbackHandlers (DS-10/17/18). Port semantics and
-selected tests with notices; CLR runtime-async machinery is not a JS dependency.
+## Sources and division of work
 
-## Ordered implementation
+Roslyn1324e1d3 AsyncRewriter, AsyncMethodToStateMachineRewriter,
+AsyncExceptionHandlerRewriter and actual Emit output supply C# state-machine
+synthesis. Runtime deae2e32 builders/awaiters supply protocol semantics.
+JS-TASKS-CANCELLATION owns their library implementation and contexts; this packet
+owns import recognition, verification, representation and legal optimization.
+There is no requirement to implement a second complete source async synthesizer.
 
-1. Consume bound GetAwaiter/IsCompleted/OnCompleted or UnsafeOnCompleted/GetResult
-   and selected builder members as exact method references. Custom awaitables and
-   method-level builders remain ordinary supported protocols.
-2. Run the method immediately. At each await, evaluate the awaitable once, obtain
-   awaiter, and if completed call GetResult and continue synchronously. Otherwise
-   spill only live state, detach EH activations, register one continuation and
-   return the builder's result.
-   Each initial/resumed MoveNext turn installs an ordinary synthetic
-   AsyncCompletion catch-all EH activation outside the body regions and inside
-   the caller context. A body failure selects it, runs inner cleanup, then faults
-   the builder without invoking the caller's filter. Remove this activation
-   before invoking completion callbacks; a builder failure starts a new search.
-   Suspension detaches only this MoveNext's owned EH segment, leaving a still
-   running synchronous caller's activations intact. A resumed turn restores its
-   own logical regions under its current entry context, not obsolete caller
-   handlers saved from the initial invocation.
-   Preserve logical activation IDs/phases and selected exception/Leave state
-   across suspension, including AsyncCompletion. Reattach parent links without
-   rerunning a selected filter; allocate fresh IDs only for new region invocations.
-3. Resume with captured logical context and EH path, restore locals, call
-   GetResult and continue. Catch body failures into the selected builder; don't
-   synchronously throw from an ordinary async Task method invocation.
-4. Implement Task state/result/fault/cancellation, continuation registration and
-   await exception unwrapping separately from Wait/Result aggregation. Host
-   blocking availability is an explicit capability; async behavior is not removed.
-5. Implement ValueTask inline/task/source variants and source version tokens.
-   Respect single-consumption source contracts and ConfigureAwait behavior; don't
-   make arbitrary ValueTask reuse valid by wrapping every instance in Promise.
-6. Carry ExecutionContext/AsyncLocal across continuations. SynchronizationContext
-   and scheduler choose dispatch; async-void failure uses the configured context
-   or host unhandled-error path. Never leave a global EH stack active while pending.
-7. Implement cancellation source/token identity, LIFO current-runtime callbacks,
-   late registration, unregister/dispose, linked sources and callback exception
-   policy. AbortSignal bridging remains a declared JS-C06 boundary adapter.
-8. Add Task combinators, delays, continuation options and cancellation operations
-   through the per-member library manifest. Missing methods fail at build time.
+## Algorithm
+
+1. Import the actual state-machine type, MoveNext/SetStateMachine, state/spill/
+   awaiter/builder fields and selected MethodReferences. Join source provenance
+   from AsyncStateMachineAttribute and PDB state-machine information by exact
+   symbol identity, not generated-name patterns.
+2. Verify the builder Create/Start/GetTask/Await(On|UnsafeOn)Completed/SetResult/
+   SetException calls and all return/resume states. Custom builders/awaiters use
+   their actual selected methods and protocols, not a Task-specific name rewrite.
+3. Preserve value copying around first suspension. A value state machine moves to
+   stable boxed storage once; a class state machine retains its instance. Future
+   callbacks reuse that stable cell, not a transient local Roslyn may overwrite.
+4. Completed awaits execute GetResult synchronously. Incomplete registration
+   detaches only the current MoveNext activation segment on return. Preserve
+   logical activation IDs, phase, pending transfer and cleanup; resume reconnects
+   to the current caller chain without reviving former callers.
+5. Actual generated synthetic catch-all selects AsyncCompletion before caller
+   filters can see a pre-await failure. Unwind inner cleanup, revoke completion
+   activation, then invoke builder SetException. A builder failure is a new throw.
+6. Preserve actual Roslyn exception transformation for awaited catch/finally:
+   captured exception/EDI, pending return/goto, cleanup await and replacement
+   exceptions have their emitted staging. Canonical RegionBody/FilterPlan and
+   effect validation must survive freeze and an independent backend consumer.
+7. Optimize only after proving live fields, state transitions and continuation
+   ownership. Synchronous fast paths may avoid allocation only under semantic
+   identity/context/fault constraints. Ordinary output never blindly replaces
+   Task/ValueTask/custom await with JS Promise/async semantics.
 
 ## Acceptance
 
-| Input/scenario | Expected observation |
+| Case | Expected result |
 | --- | --- |
-| Async method awaits Task.FromResult(1) between enter/after traces | `before, enter, after, caller:true`; result available synchronously |
-| Same shape awaits an incomplete TaskCompletionSource | Caller returns before after; after runs once when completed |
-| Throw after an already completed await | Invocation returns faulted Task; await observes original typed exception |
-| Caller has filter; async body throws before first incomplete await | `async-body, async-finally, caller-returned, faulted:true, await-filter, await-catch`; no premature caller filter |
-| Custom awaiter with traced IsCompleted/registration/GetResult | Each required member called once in protocol order; no registration on completed path |
-| Custom builder and async void | Selected builder callbacks/result/error path, distinct from fixed Task assumptions |
-| ValueTask backed by versioned IValueTaskSource | Correct token, completion/error; invalid reuse/version rejected according to its contract |
-| Register a,b; cancel; register late; throw-if-canceled | `b,a,late,after-register`; OperationCanceledException carries original token |
-| Linked cancellation, registration disposal and throwing callbacks | Correct lifetime, aggregation and no callback after successful removal |
-| AsyncLocal values across two overlapping operations and ConfigureAwait | Logical values do not bleed across unrelated operations; documented scheduler behavior |
-| Await in catch/finally with a pending exception | Cleanup ordering/replacement and restored EH path match .NET |
-| Ref lifetime crosses an illegal suspension | Roslyn/ref verifier diagnostic, no escaping stack location |
+| Await already completed Task | No unconditional microtask; source trace1234 and result7 |
+| Fault before first incomplete await | Caller filter0 until observation; Task faulted and body finally done |
+| Await in finally while a prior exception is pending | Roslyn staging trace12345 and correct replacement behavior |
+| Reused local around first suspension | Stable state instance resumes with preserved fields |
+| Async iterator awaiting cleanup through this protocol | Shared state/cancellation join; iterator owner controls iteration contract |
+| Custom awaiter/custom builder, AsyncLocal/context suppression | Exact selected methods and independent context behavior tests |
+| Two interleaved async methods | No leaked ambient EH activations or revived caller handlers |
 
-Future commands: `dotnet test tests/JavaScript/Async/Async.Tests.csproj -c Release
---disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs --suite
-async --configuration Release --require-generated` on Node/browser. Include
-upstream CodeGenAsyncTests, CodeGenAsyncSpillTests, CodeGenAsyncEHTests and
-CodeGenAsyncMethodBuilderOverrideTests by selected methods.
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Async/Async.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite async --configuration Release --require-generated
+```
 
-Resource gates: completed-await fast path creates no Promise or queued microtask;
-incomplete await registers one continuation per suspension. Live frame size is
-derived from liveness, not all method locals. Completion releases callbacks and
-captured state unless user-visible references retain them. Cancellation
-registration growth is proportional to live registrations; disposed linked
-sources detach upstream subscriptions. Benchmark synchronous completion and true
-suspension separately, with >15% regression review against their correct baseline.
-
-## Result and review
-
-Report task/member coverage, actual generated traces and remaining host limits.
-SV-04's completed/faulted model is insufficient for this task. Shared contracts,
-manifest schema and project/graph registration are foundation/coordinator-owned.
+Count actual allocations/suspensions and retained roots. Completed-await paths
+must not gain forced scheduler turns. State-machine locals are bounded by actual
+liveness; verify suspend/resume region identity and finally completion directly.
+Full custom-builder/context/async-void coverage remains a gate, not an inference
+from the bounded round-two completed/pending probes.

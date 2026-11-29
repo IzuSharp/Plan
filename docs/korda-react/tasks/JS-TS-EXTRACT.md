@@ -6,8 +6,14 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C07 v0.1.0,
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and ownership
 
@@ -19,7 +25,7 @@ Own `packages/javascript/typescript-extractor/{src,test,package.json}` and
 `tests/JavaScript/Conformance/Fixtures/ts-extract/`. Source files include `protocol.ts`,
 `project-host.ts`, `module-resolution.ts`, `symbols.ts`, `types.ts`,
 `specialization.ts`, `diagnostics.ts` and `server.ts`. Coordinate workspace lock
-changes with JS-PACKAGES; do not mutate other package versions incidentally.
+changes with JS-INTEGRATION; do not mutate other package versions incidentally.
 
 ## Mature sources and reuse
 
@@ -44,14 +50,19 @@ Do not copy the broad Any fallback in its union/conditional converters.
 
 ## Protocol and implementation
 
-`ExtractBindings(ExtractionRequest) -> CheckerGraph + Diagnostics` consumes exact
-package/lock identity, roots, compiler options, libs, condition set and projection
-requests. Results contain original declaration spans, exported/merged symbols,
+`IBindingExtractor.ExtractAsync(BindingExtractionRequest, CancellationToken)` consumes exact
+package/lock identity, roots, the complete BindingResolutionConfig, libs,
+condition set and projection requests. Bind configuration/extends input hashes
+and all semantic option defaults to the pinned provider. Reject unsupported
+projection-relevant options instead of silently using the local tsconfig. Results contain original declaration spans, exported/merged symbols,
 typed nodes and source diagnostics. Source printing is explanatory text only.
 
 1. Build a deterministic project host over explicit inputs. Resolve using the
    actual TS resolver, retain import/require/package conditions and transitive
    declaration files. Reject diagnostics before marking extraction successful.
+   Preserve original upstream diagnostics. Version/hash/symbol-scoped corrections
+   are explicit inputs with shape assertions; neither skipLibCheck nor filtered
+   dependency errors may mark an invalid package root successful.
 2. Walk exported symbols and aliases. Intern before recursion; retain merged
    declarations, call/construct overload order, optional/rest/this parameters,
    indexers, symbol keys and original property origins.
@@ -83,6 +94,18 @@ typed nodes and source diagnostics. Source printing is explanatory text only.
 | Recursive alias, declaration merge, accessor pair, variadic tuple, `this`, unique symbol | Complete owned references/positions/identities or precise input diagnostic; never stack overflow or object fallback |
 | Cancel during expansion / exceed configured budget | Bounded termination, diagnostic with expansion path, no published partial graph, no surviving service process |
 | TS7 private adapter on shared fixture corpus | Equivalent semantic graph; any instability/provenance gap remains explicit |
+
+## Round-two resolver closure
+
+Reconstruct R2-N15's eighteen actual TS compilation/config executions and three
+native condition controls. Record NodeNext import/require, Bundler/browser,
+paths with ESM extension rules, blocked package subpaths, augmentation, DOM versus
+Node lib inputs, exact optional/indexed flags and unknown-option TS5023. Use the
+owning Program's public getModeForUsageLocation and resolved symbol input; preserve
+conditional-export object order independently of condition membership. Hash all
+root/extended config, effective options/provider defaults, source/lib/package
+inputs and correction output. Production additionally implements project-reference
+and failed-lookup/directory invalidation, which the scratch snapshot does not prove.
 
 ## Commands and gates
 

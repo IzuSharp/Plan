@@ -1,10 +1,115 @@
 # Korda-React-01 maintained handoff
 
-Status: round-two implementation-level research and local validation in progress.
-Revision 2.6, 2026-11-29. Round-one delivery below is historical; it does not
-satisfy the expanded second-round mandate. Product implementation remains unauthorized.
+Status: reviewed round-two design and detailed implementation plan.
+Revision 2.7, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Product implementation is unstarted and remains unauthorized.
 
-## Current continuation: round two, Linux only
+## Final round-two reviewed baseline
+
+The final Design revision is
+[`95ce19726f6d9f36a420a1d7cafdf4983ef64456`](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react),
+tree `757dd5bdcaab76932d7547b7343cd2a22268186a`, on the existing task branch and
+[Design PR #25](https://github.com/IzuSharp/Korda-Design/pull/25). The Plan graph,
+75 packets, README and execution protocol pin this exact revision. The Plan commit
+containing this section is identified by ordinary Git history; no self-referential
+commit hash is manufactured. [Plan PR #42](https://github.com/IzuSharp/Plan/pull/42)
+remains the same review surface.
+
+Linux is the sole current operating-system scope; Linux x64 is the actual test
+baseline. Browser, Node, workers and server rendering retain distinct capability
+profiles. Other OS ports are outside the plan and are not pending acceptance gates.
+Kotlin/JS plus Kotlin Wrappers remains the minimum product reference. C# scope is
+independently inventoried, and React retains one declarative strong Props model.
+
+### Final evidence and selected mechanisms
+
+| Area | Final maintained observation and boundary |
+| --- | --- |
+| Contracts | Sixteen complete declaration units, 802 public types, zero build warnings/errors and 86 independent protocol observations: twenty core, fifty wire, two binding-index and fourteen runtime-origin/execution-owner checks. Framework-only assembly references; provider types do not leak into shared contracts. |
+| Capability inventories | 193 historical C# entries plus 24 supplements; 60 Kotlin baseline rows joined individually; 34 BCL families. These are required scope, not implemented-feature totals. |
+| Exact BCL target | 206 selected types, 11,076 declarations and 1,544 linked accessors; 12,620 unique member identities. Across 37 current admitted suites: 207 registry keys, 179 registered declaration rows, 362 static-reference rows and 336 attempted-invocation rows, all separate from asserted behavior. |
+| Shared compiler | Official Roslyn synthesis and verified static-IL import lead to one owned IR. L01–L15 have 120 distinct source scenarios / 123 inputs per ordinary/optimized variant. A separate canonical C03 producer/verifier/emitter executes 18 inputs and three suspension snapshots per formatting variant and rejects fifteen malformed candidates. Formatting variants are not optimization tests. |
+| Floating representation | True unary negation repairs signed zero. The generated Single carrier still fails two signaling-NaN controls: negation 46/48 and direct roundtrip 6/8 per variant. The selected raw-bit representation passes 550 isolated model inputs; that model is not a completed shared compiler implementation. |
+| Normalization | 80,100 generated C# caller inputs per variant and 399,300 separate Unicode16 official relations. Host Unicode17 differs on 138/140 selected newer-character controls, requiring an explicit versioned provider. |
+| Numeric source ports | Actual Complex/Hypot/Matrix source bodies and exact FMA agree on 52,243 inputs per variant. A separate selected unfused estimate profile agrees on 12,193 inputs per variant. NaN classification here does not prove signaling/payload-bit preservation. |
+| Culture collation | Selected compiled comparison/settings agree on 14,336 inputs per variant and with original .NET/native ICU76. Collation elements are native-produced research inputs. A separate ordinary-JS reader matches 1,115,138 real UTrie2 lookups; it is not generated C# or full text-to-element/key/search acceptance. Current ICU76 source, data, option mapping and iterator/key/search routes are fixed. |
+| npm, Props and exports | Real package consumers and actual React/browser/SSR/hydration observations retain separate compile/runtime counts. Node has four actual generated scenarios per variant and four browser builtin negatives. Seventeen independent export scenarios run per variant; strict TS6/TS7 positive consumers are emitted/executed and each rejects seventeen negative lines. Opaque-wrapper React Compiler optimization remains prohibited by the stale-state counterexample. |
+| Code First | Actual metadata drives compiled DTO/accessor/callback/classifier/codec bodies. Fifty-four synchronous graph cases, seventeen separate enum controls and 54 pending-HTTP requests per variant/host run against original .NET on Node/Linux Chromium. Exact constructor defaults, reserved metadata, fallback ambiguity and whole reader windows are corrected. Stateful converter and broader serializer branches retain separate gates. |
+| Debugging and provenance | Actual original C# pauses/frames/stacks are checked in Node Inspector. Shared-lowering changes triggered dependent rebuilds; final suites bind current inputs/providers/outputs. Browser receipts additionally bind their actual bundles and execution results. No stale publication contributes current evidence. |
+
+The final independent review challenged the actual source, oracle, generated
+artifacts and formal documents, not only a checklist. The three Design prose
+surfaces, every packet and all six graph inputs were reread after corrections.
+The final packet amendment clarified NumericOrdering=0x20 within Runtime's 0x3f
+mask; native-produced numeric elements are covered without claiming the portable
+numeric iterator complete. Exact-pin insertion changed only the reviewed link
+lines and placeholder values; the underlying 77 reviewed documents remained equal.
+
+The runtime contract now separates qualified diagnostic origins from an explicit
+PlanOwner that scopes executable region/type/block IDs and body revisions. Wire
+contracts retain closed inherited member contexts, service identity and ordered
+open/closed-static delegate argument roles. These amendments were compiled and
+independently consumed. Foundation instantiates the resolved declarations and
+direct protocol fixtures, then transfers each file; it does not choose the core
+architecture or fill missing shared interfaces.
+
+### Final task graph and ownership
+
+There are **75 planned candidate tasks**, **74 start edges**, **438 acceptance
+edges**, and **506 distinct combined edges**. Both edge sets remain separate and
+their union is acyclic. Every node reaches JS-ACCEPTANCE through the acceptance
+graph itself. The longest unweighted prerequisite path is **20 nodes / 19 edges**:
+Foundation -> IR -> Declarations -> Static IL Import -> Frontend -> Locations ->
+Unicode -> Collation -> Time/Globalization -> Text -> Interop -> Module Link ->
+Shared -> Source Maps -> Build -> Vite -> Debug -> Integration -> Performance ->
+Acceptance. It is a dependency path, not a schedule or measured duration.
+
+The 27 additional tasks split real algorithms and independent boundaries rather
+than multiplying evidence labels. They include static import/type dispatch,
+closures/delegates, spans, task/cancellation, metadata/expressions/dynamic binding;
+independent collection, LINQ, Unicode, encoding, calendar, collation and Regex
+algorithms; TS projection/npm conformance, React lowering, JSON reader/writer/
+materialization and source maps. Parent tasks keep narrower facade/integration
+scope. All sixteen complete declaration files have one final owner. After the
+explicit Foundation creation/transfer, active write scopes have no cross-owner
+overlap. Shared dependency/solution/lockfile/suite registration belongs to
+JS-INTEGRATION; protocol fixtures belong to JS-VALIDATION.
+
+### Document verification and publication boundary
+
+The final Design tree was compared byte-for-byte with its reviewed local committed
+tree before the task ref was advanced. The actual final Design PR-diff command
+selected **zero checks**, completed successfully and classified these maintained
+Markdown files as ordinary prose. The final Design
+[Actions run](https://github.com/IzuSharp/Korda-Design/actions/runs/46283298450)
+also succeeded at that exact head. This is document routing, not product validation.
+
+Plan's first full check correctly rejected two scratch planning fields copied
+into seven backend nodes. The assembler now omits only those fourteen redundant
+fields; the existing schema, task IDs, dependencies, scopes and acceptance text
+are unchanged. The authoritative Design revision remains in the graph's existing
+top-level design.commit and all 77 direction Markdown files. Direct React schema
+and reference checks then passed. The complete rerun of
+`python3 eng/ci/run.py --all --install-dependencies` passed **seven checks,
+including 54 self-tests, in 28.11 seconds**. These checks validate document/graph
+structure and routing, not product behavior or implementation performance.
+
+The final committed PR is additionally selected and checked with
+`python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD --list`
+and the same command without `--list`. The maintained PR description records its
+exact tested content revision and result. Publication verifies that the remote
+tree equals the reviewed local committed tree, and checks the final-head Actions
+status. Temporary outputs remain local; no CI artifact upload is introduced.
+
+Only maintained Design/Plan documents are published. No temporary compiler,
+runtime, source port, generated binding, raw metadata/result, dependency, binary,
+log or agent report enters either repository or another storage service. The Korda
+product repository remains read-only. No main push, merge, deployment or product
+execution is authorized. All 75 nodes remain planned_candidate with
+implementation_authorized=false. The sections below preserve earlier observations
+at their original revisions; their then-pending work is historical.
+
+## Round-two opening scope (historical)
 
 The user requires substantially broader real generated-code validation, exact BCL
 member/overload scope, concrete source-port algorithms, compile-checked public

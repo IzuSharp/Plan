@@ -1,62 +1,142 @@
-# JS-FOUNDATION — Freeze interfaces, project seams and exclusive ownership
+# JS-FOUNDATION — Instantiate the frozen contracts and transfer exclusive ownership
+
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C02, JS-C03, JS-C04, JS-C06, JS-C07, JS-C10, JS-C12, JS-C13, JS-C14, JS-C15 version 0.1.0.
-Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
+Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+pin is `design.commit` in the implementation graph. Read
+[execution-protocol.md](../execution-protocol.md) before work.
 
 ## Goal and frozen inputs
 
-Turn the pinned Design boundary declarations into one buildable contract surface and establish module projects/ownership. Implement no semantic pass or renderer. Every downstream worker receives real stable types and fixture formats, so it can compile against doubles without waiting for the complete compiler.
+Instantiate the already determined complete declarations from Design's
+public-contracts-core/backend/ecosystem documents. Foundation creates the buildable
+projects and records ownership transfer; it does not reopen the IR, serializer,
+interop or Props design. Unresolved foundational research must be settled in the
+Design round before this candidate task can be activated.
 
-Use C03 BoundModule/IIrPass, C06 NativeCallPlan/PublicAbiModel, C07 BindingGraph, C10 WireContractBundle and C12 BuildRequest/Result exactly. Pin .NET SDK 11.0.100 and Roslyn package 5.12.0/source `1324e1d34a0490454837a22370e75bbaeecffb87`; IR/provider separation derives from Kotlin `9180ce6a7a7d3627f88b424717583f28ddca052d`, KS-02. All other package identities come from the pinned C14/C15 inventories, not latest tags.
+The research declarations already compile together in one provider-free Contracts
+assembly; a separately built producer and consumer execute 86 structural/protocol
+checks. Those are bounded contract checks, not acceptance of a production IR
+verifier or compiler. Preserve that distinction when constructing the real seed.
+Pin Linux .NET SDK 11.0.100, C# 15, Roslyn 5.12.0 and every provider/package identity
+in the accepted source manifests. No moving latest resolver is introduced.
 
-## Dependencies and file ownership
+## Dependencies and exclusive ownership transfer
 
-Start: none. Final acceptance: this task's independent contract gates .
-This task is the brief common start boundary. Its broad source scope is temporary: seed declarations in each final module directory, record hashes/owner handoff, and stop editing that domain after acceptance. Shared solution/dependency registration subsequently belongs to JS-INTEGRATION; no two active domain tasks share a production file.
+Start: none. Acceptance: the independent contract/project gates below. Foundation
+has a temporary broad creation scope. After acceptance, each complete declaration
+file has exactly one final owner; every other task is a consumer/reviewer.
 
-| Files | Responsibility |
+All paths below are relative to `src/JavaScript/Korda.JavaScript.Contracts/`.
+
+| Complete declaration unit | Final file owner |
 | --- | --- |
-| `src/JavaScript/Korda.JavaScript.slnx`, `Directory.Build.props`, `Directory.Packages.props` | Independent JS solution, deterministic/nullable/language policy and exact tool pins |
-| `src/JavaScript/Korda.JavaScript.Contracts/Diagnostics/`, `Versioning/`, `Origins/` | Common immutable diagnostics, schema/ABI versions, origins and result envelopes |
-| Final-owner model/interface files named by C02–C12 | Seed complete frozen boundary declarations with no fake algorithm; transfer to named owners |
-| Each module `.csproj` | Explicit references respecting the Design dependency graph |
-| `tests/JavaScript/Directory.Build.props` | Common oracle/test policy; no module-specific fixtures |
-| `packages/javascript/package.json`, lockfile | Exact independent build-tool packages; browser runtime is not this workspace package |
+| `Profiles/TargetProfileContracts.cs` | JS-LANGUAGE-COVERAGE |
+| `IR/Identity.cs`, `IR/IrModel.cs` | JS-IR |
+| `Frontend/FrontendContracts.cs` | JS-FRONTEND |
+| `Runtime/RuntimeContracts.cs` | JS-BCL |
+| `Backend/JavaScriptAst.cs` | JS-JS-AST |
+| `Backend/BackendContracts.cs` | JS-EMITTER |
+| `Build/BuildContracts.cs` | JS-BUILD |
+| `Binding/BindingContracts.cs` | JS-BINDING-IR |
+| `Interop/InteropContracts.cs` | JS-INTEROP |
+| `React/ReactModel.cs` | JS-REACT |
+| `Host/HostContracts.cs` | JS-DOM |
+| `Wire/WireContracts.cs` | JS-WIRE-MODEL |
+| `Portability/SharedContracts.cs` | JS-SHARED |
+| `Validation/ValidationContracts.cs` | JS-VALIDATION |
+| `Packaging/PackageContracts.cs` | JS-PACKAGES |
+
+The Contracts project references only its selected framework assemblies. Roslyn,
+Babel, TypeScript, React, HTTP, ASP.NET and native providers reference it in the
+other direction. User-facing React/interop/BCL facades live in separate projects;
+record declarations for provider planning are not React authoring props classes.
+
+Foundation also seeds the independent JS solution/project files, shared build and
+package pins, test properties and suite registry. Shared solution/dependency/npm
+registration subsequently transfers to JS-INTEGRATION. Do not keep editing an
+accepted domain's files merely because Foundation originally created them.
+
+The independent fixture projects are
+`tests/JavaScript/ContractProtocols/Producer/Producer.csproj` and
+`tests/JavaScript/ContractProtocols/Consumer/Consumer.csproj`, referencing the real
+Contracts project. Foundation has temporary creation ownership of that complete
+fixture directory and `tests/JavaScript/Conformance/Suites/registry.json`.
+At acceptance, the fixture directory transfers to JS-VALIDATION; the registry
+transfers to JS-INTEGRATION. These paths are explicit in the graph. Neither
+requires a completed conformance runner for the initial direct protocol checks.
 
 ## Concrete implementation
 
-1. Enumerate each public boundary type, producer, consumers, final file and schema/ABI version from contracts.md. Resolve any duplicate name before writing source.
-2. Seed the declarations in the final module directory, including closed enums/variants and required fields. An unimplemented service uses an explicit test double in tests, not a production success stub.
-3. Create project references so IR/contract code has no Roslyn/React/Babel/TS/ASP.NET provider dependency. Provider-specific adapters reference the contract direction only.
-4. Establish canonical UTF-8/hash/path rules and deterministic fixture serialization. Numeric literals use tagged exact encodings from C03/C04.
-5. Supply one intentionally minimal valid module, one invalid module, one import/export model, one binding graph and one wire model as declared module fixtures.
-6. Build all contract assemblies and facade declarations with C# 15 and warnings-as-errors. Compile representative fake producer/consumer pairs against the same assemblies.
-7. Record the ownership transfer and API hashes. Freeze the interface version before parallel work begins; later changes go through producer/consumer review.
+1. Copy the complete accepted declaration units verbatim, retaining namespaces,
+   closed variants, identity domains and nullability. Verify their canonical API
+   hashes against the Design source fences; no abbreviated parallel model is legal.
+2. Build one Contracts assembly, independent producer/consumer fixture projects,
+   and the separate authoring facade projects. Add exact dependency references
+   without a provider cycle. Production services remain unimplemented outside the
+   declared test doubles; no success-returning algorithm stub is installed.
+3. Supply minimal valid and invalid fixtures for BoundModule/VerifiedModule,
+   NativeCallPlan/PublicAbiModel, BindingGraph, WireContractBundle and build/package
+   envelopes. Use real shared types, including module-qualified references and
+   exact constants; no dictionary-shaped replacement contracts.
+4. Exercise producer -> serialized fixture -> consumer protocols. Keep logical
+   module/symbol identity separate from content/version and source locations.
+   Literal payloads preserve -0, NaN bits, full-width integers, decimal words and
+   arbitrary UTF-16. A source span cannot stand in for a native call-site ID.
+5. Implement deterministic fixture encoding/hash and validate only the bounded
+   structural rules this task owns. The full canonical IR verifier belongs to
+   JS-IR. Profile IDs do not replace resolved profile content hashes in caches.
+6. Compile with C# 15 and warnings as errors. Inspect public API and assembly
+   references for provider-object leakage. Compile independent producer/consumer
+   projects without implementation assemblies and execute the current 86 protocol
+   checks: twenty core, fifty wire, two binding-index and fourteen runtime-origin/
+   execution-owner observations. Preserve
+   closed generic/service/delegate identities, reader leases/final flags and
+   independent index read/write domains and module-qualified activation/throw/
+   rethrow origins. Execution PlanOwner separately scopes local EH/type/block IDs
+   and closed method arguments; diagnostic origin never substitutes for that owner.
+   The original twenty and the later 72-check checkpoint are
+   historical subsets; rebuilding the amended declarations is required.
+7. Record exact hashes, project reference edges and the one-owner transfer table.
+   Later changes require affected producer/consumer compilation under the same
+   version protocol. Foundation does not become a permanent integration bottleneck.
 
-## Diagnostics and negative behavior
+## Negative behavior and independent acceptance
 
-Reject cyclic project/provider dependencies, duplicate contract definitions, invalid enum variants, provider object leakage and conflicting file ownership. Do not omit a hard field merely to make the seed compile. Missing algorithms remain visibly unimplemented outside acceptance fixtures.
+Reject duplicate/missing declarations, invalid zero IDs, cross-module ID aliasing,
+dangling references, invalid return types, conflicting ownership, provider types
+in contracts and unversioned payload changes. Verify native argument evaluation
+order, omitted argument without an evaluation index, bad-index rejection, two
+modules each with origin 1, and diagnostic resolution to the correct document.
+Roundtrip C05 activation definitions and ordered throw/rethrow origins across
+those modules; reject unknown origin owners and missing local entries. Exercise
+the same diagnostic origin with distinct execution owners, exact body-scoped
+pending-transfer targets with empty cleanup, and rejection of unknown execution
+module/method, stale body content and missing blocks. Those fourteen ownership
+controls do not claim a complete EH dispatcher. Suspension preserves the logical
+runtime activation ID independently from the shared plan and diagnostic origin.
+Changing roots/origins or the resolved content under an unchanged logical profile
+ID must alter the appropriate artifact/cache identity.
 
-## Validation and expected results
-
-Unit tests compare canonical model roundtrips and deterministic hashes. Negative fixtures reject missing required fields, invalid references and provider-only payloads. Compile a fake frontend -> real IR model -> fake backend and a fake Checker -> real BindingGraph -> fake projection. Inspect assembly references to prove no core React/Roslyn/Babel dependency. These are contract tests, not C# execution claims.
-
-Future product acceptance command (not a command executed by this document PR):
+Compile the complete contract source and all fixture producers/consumers from a
+clean Linux checkout. C# authoring facade snippets include required/init/object
+initializers, collection expressions, generic component props and callbacks in
+one declarative Props API. Contract compilation is not runtime component proof.
 
 ```bash
 dotnet build src/JavaScript/Korda.JavaScript.slnx -c Release
+dotnet run --project tests/JavaScript/ContractProtocols/Consumer/Consumer.csproj -c Release
 node tests/JavaScript/Conformance/run.mjs --suite foundation --configuration Release --require-generated
 ```
 
-Record seed build time/size, but do not set product runtime claims. Contract models must not retain a provider compilation/tree or process-global mutable cache. Test one graph with shared references to ensure interning does not duplicate an unbounded object tree.
+Until JS-VALIDATION is ready, the independent contract fixture projects provide
+this task's executable checks; the central runner is required at the combined
+Foundation/Validation checkpoint. Missing providers remain explicit, not pass.
 
-## Delivery and coordination
+## Delivery
 
-Deliver only contract/project scaffolding, fixture schema and handoff table in the future product repository. JS-VALIDATION owns the maintained runner; before it is available the contract unit projects supply this task's independent validation. The runner command becomes mandatory in the combined foundation/validation acceptance checkpoint.
-
-Keep fixtures/source under owned product paths only after separate implementation
-authorization. No public publish, deployment, main push or merge is implied by this
-packet. Foundation's seeded declarations transfer to this owner at acceptance;
-use the actual frozen types for doubles, never create a parallel contract model.
+Deliver complete declarations, project scaffolding, deterministic fixtures and
+ownership/API hash handoff. No semantic implementation, renderer, production
+library clone, release or application is part of this packet. Foundation executes
+resolved design; it is not a substitute for the current research phase.

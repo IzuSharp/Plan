@@ -4,7 +4,12 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/04/05/13 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Canonical declaration source: Design `public-contracts.md` and its core/backend/ecosystem units.
+Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier draft records.
+Foundation seeds the specified interfaces in final owner files and hands them off before
+parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
+
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -13,9 +18,9 @@ to implement every BCL family in one directory.
 
 Start after JS-FOUNDATION with actual frozen symbol/manifest/fixture contracts.
 Acceptance dependencies: JS-FRONTEND, JS-DECLARATIONS, JS-LOCATIONS, JS-NUMERICS,
-JS-DECIMAL, JS-ASYNC, JS-ITERATORS, JS-COLLECTIONS, JS-TEXT, JS-MATH, JS-REGEX,
-JS-TIME-GLOBALIZATION, JS-IO-HOST, JS-DYNAMIC, JS-PORTABLE-IL, JS-MODULE-LINK and
-JS-VALIDATION. The five additional shards all begin independently from Foundation.
+JS-MEMORY-SPANS, JS-DECIMAL, JS-ASYNC, JS-ITERATORS, JS-COLLECTIONS, JS-TEXT, JS-MATH, JS-REGEX,
+JS-TIME-GLOBALIZATION, JS-ENCODING, JS-IO-HOST, JS-DYNAMIC, JS-PORTABLE-IL, JS-MODULE-LINK and
+JS-VALIDATION. All algorithm shards begin independently from Foundation with the actual frozen interfaces.
 No dependency on JS-BUILD, JS-SHARED, Code First or final integration is introduced.
 B23/B29 public Code First/shared-validation adapters remain named external
 integration obligations; their actual joint acceptance belongs to JS-INTEGRATION,
@@ -25,6 +30,7 @@ and must not be promoted to implemented by this component's manifest fixtures.
 
 | Owned path | Responsibility |
 | --- | --- |
+| `src/JavaScript/Korda.JavaScript.Contracts/Runtime/RuntimeContracts.cs` | Sole post-Foundation owner of the entire canonical runtime boundary declaration file; algorithm owners consume/review it |
 | `src/JavaScript/Korda.JavaScript.Library/Inventory/` | Reference metadata reader, public-member inventory and family classification |
 | `src/JavaScript/Korda.JavaScript.Library/Manifests/` | Canonical per-member manifest and domain contributions |
 | `src/JavaScript/Korda.JavaScript.Library/Resolution/` | Exact implementation/capability resolver and dependency explanations |
@@ -33,15 +39,22 @@ and must not be promoted to implemented by this component's manifest fixtures.
 
 | Algorithm domain | Implementation owner |
 | --- | --- |
-| Types, Nullable, tuples, delegates, generic descriptors | JS-DECLARATIONS and JS-LOCATIONS |
+| Type/declaration synthesis, Nullable/tuple semantics | JS-DECLARATIONS with JS-LOCATIONS for value-copy/location semantics |
+| Generic descriptors, interface/virtual dispatch | JS-TYPE-DISPATCH |
+| Closure frames, delegate construction/invocation/equality | JS-CLOSURES-DELEGATES |
 | Numeric widths/IEEE/BigInteger/Int128/Half, Decimal | JS-NUMERICS and JS-DECIMAL |
-| Arrays/slices/refs/unsafe storage/synchronization storage | JS-LOCATIONS, with collection APIs in JS-COLLECTIONS |
-| Task/cancellation/disposal/enumeration | JS-ASYNC, JS-ITERATORS and JS-EXCEPTIONS |
-| Collections, comparers, immutable/frozen/concurrent facades, LINQ | JS-COLLECTIONS; cross-agent storage is an explicit host contract |
-| Strings/identity/intern, Char/Rune, StringBuilder, parsing/formatting, encodings/endian | JS-TEXT |
+| Managed refs, aliases, copy and address semantics | JS-LOCATIONS |
+| Contiguous storage, arrays/slices/Span/Memory, arena and endian access | JS-MEMORY-SPANS, with collection APIs in JS-COLLECTIONS |
+| Task/ValueTask/completion/cancellation runtime | JS-TASKS-CANCELLATION |
+| Async state-machine integration; enumeration and disposal/EH | JS-ASYNC; JS-ITERATORS and JS-EXCEPTIONS |
+| Collections public facade/closure | JS-COLLECTIONS |
+| List/Queue/Stack/linked, hash/comparers, sorted trees | JS-SEQUENCE-COLLECTIONS, JS-HASH-COLLECTIONS, JS-ORDERED-COLLECTIONS |
+| Persistent/frozen, concurrent, LINQ algorithms | JS-PERSISTENT-COLLECTIONS, JS-CONCURRENT-COLLECTIONS, JS-LINQ |
+| Strings/identity/intern, StringBuilder, parsing/formatting | JS-TEXT |
+| Char/Rune/Unicode/normalization; stateful encoding/fallback; BinaryPrimitives facade/endian layout | JS-UNICODE; JS-ENCODING; JS-MEMORY-SPANS |
 | Math/MathF, Complex, vector/matrix/quaternion algorithms | JS-MATH |
-| Regex parser, interpreter, symbolic/nonbacktracking and generated forms | JS-REGEX |
-| Ticks/date/timezones, cultures/calendars/collation/normalization/data packs | JS-TIME-GLOBALIZATION |
+| Regex public facade; parser/program; execution/symbolic kernels | JS-REGEX; JS-REGEX-PARSER; JS-REGEX-ENGINE |
+| Exact Gregorian/tick arithmetic; timezone/culture/data/facade; collation kernels | JS-CALENDAR; JS-TIME-GLOBALIZATION; JS-COLLATION |
 | Streams, HTTP, Guid/random/crypto, resources and host services | JS-IO-HOST |
 | Reflection, dynamic binding, expressions/query-provider protocol | JS-DYNAMIC |
 | Emitted/loaded portable assemblies and runtime-created code | JS-PORTABLE-IL |
@@ -142,3 +155,20 @@ implementation/host diagnostics and generated compatibility report. Show all
 remaining gaps honestly, including external integration, and do not replace
 missing algorithms with research labels or success-shaped stubs. Shared registry
 schema/project/graph changes remain Foundation/coordinator-owned.
+
+## Round-two exact evidence admission
+
+Use Design `bcl-members.md` and its B01–B34 curated type/member packets. The complete
+reference census, normative selected target surface, registered implementations,
+static call references, observed exact invocations and asserted semantic branches
+are six separate quantities. No family/type green status is inferred from a few
+passing consumers. Keep unknown/unclassified surface visible with owners. Raw
+reference metadata dumps and temporary prototype files are not product manifests.
+
+A source-port route may compile selected upstream C# bodies through the official
+Roslyn Emit/verified static importer, mapping original BCL members to generated
+managed bodies after binding and before closure. It must preserve original public
+type identity, exact generic/field/virtual semantics, source/license provenance and
+helper dependencies. It is not a runtime IL interpreter or an automatic claim that
+all binary NuGet/Runtime assemblies are compatible. Leaf native/intrinsic adapters
+are explicit exact members; missing closure is a diagnostic.

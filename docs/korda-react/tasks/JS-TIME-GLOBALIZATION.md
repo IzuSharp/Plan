@@ -4,14 +4,19 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, B17/B18 and
+Canonical declaration source: Design `public-contracts.md` and its core/backend/ecosystem units.
+Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier draft records.
+Foundation seeds the specified interfaces in final owner files and hands them off before
+parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
+
+Implement JS-C05 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, B17/B18 and
 DS-26/28/29. DateTime/Offset/Only/TimeSpan use managed tick/flag representations;
 globalization uses portable algorithms plus pinned data. Intl is a tested adapter
 or optimization, not a claim that all CultureInfo behavior matches a browser.
 
 Start after JS-FOUNDATION with frozen string/format/clock interfaces and dataset
 fixtures. Module acceptance dependencies: JS-NUMERICS, JS-DECLARATIONS,
-JS-LOCATIONS and JS-VALIDATION. JS-TEXT consumes this shard's culture data; to avoid
+JS-LOCATIONS, JS-UNICODE, JS-CALENDAR, JS-COLLATION, JS-EXCEPTIONS, JS-JS-AST and JS-VALIDATION. JS-TEXT consumes this shard's culture data; to avoid
 a dependency cycle, isolated date/culture tests use the real interface with a
 string/format test double. JS-BCL and JS-LANGUAGE-COVERAGE must subsequently
 accept the public managed facade against actual JS-TEXT, not that test double.
@@ -20,9 +25,13 @@ accept the public managed facade against actual JS-TEXT, not that test double.
 
 | Owned path | Work |
 | --- | --- |
-| `packages/javascript/runtime/time/` | Tick arithmetic, calendar values, timezone rules, TimeProvider and monotonic timestamps |
-| `packages/javascript/runtime/globalization/` | CultureInfo/TextInfo/CompareInfo, normalization/casing/collation and data readers |
-| `src/JavaScript/Korda.JavaScript.Library/Globalization/` | Dataset manifest/generation and API/helper mapping |
+| `packages/javascript/runtime/time/facade/` | Date/time public facade and parse/format integration |
+| `packages/javascript/runtime/time/timezone/` | TZif/POSIX rules, offsets and ambiguous/invalid conversion |
+| `packages/javascript/runtime/time/providers/` | TimeProvider wall/monotonic clocks and timer scheduling |
+| `packages/javascript/runtime/globalization/facade/` | CultureInfo/TextInfo/CompareInfo public validation and kernel integration |
+| `packages/javascript/runtime/globalization/culture/` | Versioned culture records, names and formatting/casing policy |
+| `src/JavaScript/Korda.JavaScript.Library/Globalization/Facade/` | Exact public API/helper mapping |
+| `src/JavaScript/Korda.JavaScript.Library/Globalization/Culture/` | Culture dataset manifest/generation and availability |
 | `tests/JavaScript/TimeGlobalization/`, `tests/JavaScript/Conformance/Fixtures/time-globalization/` | Boundary/timezone/culture/data-version oracles |
 
 Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: DateTime.cs tick/kind
@@ -43,25 +52,28 @@ reports 2026c. Do not conflate those two timezone sources.
 
 ## Ordered implementation
 
-1. Define immutable DateTime ticks plus kind/ambiguous-DST flags; DateTimeOffset
-   retains offset and instant; DateOnly/TimeOnly/TimeSpan have exact ranges and
-   100 ns arithmetic. JS Date is only a host-clock/native-boundary adapter.
-2. Port Gregorian/calendar conversion, leap/range checks, add/subtract, parse/
-   format rules and Kind-sensitive comparisons/conversions using the selected
-   .NET source. Preserve values that differ by one tick below JS millisecond
-   precision. Ambiguous/invalid local times are explicit cases.
+1. Consume JS-CALENDAR exact tick/kind/offset/day value policies and arithmetic.
+   This parent owns timezone/culture/clock and public formatting integration, not
+   a second calendar kernel. JS Date is only a host-clock/native-boundary adapter.
+2. Integrate calendar kernels with alternate calendars, parse/format rules and
+   Kind-sensitive timezone conversions using the selected source. Preserve all
+   ticks through the facade; ambiguous/invalid local times and DateTimeOffset
+   offset constraints are explicit. Scalar Gregorian arithmetic remains JS-CALENDAR.
 3. Parse versioned TZif data and POSIX tail rules into the same adjustment-rule
    model. Ship data as separately loadable assets with version/hash and a declared
    available-zone set. A sync timezone call cannot unexpectedly fetch data.
 4. Generate a portable culture data pack from the pinned source/data: names,
-   number/date symbols, calendars, casing/normalization tables and collation
-   tries/tailorings. Record per-file license and data-version hashes; invariant
+   number/date symbols and calendars. Consume JS-UNICODE normalization/property
+   packs and JS-COLLATION tries/tailorings by exact version/hash, rather than owning
+   duplicate kernels or datasets. Record per-file license and data-version hashes; invariant
    mode is explicitly named rather than silently selected on a missing culture.
-5. Port ICU collation element iteration and contractions/expansions, normalization
-   and weight comparisons, including script reorder, variable weights and
-   backwards secondary levels. Map .NET CompareOptions to exact policy and
-   sort-key/equality/hash behavior. Casing and normalization use the same data
-   version, not unrelated ambient browser Unicode tables.
+5. Consume JS-UNICODE category/scalar/base-case/normalization tables with an exact
+   version join; this owner retains culture selection and culture-specific casing
+   policy. JS-COLLATION owns element iteration, contractions/expansions, weights,
+   keys/search and Runtime option-tailoring generation. This facade maps exact
+   CompareInfo overloads and validates CompareOptions before dispatching to that
+   kernel. JS-TEXT owns String normalization overloads and managed identity;
+   JS-UNICODE owns their normalization algorithm. Do not recreate either here.
 6. Reuse native Intl only for a member/option/data combination with differential
    proof; retain portable fallback for unsupported or mismatching cases. Record
    host ICU/CLDR versions when available, and invalidate native-adapter decisions

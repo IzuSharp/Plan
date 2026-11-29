@@ -1,0 +1,113 @@
+# JS-MEMORY-SPANS — implement spans, inline storage and typed memory arenas
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependency boundary
+
+Implement the proposed 0.2.0 contracts from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+`public-contracts-core.md`, `public-contracts-backend.md`,
+`compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
+and `language-validation-round2.md` define the shared data and experimental limits.
+Contracts: JS-C01, JS-C03, JS-C05, JS-C13. Linux is the only build-host scope.
+
+Start dependency: **JS-FOUNDATION**. Foundation seeds the actual declaration
+assembly, project registrations and fixture protocols; it implements no domain
+algorithm. Work may begin using those real interfaces and independently verified
+frozen inputs. No duplicate BoundModule/TypeId/runtime ABI is permitted.
+Acceptance dependencies: **JS-LOCATIONS, JS-TYPE-DISPATCH, JS-NUMERICS, JS-VALIDATION**. Acceptance consumes their actual
+modules. A mock run cannot establish generated C# language coverage.
+
+JS-LOCATIONS owns generic value copying/boxing/location capture. This packet owns
+contiguous storage/layout/slices and consumes those location identities. BCL
+encoding/regex/collections consume this one memory contract, with no private Span
+reimplementation.
+
+## Exclusive files
+
+- `src/JavaScript/Korda.JavaScript.Lowering/Memory/**`
+- `packages/javascript/runtime/memory/**`
+- `tests/JavaScript/MemorySpans/**`
+- `tests/JavaScript/Conformance/Fixtures/memory-spans/**`
+
+The shared contract declaration files retain their separately named original
+owners. This packet does not edit project/solution registration, another domain's
+algorithms, graph, conformance runner or registry. JS-INTEGRATION owns final joins.
+
+## Mature source and adaptation
+
+Runtime deae2e32 Span.cs, ReadOnlySpan.cs, MemoryMarshal.cs, Unsafe.cs and
+Array.CoreCLR.cs supply constructor/bounds/copy/array rules; Roslyn1324e1d3
+InlineArray and CollectionBuilder emitted helpers are real import inputs. DS-31
+covers portable unsafe execution alternatives. Preserve exact UTF-16 and primitive
+layout rather than using JS Number as all memory representations.
+
+## Concrete algorithm and handoff
+
+1. Represent span as copied value descriptor (typed base location,length), not a
+   copied array. Array, inline-array and arena bases retain owner/path identity.
+   Default/empty spans have null pinnable refs; a single-byref constructor length
+   is one. Slice validates range and then offsets the same base.
+2. InlineArray uses metadata element count and actual element type. Copy its value
+   slots recursively while retaining reference fields. Unsafe.As from inline
+   storage yields the first typed location; offset only contiguous storage.
+3. Implement primitive byte arenas with target byte order and exact widths from
+   TargetProfileDefinition. Reinterpret through typed bits, not numeric casts.
+   Validate alignment/lifetime/layout or emit explicit diagnosed unsupported shape
+   while the remaining implementation stays in scope. Pointers never pretend to
+   be a host process address; native function pointers use a declared function table.
+4. Preserve readonly/volatile/unaligned prefixes and ref escape lifetime metadata.
+   A writable vector location requires the actual element type. Managed internal
+   inline slots may have a separate known type from a host array property; do not
+   discard that type when using the shared array store helper.
+5. Rectangular arrays retain rank,lengths,lower bounds and row-major strides. Get,
+   Set,Address,Length and dimension errors are separate from vector operations.
+   FieldRvaData uses immutable bytes/hash and decodes char/numeric widths exactly.
+6. Integrate managed memory/ReadOnlyMemory/MemoryManager leases with explicit owner
+   retention and release. Stack arena storage cannot survive a prohibited escape;
+   pooled memory cannot be reused while a retained view is live. SharedArrayBuffer
+   and Atomics are a separately enabled host profile with explicit memory-order
+   and alignment tests, not an inference from single-agent success.
+
+## Required positive, negative and combination fixtures
+
+| Input / operation | Required result / observation |
+| --- | --- |
+| Copy InlineArray[3] then mutate copy | Original3, copy9, final original4 |
+| Span slice/ref writes over array and single byref | Shared storage mutation, exact length/bounds |
+| Unsafe.AreSame on same/different locals/fields/elements | true,false for each independent location pair |
+| Unsafe.As<int,float> then write2f | Original integer bits1073741824, no numeric conversion |
+| String[] exposed as writable Object Span/ref | ArrayTypeMismatchException |
+| int[2,3] ref traversal, Char RVA lone surrogate | Correct row-major addresses; char units65,233,55296 |
+| Escape stack ref across forbidden await or use released owner | Roslyn/verifier diagnostic or declared lifetime guard, never silently dangling |
+
+Each generated case records original source, .NET control, compiler/profile/body
+hashes, canonical IR verification, emitted output and actual runtime/provider
+closure. Preserve failure observations before repair. Record method/member IDs
+and scenario IDs separately from input permutations, variants and assertion count.
+The component lane may validate an owned artifact; only the generated lane may
+claim C# -> IR -> JS behavior. Negative input must produce a structured diagnostic
+at the responsible boundary, not an unexpected host exception.
+
+Future commands:
+
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/MemorySpans/MemorySpans.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite memory-spans --configuration Release --require-generated
+```
+
+These are implementation acceptance commands, not a claim the product projects
+already exist. Use the named pinned upstream tests and add the adversarial
+combinations below; do not substitute only the research happy-path examples.
+
+## Costs and completion gate
+
+Span copies are fixed-size descriptors; inline-array copy cost is element-count
+linear. Allocations and retained owners are measured. Arena limits are explicit
+profile/host constraints. Test primitive aliasing and lifetime independently from
+pointer arithmetic; do not count unsafe parse success as executed memory support.
+
+Completion requires source/license mapping, exact implemented symbols/shapes,
+actual command results, unresolved branch/member inventory and independent peer
+review. Research experiments do not authorize product implementation. Any real
+platform constraint requires a precise failing operation plus tested alternate
+routes; difficulty is not evidence of impossibility.

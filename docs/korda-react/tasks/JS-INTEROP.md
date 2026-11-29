@@ -6,9 +6,15 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C06 v0.1.0 in
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and owned files
 
@@ -22,8 +28,9 @@ available through JS-TEXT's dependencies and the real JS AST/emitter chain.
 JS-INTEGRATION later joins the complete application/build path. Development can
 start before that integration; protocol tests do not accept semantic adapters.
 
-Own `src/JavaScript/Korda.JavaScript.Interop/{ExternalSymbolContract,NativeCallPlan,
-NativeCallPlanner,ConversionPlanner,PublicAbiModel,ExportPlanner,Diagnostics}.cs`,
+Own `src/JavaScript/Korda.JavaScript.Contracts/Interop/`,
+`src/JavaScript/Korda.JavaScript.Interop/{NativeCallPlanner,ConversionPlanner,
+ExportPlanner,Diagnostics}.cs`,
 its `Analysis/`, `Lowering/`, `Metadata/` subdirectories,
 `packages/javascript/interop-runtime/`, `tests/JavaScript/Interop/`, and
 `tests/JavaScript/Conformance/Fixtures/interop/`.
@@ -52,8 +59,8 @@ license and translated tests. Do not copy the whole Kotlin coroutine runtime.
 
 ## Interfaces and algorithm
 
-Implement `BindExternal(SymbolId, BindingManifest) -> ExternalSymbolContract`,
-`PlanNativeCall(BoundCall, ExternalSymbolContract) -> NativeCallPlan`, and
+Implement `BindExternal(SymbolReference, BindingManifest) -> ExternalBinding`,
+`PlanNativeCall(BoundCall, ExternalBinding) -> NativeCallPlan`, and
 `BuildPublicAbi(ExportRoots, SemanticModel, AbiPolicy) -> PublicAbiModel` exactly as
 the pinned contract. Immutable plans carry receiver, import/export kind, ordered
 arguments, presence, conversion, exception, lifetime and source-origin data.
@@ -64,6 +71,12 @@ arguments, presence, conversion, exception, lifetime and source-origin data.
 2. Capture receiver and arguments in C# source order, including named arguments.
    Reorder only captured values to native parameter positions. Preserve native
    `this`, optional omission, explicit undefined, null, rest and `arguments.length`.
+   Preserve source ArgumentKind before IL erases omission. The static-IL route
+   emits a provenance-bearing call-site trampoline before Emit; ordinary source
+   lowering creates the same plan directly. Omitted slots have no evaluation
+   index; trim only omitted trailing slots and retain interior undefined positions.
+   Extend the bounded static/nongeneric prototype to generic, receiver, ref and
+   rest forms with equivalence tests, not argument-value/PDB heuristics.
 3. Check the native signature against C# selected overload and conversion metadata.
    Keep exact property write types; implement flow-aware KJSI1203 so an unknown
    Optional value cannot bypass a known-defined requirement.
@@ -72,7 +85,13 @@ arguments, presence, conversion, exception, lifetime and source-origin data.
    exception shapes. Ordinary C# union/value semantics remain intact.
 5. Preserve callback identity and lifecycle. A direct native callback passes
    unchanged; a required delegate adapter has a stable identity for its actual
-   target/method/invocation contract. Subscription disposal releases strong roots.
+   target/method/invocation contract. A BoundHandle also keys the native receiver:
+   shared prototype functions on different objects must keep distinct receiver
+   views, while repeated reads of one receiver remain stable. Use the managed and
+   native conversion ABI, not Checker node IDs or callback parameter spellings;
+   R2-N15 on/off declarations deliberately have different local callback IDs.
+   Reverse associations remain weak and contract-specific. Subscription disposal
+   releases strong roots.
 6. Build exports before DCE, preserving reachable public signatures and the chosen
    representations. Produce typed diagnostics/adapters for non-plain-JS forms,
    not inaccurate `any` declarations. Send the same PublicAbiModel to JS and DTS
@@ -96,7 +115,7 @@ arguments, presence, conversion, exception, lifetime and source-origin data.
 | --- | --- |
 | Native method reading `this`, then an extracted unbound method | Bound call sees original receiver; unsafe extraction is diagnosed or explicitly bound |
 | Named C# arguments with logged receiver/argument effects | Exact C# source log, correctly arranged native values, each effect once |
-| Missing trailing argument / explicit undefined / null / missing middle slot | Correct `arguments.length`, own presence and value distinctions |
+| Missing trailing argument / explicitly identical default / explicit undefined / null / missing middle slot | Correct `arguments.length`, own presence and value distinctions |
 | `name?: string` assigned Undefined or a possibly undefined variable | KJSI1203; defined/narrowed string accepted; required `string \| undefined` still requires presence |
 | Add/remove same method-group or saved callback, 10,000 cycles | No residual listeners or live subscription roots; correct target and function identity |
 | Task success/fault/cancel and native Promise rejection | Exact declared result/error/cancel mapping; adapter cleanup once; no swallowed rejection |
@@ -123,8 +142,11 @@ Final module acceptance must execute Task success/fault/cancel against the actua
 JS-ASYNC implementation, numeric edge cases against JS-NUMERICS and .NET, and
 class/struct/generic/union exports against JS-DECLARATIONS.
 Foreign reentry must run through JS-EXCEPTIONS and string boundaries through
-JS-TEXT. NPM-E18 is shared-model evidence only, not a substitute for these real
-generated callback/adapter tests. A passing fixture-based
+JS-TEXT. NPM-E18 remains shared-model evidence. Round-two R2-N08 separately demonstrates
+seventeen generated export scenarios, ABI-driven declarations, strict TS6/TS7
+consumers and actual emitted TS execution; R2-N10 demonstrates eleven native
+presence scenarios in two variants and thirteen equivalent .NET rewrite requests.
+Reconstruct and extend those finite cases; they do not accept every conversion. A passing fixture-based
 NativeCallPlan/ABI protocol check is a narrower milestone and cannot close this
 packet while those real conversions are missing.
 

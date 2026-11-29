@@ -1,57 +1,87 @@
 # JS-DEBUG — Preserve C# source origins through maps and real debugger sessions
 
-Status: `planned_candidate`; product implementation is **not authorized**.
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C03, JS-C04, JS-C11, JS-C12, JS-C13 version 0.1.0.
-Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
+Status: `planned_candidate`; product implementation is **not authorized**.
+Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+pin is `design.commit` in the implementation graph. Read
+[execution-protocol.md](../execution-protocol.md) before work.
 
 ## Goal and frozen inputs
 
-Make original C# source locations and logical async/debug variables inspectable in actual Node/browser debugging without pretending JS has CLR stack/heap objects. Source exposure obeys the portability contract.
+Use accepted original-source maps and typed debug storage records to inspect real
+C# execution in Linux Node/Chromium debugger protocols. Distinguish unavailable
+optimized variables from fabricated values and native JS frames from managed
+logical async frames. This task does not implement a new C# IDE or CLR debugger.
 
-Kotlin `9180ce6a7a7d3627f88b424717583f28ddca052d`: SourceMap3Builder/SourceMapsInfo (KS-13). Babel `fea299601299eac3eb60ec645617ce040b7ad3a7`: SourceMap.mark and input/source content handling (BS-02). Vite `841132ea38d02036bf436375357779af51a68ce5`: map composition. KV-07 and FS-E04 actually verified Model.cs:4:40 maps; the browser probe hit a generated JS breakpoint, so original-C# breakpoint placement is a separate product gate.
+Consume JS-C03 origins, JS-C04 maps/DebugVariable storage and JS-C11 source-exposure
+policy. JS-SOURCE-MAPS owns projection/composition algorithms. The round-two
+experiment sets a real Beta.cs breakpoint, reads actual parameter storage and
+maps an Alpha.cs exception in both output variants; the earlier generated-JS-only
+breakpoint is historical evidence, not the current limit for that narrow case.
 
-## Dependencies and file ownership
+## Dependencies and exclusive files
 
-Start: JS-FOUNDATION. Final acceptance: JS-BUILD, JS-VITE, JS-ASYNC .
-Develop map/sidecar fixtures immediately after Foundation. Final acceptance uses real compiled async/callback code, Vite map composition and actual Node/Chromium debug protocols. Do not modify semantic lowering merely to make a debugger display a guessed value.
+Start: JS-FOUNDATION. Acceptance: JS-BUILD, JS-VITE, JS-ASYNC,
+JS-SOURCE-MAPS, JS-TASKS-CANCELLATION. Develop protocol/scope adapters from the frozen
+records. Final acceptance requires actual generated code, async state, source maps
+and real inspector/CDP sessions.
 
 | Files | Responsibility |
 | --- | --- |
-| `Debugging/{DebugSymbolModel,OriginProjection,SidecarWriter}.cs` | Versioned original names, locals/state fields and emitted ranges |
-| `packages/javascript/debug/{maps,breakpoints,scopes,adapter}.mjs` | Existing inspector/CDP protocol integration and source selection |
-| `Fixtures/debug/` | C# lambdas/async/throws/optimized scopes and protected sources |
+| `Korda.JavaScript.Debugging/Scopes/{ScopeIndex,StorageResolver,ValueView}.cs` | Typed locals/parameters/this/captured/hoisted storage and liveness |
+| `Debugging/Adapters/{DebugSidecar,DebuggerSession,ProtocolDiagnostics}.cs` | Artifact/ABI identity, session lifecycle and unavailable reasons |
+| `packages/javascript/debug/{breakpoints,scopes,adapter}/` | Actual inspector/CDP integration and source/range selection |
+| `Fixtures/debug/` | Real source breakpoints, values, async and optimized negatives |
+
+No ownership of Maps/ or BackendContracts is implied. Changes to those records go
+to JS-SOURCE-MAPS/JS-EMITTER as appropriate; no duplicate debug schema is created.
 
 ## Concrete implementation
 
-1. Consume actual C03 origins and C04 map outputs; retain synthesized markers instead of inventing source statements.
-2. Associate module/runtime ABI with a debug sidecar of semantic locals, copies, state-machine fields and type descriptors. Optimized-away values are explicitly unavailable.
-3. Compose mappings through the real bundler and normalize repository-relative paths. Never embed protected mixed/server sources by default.
-4. Resolve original-source breakpoint requests into executable generated positions and report verified/unbound state. Handle one source statement mapping to multiple generated ranges.
-5. Map thrown and logical async frames without claiming the native JS stack is a CLR stack. Avoid double-mapping an already composed trace.
-6. Read locals through the declared representation only while the frame/state is valid; no eval is required for ordinary inspection. Do not fabricate a boxed C# object from a JS primitive when metadata is absent.
+1. Validate map, debug-sidecar, module/body/profile and runtime ABI hashes before
+   attaching a logical view. Resolve original requests through accepted map queries
+   and the engine's possible executable locations. Report verified/unbound state;
+   a relocated generated-control pause is not an original C# hit.
+2. Resolve DebugVariable kind, logical local/parameter ordinal, declared type,
+   source scope and emitted live ranges. Evaluate only the explicit closed storage
+   variants: generated identifier, field, index, constant or unavailable reason.
+   Account for value copies and object identity through the managed representation.
+3. Handle captured and hoisted locals with their real closure/state-machine
+   storage and current validity. Distinguish not-yet-initialized, out-of-scope,
+   disposed and optimized-away values. Do not expose a stale activation after await.
+4. Display the actual exception source and, where sidecar metadata proves it,
+   logical async continuation frames. Preserve generated control frames truthfully
+   and avoid applying an already-composed map twice.
+5. Integrate with normal C# editor language services and existing JS debugger
+   adapters through documented configuration. Ordinary inspection follows typed
+   storage; arbitrary C# expression evaluation is a separately scoped capability.
+6. Observe JS-SHARED's source exposure policy and allow attach/detach/cancel without
+   keeping paused child processes, body resources or stale build generations.
 
-## Diagnostics and negative behavior
+## Diagnostics and validation
 
-Implement KJSDEBUG0001/0002. Missing/invalid map or mismatched sidecar/runtime ABI reports unavailable debug information. Protected source exposure fails publication. An unbound breakpoint is not counted as a hit.
+Use KJSDEBUG0001/0002 for missing/invalid information and ABI mismatch, with explicit
+unavailable states. Protected source exposure fails publication. A debugger failure
+is not converted into a compiler language failure or silent success.
 
-## Validation and expected results
-
-Set breakpoints by original C# file/line in a normal method, branch, nested lambda, async continuation and generated callback; observe actual inspector pauses. Verify thrown stack location, captured variable identity and optimized-away status. Run debug and minified production maps, dynamic chunks, source path changes and two modules with equal basenames. Negative tests include malformed maps, stale sidecars and secret text in sourcesContent.
-
-Future product acceptance command (not a command executed by this document PR):
+Reproduce the actual two-file breakpoint/exception/parameter case. Extend to
+branch, nested lambda, event callback, generic method and async continuation in
+Node and Chromium. Verify captured identity, local mutation, parameter/this views,
+value-copy behavior and optimized-away status. Test minified bundles/dynamic chunks,
+same-basename documents, source edits, stale sidecars and source-content sentinels.
+All cases use normal compiler-generated files and both output variants.
 
 ```bash
 node tests/JavaScript/Conformance/run.mjs --suite debug --configuration Release --require-generated
 ```
 
-Debug sidecars/maps are excluded from ordinary production runtime unless requested. Measure map generation/composition size and time; avoid expanding one source record per AST character. Breakpoint resolution should index source segments rather than rescan every bundle on each request.
+Maps/sidecars are optional production artifacts. Measure attach/index/query costs
+and avoid rescanning every bundle for each breakpoint or retaining whole provider
+compilations. Do not claim a complete CLR debugger from a successful parameter view.
 
-## Delivery and coordination
+## Delivery
 
-Deliver map/sidecar adapters and real debugger fixtures. JS-C04 remains the source-map writer authority; JS-SHARED owns exposure policy. IDE setup documentation must use normal C# language services and the actual installed debugger interface, not an assumed custom IDE.
-
-Keep fixtures/source under owned product paths only after separate implementation
-authorization. No public publish, deployment, main push or merge is implied by this
-packet. Foundation's seeded declarations transfer to this owner at acceptance;
-use the actual frozen types for doubles, never create a parallel contract model.
+Deliver session/scope adapters, ordinary IDE configuration and actual debugger
+fixtures. Source maps, source exposure and semantic lowering remain with their
+owners. JS-INTEGRATION verifies the public local development workflow.

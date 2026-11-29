@@ -6,8 +6,14 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C09 v0.1.0,
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C09 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and ownership
 
@@ -15,7 +21,8 @@ Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-BINDING-GENERATOR,
 JS-INTEROP and JS-ITERATORS. Frozen declarations/native-call fixtures permit
 parallel work; final acceptance must consume actual generator, interop and
 iterator implementations, including early disposal of native async streams.
-Own `src/JavaScript/Korda.JavaScript.Node/{Bindings,Profiles,Adapters,Metadata}/`,
+Consume the HostContracts declaration unit owned by JS-DOM; do not maintain a
+second host enum/profile model. Own `src/JavaScript/Korda.JavaScript.Node/{Bindings,Profiles,Adapters,Metadata}/`,
 `packages/javascript/node-bindings/`, `tests/JavaScript/Node/` and
 `tests/JavaScript/Conformance/Fixtures/node/`. Do not edit the shared runner,
 browser package, C# File BCL implementation or React server rendering package.
@@ -83,6 +90,16 @@ copy unresolved Any output.
 | Missing native add-on/incorrect ABI | Explicit load/deployment diagnostic, never a false portability claim |
 | 10,000 event and file-handle lifecycle repetitions | Zero live owned handles/listeners after cleanup; no growing strong adapter registry |
 
+## Connected compiler baseline
+
+R2-N15 supplies four actual C# consumer scenarios in two variants: EventEmitter
+on/off identity, shared prototype functions with stable per-receiver views,
+async UTF-8 file/path/byte-count results, and ENOENT reaching a C# catch. Rebuild
+these through the canonical graph and real modules. The browser's four Node-builtin
+resolution errors are a host-negative control, not the product KJSH diagnostic.
+The packet's abort, Buffer aliasing, stream/iterator, process and worker obligations
+still require their own compiled acceptance; these four cases do not close them.
+
 ## Commands and measurable gate
 
 Implement/run:
@@ -95,7 +112,7 @@ node tests/JavaScript/Conformance/run.mjs --suite node --configuration Release -
 Fixtures distinguish native oracle, declaration-only and actual generated-C# lanes.
 No handwritten JS can satisfy a generated lane. NPM-E16 provides the small native
 oracle baseline; product acceptance requires real compiled calls and generated
-declarations. Run on the selected supported Node versions/platforms and state
+declarations. Run on the selected supported Node versions on Linux and state
 which native extensions/platform cases remain objectively unexecuted.
 
 Direct compatible builtin calls add no wrapper allocation. Shared Buffer views

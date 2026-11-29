@@ -1,8 +1,10 @@
 # JS-SERVER — Generate optional ASP.NET and Native AOT contract adapters
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C10, JS-C12, JS-C13, JS-C15 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ ASP.NET Core 11.0.0 `1def4cdc07dc10fc267136060e3ef5c1a96d4a99`: RequestDelegateG
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-WIRE-MODEL, JS-WIRE-CODECS .
+Start: JS-FOUNDATION. Final acceptance: JS-WIRE-MODEL, JS-WIRE-CODECS.
 Server code generation can start from frozen WireContractBundle and .NET implementations. Final acceptance compares its effective JsonTypeInfo and wire bytes with real JS codecs. It does not depend on JS-CLIENT to unit-test registration, avoiding a circular generator relationship.
 
 | Files | Responsibility |
@@ -56,6 +58,19 @@ node tests/JavaScript/Conformance/run.mjs --suite server --configuration Release
 ```
 
 Measure startup, native binary size and endpoint allocations as attributable server figures, separately from client/compiler overhead. Do not promise the 10,734,224-byte research fixture size as a package budget. Generated adapters must not add per-call reflection, dynamic invocation or whole-assembly scanning.
+
+## Round-two contract agreement
+
+The same exact ConstructionPlan and independent SerializationPlan behavior hashes
+must agree with the official .NET Metadata context, including field/getter order,
+ignore/ShouldSerialize, nullable getter policy and callbacks. Read and write
+agreement are separate assertions. The source-generated context is emitted by
+JS-WIRE-CODECS; server integration never clones that generator or C10 records.
+
+Retain Linux managed and Native AOT as distinct actual execution lanes. Current
+research generated codecs do not substitute for the native-server oracle. Verify
+an explicitly selected continuation endpoint using the matching serializer mode
+and cancellation lifecycle without changing the buffered default implicitly.
 
 ## Delivery and coordination
 

@@ -5,13 +5,14 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
-`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, contracts 0.1.0. JS-C09 owns native browser/Node bindings;
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, contracts 0.2.0. JS-C09 owns native browser/Node bindings;
 this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
 Code First generation and transport interfaces, not these BCL implementations.
 
 Start after JS-FOUNDATION with frozen host-stream/clock/cancel/crypto interfaces.
-Acceptance requires JS-TEXT, JS-NUMERICS, JS-LOCATIONS, JS-ASYNC, JS-ITERATORS,
-JS-TIME-GLOBALIZATION and JS-VALIDATION. Real browser/Node adapters are exercised
+Acceptance requires JS-TEXT, JS-ENCODING, JS-NUMERICS, JS-LOCATIONS, JS-ASYNC,
+JS-ITERATORS, JS-TIME-GLOBALIZATION, JS-DOM, JS-NODE and JS-VALIDATION.
+Real browser/Node adapters are exercised
 in this task and JS-BCL; unsupported host operations get exact capability errors.
 
 ## Ownership and source basis
@@ -38,9 +39,12 @@ binding metadata does not change their CORS/header/process restrictions.
    seek/read/write/flush/dispose capabilities. Preserve partial reads, zero-byte
    versus EOF, buffering and cancellation. MemoryStream is portable storage;
    nonseekable host streams reject seek precisely.
-2. Layer readers/writers on JS-TEXT encoders/decoders with incremental state,
+2. Layer readers/writers on JS-ENCODING encoders/decoders with incremental state,
    leave-open and disposal order. Async stream adapters preserve backpressure and
    early DisposeAsync; don't read an entire response to simulate every operation.
+   JS-TEXT supplies managed string identity and text-facing APIs. JS-DOM/JS-NODE
+   supply the actual C09 host adapters; component doubles permit parallel startup
+   but cannot satisfy the final native-host acceptance rows.
 3. Implement HttpClient's synchronous pre-send validation, async transport,
    cancellation/timeout ownership, completion options and optional buffering.
    Dispose response/content/transport resources on each failure path. Header/URI/

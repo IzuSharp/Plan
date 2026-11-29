@@ -1,8 +1,10 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C05, JS-C06, JS-C10, JS-C13 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,12 +15,12 @@ Full-stack.md sections 2/6/7 own the request and HttpResponse contracts. NSwag `
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-WIRE-CODECS, JS-INTEROP, JS-ASYNC, JS-ITERATORS.
+Start: JS-FOUNDATION. Final acceptance: JS-WIRE-CODECS, JS-INTEROP, JS-ASYNC, JS-ITERATORS, JS-TASKS-CANCELLATION, JS-JSON-READER.
 Use seeded request/response/codec interfaces and a deterministic fake transport to start. Final Task/Promise/cancellation behavior links real JS-ASYNC and JS-INTEROP. Endpoint/server ownership is JS-SERVER; client tests also use a minimal independent HTTP control to prevent both generated sides sharing one unnoticed defect.
 
 | Files | Responsibility |
 | --- | --- |
-| `Korda.Client/{IHttpTransport,WireRequest,HttpResponse,ApiException,ClientOptions}.cs` | Frozen request/owned-response/error and configuration API |
+| `Korda.Client/{ApiException,CodecException,ClientOptions}.cs` | Client configuration/errors; consume request/response/transport declarations from shared C10 |
 | `Korda.Client.Generator/{ClientWriter,RouteEncoder,ResponseSwitch}.cs` | Typed interface implementation and deterministic operation code |
 | `Korda.Client/Transports/{FetchTransport,HttpClientTransport}.cs` | Explicit JS/.NET host implementations through approved bindings |
 | `packages/javascript/client/{request,ndjson,binary,multipart}.mjs` | Thin host primitives only where native bindings require them |
@@ -60,6 +62,26 @@ node tests/JavaScript/Conformance/run.mjs --suite client --configuration Release
 ```
 
 Use matched request/codec/cancel/disposal paths under C13. Measure encode/decode and transport overhead separately from network wait. Repeated success/error/abort/early-stream disposal must not retain per-call registrations or buffers; peak NDJSON memory is bounded by configured line/buffer limits, not total stream length.
+
+## Round-two generated transport integration
+
+JS-C10's request/response/IHttpTransport declarations live only in the shared
+WireContracts unit; this task consumes them and owns concrete transports, client
+options/error facades and generation. Task completion/cancellation services come
+from JS-TASKS-CANCELLATION; async method/state-machine import comes from JS-ASYNC.
+
+FS-R2-E06 now executes actual generated async C# against real pending Fetch body
+reads and a fresh .NET HttpClient/DeserializeAsync control: 41 serializer cases
+per variant. E07 independently checks six cancellation/status/broken-body/disposal
+branches. Reconstruct these as explicit StreamingContinuation acceptance alongside
+the existing BufferedSynchronous default; asynchronous transport alone must not
+change selected serializer timing. Test original token identity, one registration,
+one body-owner disposal, lock release and zero retained EH frames.
+
+On cleanup, suppress only an identical recorded native failure or this controller's
+own abort reason if canceling an already failed stream repeats it. An independent
+disposal error remains observable and follows managed finally replacement. Do not
+classify an AbortError name without checking the caller's actual token state.
 
 ## Delivery and coordination
 

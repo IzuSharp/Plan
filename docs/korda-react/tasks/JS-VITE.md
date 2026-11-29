@@ -1,8 +1,10 @@
 # JS-VITE — Integrate emitted modules, source maps and actual React Fast Refresh
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C04, JS-C08, JS-C12, JS-C13 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Vite 8.4.0 `841132ea38d02036bf436375357779af51a68ce5`: transformRequest pending 
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-BUILD, JS-REACT, JS-EMITTER .
+Start: JS-FOUNDATION. Final acceptance: JS-BUILD, JS-REACT, JS-EMITTER, JS-REACT-LOWERING, JS-SOURCE-MAPS.
 Use frozen module manifests/build-service messages to develop resolve/load/update behavior. Final acceptance consumes real generated C# React modules and actual Vite/React packages. JS-DEBUG owns debugger-local representation; this task must still preserve the complete map chain.
 
 | Files | Responsibility |
@@ -48,6 +50,20 @@ node tests/JavaScript/Conformance/run.mjs --suite vite --configuration Release -
 ```
 
 Measure hot-update invalidation/work and end-to-end refresh time separately from compiler time. A leaf edit must not rebuild unrelated chunks unless semantic dependencies require it. Production dependency audit excludes Roslyn, TS Checker, Babel generator and the build-service client. Apply C13 bundle/resource gates.
+
+## Round-two React and source-map boundary
+
+Consume JS-REACT-LOWERING's proof-bearing native component/Hook projection and
+JS-SOURCE-MAPS's explicit original/generated origins. An opaque runtime invoke
+wrapper is not automatically eligible for React Compiler memoization: the observed
+forced wrapper cached stale state. Admit optimization only when the compiler can
+see the real Hook/dependency/effect shape; otherwise retain native React correctness
+and an explicit non-memoized boundary. No second UI authoring API is introduced.
+
+Verify the official React plugin/React Compiler sees the actual generated filename
+and syntax. Compose maps without attributing generated control wrappers to the last
+C# statement. Original-source debugger resolution belongs to JS-DEBUG, but this
+plugin must preserve the map/content/provenance chain through every transform.
 
 ## Delivery and coordination
 

@@ -4,15 +4,22 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, target profile
-B06/B18/B21 and runtime text/numeric boundary rules. This shard owns string/char/
-rune/StringBuilder, encoders/decoders, numeric parse/format and BinaryPrimitives.
+Canonical declaration source: Design `public-contracts.md` and its core/backend/ecosystem units.
+Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier draft records.
+Foundation seeds the specified interfaces in final owner files and hands them off before
+parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
+
+Implement JS-C05 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, target profile
+B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
+interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
+algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
+BinaryPrimitives exact public mappings and typed-buffer/endian operations.
 JS-TIME-GLOBALIZATION owns culture data/casing/collation/calendar policy; this
 task consumes its frozen data interfaces. JS-DECIMAL owns Decimal arithmetic and
 exact value representation; shared formatting uses that contract.
 
 Start after JS-FOUNDATION. Acceptance dependencies: JS-NUMERICS, JS-DECIMAL,
-JS-LOCATIONS, JS-TIME-GLOBALIZATION and JS-VALIDATION. Isolated work begins with
+JS-LOCATIONS, JS-MEMORY-SPANS, JS-UNICODE, JS-TIME-GLOBALIZATION, JS-EXCEPTIONS, JS-JS-AST and JS-VALIDATION. Isolated work begins with
 invariant culture data fixtures and the real frozen interfaces, avoiding copies
 of shared type definitions.
 
@@ -20,11 +27,10 @@ of shared type definitions.
 
 | Owned path | Work |
 | --- | --- |
-| `packages/javascript/runtime/text/` | String/Char/Rune/StringBuilder and interpolation-handler support |
-| `packages/javascript/runtime/encoding/` | UTF encoders/decoders, state/fallback and binary endian operations |
+| `packages/javascript/runtime/text/` | Managed String/StringBuilder and interpolation-handler support; consumes Unicode kernels |
 | `packages/javascript/runtime/formatting/` | Numeric parse/format, NumberStyles and format-provider integration |
 | `src/JavaScript/Korda.JavaScript.Lowering/Text/` | UTF-8 literal data and selected interpolation-handler calls |
-| `tests/JavaScript/Text/`, `tests/JavaScript/Conformance/Fixtures/text/` | Text/encoding/format oracle fixtures and member manifest |
+| `tests/JavaScript/Text/`, `tests/JavaScript/Conformance/Fixtures/text/` | Text identity/format/handler oracle fixtures and facade member manifest |
 
 Runtime pin `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: CoreLib
 String*.cs, Char.cs, Text/Rune.cs, StringBuilder.cs, UTF8Encoding.cs,
@@ -51,10 +57,17 @@ pointer/intrinsic loops with typed-buffer operations, preserving boundary cases.
 2. Implement StringBuilder chunk/capacity/append/insert/remove behavior without
    quadratic whole-string copying on each append. ToString creates the specified
    snapshot; mutable spans/ref APIs follow explicit buffer ownership.
-3. Implement UTF-8/16/32 encoders and decoders with incremental state, BOM policy,
-   malformed sequence handling and configured EncoderFallback/DecoderFallback.
-   TextEncoder/TextDecoder are specialized only after the selected overload's
-   behavior is proven equivalent; thrown JS errors need managed normalization.
+3. Consume JS-UNICODE scalar/Char/Rune operations under the same pinned data
+   identity. Encoding implementations and their exact member registry are owned
+   by JS-ENCODING, which depends on this real managed String facade. Do not add a
+   reverse TEXT-to-ENCODING acceptance edge; JS-BCL accepts their combined closure.
+   This facade also owns exact String Normalize/IsNormalized entries over the
+   JS-UNICODE normalization kernel. Follow Runtime Normalization.cs/Icu.cs:
+   validate form before the ASCII shortcut, reject malformed UTF-16/U+FFFE under
+   the selected noninvariant provider, preserve `strInput` versus `source` error
+   parameter names, and return the original managed String for unchanged output.
+   BCL-R2-E16 validates these routes; ambient native normalization is not a substitute
+   for the fixed Unicode provider. No duplicate normalization table is owned here.
 4. Implement NumberStyles-aware parsing with sign, whitespace, radix/group/decimal
    separators, exponent, rounding and overflow. Retain bounded significant digits
    plus sticky/overflow state, rather than parse an enormous BigInt then reject it.
@@ -64,8 +77,10 @@ pointer/intrinsic loops with typed-buffer operations, preserving boundary cases.
 6. Lower interpolated-string handlers using the bound constructor/AppendLiteral/
    AppendFormatted calls and boolean short-circuit protocol. Expressions skipped
    by a handler must not run. Raw strings/constants come from Roslyn values.
-7. Implement BinaryPrimitives explicit endianness and exact 64/128-bit values,
-   using DataView/typed buffers only where conversions and bounds match.
+7. Consume JS-MEMORY-SPANS BinaryPrimitives/arena layout operations; UTF-8 literal
+   lowering uses exact source bytes and does not normalize string units. Binary
+   and encoding assertions below are joint JS-BCL acceptance obligations, not
+   algorithm ownership transferred back into this text module.
 
 ## Acceptance and cost gates
 
@@ -80,6 +95,8 @@ pointer/intrinsic loops with typed-buffer operations, preserving boundary cases.
 | Int64/UInt64 extreme Parse/TryParse and invalid NumberStyles | Exact values/error or false, never rounded Number |
 | Float R/G formatting, subnormal, negative zero; Decimal scale | Round-trip/representation contract matches the selected .NET oracle |
 | StringBuilder repeated append then mutation after ToString | Prior string remains unchanged; append growth is amortized |
+| Normalize/IsNormalized under pinned Unicode 16 with Unicode 17 host data | Portable-provider results match the selected server policy; no ambient-data substitution |
+| Unchanged Normalize, invalid form on ASCII, malformed UTF-16 | Original managed identity; form validation first; exact parameter name and exception category |
 | Interpolation handler declines AppendFormatted | Traced expression is never evaluated |
 | BinaryPrimitives mixed-endian 64-bit values | Bytes and round-trip exact; invalid slice length throws |
 

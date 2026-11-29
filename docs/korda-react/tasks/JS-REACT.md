@@ -1,4 +1,4 @@
-# JS-REACT — One typed Props surface and React intrinsic lowering
+# JS-REACT — One typed Props facade and native React lifecycle
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
 Boundary ownership: JS-FOUNDATION seeds the frozen records/interfaces once in
@@ -6,20 +6,27 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C08 v0.1.0 in
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C08 v0.2.0 in
 `docs/korda-react/react-props.md`; consumes JS-C06/C07 and JS-C03 intrinsic seams.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and exclusive files
 
 Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-INTEROP,
 JS-BINDING-GENERATOR and JS-ITERATORS. Work against frozen graphs/IR seams
 initially; final acceptance must use the actual interop/Props metadata and
-source-to-JS AST/emitter implementations, plus real enumeration/disposal for
+native adapter and core runtime implementations, plus real enumeration/disposal for
 dynamic collection children. Browser/Node
 renderers and third-party components belong to JS-REACT-ECOSYSTEM.
 
-Own `src/JavaScript/Korda.JavaScript.React/{Component,Props,ReactNode,Hooks,Refs}.cs`,
-its `Analysis/`, `Lowering/`, `Generation/`, `Diagnostics/` directories,
+Own `src/JavaScript/Korda.JavaScript.Contracts/React/` and
+`src/JavaScript/Korda.JavaScript.React/{Component,Props,ReactNode,Hooks,Refs}.cs`,
+its `HookAnalysis/`, `Generation/`, `Diagnostics/` directories,
 `packages/javascript/react-bindings/`, `tests/JavaScript/React/` and
 `tests/JavaScript/Conformance/Fixtures/react/`. Core compiler sees a registered
 intrinsic, not a React dependency. JS-VALIDATION owns the shared runner.
@@ -68,15 +75,17 @@ equivalent alternate component call API.
 2. Represent Component/ReactNode/Optional as explicit transparent interop values
    where their contract allows; preserve boxing/type/identity cases. Collection
    builders retain zero/one/many array shapes rather than collapsing arrays.
-3. Analyze the actual resolved Element symbol and produce ElementPlan with
-   ordered Field/Spread/Children/Key operations, ownership proof and origins.
-   Use the core IntrinsicCall extension; do not add React-specific types to core IR.
-4. Capture arguments and copy getters in C# order, evaluate fields once, preserve
-   exact missing/undefined/null, extract key at its original site and emit the
-   selected jsx/jsxs/development runtime call. Ref remains a React 19 Props value.
-5. A fresh inline object needs no extra Props copy; an existing/escaped Props value
-   needs one shallow snapshot. A directly consumed copy-initializer is already
-   fresh. Remove copies/temporaries only with effect/ownership proof.
+3. Register exact facade/intrinsic metadata and the canonical ElementPlan seam.
+   JS-REACT-LOWERING owns source-order planning, fresh/alias proof, snapshots,
+   key extraction and JSX selection. This task's adapter tests may consume a
+   labelled frozen ElementPlan; that fixture does not accept source lowering.
+4. Provide the native JSX/hook/context/ref/memo/lazy adapters and transparent-value
+   policies consumed by the lowerer. Preserve all C06 presence/type/identity and
+   foreign-entry rules; ordinary managed constructors/accessors are not erased.
+5. Keep Dependency separate from ReactNode. Typed `Dependency.From<T>` conversions
+   retain native/managed identity; omitted dependencies, null and an empty array
+   are distinct call forms. Hook updater/value, reducer, effect/ref cleanup and
+   Task-backed lazy adapters call the actual React dispatcher/runtime.
 6. Preserve stable module/static generic component identity. A closed generic
    handle supplies Props inference; don't invent method-group/new() inference or
    construct a different component function each render. Memo/lazy/exotic handles
@@ -105,9 +114,23 @@ equivalent alternate component call API.
 | State/reducer/context/effect/memo + invalid conditional hook | Native behavior and proper diagnostic; do not apply ordinary-hook prohibition to allowed `use` cases |
 | Generic handle repeatedly rendered and memo/lazy exotic values | Stable component identity; state retained; correct suspend/error paths |
 
-The bounded research chain compiled five C# methods to six JSX calls and passed
-a real Chromium/direct-React differential. Recreate those cases in the product
-runner; handwritten JS oracle code is allowed only as the labelled comparator.
+The round-two shared compiler executes real C# component and Hook bodies and
+passes fourteen generated/native DOM comparisons. Keep that finite evidence
+separate from the complete public API inventory. This facade task accepts its
+actual symbol/type/adapter/lifecycle obligations using real C06/runtime services;
+JS-REACT-LOWERING accepts initializer/proof/transform algorithms and
+JS-REACT-ECOSYSTEM accepts their joined source-to-browser chain. Frozen IR/plan
+fixtures never count as source compilation. Handwritten native code is only an
+explicit comparator. React Compiler eligibility belongs to the lowering owner.
+
+## Connected single-API evidence
+
+R2-N07/R2-N11/R2-N14 execute this same Element(Component<TProps>, TProps) surface
+for generated C# components, stable closed generic handles and imported MUI/AntD/
+Recharts components. Their callback/state/form/SSR/browser results establish finite
+consumers, not the entire React API inventory. Keep the facade separate from
+ElementPlan's immutable contract records and from binding shape policies. Reuse
+C06/C07's optional/index/receiver rules; no parallel React-specific binding model.
 
 ## Commands and performance gate
 

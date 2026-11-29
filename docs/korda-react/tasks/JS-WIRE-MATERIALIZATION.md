@@ -1,0 +1,141 @@
+# JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
+
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
+Status: `planned_candidate`; product implementation is **not authorized**.
+Platform: Linux only. Design revision: 0.2 candidate; use the final graph pin.
+Read [execution-protocol.md](../execution-protocol.md).
+
+## Goal and exact inputs
+
+Consume the complete JS-C10 ConstructionPlan and SerializationPlan, and generate
+ordinary typed managed functions implementing the selected serializer effects.
+DTO constructors, field initializers, setters/init accessors, getters, predicates,
+callbacks, enumerators and exceptions execute their actual compiled C# bodies.
+
+Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT:
+ObjectDefaultConverter OnTryRead/OnTryWrite;
+ObjectWithParameterizedConstructorConverter and Small/Large argument caching;
+JsonPropertyInfoOfT ReadJsonAndSetMember/GetMemberAndWriteJson;
+ReadStackFrame/WriteStackFrame; JsonConverterOfT ReadCore/WriteCore;
+JsonTypeInfoOfT ReadHelper/WriteHelpers. The source generator's constructor and
+property-initializer parser supplies policy metadata. See full-stack-implementation
+and FS-R2-E01–E08 for actual selected branches and distinct evidence lanes.
+
+## Dependencies and ownership
+
+Start: JS-FOUNDATION. Acceptance: JS-WIRE-MODEL, JS-FRONTEND, JS-DECLARATIONS,
+JS-LOCATIONS, JS-EXCEPTIONS, JS-SEQUENCE-COLLECTIONS, JS-ITERATORS,
+JS-TASKS-CANCELLATION, JS-JSON-READER, JS-JSON-WRITER, JS-EMITTER, JS-VALIDATION.
+Develop from frozen owned plans; accept only with real generated bodies and
+reader/writer/runtime implementations.
+
+Own `Korda.Contracts.Codecs/Materialization/`, `Korda.Contracts.Codecs/Serialization/`
+and `Fixtures/wire-materialization/`. JS-WIRE-MODEL owns effective metadata
+extraction and WireContracts; JS-WIRE-CODECS owns scalar selection, root linking,
+public codec facades and .NET context generation. No shared schema clone is added.
+
+| Files | Concrete responsibility |
+| --- | --- |
+| `Materialization/{ReadPlanner,ConstructorSlots,DeferredValues,ManagedReadWriter}.cs` | Typed read plans and emitted managed construction schedules |
+| `Serialization/{WritePlanner,PropertySchedule,ManagedWriteWriter}.cs` | Getter/field/predicate/callback/reference schedule and emitted source |
+| `Materialization/{SerializerEh,ContinuationState,PlanVerifier}.cs` | Source-defined catch/cleanup and resumable typed state |
+| `Fixtures/wire-materialization/` | Actual DTO bodies, metadata controls and observable effects |
+
+## Concrete algorithms
+
+1. Validate every target symbol/type/codec and behavior version before generation.
+   EarlyObject creates the real object before ordinary property assignment;
+   BufferedCreator initializes typed constructor defaults and collects arguments
+   before the selected required check/constructor/creation-initializer phases.
+2. Preserve every property occurrence and encounter order. Required and duplicate
+   checks use their declared phase; do not deduplicate into a native dictionary.
+   Full-input replay retains a valid raw slice/lease and converts deferred members
+   after creation. StreamingContinuation caches converted typed values before
+   creation. These modes have different observable failure timing.
+3. Emit legal typed constructor, field and accessor calls. An init operation uses
+   the exact generated access plan/UnsafeAccessor identity; never replace an
+   effectful accessor with a backing-field store. Value copy/boxing/string identity
+   use ordinary runtime services and are eligible only for proven optimizations.
+4. Generate nested/list/map/nullable/enum/reference/tagged-union dispatch from the
+   canonical recursive graph. Retain exact element and key codecs. Populate and
+   reference preservation have distinct source-defined branches and temporary
+   object tables; reject an unregistered custom codec before emission.
+   Keep ordinary tagged unions distinct from STJ polymorphism. Emit exact closed
+   method/field references, current-DTO versus retained-service receivers and
+   explicit argument roles, including a closed static delegate's bound argument.
+   Invoke ordered delegate lists with source-defined stop/return/ref behavior.
+   Preserve four reference modes, early versus buffered registration, arbitrary
+   reserved-dollar checks only during active metadata, class-plus-interface
+   nearest-ancestor ambiguity, unknown read/write policies and tagless mappings.
+   Classifier copies retain the complete input window and actual final flag;
+   non-final completeness probing cannot suppress final-input user effects.
+5. For Metadata writing, run the selected before callback phase, then read each
+   getter/field once in effective order. Evaluate ignore/default or ShouldSerialize
+   after that read; Always-ignored members never invoke a getter. Enforce getter
+   nullability, write the selected codec, and run OnSerialized only after success.
+   Continuation writers persist object-start/property/converter state across flush.
+6. Generate ordinary managed ReadCore/WriteCore try/catch/rethrow scopes using the
+   shared EH model. Preserve user error identity, attach missing JSON paths to
+   the same JsonException, retain existing paths, and perform the explicit
+   NotSupportedException wrapping rule. Synchronous pending disposables and
+   async root disposal use the selected source-defined owner and timing.
+7. Emit async C# for true pending reader/writer operations; use actual Task and
+   cancellation semantics. Generated finally awaits cleanup. An independent
+   cleanup failure replaces an in-flight failure according to managed semantics;
+   do not swallow arbitrary dispose errors.
+8. Emit C# names/literals with actual C# lexical rules and exact UTF-16 payloads.
+   Wire names and source identifiers remain separate. Generated source is a
+   reconstruction intermediate; semantic output goes through the normal verified
+   frontend/IR/backend and links as a managed artifact, never a foreign body shim.
+
+## Validation and expected observations
+
+Reconstruct E01–E03's ten actual metadata roots, 42 construction/string scenarios
+and four managed/direct filter controls. Add nested conversion failures, struct
+copies, required/init combinations, reference cycles and custom codec boundaries.
+Compare result, exact error/path/identity and every constructor/accessor/callback
+event with the actual matching .NET serializer mode.
+
+Reconstruct E06's 41 actual HTTP/DeserializeAsync comparisons and E07's six
+transport/lifetime invariants using a fixture-owned independent real HTTP/Fetch
+adapter under this task's test scope. It exercises pending operations and cleanup
+in the generated materializer with actual accepted reader/runtime dependencies;
+it is not a clone or acceptance of the product client. JS-CLIENT and JS-INTEGRATION
+own the later actual product-client join. This avoids a reverse dependency through
+CLIENT -> WIRE-CODECS -> WIRE-MATERIALIZATION. Preserve the distinction between
+differential .NET cases and native lifecycle assertions.
+Reconstruct E08's 36 writer cases, then add continuation flush boundaries,
+enumerator disposal, extension data, polymorphic/ref-preserving branches and
+nontrivial compiled predicates. Use both ordinary and optimized JS output.
+
+Reconstruct E12's 54 graph scenarios, including typed optional defaults, mixed
+class/interface fallback and unknown dollar-prefixed object/dictionary names.
+Reconstruct E13's 54 HTTP requests per variant across two capacities and three
+actual classifier bodies, preserving the full reader window, offsets and suffix
+Read observations. Run the same admitted modules in Linux Node and Chromium.
+
+Negative plans reject stale symbols, incompatible constructor slots, a raw replay
+lease crossing Supply, an unregistered resolver delegate and unmatched serializer
+behavior hashes. A substituted handwritten DTO method must fail provenance.
+
+```bash
+node tests/JavaScript/Conformance/run.mjs --suite wire-materialization --configuration Release --require-generated
+```
+
+Account for seen flags, deferred values, retained input leases and required
+reference tables separately. Optimize only after preserving all side effects and
+failure phases; a native object parser is not an equivalent allocation control.
+
+## Delivery
+
+FS-R2-E10 additionally runs the same compiled reader/writer/HTTP artifacts in
+Linux Chromium with no Node Buffer shim: 42 synchronous, 36 writer, 41 HTTP and
+six transport observations per emitted variant pass. Preserve host-specific
+evidence; repeating those inputs in a browser does not add language features.
+
+Deliver typed plan verifiers, generated managed reader/writer functions and exact
+effect corpus. No parallel exception runtime, general schema interpreter or
+handwritten DTO execution engine is introduced. The public contract owner reviews
+protocol changes; final composition belongs to JS-WIRE-CODECS and Integration.
+

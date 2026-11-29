@@ -1,10 +1,10 @@
-# JS-LOCATIONS — implement values, aliases, spans and explicit memory
+# JS-LOCATIONS — implement value copies, typed locations and aliases
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Implement JS-C03/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -20,8 +20,7 @@ later verify refs and copies across actual generated calls/suspensions.
 | --- | --- |
 | `src/JavaScript/Korda.JavaScript.Lowering/Values/` | Copy, nullable, boxing/unboxing and defensive receiver copies |
 | `src/JavaScript/Korda.JavaScript.Lowering/Locations/` | Location capture, ref/out/in, alias and evaluation-order lowering |
-| `src/JavaScript/Korda.JavaScript.Lowering/Memory/` | Span/inline-array/arena/layout/pointer/function-table lowering |
-| `packages/javascript/runtime/values/`, `packages/javascript/runtime/locations/`, `packages/javascript/runtime/memory/` | Typed boxes/cells/slices/arenas and debug lifetime checks |
+| `packages/javascript/runtime/values/`, `packages/javascript/runtime/locations/` | Typed boxes/cells and managed-reference lifetime checks |
 | `tests/JavaScript/Locations/`, `tests/JavaScript/Conformance/Fixtures/locations/` | Generated value/ref/layout fixtures and negative lifetime cases |
 
 Use Roslyn source `1324e1d34a0490454837a22370e75bbaeecffb87`, DS-06
@@ -47,16 +46,17 @@ Operation.None recovery is owned by JS-FRONTEND, not duplicated here.
    out initialization, scoped lifetime and ref fields. Property access is a call
    unless the bound accessor returns a reference. Lower compound assignments with
    the selected getter/operator/conversion/setter sequence.
-5. Implement spans as owner/type/offset/length slices, with readonly and lifetime
-   facts. Array-backed spans alias the original elements; inline arrays have a
-   compile-time length. Bounds failures are managed exceptions.
-6. Implement explicit byte arenas with layout/alignment/endian policy, stackalloc
-   lifetime and pointer arithmetic. TypedReference stores location + descriptor.
-   Managed function pointers use typed table entries; unmanaged conventions and
-   arbitrary OS addresses require declared host adapters and precise diagnostics.
-7. Lower single-agent lock reentrancy and shared-buffer atomic operations through
-   the declared B16 capability. Do not pretend worker agents share arbitrary JS
-   object identity. Blocking restrictions attach to specific host operations.
+5. Consume JS-MEMORY-SPANS typed span/array/arena locations through the same
+   owner/path/type/ref-rights contract. The memory owner implements contiguous
+   layout, inline-array slots, bounds and pointer offsets; this packet must not
+   introduce a second span descriptor or reinterpret arbitrary JS fields as bytes.
+6. TypedReference combines a managed location with its exact descriptor. Native
+   pointer/function-table operations use the memory owner's typed representation.
+   Preserve readonly/lifetime information through calls, stores and canonical IR.
+7. Implement single-agent object lock ownership/reentrancy through explicit
+   location/synchronization helpers, consumed by exception-safe lock lowering.
+   Shared-buffer numeric atomics remain JS-MEMORY-SPANS algorithms under a declared
+   host profile. Neither proves that worker agents share arbitrary JS identities.
 
 ## Acceptance and cost limits
 
@@ -93,3 +93,12 @@ boxing or span modules.
 Record actual generated fixtures, lifetime/alias counterexamples, source ports and
 host-specific boundaries. SV-04 currently proves only manually lowered minimal
 cases. The coordinator owns Plan registration/graph and shared project files.
+
+## Round-two algorithm ownership split
+
+JS-MEMORY-SPANS uniquely owns `Lowering/Memory/` and runtime memory arenas,
+Span/InlineArray/rectangular-array/layout primitives. The detailed memory acceptance
+obligations above remain required at JS-LANGUAGE-COVERAGE; they are delegated to
+that algorithm owner, not dropped. This packet owns typed value copying, boxes,
+reference cells/location capture and defensive-copy lowering. Its component tests
+consume frozen contiguous-storage fixtures without an acceptance cycle.

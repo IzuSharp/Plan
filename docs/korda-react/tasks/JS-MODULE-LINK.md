@@ -4,7 +4,14 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C04 v0.1.0 section 5 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -42,15 +49,21 @@ The direct-dependency Babel format source pins are in JS-EMITTER, not copied her
 
 ## Inputs, outputs and algorithm
 
-`Link(ModuleManifests, RootPolicy, RuntimeAbi, PackageResolution) -> LinkResult`.
-Result contains ResolvedModuleGraph, SymbolBindings, DispatchRequirements,
-InitializationPlan, PublicAbi, RuntimeRequirements, OutputModulePlan and
-Diagnostics. It does not yet remove declarations or run a bundler.
+Implement the canonical `IModuleLinker.Link(LinkRequest, CancellationToken)`.
+`LinkRequest` supplies VerifiedModules, qualified roots, profile, runtime ABI,
+native capabilities and optimization policy. `LinkResult` returns verified
+modules, qualified reachability reasons, diagnostics and the link hash.
+SymbolBindings, SCCs, dispatch/initialization and partition plans are internal
+algorithm structures, not competing public LinkResult declarations. JS-EMITTER
+owns the complete shared BackendContracts.cs file; this worker reviews it.
 
 1. Validate manifest content hashes and schema/compiler/runtime ABI/profile
    compatibility. Assembly identity, public ABI and actual implementation
    availability are distinct. A reference-only assembly cannot claim a runtime
-   implementation merely because Roslyn bound against it.
+   implementation merely because Roslyn bound against it. Exact BCL source-port
+   and generated-codec substitutions resolve after binding and before closure;
+   keep original managed symbol plus selected managed body identity/hash.
+   These mappings are not native-call adapters.
 2. Index canonical keys before resolving references. Match definition + type/
    method arguments + ref/calling-convention/slot shape. Never match by simple
    name. Collect all unresolved/incompatible references with source and provider

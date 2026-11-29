@@ -1,8 +1,10 @@
 # JS-PACKAGES — Package independent NuGet/npm layers and verify fresh consumers
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C04, JS-C06, JS-C07, JS-C08, JS-C10, JS-C12, JS-C14, JS-C15 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Packages-compatibility.md fixes C14/C15 manifests. Kotlin Wrappers `8b01510fcad3
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-BCL, JS-INTEROP, JS-BINDING-GENERATOR, JS-REACT, JS-REACT-ECOSYSTEM, JS-BUILD, JS-CLIENT, JS-SERVER.
+Start: JS-FOUNDATION. Final acceptance: JS-BCL, JS-INTEROP, JS-BINDING-GENERATOR, JS-REACT, JS-BUILD, JS-CLIENT, JS-SERVER, JS-REACT-ECOSYSTEM, JS-NPM-CONFORMANCE.
 Develop packaging manifests and clean-consumer harness against frozen stub packages. Final acceptance packages real modules and their complete JS-C04 artifacts, including actual browser/Node/server-renderer modules through JS-REACT-ECOSYSTEM. Module project/runtime files stay with domain owners; this task owns packaging rules, local archive assembly and compatibility tests.
 
 | Files | Responsibility |
@@ -48,6 +50,22 @@ node tests/JavaScript/Conformance/run.mjs --suite packages --configuration Relea
 ```
 
 Attribute raw/minified/compressed bytes to reachable helpers. Numeric-only package must not import React/decimal/whole BCL; server renderer must not acquire Browser capability merely from a package barrel. Compare package graph/bytes against the frozen previous baseline under C13, not an empty application.
+
+## Round-two full range and declaration identity
+
+Own `Korda.JavaScript.Contracts/Packaging/PackageContracts.cs` after Foundation.
+PackageVersionRange retains ecosystem, full original expression, exact parser
+package/ruleset and prerelease policy. Never collapse npm unions/caret/tilde rules
+into a minimum/maximum interval. The actual peer expression
+`^7.2.1 || ^8.1.3 || ^9.0.0` accepts 7.2.1/8.1.3/9.0.0, rejects 8.0.0/10.0.0 and
+rejects 9.1.0-beta.1 under the tested default policy; retain that gap/prerelease
+counterexample with the pinned node-semver parser.
+
+Bind generated .d.ts/.d.mts identity to the same PublicAbiModel and JS export
+artifact, then run strict positive/negative TS6/TS7 consumers. Include actual
+independent package/runtime conformance from JS-NPM-CONFORMANCE, not only extracted
+root counts or successfully restored CLR metadata. Keep upstream declaration
+errors visible instead of declaring them Korda-generated diagnostic passes.
 
 ## Delivery and coordination
 

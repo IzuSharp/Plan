@@ -1,9 +1,9 @@
 # Korda-React-01 research and delivery plan
 
-Status: round-two implementation-level research and validation in progress.
-Round-one delivery remains a preserved historical checkpoint, not completion of
-the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.6. Date: 2026-11-29.
+Status: reviewed round-two design and detailed implementation plan.
+Round-one delivery remains a preserved historical checkpoint. Product
+implementation is unstarted and remains unauthorized.
+Revision: 2.7. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -20,21 +20,40 @@ heads at round-two opening were checked: Design 35a2f96fd5d0f567671989b9daf4d0eb
 first-round evidence, source pins and design decisions unless new evidence requires
 a specific correction. Do not restart the project or create another direction.
 
-### Latest published integration checkpoint
+### Final reviewed Design and implementation plan
 
-Design `af629379bd28c5b3c88ee180111b201dceb442d0` records the reviewed typed
-interop/npm/Props and independent export lanes. Design
-`d9fd771969f2337c519237c5418077bfd69933b7` records 72 compiled contract-protocol
-checks and actual graph serialization: 54 synchronous scenarios, 54 HTTP requests
-per variant/host and seventeen separate enum controls. The complete source/binding
-artifacts were rebuilt under the corrected common lowering and admitted before
-Node/Chromium execution. The maintained handoff records exact scope and independent
-review corrections; these counts do not imply full product coverage.
+The immutable Design baseline is
+[`95ce19726f6d9f36a420a1d7cafdf4983ef64456`](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react),
+candidate contracts 0.2.0. It includes the earlier typed interop checkpoint
+`af629379bd28c5b3c88ee180111b201dceb442d0` and graph/wire checkpoint
+`d9fd771969f2337c519237c5418077bfd69933b7`. The final sixteen-unit Contracts
+assembly has 802 public types and 86 bounded protocol observations; the 72-check
+wire checkpoint remains historical. Its amended producer/consumer build was rerun.
 
-Continue the remaining normalization/math/collation source/data closure and final
-contract audit, then reconcile every owner packet, graph edge, write scope and
-immutable Design pin. The historical graph remains inactive while that assembly
-is in progress. No temporary implementation or raw result is part of publication.
+All 60 Kotlin baseline rows now join current language/library/import/export
+evidence separately. The independent C# inventory retains 193 historical entries
+and 24 supplements. The 34-family BCL target selects 206 types, 11,076 declarations
+and 1,544 linked accessors. Across 37 admitted suites, 179 rows have exact helper
+registration, 362 have static references and 336 have observed attempted calls;
+none of those counters is complete behavioral acceptance.
+
+Normalization, Complex/Hypot/matrix/FMA and collation now have selected current
+source/data mechanisms and bounded local results. The final review retains the
+two generated Single signaling-NaN failures and distinguishes their passing
+550-input raw-bit model. It also separates portable collation comparison from
+native-produced elements and the independently checked data reader. These are
+specific product implementation and acceptance obligations, not unanswered basic
+representation choices or difficulty-based exclusions.
+
+The graph and all 77 direction Markdown files pin the same final Design commit.
+There are 75 planned candidates, 74 start edges, 438 acceptance edges and 506
+distinct combined edges. The graph is acyclic; every task reaches final acceptance
+through acceptance dependencies. After Foundation's explicit one-time transfer,
+all production/test write scopes and the sixteen declaration files have unique
+owners. The longest unweighted prerequisite path contains 20 nodes / 19 edges.
+All product tasks remain unauthorized. The maintained handoff records final
+document checks and publication; temporary implementations and raw results are
+excluded from both repositories.
 
 ### Required delta and closure rule
 

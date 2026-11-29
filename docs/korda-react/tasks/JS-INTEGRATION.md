@@ -1,8 +1,10 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C02, JS-C03, JS-C04, JS-C05, JS-C06, JS-C07, JS-C08, JS-C09, JS-C10, JS-C11, JS-C12, JS-C13, JS-C14, JS-C15 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Use every graph-pinned contract and source inventory, not a fresh architecture c
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-LANGUAGE-COVERAGE, JS-REACT-ECOSYSTEM, JS-SHARED, JS-CLIENT, JS-SERVER, JS-DEBUG, JS-VITE, JS-PACKAGES .
+Start: JS-FOUNDATION. Final acceptance: JS-LANGUAGE-COVERAGE, JS-REACT-ECOSYSTEM, JS-SHARED, JS-CLIENT, JS-SERVER, JS-DEBUG, JS-VITE, JS-PACKAGES.
 Integration fixtures and registration can start from frozen contracts while module workers proceed. Final acceptance waits for every listed real module and the language inventory gate. The task must not become a dependency of its upstream modules; route fixes back to their owner and update contracts jointly.
 
 | Files | Responsibility |
@@ -49,6 +51,25 @@ node tests/JavaScript/Conformance/run.mjs --suite integration --configuration Re
 ```
 
 Run correctness/resource and attribution smoke only; JS-PERFORMANCE owns finite timing campaigns. Inspect generated import/helper/object structure so no mandatory CLR, Wasm runtime, compiler/checker or alternate React renderer is silently introduced. An explicitly rooted dynamic-code interpreter is separately attributed; ordinary compiled methods must not route through it. Required semantic wrappers are reported, not erased to fake a zero-cost result.
+
+## Round-two composition gates
+
+Use focused cross-boundary fixtures to join the actual components. This research
+round does not introduce a new medium-sized React application as a completion
+condition. Existing small normal-project scenarios remain useful public workflow
+checks; their visual success is never overall compiler acceptance.
+
+The complete canonical region IR, pre-Emit source-plan consumption, exact member
+algorithms, real npm consumers, public ABI declarations, source maps and actual
+managed read/write/async codec bodies must join at the same accepted hashes.
+A hand-authored IR fixture and an actual compiler-produced module are separately
+labeled. Structural optimized JS and fallback control flow are inspected alongside
+semantic observations; output size and scenario counts cannot establish parity.
+
+Reconcile all domain registration requests here under one writer. A domain task
+may run from declared doubles after Foundation, but final integration accepts
+actual providers and their complete contracts. No separate domain-owned solution,
+lockfile or parallel shared declaration registry is created.
 
 ## Delivery and coordination
 

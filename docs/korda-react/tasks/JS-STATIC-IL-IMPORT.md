@@ -1,0 +1,150 @@
+# JS-STATIC-IL-IMPORT — decode, verify and freeze official emitted bodies
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependency boundary
+
+Implement the proposed 0.2.0 contracts from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+`public-contracts-core.md`, `public-contracts-backend.md`,
+`compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
+and `language-validation-round2.md` define the shared data and experimental limits.
+Contracts: JS-C01, JS-C02, JS-C03, JS-C05, JS-C13. Linux is the only build-host scope.
+
+Start dependency: **JS-FOUNDATION**. Foundation seeds the actual declaration
+assembly, project registrations and fixture protocols; it implements no domain
+algorithm. Work may begin using those real interfaces and independently verified
+frozen inputs. No duplicate BoundModule/TypeId/runtime ABI is permitted.
+Acceptance dependencies: **JS-DECLARATIONS, JS-IR, JS-VALIDATION**. Acceptance consumes their actual
+modules. A mock run cannot establish generated C# language coverage.
+
+JS-FRONTEND owns source binding, pre-Emit plans and Emit invocation.
+JS-DECLARATIONS owns declaration/metadata normalization; this packet owns binary
+body decoding, verification and canonical region import. JS-PORTABLE-IL owns the
+optional dynamic loader/executor and consumes this verified-body contract.
+
+## Exclusive files
+
+- `src/JavaScript/Korda.JavaScript.Frontend.IL/**`
+- `tests/JavaScript/StaticIlImport/**`
+- `tests/JavaScript/Conformance/Fixtures/static-il-import/**`
+
+The shared contract declaration files retain their separately named original
+owners. This packet does not edit project/solution registration, another domain's
+algorithms, graph, conformance runner or registry. JS-INTEGRATION owns final joins.
+
+## Mature source and adaptation
+
+Roslyn 1324e1d34a0490454837a22370e75bbaeecffb87 MethodCompiler and Emit
+supply synthesis through the public package; do not fork them merely to print JS.
+Runtime deae2e32bf0e018e09d64597b7c59b62b73bb3ce
+`src/coreclr/tools/Common/TypeSystem/IL/ILImporter.cs` FindBasicBlocks,
+FindJumpTargets, FindEHTargets and ImportBasicBlock supply block/region worklist
+principles. `ILReader.cs`, EcmaMethodIL, SignatureDecoder, ILVerify and
+UnsafeAccessors.TryGetIL are MIT sources. Preserve source/test provenance and
+separate reference-only metadata from executable implementation bodies.
+
+## Concrete algorithm and handoff
+
+1. Decode untrusted PE with checked section/RVA/heap/token ranges. Parse MethodDef,
+   MemberRef, MethodSpec, TypeSpec, standalone signatures, ordered custom modifiers,
+   vararg sentinel, local signatures, method implementation flags and immutable RVA
+   bytes. Normalize identities by module/load scope, not file hash.
+2. Implement IStaticIlVerifier.Verify(DecodedIlMethod, ISymbolResolver, cancellation).
+   Construct boundaries including every EH start/end/filter/handler. Verify operand
+   widths, target alignment, prefix consumers, maxstack and compatible typed stack
+   merges. No branch may jump into a protected region/filter or into a prefix tail.
+3. Preserve value/ref/native-pointer/function-pointer categories, exact element
+   type, readonly and lifetime. Use canonical merge locals for stack values at CFG
+   joins; put edge assignments on the corresponding edge, preserving evaluation
+   order and struct copy semantics. Never infer a managed type from JS values.
+4. Build a properly nested region interval tree, preserving source clause order.
+   A filter produces FilterPlan(Body, BooleanResult); normalize its CLI Int32
+   truth to Boolean, and do not turn endfilter into method Return. Attach
+   finally/fault separately and compute GotoStatement.ExitRegions. Verify the
+   protected/filter/each-catch/finally/fault arm path as well as EH IDs; a branch
+   into another arm of the same exception region is also illegal.
+   Structuring may keep labels/gotos or recognized loops, but CFG and region tree
+   cannot both be independently mutable authorities.
+5. Import every accepted opcode into concrete canonical expressions/statements.
+   Calls retain MethodReference generic arguments, dispatch and constrained type.
+   Box/unbox, checked arithmetic, stores/copies and side effects remain explicit.
+   Preserve true UTF-16 ldstr units, float bit patterns and source/binary origins.
+6. Consume source semantic plans only through validated exact marker identities.
+   Match payload/source hash and each carrier use, then emit the owning native IR
+   node. Reject missing, duplicated, stale or unconsumed plans. PDB spans supply
+   debug origins; they do not correlate erased native argument presence.
+7. Freeze canonical BoundModule, validate type/node/region references and capability
+   set, and feed an independent canonical consumer. Bind its proof to canonical
+   bytes, the full exact-member resolver/reference closure and contract binary;
+   reject post-verification catalog changes. Compare full ModuleIdentity, SymbolKey
+   and closed arguments, never only canonical display text. Retain real emitted synthesized
+   closures/records/async/iterator bodies. Runtime methods/externs need a registered
+   exact implementation; they never become fabricated empty bodies.
+8. Share this static importer with binary admission and portable dynamic loading
+   through the canonical service boundary. Normal source output stays static JS;
+   a runtime IL executor is not this packet's output.
+
+## Required positive, negative and combination fixtures
+
+| Input / operation | This packet's actual producer gate | Downstream execution gate |
+| --- | --- | --- |
+| Real checked add plus ref mutation | BinaryExpression CheckedMode and managed-location store survive actual Emit/import and independent canonical verification | JS-LANGUAGE-COVERAGE compares real JS with .NET through accepted numeric/location/backend modules |
+| Same source call with omitted / explicit default native arguments | Different durable source-presence plans, equal pre/post-rewrite .NET behavior and exact canonical marker consumption | JS-INTEROP proves native arity with the real boundary/backend |
+| Loop with nested try/finally and outward goto | Canonical Loop/RegionBody/Leave arm/exit paths are independently verified | JS-LANGUAGE-COVERAGE proves cleanup exactly once with actual EH/lowering |
+| Filter invoking a throwing callee | Boolean filter result and FilterBarrier remain explicit with valid region references | JS-LANGUAGE-COVERAGE proves exception search and filter effects |
+| Actual Roslyn MoveNext with await in finally | State fields/calls/EH imported; synthetic completion catch and pending transfer remain explicit | JS-LANGUAGE-COVERAGE joins real async/task/runtime execution |
+| Branch into operand, conflicting stack types, malformed EH ranges or orphan prefix | Deterministic IL verification diagnostic and no accepted canonical output | No runtime execution is required for this refusal |
+| Lone-surrogate string and Char RVA data | Exact units survive actual decode and canonical transport without replacement | JS-LANGUAGE-COVERAGE validates actual emitted JS strings/storage |
+
+Each generated case records original source, .NET control, compiler/profile/body
+hashes, canonical IR verification, emitted output and actual runtime/provider
+closure. Preserve failure observations before repair. Record method/member IDs
+and scenario IDs separately from input permutations, variants and assertion count.
+The component lane may validate an owned artifact; only the generated lane may
+claim C# -> IR -> JS behavior. Negative input must produce a structured diagnostic
+at the responsible boundary, not an unexpected host exception.
+
+This packet accepts the real source/Emit-to-canonical producer and independent
+verifier, not a complete JS execution stack. The downstream gates in the table
+consume these same fixtures and exact artifacts. They are not additional acceptance
+dependencies here: adding frontend-dependent runtime/interop edges would create
+a cycle. Do not create a second emitter/runtime to satisfy a producer fixture or
+label a substituted module consumer as generated-JS coverage. The runner records
+the module lane and source/Emit/canonical provenance explicitly.
+
+Future commands:
+
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/StaticIlImport/StaticIlImport.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite static-il-import --configuration Release --require-generated
+```
+
+These are implementation acceptance commands, not a claim the product projects
+already exist. Use the named pinned upstream tests and add the adversarial
+combinations below; do not substitute only the research happy-path examples.
+
+## Costs and completion gate
+
+Decoder/import work is O(bytes + nodes + edges) apart from bounded fixed-point
+joins; report peak per-method stack/region storage. Acyclic small methods do not
+need per-instruction dispatch in final output. Canonical freeze must be tested on
+real generated methods containing loops, locations, filters/finally and async
+state, not only hand-created records or serializer roundtrips. Fail a >15% same
+fixture CPU/allocation regression unless reviewed with measured evidence.
+
+Completion requires source/license mapping, exact implemented symbols/shapes,
+actual command results, unresolved branch/member inventory and independent peer
+review. Research experiments do not authorize product implementation. Any real
+platform constraint requires a precise failing operation plus tested alternate
+routes; difficulty is not evidence of impossibility.
+
+## Research evidence now available
+
+R2-L16 actually converts nine emitted source methods to the compiled public C03
+records and executes an independent C03-only consumer: 337 expressions, 40 region
+bodies, loop/ref/filter/finally and two scheduling effects. Eighteen inputs and
+three controlled async snapshots match .NET; fifteen boundary mutants are refused.
+This is module-plus-resolver closure evidence, not all-opcode completion. Ordinary
+loads/stores conservatively retain Throw until a proof narrows their effect;
+unrepresented unsigned/unordered operations fail rather than becoming signed.
+The detailed source/negative cases and hash obligations are in the Design ledger.

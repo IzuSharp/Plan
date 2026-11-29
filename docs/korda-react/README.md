@@ -1,151 +1,142 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**. **48 planned candidate tasks; product implementation
-is not authorized.** This is an independent plan for the complete C# JavaScript
-target and ecosystem. Kotlin/JS plus Kotlin Wrappers is the minimum capability
-reference; the stable C# inventory independently determines language scope.
-React has one strongly typed declarative Props API.
+Direction: **Korda-React-01**. **75 planned candidate tasks; product implementation
+is not authorized.** Current operating-system scope is **Linux only**. Browser,
+Node, worker and server-rendering capabilities retain separate declared profiles.
+Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independently
+inventoried stable C# language determines the language scope. React has one
+strongly typed declarative Props API.
 
-Design baseline:
-[IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react),
-contracts JS-C01–JS-C15, proposed version 0.1.0. Every task packet and the graph
-must carry that same immutable revision. These documents do not change historical
-ORM/database task identities or acceptance states.
+Design baseline: [IzuSharp/Korda-Design at 95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react),
+contracts JS-C01–JS-C15, candidate version 0.2.0. The graph and every task packet
+must carry that immutable revision before publication. Historical ORM/database
+task identities and accepted states remain unchanged.
 
-## Read and execute the plan
+## Read the plan
 
-1. Read the pinned Design README, architecture, Target Profile, C# inventory,
-   Kotlin parity matrix and authoritative contract index.
-2. Read [execution-protocol.md](execution-protocol.md), then the selected packet
-   and its upstream source/evidence references.
-3. Use [implementation-graph.json](implementation-graph.json) as the authority for
-   identities, start/acceptance dependencies, owned paths and required contracts.
-4. Obtain separate product implementation authority before creating product
-   changes. The current delivery modifies only Design and Plan.
+1. Read the pinned Design target profile, independent C# inventory, Kotlin parity
+   matrix, exact BCL member index, source maps and complete public contracts.
+2. Read [execution-protocol.md](execution-protocol.md), then the selected task and
+   its named algorithms, actual evidence and acceptance observations.
+3. Use [implementation-graph.json](implementation-graph.json) for task identity,
+   separate start/acceptance dependencies, owned paths and required contracts.
+4. Product implementation requires separate authority. This round changes only
+   Design and Plan; temporary experiments are not product commits.
 
-The maintained [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
-and [handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) record the
-actual research, review, CI and publication state. Future acceptance commands in
-packets describe product work; they were not executed as document-repository CI.
+The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
+and [handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) record actual
+research, review, publication and CI. Product commands inside packets are future
+acceptance commands, not document-repository test results.
 
-## Task groups and public boundaries
+## Actual algorithm and ownership splits
 
-Each packet specifies frozen inputs, exact owned paths, relevant source revisions
-and symbols, concrete algorithms, diagnostics, positive/negative/differential
-tests, acceptance commands, performance responsibility and integration rules.
-Cross-module records have one Design owner; packets consume those records instead
-of redefining them.
+Every packet gives exact inputs/outputs, source pins and named functions,
+implementation sequence, negative behavior, tests, costs and exclusive files.
+The original 48 tasks were not a ceiling. New nodes separate real algorithms or
+public boundaries, and their parents have narrower integration/facade scopes.
 
 | Group | Count | Task packets |
 | --- | ---: | --- |
 | Foundation, evidence and final gates | 5 | [JS-FOUNDATION](tasks/JS-FOUNDATION.md), [JS-VALIDATION](tasks/JS-VALIDATION.md), [JS-INTEGRATION](tasks/JS-INTEGRATION.md), [JS-PERFORMANCE](tasks/JS-PERFORMANCE.md), [JS-ACCEPTANCE](tasks/JS-ACCEPTANCE.md) |
-| C# frontend and semantic lowering | 12 | [JS-FRONTEND](tasks/JS-FRONTEND.md), [JS-DECLARATIONS](tasks/JS-DECLARATIONS.md), [JS-LOCATIONS](tasks/JS-LOCATIONS.md), [JS-NUMERICS](tasks/JS-NUMERICS.md), [JS-DECIMAL](tasks/JS-DECIMAL.md), [JS-PATTERNS](tasks/JS-PATTERNS.md), [JS-EXCEPTIONS](tasks/JS-EXCEPTIONS.md), [JS-ASYNC](tasks/JS-ASYNC.md), [JS-ITERATORS](tasks/JS-ITERATORS.md), [JS-PORTABLE-IL](tasks/JS-PORTABLE-IL.md), [JS-DYNAMIC](tasks/JS-DYNAMIC.md), [JS-LANGUAGE-COVERAGE](tasks/JS-LANGUAGE-COVERAGE.md) |
+| C# frontend, static import and language semantics | 20 | [JS-FRONTEND](tasks/JS-FRONTEND.md), [JS-DECLARATIONS](tasks/JS-DECLARATIONS.md), [JS-STATIC-IL-IMPORT](tasks/JS-STATIC-IL-IMPORT.md), [JS-LOCATIONS](tasks/JS-LOCATIONS.md), [JS-NUMERICS](tasks/JS-NUMERICS.md), [JS-DECIMAL](tasks/JS-DECIMAL.md), [JS-PATTERNS](tasks/JS-PATTERNS.md), [JS-EXCEPTIONS](tasks/JS-EXCEPTIONS.md), [JS-ASYNC](tasks/JS-ASYNC.md), [JS-ITERATORS](tasks/JS-ITERATORS.md), [JS-PORTABLE-IL](tasks/JS-PORTABLE-IL.md), [JS-DYNAMIC](tasks/JS-DYNAMIC.md), [JS-LANGUAGE-COVERAGE](tasks/JS-LANGUAGE-COVERAGE.md), [JS-TYPE-DISPATCH](tasks/JS-TYPE-DISPATCH.md), [JS-CLOSURES-DELEGATES](tasks/JS-CLOSURES-DELEGATES.md), [JS-MEMORY-SPANS](tasks/JS-MEMORY-SPANS.md), [JS-TASKS-CANCELLATION](tasks/JS-TASKS-CANCELLATION.md), [JS-METADATA-REFLECTION](tasks/JS-METADATA-REFLECTION.md), [JS-EXPRESSION-TREES](tasks/JS-EXPRESSION-TREES.md), [JS-DYNAMIC-BINDER](tasks/JS-DYNAMIC-BINDER.md) |
 | IR, backend, modules and optimization | 7 | [JS-IR](tasks/JS-IR.md), [JS-LOWERING](tasks/JS-LOWERING.md), [JS-JS-AST](tasks/JS-JS-AST.md), [JS-EMITTER](tasks/JS-EMITTER.md), [JS-MODULE-LINK](tasks/JS-MODULE-LINK.md), [JS-DCE](tasks/JS-DCE.md), [JS-INCREMENTAL](tasks/JS-INCREMENTAL.md) |
-| Compatible standard library | 7 | [JS-COLLECTIONS](tasks/JS-COLLECTIONS.md), [JS-TEXT](tasks/JS-TEXT.md), [JS-REGEX](tasks/JS-REGEX.md), [JS-TIME-GLOBALIZATION](tasks/JS-TIME-GLOBALIZATION.md), [JS-IO-HOST](tasks/JS-IO-HOST.md), [JS-MATH](tasks/JS-MATH.md), [JS-BCL](tasks/JS-BCL.md) |
-| Native interop and typed npm generation | 4 | [JS-INTEROP](tasks/JS-INTEROP.md), [JS-TS-EXTRACT](tasks/JS-TS-EXTRACT.md), [JS-BINDING-IR](tasks/JS-BINDING-IR.md), [JS-BINDING-GENERATOR](tasks/JS-BINDING-GENERATOR.md) |
-| Browser, Node and React ecosystem | 4 | [JS-DOM](tasks/JS-DOM.md), [JS-NODE](tasks/JS-NODE.md), [JS-REACT](tasks/JS-REACT.md), [JS-REACT-ECOSYSTEM](tasks/JS-REACT-ECOSYSTEM.md) |
-| Code First and shared business logic | 5 | [JS-WIRE-MODEL](tasks/JS-WIRE-MODEL.md), [JS-WIRE-CODECS](tasks/JS-WIRE-CODECS.md), [JS-CLIENT](tasks/JS-CLIENT.md), [JS-SERVER](tasks/JS-SERVER.md), [JS-SHARED](tasks/JS-SHARED.md) |
-| Local build, debug and distribution | 4 | [JS-BUILD](tasks/JS-BUILD.md), [JS-VITE](tasks/JS-VITE.md), [JS-DEBUG](tasks/JS-DEBUG.md), [JS-PACKAGES](tasks/JS-PACKAGES.md) |
+| Compatible standard-library algorithms | 19 | [JS-COLLECTIONS](tasks/JS-COLLECTIONS.md), [JS-TEXT](tasks/JS-TEXT.md), [JS-REGEX](tasks/JS-REGEX.md), [JS-TIME-GLOBALIZATION](tasks/JS-TIME-GLOBALIZATION.md), [JS-IO-HOST](tasks/JS-IO-HOST.md), [JS-MATH](tasks/JS-MATH.md), [JS-BCL](tasks/JS-BCL.md), [JS-SEQUENCE-COLLECTIONS](tasks/JS-SEQUENCE-COLLECTIONS.md), [JS-HASH-COLLECTIONS](tasks/JS-HASH-COLLECTIONS.md), [JS-ORDERED-COLLECTIONS](tasks/JS-ORDERED-COLLECTIONS.md), [JS-PERSISTENT-COLLECTIONS](tasks/JS-PERSISTENT-COLLECTIONS.md), [JS-CONCURRENT-COLLECTIONS](tasks/JS-CONCURRENT-COLLECTIONS.md), [JS-LINQ](tasks/JS-LINQ.md), [JS-UNICODE](tasks/JS-UNICODE.md), [JS-ENCODING](tasks/JS-ENCODING.md), [JS-CALENDAR](tasks/JS-CALENDAR.md), [JS-COLLATION](tasks/JS-COLLATION.md), [JS-REGEX-PARSER](tasks/JS-REGEX-PARSER.md), [JS-REGEX-ENGINE](tasks/JS-REGEX-ENGINE.md) |
+| Native interop and typed npm generation | 6 | [JS-INTEROP](tasks/JS-INTEROP.md), [JS-TS-EXTRACT](tasks/JS-TS-EXTRACT.md), [JS-BINDING-IR](tasks/JS-BINDING-IR.md), [JS-BINDING-PROJECTION](tasks/JS-BINDING-PROJECTION.md), [JS-BINDING-GENERATOR](tasks/JS-BINDING-GENERATOR.md), [JS-NPM-CONFORMANCE](tasks/JS-NPM-CONFORMANCE.md) |
+| Browser, Node and one Props React API | 5 | [JS-DOM](tasks/JS-DOM.md), [JS-NODE](tasks/JS-NODE.md), [JS-REACT](tasks/JS-REACT.md), [JS-REACT-LOWERING](tasks/JS-REACT-LOWERING.md), [JS-REACT-ECOSYSTEM](tasks/JS-REACT-ECOSYSTEM.md) |
+| Code First and shared business logic | 8 | [JS-WIRE-MODEL](tasks/JS-WIRE-MODEL.md), [JS-WIRE-CODECS](tasks/JS-WIRE-CODECS.md), [JS-JSON-READER](tasks/JS-JSON-READER.md), [JS-JSON-WRITER](tasks/JS-JSON-WRITER.md), [JS-WIRE-MATERIALIZATION](tasks/JS-WIRE-MATERIALIZATION.md), [JS-CLIENT](tasks/JS-CLIENT.md), [JS-SERVER](tasks/JS-SERVER.md), [JS-SHARED](tasks/JS-SHARED.md) |
+| Local build, maps, debugging and distribution | 5 | [JS-BUILD](tasks/JS-BUILD.md), [JS-VITE](tasks/JS-VITE.md), [JS-SOURCE-MAPS](tasks/JS-SOURCE-MAPS.md), [JS-DEBUG](tasks/JS-DEBUG.md), [JS-PACKAGES](tasks/JS-PACKAGES.md) |
 
-JS-BCL is the exact-member compatibility manifest, resolver and aggregate gate.
-Its owner does not implement all library algorithms in one directory. The
-language/collection/numeric/dynamic owners and five additional library shards
-provide separate modules and reports. Full Stack and application tests join them
-at Integration; they do not create a BCL-to-Build dependency cycle.
+The primary frontend captures public Roslyn semantic/source plans, reuses official
+Emit synthesis and imports verified static IL into the canonical owned IR.
+SourceOperations remains targeted analysis/direct import; it is not a second
+mandatory full C# synthesizer. JS-STATIC-IL-IMPORT owns static decoding/freezing;
+JS-PORTABLE-IL owns the separately rooted dynamic loading/execution domain. Ordinary
+compiled methods execute directly as JavaScript without a mandatory IL interpreter.
 
-JS-PORTABLE-IL supplies validated IL-to-owned-IR and the optional no-eval dynamic
-executor. JS-DYNAMIC consumes it for expression compilation, Reflection.Emit and
-portable dynamic assembly capabilities. Ordinary C# output remains statically
-compiled JavaScript and has no mandatory interpreter.
+JS-BCL owns exact member admission, dependency resolution and aggregate coverage.
+Sequence/hash/ordered/persistent/concurrent collections, LINQ, Unicode, encoding,
+calendar, culture collation and Regex parser/execution have independent algorithm owners. A selected
+signature or a registered helper is not a behavioral pass. Required dependency
+closure can extend the selected type inventory without changing that distinction.
 
-## Actual parallelism and exclusive ownership
+JS-BINDING-PROJECTION owns semantic TS-to-C# projection; generation owns source and
+package production; NPM-CONFORMANCE owns real original-library consumers. React's
+public facade is separate from its proof-bearing Props/Hook lowering. JSON token
+reading, token writing and managed materialization are separate algorithms, while
+WIRE-CODECS joins their typed roots and .NET context generation. SOURCE-MAPS owns
+origin projection; DEBUG owns actual sessions and variable storage views.
 
-The graph has 47 start edges: every task after Foundation can begin from its
-accepted interfaces, seeded project seams and fixtures. This is potential module
-parallelism, not a claim that 47 workers ran during this research. Four research
-owners actually ran concurrently, and formal documents/packets were also written
+## Parallel starts and unique files
+
+There are **74 start edges**. Every task after Foundation can begin from
+its accepted types, project seams and fixtures. This is potential preparation
+parallelism, not a claim that 74 workers ran. Four research owners worked
 concurrently under disjoint ownership.
 
-Foundation seeds public records/interfaces in their final owner directories,
-without production semantic stubs. Once accepted, it transfers those files to
-their domain owner. Backend, runtime, checker, React, wire and tool workers can
-then test against interface-conforming doubles. They do not wait for a complete
-frontend to begin writing code or claim that doubles satisfy final acceptance.
+Foundation instantiates the already determined **16 complete declaration files**
+in one pure `Korda.JavaScript.Contracts` assembly, with the current 86-check bounded
+protocol corpus and independent direct producer/consumer commands. It does not design missing
+interfaces or install success-returning production stubs. Its packet records the
+single final owner of every file. React authoring facades and provider algorithms
+are separate projects, and providers depend on the contract assembly.
 
-After the one-time handoff, graph scopes have no overlapping domain writers.
-JS-INTEGRATION exclusively owns shared solution references, dependency pins,
-central suite registration and npm lockfiles. JS-VALIDATION owns the registry
-schema/loader and consumes the registry as read-only input. Domain workers submit
-specific registration changes to the shared owner.
+After the one-time handoff, the graph has **zero overlapping active write scopes**.
+JS-INTEGRATION alone owns shared solution/dependency/suite registration and npm
+lockfiles. JS-VALIDATION owns the loader/schema, not the shared registration data.
+Domain workers use declared doubles for early module work; actual acceptance
+requires the real dependencies and observable behavior named in each packet.
 
-Acceptance edges retain real behavior dependencies. Native interop consumes actual
-async, exception, value/string and backend modules; React/browser/Node require
-real iterator adapters; wire materialization requires actual managed construction
-and runtime semantics. The final gate transitively includes all 48 tasks.
+## Dependency depth
 
-## Dependency depth and critical paths
+The combined start/acceptance graph is acyclic. It has **438 acceptance
+edges** and **506 distinct combined edges**. Final acceptance reaches all
+**75 tasks**. Its longest unweighted prerequisite path has
+**20 nodes / 19 edges**.
+This is dependency depth, not an estimate of elapsed development time.
 
-The combined start/acceptance graph is acyclic. It contains 204 acceptance edges
-and 245 distinct combined edges; six Foundation prerequisites appear at both
-gates. Its unweighted longest prerequisite path has **16 nodes / 15 edges**.
-This is dependency depth, not a calendar-duration estimate: task effort and team
-capacity have not been measured.
+One computed longest path is:
 
-One longest path is:
+JS-FOUNDATION → JS-IR → JS-DECLARATIONS → JS-STATIC-IL-IMPORT → JS-FRONTEND → JS-LOCATIONS → JS-UNICODE → JS-COLLATION → JS-TIME-GLOBALIZATION → JS-TEXT → JS-INTEROP → JS-MODULE-LINK → JS-SHARED → JS-SOURCE-MAPS → JS-BUILD → JS-VITE → JS-DEBUG → JS-INTEGRATION → JS-PERFORMANCE → JS-ACCEPTANCE
 
-| Segment | Ordered tasks on that path | Why this segment is a real acceptance gate |
-| --- | --- | --- |
-| Semantic representation | FOUNDATION → IR → FRONTEND → DECLARATIONS → LOCATIONS | Exact binding, construction and managed value/reference behavior |
-| Runtime/native boundary | TIME-GLOBALIZATION → TEXT → INTEROP | Complete selected text/culture behavior and identity-preserving native conversion |
-| Build artifacts | MODULE-LINK → INCREMENTAL → BUILD | Real ABI resolution, semantic invalidation and reproducible project orchestration |
-| Application completion | VITE → DEBUG → INTEGRATION → PERFORMANCE → ACCEPTANCE | Actual dev/debug workflow, composed application, attributable measurement and independent final reconciliation |
+Other branches include independent emitter/Checker/model/harness acceptance,
+BCL algorithms, dynamic capabilities, typed npm/React, Code First and package
+consumers. Do not turn one critical path into permission to omit another branch.
+Future scheduling should attach measured effort/capacity to the actual graph,
+while preserving the difference between an early start and final acceptance.
 
-IR/emitter/checker/binding-model/harness acceptance can proceed in the first
-post-Foundation layer. Numeric, decimal, frontend, pass scheduling and binding
-generation occupy the next layer. Runtime, code generation, npm/React and Full
-Stack branches then converge independently. Parallel preparation is possible at
-every layer because start gates are distinct; the table does not require workers
-to remain idle until every earlier acceptance finishes.
+## Coverage and evidence discipline
 
-There are other equally deep paths. Do not use this one path to omit DCE, dynamic
-IL, full language coverage, Code First, Node/SSR or package consumers. The final
-transitive-closure check includes all of them. A future schedule should attach
-measured effort/capacity to this graph and recalculate, without inventing new
-technical prerequisites merely for scheduling convenience.
+The baseline joins 193 official historical C# entries and 24 supplements, 34 BCL
+families and 60 Kotlin parity rows. The selected BCL index now lists exact types,
+declarations and accessors with per-overload routes and owners. Four support axes
+stay separate: internal C#, compatible library, native JS imports, and JS/TS
+exports. Source-only diagnostics and actual runtime observations are separate too.
 
-## Acceptance and evidence discipline
+Count capabilities, scenarios, inputs, variants, exact declarations, statically
+referenced members, attempted calls and asserted behavior independently. A
+thousands-input Unicode or Regex campaign is not thousands of language features.
+Failed rebuilds, stale outputs, substituted bodies and changed provider/binding
+content must not reuse a previous pass. Each source-generated result retains an
+exact run/manifest/implementation lineage.
 
-The profile covers 193 official historical C# entries plus 24 base/current
-supplements, 34 BCL families and 60 Kotlin parity rows. Four support axes remain
-separate: internal C#, compatible library members, JS imports, and JS/TS exports.
-The matrices define future coverage; bounded research observations do not mark
-the product rows implemented or verified.
+Actual .NET is the C# oracle, real libraries are native-boundary controls, and
+strict TS6/TS7 consumers validate declarations and exports. Foundation cannot take
+ownership of unresolved foundational research. Research experiments establish
+specific mechanism evidence; they do not mark these product candidates complete.
+A new medium-sized React application is not a completion criterion for this round.
 
-Domain gates report actual compiler/module lineage. Generated C# behavior is
-compared with .NET; native boundaries use actual JS libraries; declarations have
-strict TS6 and TS7 consumers. Positive/negative tests retain exact diagnostic and
-source expectations. Exceptions, identity, overflow, optionality, cleanup and
-platform restrictions are not removed to make the output look more like JS.
-
-JS-INTEGRATION composes the real compiler/runtime/binding/build packages. It runs
-ordinary C# source, React and real npm packages, shared logic, exact Code First
-clients and managed/Native AOT server fixtures. JS-PERFORMANCE measures matched
-controls and future candidate budgets. JS-ACCEPTANCE reconciles all coverage,
-source/license records, platform limitations and independent reviews.
-
-No product deployment, public package publication, main push or merge is implied
-by any packet. A future scope change needs explicit authority and a versioned
-contract/plan amendment.
+Linux is the only current operating-system requirement; other OS ports are outside
+this scope and are not pending acceptance gates. Linux x64 or one engine's result
+must still be labeled with its actual architecture/runtime/browser. No product
+release, public package publication, deployment, main push or merge is implied.
 
 ## Document CI and isolation
 
-The new graph is one additional `IndependentGraph` registration. It reuses the
-existing schema, checker and router; it does not add product test jobs or change
-historical graph membership. CI infrastructure changes run self-tests and current
-registered content checks; React-only graph/packet changes select only React
-consumers, and ordinary prose selects zero checks.
-
-Applicable commands, run against committed bounds, are:
+The React direction uses the existing IndependentGraph registration and unchanged
+shared schema/checker/router mechanisms. A React graph/task change selects React
+consumers; ordinary prose selects zero checks. Full branch CI includes existing
+infrastructure changes and the currently registered content checks. Document CI
+never runs compiler/product suites or uploads temporary experiment artifacts.
 
 ```bash
 python3 eng/ci/run.py --all --install-dependencies
@@ -153,8 +144,7 @@ python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD --list
 python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD
 ```
 
-The handoff records final selections/results and the exact Design pin. CI verifies
-SHA format; the publication audit independently verifies the actual published
-Design commit and matching packet pins. No source clone, prototype, generated
-binding, raw log, benchmark output, binary, screenshot or agent report belongs in
-either document repository or an Actions artifact.
+CI checks the Design SHA's format. Publication review separately verifies the
+actual remote commit, exact matching packet pins, full staged diff and immutable
+tree contents. Source clones, compiler/runtime prototypes, generated bindings,
+metadata dumps, raw logs, binaries and agent reports stay outside both repositories.

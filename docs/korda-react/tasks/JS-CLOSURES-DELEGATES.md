@@ -1,0 +1,112 @@
+# JS-CLOSURES-DELEGATES — preserve synthesized captures and delegate identity
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependency boundary
+
+Implement the proposed 0.2.0 contracts from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+`public-contracts-core.md`, `public-contracts-backend.md`,
+`compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
+and `language-validation-round2.md` define the shared data and experimental limits.
+Contracts: JS-C02, JS-C03, JS-C05, JS-C06, JS-C13. Linux is the only build-host scope.
+
+Start dependency: **JS-FOUNDATION**. Foundation seeds the actual declaration
+assembly, project registrations and fixture protocols; it implements no domain
+algorithm. Work may begin using those real interfaces and independently verified
+frozen inputs. No duplicate BoundModule/TypeId/runtime ABI is permitted.
+Acceptance dependencies: **JS-STATIC-IL-IMPORT, JS-TYPE-DISPATCH, JS-LOCATIONS, JS-EXCEPTIONS, JS-VALIDATION**. Acceptance consumes their actual
+modules. A mock run cannot establish generated C# language coverage.
+
+Roslyn owns C# capture synthesis in the selected main route. This packet owns
+its preservation/optimization and the delegate runtime. Interop owns conversion
+and host subscription release, using these exact handles and the shared EH API.
+
+## Exclusive files
+
+- `src/JavaScript/Korda.JavaScript.Lowering/Closures/**`
+- `packages/javascript/runtime/delegates/**`
+- `tests/JavaScript/ClosuresDelegates/**`
+- `tests/JavaScript/Conformance/Fixtures/closures-delegates/**`
+
+The shared contract declaration files retain their separately named original
+owners. This packet does not edit project/solution registration, another domain's
+algorithms, graph, conformance runner or registry. JS-INTEGRATION owns final joins.
+
+## Mature source and adaptation
+
+Roslyn 1324e1d3 ClosureConversion and emitted display-class/local-function
+bodies provide the actual capture synthesis. Runtime deae2e32
+`src/coreclr/System.Private.CoreLib/src/System/Delegate.CoreCLR.cs` Equals,
+CombineImpl, RemoveImpl and invocation wrappers establish nominal delegate type,
+closed method context, target identity and last matching subsequence removal.
+Preserve MIT notices; reuse the algorithms without CLR pointer assumptions.
+
+## Concrete algorithm and handoff
+
+1. Import actual emitted capture classes/fields and lifted method bodies. Preserve
+   distinct foreach capture instances, shared for-loop cells, captured this and
+   struct receiver copies. Reconstruct capture provenance for diagnostics and
+   escape analysis; do not run a second independent full lambda synthesizer.
+2. Resolve ldftn with its closed type/method context. Resolve ldvirtftn against the
+   actual receiver at delegate creation, null-check then retain the selected
+   method handle. Subsequent invocation must not call the base definition merely
+   because that was the operand's open symbol.
+3. Delegate identity includes nominal delegate type, invocation kind, target
+   reference, exact method and closed generic context. Native callback handles
+   are explicit C06 representations; arbitrary JS functions are not implicitly
+   assignable to ordinary managed delegate types.
+4. Invoke lists in order, stop on the first exception, return the last result and
+   preserve ref/out shared locations. Combine requires matching nominal types;
+   Remove scans backward for the last equal subsequence and returns the original
+   delegate when nothing matches, including observable ReferenceEquals behavior.
+5. Field-like events use the actual synthesized CompareExchange loop. Implement its
+   managed reference CompareExchange with the selected single-agent model; do not
+   claim shared-worker atomics. Custom event bodies remain ordinary generated code.
+6. Cache noncapturing delegates only when identity permits. C06 stable callback
+   conversion caches by delegate plus conversion contract, installs foreign-entry
+   barriers, and releases subscriptions through the owning lifetime protocol.
+
+## Required positive, negative and combination fixtures
+
+| Input / operation | Required result / observation |
+| --- | --- |
+| Base-typed receiver converted to a virtual Func<int> | Invokes derived method; equivalent derived method-group delegate compares equal |
+| Same generic method instantiated with int versus string | Delegates compare unequal; equal closed instantiations compare equal |
+| Remove an unequal generic delegate | Original delegate object returned unchanged |
+| For and foreach captures of 0..2 | 3,3,3 versus 0,1,2 |
+| Field event add twice/fire/remove once/fire | Counter3, correct generated event CAS loop |
+| Combine two different delegate declarations with same signature | ArgumentException; signature similarity is insufficient |
+| First multicast callback throws inside caller filter/finally | Remaining callbacks do not run; shared managed EH ordering retained |
+
+Each generated case records original source, .NET control, compiler/profile/body
+hashes, canonical IR verification, emitted output and actual runtime/provider
+closure. Preserve failure observations before repair. Record method/member IDs
+and scenario IDs separately from input permutations, variants and assertion count.
+The component lane may validate an owned artifact; only the generated lane may
+claim C# -> IR -> JS behavior. Negative input must produce a structured diagnostic
+at the responsible boundary, not an unexpected host exception.
+
+Future commands:
+
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/ClosuresDelegates/ClosuresDelegates.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite closures-delegates --configuration Release --require-generated
+```
+
+These are implementation acceptance commands, not a claim the product projects
+already exist. Use the named pinned upstream tests and add the adversarial
+combinations below; do not substitute only the research happy-path examples.
+
+## Costs and completion gate
+
+Noncapturing methods allocate no capture cell; closure allocation is attributable
+to actual captures. Lists may share immutable storage, but mutation/removal cannot
+change older delegate values. Bound callback caches release with lifetime owners.
+Benchmark invocation and list operations against a same-semantics baseline; track
+captured roots and allocation count, with a reviewed15% regression limit.
+
+Completion requires source/license mapping, exact implemented symbols/shapes,
+actual command results, unresolved branch/member inventory and independent peer
+review. Research experiments do not authorize product implementation. Any real
+platform constraint requires a precise failing operation plus tested alternate
+routes; difficulty is not evidence of impossibility.

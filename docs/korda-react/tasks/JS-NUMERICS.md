@@ -4,10 +4,11 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Implement JS-C01/03/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
-Number/BigInt are selected representations with explicit C# arithmetic rules.
+Number/BigInt and exact width/bit carriers are selected representations with
+explicit C# arithmetic rules; Number erasure requires an observability proof.
 Decimal is owned by JS-DECIMAL.
 
 Start after JS-FOUNDATION with typed IR fixtures and .NET numeric oracles.
@@ -55,6 +56,14 @@ for actual ports and record the exact selected upstream test methods.
    constants cannot all become the positive native NaN token. Specify per-operation
    quieting/payload policy using the .NET oracle; don't assume every engine's
    DataView/Number round trip preserves arbitrary payloads.
+   The R2-L17 Single baseline keeps UInt32 payloads through copy/field/array/generic
+   storage and typed boxes. Value-unbox copies bits; ref-unbox exposes the box slot
+   through JS-LOCATIONS. Unary negation XORs the width's sign mask without quieting
+   a signaling NaN; never lower floating negation as `0-x`. At the tested Linux
+   arithmetic boundary, retain NaN sign/payload and set the quiet bit, selecting
+   the left NaN when both operands are NaN; establish each width/conversion/API's
+   complete policy independently. Number is not a lossless intermediate for these
+   storage operations. DS-38 pins the JIT sign-mask source.
 6. Implement the full conversion table: integral widths, enum, floating/integral,
    decimal boundary hooks, nullable lifting, native integers and generic math.
    Freeze runtime-dependent out-of-range cases against the selected .NET oracle.
@@ -80,6 +89,8 @@ for actual ports and record the exact selected upstream test methods.
 | negative zero, subnormal, infinity, NaN | Bit/special-value oracle matches selected APIs; NaN comparer tests are separate |
 | Double.NaN / Single.NaN through BitConverter | Profile constants preserve `fff8000000000000` / `ffc00000`; exact-bit lane is separate from value-only NaN equivalence |
 | Signaling/quiet NaN stored, copied, converted and exposed through MemoryMarshal | Declared operation-specific quieting/payload policy, not an arbitrary shared NaN pattern |
+| R2-L17: Single `7f800001` / `ff800001` direct roundtrip, then negation | Roundtrip preserves input; negation gives `ff800001` / `7f800001`, with no premature quieting |
+| Raw Single field/array/generic copy, separate boxes, copied unbox and ref-unbox mutation | Exact payload, distinct box identity, value-copy isolation and mutation of only the addressed box slot |
 | checked/unchecked float-to-int boundaries and custom checked operators | .NET oracle result/error and selected operator; no generic JS coercion |
 
 Extend the actual SV-02/03 seeded 6,225 cases to all widths, operations and
@@ -90,10 +101,18 @@ exceptions and side effects are first-class expected results. Future commands:
 --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs --suite
 numerics --configuration Release --require-generated`.
 
+Reconstruct R2-L17's 16 storage patterns, 420 arithmetic pairs/operators and two
+invalid unboxes from the language ledger. Its 550 passing model observations are
+an algorithm oracle, not acceptance of this component. Execute the actual numeric
+helpers/lowering against the real shared records here; JS-LANGUAGE-COVERAGE must
+also pass the 48 source negations and eight direct-roundtrip inputs through the
+complete compiler. The research's two signaling-NaN failures remain required
+positive product cases, not expected failures or normalized comparisons.
+
 Performance gates: no allocation/helper import for the proven ordinary Int32
 Add/Mul fast path. BigInt fixed-width operations use bounded-width values rather
 than unbounded growth between stores. Warmed Add/Mul medians must remain within
-1.20x of identical correctly warmed native controls on the reference host, with
+1.10x of identical correctly warmed native controls on the reference host, with
 the measured distributions and tiering controls recorded; this is a proposed
 gate, not a universal speed promise. No numeric-only artifact may retain Decimal,
 Task, reflection or collections. Correctness must pass before timing counts.

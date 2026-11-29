@@ -1,81 +1,70 @@
-# JS-ITERATORS — preserve lazy iteration and disposal across suspension
+# JS-ITERATORS — preserve synthesized enumeration and disposal protocols
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
-`runtime-semantics.md`, `compiler-ir.md` and `language-coverage.md` F14/CB-15/16.
-Use explicit enumerator/state-machine contracts; JS generators are only a
-proven-compatible specialization. Enumerable creation must not execute its body.
+Implement proposed contracts0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+The authoritative declarations are `public-contracts-core.md`,
+`public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
+architecture is `compiler-frontend.md` and `language-implementation.md`.
+Product implementation remains unauthorized. Linux is the build-host scope.
 
-Start after JS-FOUNDATION using frozen iteration/Task/EH interfaces. Acceptance
-requires JS-EXCEPTIONS, JS-ASYNC, JS-IR and JS-VALIDATION. JS-COLLECTIONS consumes
-the enumerator protocol, so it can start independently against these contracts.
+Start after **JS-FOUNDATION**, which seeds real contract types and project/fixture
+registration without domain algorithms. Acceptance requires **JS-STATIC-IL-IMPORT, JS-TYPE-DISPATCH, JS-ASYNC, JS-TASKS-CANCELLATION, JS-EXCEPTIONS, JS-LOCATIONS, JS-VALIDATION**.
+Use frozen real interface fixtures to begin in parallel; substitute components
+cannot establish emitted C# language coverage. This packet owns no graph, registry,
+solution-wide edits or another module's source.
 
-## Ownership and sources
+## Exclusive paths
 
-| Owned path | Work |
+- `src/JavaScript/Korda.JavaScript.Lowering/Iterators/**`
+- `packages/javascript/runtime/iterators/**`
+- `tests/JavaScript/Iterators/**`
+- `tests/JavaScript/Conformance/Fixtures/iterators/**`
+
+## Selected algorithm
+
+Roslyn1324e1d3 IteratorRewriter/IteratorMethodToStateMachineRewriter and async
+iterator emission provide actual state/MoveNext/Current/Dispose bodies. Runtime
+deae2e32 AsyncIteratorMethodBuilder and ManualResetValueTaskSourceCore support
+async iterators through JS-TASKS-CANCELLATION. Preserve their MIT sources/tests.
+
+1. Import actual iterator classes/interfaces, fields and MethodImplementation
+   identities. Creation must remain lazy. GetEnumerator may reuse only the
+   source-permitted initial state/thread identity; repeated enumeration is tested.
+2. Keep Current and MoveNext/Dispose state validity and exceptions. Foreach uses
+   actual bound/IL GetEnumerator/MoveNext/Current/Dispose calls, including pattern
+   enumerators and ref/readonly iteration. Copy struct enumerators by value.
+3. Early break, exception and explicit Dispose execute the actual generated finally
+   paths exactly once. Disposing an unstarted or completed enumerator follows the
+   specific state machine; host iterator helpers cannot bypass managed cleanup.
+4. Async iterator MoveNextAsync/DisposeAsync retain IValueTaskSource version and
+   completion state. Await each pending cleanup. EnumeratorCancellation and linked
+   token handling follow actual synthesized fields/calls and release registrations.
+5. Preserve nested foreach/goto/EH exits, captured local semantics and source origins.
+   A JS generator specialization is allowed only with a proof for Current/errors/
+   Dispose/reentrancy/copying; syntactic yield resemblance is insufficient.
+
+## Acceptance and costs
+
+| Input | Observation |
 | --- | --- |
-| `src/JavaScript/Korda.JavaScript.Lowering/Iterators/` | Yield states, foreach protocol/fast paths, async iteration and cleanup |
-| `packages/javascript/runtime/iterators/` | Enumerable/enumerator interfaces, Current/lifetime/disposal and host adapter primitives |
-| `tests/JavaScript/Iterators/`, `tests/JavaScript/Conformance/Fixtures/iterators/` | Lazy, repeatable, ref and async iteration oracles |
+| Create then enumerate until second yield | Initial trace0, sum3, dispose trace12 |
+| Async iterator yields2/await/yields4/finally | Sum6, trace1356 |
+| Break after first async value | Awaited cleanup trace1256 |
+| Cancel after first value | Original token and finally trace156 |
+| Copy a mutable struct enumerator then advance both | Independent positions, shared collection and version guards |
+| Two enumerations, invalid Current, Dispose before/after completion | Exact .NET protocol outcomes |
+| Consumer and cleanup both throw | Shared EH replacement semantics, no double cleanup |
 
-Roslyn `1324e1d34a0490454837a22370e75bbaeecffb87`: IteratorRewriter,
-LocalRewriter_ForEachStatement, GetForEachStatementInfo, CodeGenIterators and
-CodeGenAsyncIteratorTests. Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`
-enumeration interfaces and ValueTask-source contracts. Port selected MIT
-algorithms/test inputs and replace CLR IL assertions with observable traces.
+```sh
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Iterators/Iterators.Tests.csproj -c Release --disable-build-servers
+node tests/JavaScript/Conformance/run.mjs --suite iterators --configuration Release --require-generated
+```
 
-## Ordered algorithm
-
-1. Capture iterator parameters/required receiver values at invocation without
-   running the body. Create an enumerable whose enumerations have the required
-   independent state and correct Current validity.
-2. Build states for yield return/break and live locals. Associate each suspension
-   with active cleanup regions; MoveNext resumes at the correct point. Dispose
-   executes pending finally blocks exactly once and marks the iterator completed.
-3. Lower foreach using the bound enumeration pattern, ref kind and Dispose member.
-   Allocate fresh foreach capture storage per iteration. Array/string/span fast
-   paths retain bounds, UTF-16 and ref/readonly behavior.
-4. Async iterators use MoveNextAsync/DisposeAsync and the selected ValueTask source
-   contract, cancellation-token combination and EnumeratorCancellation behavior.
-   Awaited cleanup can suspend while preserving a pending transfer.
-5. Detach synchronous EH activation state while suspended; restore only during
-   MoveNext/MoveNextAsync continuations. Exception filters and finally replacement
-   use JS-EXCEPTIONS, never a separate ad hoc iterator protocol.
-6. Expose Iterable/AsyncIterable adapters through JS-C06 with explicit copy/view
-   and disposal rules. A native early return calls the managed disposal bridge.
-   JS generator reuse/current differences are tested before selecting a shortcut.
-
-## Acceptance and cost gates
-
-| Input/scenario | Required result |
-| --- | --- |
-| Iterator logs start before first yield; create then break after first item | `created,start,1,dispose`; no start at creation |
-| Enumerate same IEnumerable twice and interleave enumerators | Independent position/state and repeatable body effects |
-| Current before first/after completion; repeated Dispose | Contract-correct error/state, cleanup once |
-| try/finally around multiple yield points, break/exception at each point | Exact pending cleanup set and order |
-| foreach captures 0,1,2 versus for captures | Fresh `[0,1,2]` foreach captures, no shared-cell regression |
-| `ref foreach` over span and readonly iteration | Mutates original for ref, rejects forbidden writes for readonly |
-| Async iterator with canceled combined token and await using | Correct token/error, DisposeAsync completes and cleanup order preserved |
-| Native JS for-of/for-await-of breaks through an adapter | Managed enumerator disposal invoked once |
-| Invalid iterator syntax/ref suspension | Original compiler diagnostic or KJSIR lifetime error, no malformed state machine |
-
-Future commands: `dotnet test tests/JavaScript/Iterators/Iterators.Tests.csproj -c
-Release --disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs
---suite iterators --configuration Release --require-generated`.
-
-Streaming iteration has O(live iterator state) memory, not O(total sequence
-length). Yielding one value does not copy the remainder of a sequence. No extra
-Promise on synchronously completed MoveNextAsync fast paths. Disposal releases
-captured resources and cancellation registrations. Record state/frame counts and
-measure large/infinite-prefix sequences to detect accidental eager materialization.
-Proposed regression gate is 15% against the same correct iterator baseline,
-separately for array/span fast paths and general interface enumeration.
-
-## Result and review
-
-Record state/cleanup coverage and generated source provenance. The manual SV-04
-single-yield model is only starting evidence. Shared project/graph registration
-remains foundation/coordinator-owned.
+Keep per-enumerator state proportional to emitted fields; stream without eager
+materialization. Release source/capture/token roots when the selected protocol
+completes. Count lazy allocations and cleanup calls, and compare actual source
+consumers with .NET. LINQ algorithms are separately owned; these iteration rules
+are their shared primitive contract.

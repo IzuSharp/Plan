@@ -4,8 +4,8 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement the JS-C01/02/03/04/05/13 version 0.1.0 acceptance corpus from Design
-`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `language-coverage.md`, `csharp-target-profile.md` and
+Implement the JS-C01/02/03/04/05/13 version 0.2.0 acceptance corpus from Design
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, `language-coverage.md`, `csharp-target-profile.md` and
 `semantic-validation.md`. The independently audited baseline contains all
 193 official historical feature entries and 24 base-language/release supplements,
 plus 20 implementation families and B01–B34 library families. These are planning
@@ -138,3 +138,28 @@ with precise current limitations and independent import/export statuses. Request
 cross-domain review of the joins and semantics. This gate is necessary for overall
 compiler acceptance; React success, source-binding success or a small arithmetic
 prototype cannot substitute for it.
+
+## Round-two aggregate and profile ownership
+
+Add actual acceptance dependencies JS-STATIC-IL-IMPORT, JS-TYPE-DISPATCH,
+JS-CLOSURES-DELEGATES, JS-MEMORY-SPANS, JS-TASKS-CANCELLATION,
+JS-METADATA-REFLECTION, JS-EXPRESSION-TREES and JS-DYNAMIC-BINDER. Their independent
+algorithms start after Foundation; this aggregate never blocks their start and
+has no reverse dependency on JS-INTEGRATION or JS-PERFORMANCE.
+
+After Foundation seed, uniquely own
+`src/JavaScript/Korda.JavaScript.Contracts/Profiles/TargetProfileContracts.cs`.
+Resolve TargetProfileDefinition by ID plus semantic content hash: exact reference/
+compiler/library/ABI pins, Linux host, numeric/memory/globalization/retention/
+dynamic-load policies. Int32 and Int64 Enumerable.Sum reduction lanes/thresholds
+are separate. Profile changes invalidate artifacts/cache without changing managed
+logical symbol identities. Use the shared ITargetProfileResolver, not a private
+untyped option dictionary.
+
+For each of193 historical and24 supplemental rows, record compile-time, .NET-only,
+manual model, source-port, actual hybrid-generated, canonical-freeze and final
+backend evidence independently. Method count, assertion count, input variants and
+static member references are not feature/branch coverage. Canonical acceptance
+must execute real source-derived RegionBody/FilterPlan/location/loop/EH/async
+semantics through a verified independent consumer; a typed CFG JSON dump or record
+roundtrip cannot satisfy it.

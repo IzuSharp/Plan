@@ -1,0 +1,148 @@
+# JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
+
+Status: `planned_candidate`; implementation authorization: `not_authorized`.
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 0.2.0 in Design
+`docs/korda-react/public-contracts-ecosystem.md` and
+`interop-implementation.md`. The complete shared declarations are authoritative.
+This task implements projection algorithms; it does not define another graph.
+
+## Dependencies and exclusive scope
+
+Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-BINDING-IR,
+JS-TS-EXTRACT and JS-INTEROP. Work can start from the frozen shared graph and
+conversion contracts. Final acceptance consumes real normalized Checker graphs
+and the actual optional-write analyzer. It does not depend on
+JS-BINDING-GENERATOR: its independent C# compilation fixtures exercise the
+projection result without requiring the complete source-generator/package driver.
+JS-BINDING-GENERATOR consumes this task in the opposite direction.
+
+Own `src/JavaScript/Korda.JavaScript.BindingProjection/`,
+`tests/JavaScript/Bindings/Projection/`, and
+`tests/JavaScript/Conformance/Fixtures/binding-projection/`.
+JS-BINDING-IR remains the sole owner of
+`src/JavaScript/Korda.JavaScript.Contracts/Binding/`; JS-INTEROP owns native
+conversions and KJSI1203. Do not edit the Checker adapter, C# naming/emission
+driver, React facade, npm library corrections or shared conformance runner.
+
+## Concrete input and output
+
+`Project(BindingGraph graph, ImmutableArray<ClosedProjectionRequest> requests,
+ProjectionPolicy policy, CancellationToken cancellation)` returns an immutable
+projection model, specialization requests and diagnostics. The projection model
+contains source `BindingTypeId`/`BindingSignatureId`, the proposed C# type/member
+shape, exact native property key, separate read/write/presence rules, generic
+constraints, required adapter IDs and origin chains. It contains no Roslyn syntax
+tree and no printed TypeScript expression used as semantic input. Its serializer
+version, policy hash and input graph/options hash participate in caching.
+
+The implementation's closed projection variants include scalar, literal family,
+explicit native unknown/any, array ownership, typed union, structural view,
+delegate/callable object, tuple/indexer, generic parameter/instantiation and
+dependent key witness. Deferred relations are explicit requests, never successful
+object/dynamic substitutions. A failed root cannot publish a success manifest.
+
+## Exact mature code and reuse
+
+TypeScript 6.0.3, Apache-2.0,
+`050880ce59e30b356b686bd3144efe24f875ebc8`:
+
+- `src/compiler/checker.ts`: `getTypeOfPropertyOfType`, `getTypeOfAccessors`,
+  `getWriteTypeOfAccessors`, mapped/conditional instantiation and signature APIs.
+  Query the real Checker for closed types; do not transplant its private objects.
+- `isValidNumberString`, `isValidTypeForTemplateLiteralPlaceholder`,
+  `inferTypesFromTemplateLiteralType` and
+  `inferFromLiteralPartsToTemplateLiteral`: preserve tested literal membership,
+  including finite-number lexical cases and delimiter choices.
+- `src/compiler/utilities.ts:isValidBigIntString`: scanner-backed bigint lexical
+  acceptance. A translated validator must retain its notice, source SHA and
+  adapted positive/negative tests; JavaScript BigInt parsing alone is insufficient.
+
+Karakum alpha.133, Apache-2.0,
+`64c35307615e4a8b45af736cbb1a2c6afbf8861c`, its mapped-type, declaration-merging
+and TypeScript service plugins provide extension/provenance patterns. Its broad
+Any fallback is not adopted. Kotlin Wrappers 2026.11.5
+`8b01510fcad3e6dc985fdc759f5f52e3a9ca3f40` actually uses TypeScript 6.0.3 in the
+inspected generator locks; a package name containing `7` is not proof of a TS7
+Checker API migration. Roslyn 5.12.0
+`1324e1d34a0490454837a22370e75bbaeecffb87`, MIT, is the real C# compilation oracle.
+
+## Algorithms
+
+1. Intern a projection before visiting its children. Key it by canonical graph
+   identity, closed arguments, selected members and projection policy. Keep
+   recursion finite and retain distinct unique-symbol keys even if display names
+   coincide. Parameter scopes and substitution environments are explicit.
+2. Preserve `CanOmit`, `ReadType` and `WriteType` independently. A required
+   `string | undefined` remains required. An optional string getter permits
+   undefined while its write rule forbids explicit undefined under exact optional
+   semantics. Asymmetric accessors retain their independent declared types.
+   Index signatures do the same: unchecked reads include undefined while writes
+   retain the declared value domain. Emit a read indexer plus typed SetIndex when
+   C# cannot express the two accessor types. Readonly indexes omit the write
+   operation; native-array views preserve out-of-range presence.
+3. Evaluate a closed mapped/conditional/keyof/index/infer relation by issuing a
+   synthetic alias through the actual Checker service. Construct that alias with
+   AST factories. Preserve distributivity, modifiers, remapped keys, variance,
+   constraints, recursive references, overload order and expansion provenance.
+   Unbound relations keep symbolic nodes and a concrete specialization request.
+4. For a closed shape and `K extends keyof T`, produce
+   `JsPropertyKey<TShape,TValue>` witnesses. Each witness names a real property
+   key and result projection. `Pick<TValue>(witness)` cannot infer an arbitrary
+   TValue from an unvalidated string. Numeric and unique-symbol keys remain
+   different key kinds; heterogeneous index signatures retain their constraints.
+5. Represent finite literal families by typed immutable native handles with
+   controlled construction. Represent overlapping object unions with explicit
+   alternatives and guards; preserve native discriminants and original C# value
+   semantics. Neither C# 15 union syntax nor a common base class proves erasure.
+6. For open template-literal families, retain structured literal segments and
+   interpolation operands. Use source-derived literal membership algorithms for
+   validated constants/runtime factories, not regex over `typeToString`. Nested
+   unions, boolean/null/undefined, number/bigint and string mappings have explicit
+   rules. A symbolic proof failure requests specialization or reports KJSB12xx.
+7. Project callable objects and constructors separately. Retain `this`, readonly
+   properties, overloads, optional/rest/variadic tuples and predicates. An explicit
+   upstream any stays labelled any; it never propagates merely because projection
+   is difficult. Propagate native conversion and lifetime requirements to C06.
+8. Run cancellation/budget checks between expansion nodes. Return the complete
+   source relation and expansion path on error. A versioned package correction
+   may change an upstream declaration only before this stage with a recorded
+   applicability proof; this module contains no MUI/TanStack/Zod name switches.
+
+## Mandatory input/output and diagnostics
+
+| Input | Expected projection or rejection |
+| --- | --- |
+| `{ [K in 'save'|'close' as \`on${Capitalize<K>}\`]?: (x: Values[K]) => void }` | Two exact callback properties with numeric/string payloads and distinct read/write presence |
+| `T extends Promise<infer U> ? U : T` with Promise<number>, string and a union | Checker-derived number/string/distributed alternatives; original relation retained |
+| Unbound conditional without a proven generic representation | KJSB1201 plus closed-request repair; no Any/Object facade |
+| `Box<{id:number;name:string}>.pick<K extends keyof T>(K):T[K]` | Numeric Id and string Name witnesses; wrong witness/result assignment fails actual C# compilation |
+| Read getter string; write setter string or number | Getter remains string; setter accepts the declared union; boolean fails |
+| Number dictionary and readonly number dictionary under unchecked reads | Optional numeric read; typed numeric SetIndex only on mutable; wrong Undefined/string writes fail actual C# |
+| Recursive tree and mutually recursive generic nodes | Finite named references and stable identity; no expansion overflow |
+| Optional string, required undefined union and nullable string | Three different descriptors and actual required/init/undefined-write negatives |
+| Variadic tuple, readonly tuple and overloaded callable | Ordered parameters/overloads and exact tuple element kinds; invalid arity/type rejected |
+| Number/bigint template families and separator edge cases | Membership agrees with pinned Checker, including rejected NaN/Infinity and bigint separators |
+| Two same-display-name unique symbols | Different generated witnesses and native keys; no text-key collapse |
+| Literal/union refinement with unsupported ambiguous shape | Origin-rich KJSB12xx and explicit adapter/projection route |
+
+## Validation, provenance and costs
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Bindings/Projection/Korda.JavaScript.BindingProjection.Tests.csproj -c Release
+node tests/JavaScript/Bindings/Projection/compare-checker.mjs
+python3 tests/JavaScript/Bindings/Projection/compile-consumers.py
+node tests/JavaScript/Conformance/run.mjs --suite binding-projection --configuration Release --require-generated
+```
+
+Reconstruct the round-two baseline: ten valid/two invalid closed requests,
+186 literal membership comparisons and thirty independent C# positive/negative
+consumer cases, then add actual declaration roots for MUI, AntD, TanStack,
+React Router, Zustand, Redux Toolkit, form/validation and chart packages.
+Record each package version/integrity and each projection's source hash. These
+metadata/C# compilation lanes do not count as generated-JS runtime success;
+JS-NPM-CONFORMANCE and JS-REACT-ECOSYSTEM accept that separate obligation.
+
+Track unique visited graph edges, memo hits, expansion depth, source/declaration
+bytes, cold/warm time and peak memory. A no-op request returns the cached immutable
+result; changing one argument invalidates its dependency closure. Termination and
+determinism are hard gates. Never meet a budget by widening a failed type.

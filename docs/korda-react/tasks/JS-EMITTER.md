@@ -4,8 +4,15 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement JS-C04 v0.1.0's `korda.emit/1` adapter from Korda-Design
-`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -19,6 +26,7 @@ emitter, avoiding a circular acceptance dependency.
 
 | Owned path | Implementation |
 |---|---|
+| `src/JavaScript/Korda.JavaScript.Contracts/Backend/BackendContracts.cs` | Sole post-Foundation owner of emitter/linker/cache declaration unit; linker/incremental workers are consumers/reviewers |
 | `packages/javascript/emitter/package.json` and package-local lock | Exact dependency versions and scripts; shared workspace lock remains with JS-INTEGRATION |
 | `packages/javascript/emitter/src/index.mjs`, `protocol.mjs` | Framed worker, handshake, batch dispatch and diagnostics |
 | `src/hydrate.mjs`, `validate-ast.mjs` | Wire nodes/literals/locations → validated Babel nodes |
@@ -48,7 +56,9 @@ fixtures, strict TS6/TS7 consumers and twelve module-format assertions.
    default bound, exact request IDs and protocol/schema version. Stdout contains
    only framed responses; stderr is diagnostic. Reject malformed/truncated frames
    and reset the worker without publishing results.
-2. Handshake exposes supported language roots/formats and exact installed
+2. Use canonical WorkerHello, EmissionRequest/EmissionResult, EmissionUnit and
+   ArtifactContent. RequestId is a string; unit identity scopes local origins;
+   artifact bytes are immutable. Handshake exposes roots/formats and exact installed
    versions. C# client validates them against the tool manifest before reuse.
    Spawn one persistent worker for a batch/project context, not per method.
 3. Validate every wire node kind/operator/binding/location. Map to public Babel
@@ -59,7 +69,9 @@ fixtures, strict TS6/TS7 consumers and twelve module-format assertions.
    carrier/helper for a bit-observable NaN remains a call; the adapter cannot
    replace it with plain `NaN`. Use typed buffers only for the native-number
    literal representations already proven appropriate by lowering.
-   Reconstruct UTF-16LE literal units from base64, retaining unpaired surrogates.
+   Reconstruct exact UTF-16 units using the versioned canonical wire mapping,
+   retaining unpaired surrogates for values/property keys. Validate identifier or
+   module-name grammar separately; JSON UTF-8 encoding cannot replace code units.
    A Babel 8 BigInt node receives native bigint, not a Babel 7-style string.
 5. Apply source origin file/line/column/name to nodes; embed only supplied original
    sources. Map synthesized nodes according to parent/unmapped policy. Generate
@@ -90,6 +102,7 @@ fixtures, strict TS6/TS7 consumers and twelve module-format assertions.
 | Generic identity, Promise, BigInt, required/readonly/optional/callback declarations | TS6 and TS7 strict/exact-optional positives pass; five KV-09 negative cases must be rejected |
 | Named import + mutable count + named/default function identity | ESM/CJS/AMD/UMD each preserve count update and identity; missing global mapping diagnosed |
 | `Model.cs` throw source fixture through ESM and CJS transform | Node mapped stack at the frozen original line/column; decoded mappings match exact source |
+| Two EmissionUnits with equal local origin IDs, immutable returned artifact bytes | Each map uses its own module's sources; client mutation cannot alter a completed result |
 | Six untouched upstream generator fixtures listed in KV-07 | Exact expected output and reparse; retain provenance/license |
 | Interleaved partial frames, truncated length, wrong version, worker crash/cancel | Deterministic protocol error, discarded partial output, successful fresh-worker retry |
 | Ambient `.babelrc` requesting unrelated transforms | No change, because ambient config is disabled |

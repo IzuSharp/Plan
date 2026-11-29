@@ -4,7 +4,14 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed contract and dependency boundary
 
-Implement JS-C03 v0.1.0 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement JS-C03 v0.2.0 candidate from Korda-Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -15,13 +22,16 @@ Foundation seeds the frozen records/interfaces/project registration in their
 final owner directories, then transfers ownership. This task implements them;
 Foundation must not edit those files concurrently afterward. Use frozen IR
 fixtures to accept this module without waiting for the frontend or declarations
-implementation. JS-INTEGRATION later tests real producers/consumers together.
+implementation. JS-STATIC-IL-IMPORT consumes this same region model, verifies
+   stack/metadata/exception structure and creates no second public CFG IR.
+   Its real source/binary integration is closed by JS-INTEGRATION. The fixture gate
+   here must not depend back on the importer, which consumes JS-IR.
 
 ## Exclusive product ownership
 
 | Path | Required implementation |
 |---|---|
-| `src/JavaScript/Korda.JavaScript.IR/Model/` | Module/type/member/expression/region/location/generic/origin records and IDs |
+| `src/JavaScript/Korda.JavaScript.Contracts/IR/Identity.cs`, `IR/IrModel.cs` | Sole post-Foundation owner of canonical IDs/signatures/regions/metadata/pass declarations |
 | `src/JavaScript/Korda.JavaScript.IR/Visitors/` | Exhaustive immutable walker/rewriter with generated-node classification |
 | `src/JavaScript/Korda.JavaScript.IR/Verification/` | Typed, scope, region, lifetime and stage-capability verification |
 | `src/JavaScript/Korda.JavaScript.IR/Serialization/` | Canonical JSON sections, manifest, tagged literals and round-trip reader |
@@ -52,13 +62,16 @@ utility/fixture port retains its exact source/license and modification record.
 
 ## Data model and algorithms
 
-1. Implement the exact JS-C03 `BoundModule`, canonical `SymbolKey`, module-local
+1. Maintain the exact canonical JS-C03 `BoundModule`, canonical `SymbolKey`, module-local
    uint IDs, `MethodReference`, `ArgumentBinding`, `ExpressionInfo` and
    `SourceOrigin` shapes. No property may have a Roslyn/Babel/TS provider type.
    Cross-module references contain module identity + canonical symbol + explicit
    generic arguments. Content/profile/ABI revisions are separate from managed
    identity; a private-body edit cannot create a new type. Runtime helper IDs
-   and external descriptors are data.
+   and external descriptors are data. Preserve MetadataModel, ManagedAccessibility,
+   MethodExecutionInfo (including unknown metadata bits), FieldRvaData and custom
+   modifiers. Cross-module diagnostics/root origins use QualifiedOrigin; local IDs
+   alone cannot select another module's source table.
 2. Add semantic type forms for primitives, constructed managed/external types,
    parameters, arrays/ranks, Nullable, tuples, managed references, pointers and
    function pointers. Preserve TypedReference(location,type) and typed managed
@@ -73,7 +86,9 @@ utility/fixture port retains its exact source/license and modification record.
    lifetime path per block. Compute SCCs with Tarjan and dominators with an
    iterative predecessor intersection algorithm; keep those analyses outside
    the serialized semantic truth. An edited body invalidates the affected view.
-   Preserve typed ForeignCallBarrier/ForeignEntry payloads in the generic
+   FilterPlan explicitly names its BooleanResult; every normal filter exit defines
+   it, imported endfilter truth is normalized, and FaultBody remains distinct from
+   finally. Preserve typed ForeignCallBarrier/ForeignEntry payloads in the generic
    interop seam so exception search cannot cross a native reentrancy segment.
 5. Freeze canonical identities: sort symbol/type keys, assign local IDs, remap all
    references and validate uniqueness. Preserve parameter/overload/source-write/
@@ -108,6 +123,8 @@ deterministically ordered and must not require executing user code.
 | Mutable struct copy with reference-valued field; ref aliases and readonly receiver | Distinct value/location/ref nodes; CopyValue and mutability retained |
 | Recursive generic type and two assemblies with the same simple name | Finite graph references, distinct canonical identities |
 | Same full assembly identity with a private-body revision | Stable symbol/type IDs; distinct revision hash; conflicting simultaneous artifacts diagnosed |
+| Two modules reuse OriginId(1) with distinct source files | Qualified diagnostic/root paths resolve the correct module; serializer does not merge origin tables |
+| Filter with missing/non-Boolean designated result, IL fault body, nonpublic field/RVA bytes | Invalid filter rejected; valid fault/access/RVA metadata round-trips exactly |
 | TypedReference and managed vararg fixture | Exact location/type sequence retained; no conversion into untyped dynamic values |
 | Try/filter/finally with legal Leave | CFG records filter region and required exit path; no ordinary edge bypasses cleanup |
 | Native call barrier with reentrant export entry | Distinct nested barrier/activation scopes survive visitor and serialization; no provider-specific callback object |
@@ -143,7 +160,7 @@ an incomplete manifest.
 ## Acceptance result
 
 Return the schema/hash test vectors, classified node inventory, exact product
-commit and actual commands. Freeze the schema at 0.1.0 only when every consumer
+commit and actual commands. Freeze the schema at 0.2.0 only when every consumer
 has the same contract. Contract changes require owner review and versioning;
 downstream tasks cannot privately add unversioned node variants. This packet is
 covered by Plan's registered React task-packet rule; the coordinator owns graph,

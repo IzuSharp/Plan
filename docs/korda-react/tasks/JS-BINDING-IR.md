@@ -6,8 +6,14 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C07 v0.1.0 in
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and exclusive scope
 
@@ -16,11 +22,14 @@ CheckerGraph fixtures. There is no acceptance dependency on JS-TS-EXTRACT, which
 would otherwise risk a schema/extractor cycle. JS-BINDING-GENERATOR and final
 integration exercise both real services together.
 
-Own `src/JavaScript/Korda.JavaScript.BindingModel/{Types,Symbols,Modules,Origins,
-Normalization,Serialization,Validation}/`, `BindingGraph.cs`, `GraphHasher.cs`,
+Own `src/JavaScript/Korda.JavaScript.Contracts/Binding/` and
+`src/JavaScript/Korda.JavaScript.BindingModel/{Normalization,Serialization,Validation}/`,
+`GraphHasher.cs`,
 `Diagnostics.cs`, `tests/JavaScript/Bindings/Model/` and
-`tests/JavaScript/Conformance/Fixtures/binding-ir/`. Foundation owns the shared
-wire envelope/protocol identifiers; coordinate any incompatible schema change.
+`tests/JavaScript/Conformance/Fixtures/binding-ir/`. Foundation initially seeds the
+shared binding envelope/protocol declarations, then transfers the complete C07
+unit to this owner. Coordinate incompatible changes with all named consumers;
+Foundation is not a permanent parallel schema owner.
 Do not edit the TS adapter, C# generator, package resolver or React definitions.
 
 ## Mature references and reuse boundary
@@ -44,27 +53,36 @@ primitives/literals, unions/intersections, object/function/constructor signature
 tuples/arrays, parameters/named instantiations, mapped/conditional/indexed/keyof/
 template expressions, unique symbols, never, unknown and explicit upstream any.
 
-`Property` carries `JsKey`, `CanOmit`, separate read/write type IDs, readonly state
-and origins. `Signature` retains `this`, optional/rest, ordered overloads, type
-parameters, predicates and return type. `Module` retains exact resolved condition
+`BindingProperty` carries `Key`, `CanOmit`, separate read/write type IDs, readonly state
+and origins. `BindingSignature` retains `this`, optional/rest, ordered overloads, type
+parameters, predicates and return type. `BindingModule` retains exact resolved condition
 set and entry/content identity. A named external type can defer member expansion
 without losing its symbol, arguments or declaration provenance.
 
 1. Validate the input envelope, versions, references and origins. Distinguish
-   stable SymbolId from versioned ContentHash. No tool-object memory address,
+   stable BindingSymbolId from versioned ContentHash. No tool-object memory address,
    process ID or absolute checkout path may contribute to public identity.
 2. Assign named identities from package/module/export/declaration identity and
    generic parameter position. Anchor anonymous nodes to canonical named roots
    and labelled semantic edge paths. Traverse roots/sets in canonical order;
    preserve overload/tuple/parameter order. Intern before recursion.
-3. Decompose recursive graph components to validate cycles and scope, and generate
+3. Walk reference fields by the exact node/shape/signature schema, including index
+   keys, object generic parameters and conditional inferred parameters. A literal
+   string such as t1 never becomes a reference by spelling. Keep qualified lexical
+   owners for same-file/same-name unique symbols; source spans and Checker's
+   diagnostic display IDs cannot determine public names. Decompose recursive graph
+   components to validate cycles and scope, and generate
    reproducible local node numbering. Full structural-isomorphism deduplication
    is optional; determinism and correct references are mandatory. Do not use a
    nondeterministic "first encountered" traversal without stable root/edge ordering.
 4. Normalize redundant exact union members and literal/primitive forms only with
    semantic proof. Keep overlapping object unions, unique symbols and discriminant
    relations. Preserve intersection constituents plus the Checker's effective view.
-5. Keep open mapped/conditional expressions and scoped operands. Record any closed
+5. Validate BindingResolutionConfig and its complete options/input hashes. Reject
+   duplicate explicit/additional options, unknown projection-relevant settings,
+   mismatched config/lib input hashes and invalid module/resolver combinations.
+   Preserve effective strict/optional/indexed flags and ordered path targets.
+   Keep open mapped/conditional expressions and scoped operands. Record any closed
    specialization's exact arguments, input hash and source relation; no arbitrary
    generic property widening. Preserve original any/unknown versus missing mapping.
 6. Freeze immutable collections, serialize deterministically and compute separate
@@ -79,7 +97,10 @@ without losing its symbol, arguments or declaration provenance.
 | Root/property inventory order permuted ten ways | Byte-identical canonical output and IDs; signature/tuple order unchanged |
 | Recursive tree, mutually recursive generic interfaces and self alias | Terminate with finite references; no stack overflow or dangling ID |
 | `name?: string`, required `string \| undefined`, nullable required string | Three distinct metadata shapes; hash changes if any write/presence distinction changes |
-| Two unique symbols sharing a display name | Distinct identity; no merge by printed name |
+| Two unique symbols sharing a display name in different namespaces of one file | Distinct identity; no merge by short name, file or diagnostic display ID |
+| Unrelated export inserted before recursive/indexed/generic roots | Same public IDs/names despite changed snapshot-local numbering |
+| Duplicated versus shared primitive/subgraph nodes, and literal t1 | Stable chosen structural fingerprints; literal remains text |
+| Number index with unchecked reads versus readonly number index | Read number-or-undefined; write number for mutable and no WriteType for readonly |
 | Intersection with conflicting property and overload contributions | Preserve upstream effective result and conflict provenance; no last-writer guess |
 | Out-of-scope parameter, unknown reference, duplicate export identity | KJSB11xx with paths; reject entire graph |
 | Explicit upstream any vs an unprojected conditional | Different node kinds; latter never changes to Any/Unknown automatically |
@@ -101,10 +122,12 @@ their metadata lane; they do not claim to be a generated C# execution proof.
 Use actual serialized input permutations, corrupted graphs and large recursive
 graphs rather than tests that only call the same constructor twice. Record node,
 edge, byte, cold/warm-time and memory counts. On a fixed ordinary object/recursive
-fixture, doubling nodes/edges should not introduce superlinear traversal work:
-instrument visited node/edge counts and require each normalized node/edge to be
-processed a bounded number of times. Do not make this claim for arbitrary TS type
-checking, which is outside this module. An unchanged graph rewrites zero output
+fixture, measure discovery/serialization separately from any recursive shape
+refinement. Discovery/serialization process each node/edge a bounded number of
+times. Refinement uses SCC/worklist processing with explicit iteration/edge budgets and adversarial
+cycle/sharing inputs. The scratch full-pass partition experiment proves its finite
+vectors, not a linear-time bound; do not hide quadratic rescans in a traversal
+counter. Arbitrary TypeScript checking remains outside this module. An unchanged graph rewrites zero output
 files. A failed/cancelled graph creates no published package.
 
 Return the reviewed schema/hash vectors, compatibility/version decision and

@@ -1,8 +1,10 @@
 # JS-ACCEPTANCE — Reconcile complete coverage, independent review and product evidence
 
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C02, JS-C03, JS-C04, JS-C05, JS-C06, JS-C07, JS-C08, JS-C09, JS-C10, JS-C11, JS-C12, JS-C13, JS-C14, JS-C15 version 0.1.0.
+Design revision: 0.2 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -13,7 +15,7 @@ Consume the exact graph-pinned Design contracts and source inventory plus actual
 
 ## Dependencies and file ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-INTEGRATION, JS-PERFORMANCE, JS-LANGUAGE-COVERAGE, JS-PACKAGES .
+Start: JS-FOUNDATION. Final acceptance: JS-INTEGRATION, JS-PERFORMANCE, JS-LANGUAGE-COVERAGE, JS-PACKAGES.
 Acceptance machinery and schemas can be prepared after Foundation. Final completion requires the real integration/performance/coverage/package gates and every transitive task. Do not mark this task or any candidate implemented during the document-only research phase.
 
 | Files | Responsibility |
@@ -48,6 +50,27 @@ python3 eng/javascript/acceptance/collect.py --require-all --require-independent
 ```
 
 Acceptance aggregation should stream summaries and scale with coverage/report references. It neither reruns indefinite benchmarks nor relaxes their thresholds. The final report distinguishes irreducible semantic cost from avoidable abstraction overhead.
+
+## Round-two coverage reconciliation
+
+Join exact C# feature and compile-time diagnostic identities, exact BCL
+member/overload obligations, Kotlin's real platform restrictions, native imports,
+JS/TS exports and real npm/runtime consumers separately. A statically referenced,
+registered, attempted or behaviorally verified member has a different evidence
+state. Every important source algorithm has its actual implementation owner,
+positive/negative acceptance and explicit deferred product branch.
+
+The frozen canonical IR and complete producer/consumer contracts must be resolved
+before product Foundation starts; Foundation does not absorb open research.
+Validate the full rebuilt task graph with unique active write ownership and
+acyclic start/acceptance edges. Task count is derived from real responsibilities;
+the original 48 nodes are a historical checkpoint, not a maximum or a target.
+
+Accept Linux only in this direction. A current browser engine or Linux x64 run is
+not evidence for every engine or CPU; report only actual declared profiles.
+Normal local build/test/package/deployment artifacts are assessed without granting
+external publication authority. Document/graph CI remains separate from compiler
+and product execution evidence.
 
 ## Delivery and coordination
 

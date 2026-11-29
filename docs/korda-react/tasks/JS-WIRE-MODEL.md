@@ -1,67 +1,102 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Status: `planned_candidate`; product implementation is **not authorized**.
+Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
 
-Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C10, JS-C12, JS-C15 version 0.1.0.
-Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
+Status: `planned_candidate`; product implementation is **not authorized**.
+Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+pin is `design.commit` in the implementation graph. Read
+[execution-protocol.md](../execution-protocol.md) before work.
 
 ## Goal and frozen inputs
 
-Implement the frozen WireContractBundle model and exact C# contract extraction, including serializer metadata agreement and acyclic generator staging. Source-generated DTOs are real referenced contract types before consumers/context generation begins.
+Extract one canonical JS-C10 WireContractBundle with independent ConstructionPlan
+and SerializationPlan graphs from actual C# contract symbols and selected
+serializer metadata. Preserve exact creator/accessor/field/predicate/callback
+identities and explicit pre-generation stages. A DTO is a real referenced managed
+type before consumer and source-generated context compilation.
 
-Read full-stack.md sections 2–6 and toolchain.md generation targets. Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: JsonSourceGenerator.Roslyn4.0.cs Initialize/SourceGenerationSpec, JsonSchemaExporter MapJsonSchemaCore and JsonSourceGenerator.Parser TryGetDeserializationConstructor/ParseConstructorParameters/ParsePropertyInitializers (FS-S04/05/12). ASP.NET `1def4cdc07dc10fc267136060e3ef5c1a96d4a99`: OpenApiSchemaService/CreateSchema (FS-S01). Reuse semantic/equatable model ideas and official metadata validation; do not copy arbitrary OpenAPI-to-number mappings.
+Use Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT):
+JsonSourceGenerator.Parser TryGetDeserializationConstructor,
+ParseConstructorParameters/ParsePropertyInitializers;
+JsonTypeInfo/JsonPropertyInfo/AssociatedParameter/ConstructorAttributeProvider;
+JsonSchemaExporter.MapJsonSchemaCore. ASP.NET
+`1def4cdc07dc10fc267136060e3ef5c1a96d4a99` OpenApiSchemaService is an optional schema
+oracle. FS-R2-E01 extracts ten real read plans; E08 independently extracts six
+writer plans, with no DTO effects during extraction.
 
-## Dependencies and file ownership
+## Dependencies and ownership
 
-Start: JS-FOUNDATION. Final acceptance: JS-FRONTEND .
-Build the normal Contracts unit first, then extract from its frozen bound/reference artifacts. This module writes generated context/client descriptors but does not assume a same-pass generator can inspect another's fresh source. JS-BUILD later invokes the explicit stages. Extraction fixtures can start against the seeded symbol adapter.
+Start: JS-FOUNDATION. Acceptance: JS-FRONTEND. Consume the final immutable bound
+Contracts artifact and selected generator metadata. JS-BUILD invokes the explicit
+stages; the extractor never assumes sibling generators see each other's fresh
+source in the same driver pass.
 
 | Files | Responsibility |
 | --- | --- |
-| `Korda.Contracts/{HttpContract,Operation,WireContract,Codec}.cs` | User metadata attributes and explicit contract policies |
-| `Compiler/Model/{WireContractBundle,WireType,WireOperation,WireResponseDescriptor,ConstructionPlan}.cs` | One canonical recursive graph, managed construction plan and operation schema |
-| `Extraction/{ContractRoots,TypeTraversal,SerializerPolicy,ConstructionPolicy,OperationParser}.cs` | Exact symbol roots, interning, effective creator/member schedules, attributes and routes |
-| `Validation/{WireValidator,CompatibilityComparer,MetadataAgreement}.cs` | Shape/cycle/schema/version checks and JsonTypeInfo oracle agreement |
-| `Fixtures/wire-model/` | Source-generated DTO, recursive/generic/invalid contract cases |
+| `Korda.JavaScript.Contracts/Wire/WireContracts.cs` | Sole complete C10 declaration owner after Foundation |
+| `Korda.Contracts/{HttpContract,Operation,WireContract,Codec}.cs` | Authoring attributes and explicit policies |
+| `Korda.Contracts.Compiler/Extraction/{Roots,TypeTraversal,SerializerPolicy,ConstructionPolicy,SerializationPolicy,OperationParser}.cs` | Exact symbol traversal and effective policy extraction |
+| `Korda.Contracts.Compiler/Validation/{WireValidator,CompatibilityComparer,MetadataAgreement}.cs` | Recursive shape, version and official metadata agreement |
+| `Fixtures/wire-model/` | Real generated DTO, recursive/generic/read/write metadata cases |
 
 ## Concrete implementation
 
-1. Consume an immutable Contracts build snapshot with exact assemblies, generated-source identities and policy hashes. Resolve roots by full symbol identity.
-2. Intern named/constructed WireType IDs before recursive traversal; reject an open type parameter in a published operation without a declared specialization.
-3. Record JSON name, read/write requiredness, null policy, ignore/default and codec independently. Freeze creator SymbolReference, constructed managed type, effective constructor slots, synthetic required-member initializers, optional init accessors, callbacks and missing actions. Attribute/naming/converter/Populate/reference processing is an explicit verified-policy registry; do not infer every init member is a constructor slot.
-4. Parse route tokens and parameter sources in declaration order. Enforce unique operation IDs/method-route pairs and one ordinary JSON body; CancellationToken is transport metadata.
-5. Canonicalize semantic fields for hashes, keeping diagnostic origins separate. Include creator/accessor/callback identities, initializer order, duplicate/required phases, serializer exception policy and BufferedSynchronous versus StreamingContinuation. Store canonical cross-module references, never unscoped MethodId/TypeId. Emit WireResponseDescriptor schema records, never a runtime HttpResponse object.
-6. Generate consumer context/client input descriptors before final compilation. Reject a contract project depending on its own generated consumer as a cycle.
-7. Compare the completed model against real source-generated JsonTypeInfo in conformance tests and optional OpenAPI export. Do not run server startup for ordinary extraction.
+1. Resolve each root by full assembly/module/symbol identity under the evaluated
+   project snapshot. Intern constructed types before recursive traversal; an open
+   type parameter needs a declared operation specialization, not object fallback.
+2. Record original JSON name separately from the managed member. Track read/write
+   nullability, requiredness, defaults/absence, ignore rules and codec independently.
+   Select the actual constructor and its parameter defaults/positions; preserve
+   synthetic member-initializer order and exact init-accessor targets.
+3. Extract read schedules from the selected Runtime policy: early/buffered/populate
+   strategy, duplicate/required phase, deferred raw/typed values and trailing-input
+   validation. Bind callback interface maps to exact implementing methods.
+4. Extract writer plans independently: effective getter or field, stable property
+   order, configured ignore policy, compiled ShouldSerialize entry, selected
+   reference/depth/nullability and before/after callbacks. Never execute a getter,
+   constructor or callback to infer the plan. Arbitrary dynamic resolver delegates
+   require a declared compiled adapter/configuration contract; unresolved delegates
+   fail extraction with their actual origin.
+5. Resolve serializer behavior/version and ReadCore/WriteCore exception rules,
+   including missing-path versus populated-path, marked framework errors and
+   NotSupported wrapping. Mode switches are semantic changes, not performance flags.
+6. Parse operation routes, parameter source/style/order, response status/content
+   types and stream mode. Validate unique IDs/routes and body/cancellation roles.
+7. Hash all semantic symbols/policies/codecs plus the serializer source/config
+   identity; keep diagnostic source origins separately fresh. Generate context and
+   client input descriptors before final consumer compilation. Validate optional
+   OpenAPI/schema against official metadata without requiring server startup.
 
-## Diagnostics and negative behavior
+## Diagnostics and tests
 
-Implement KJSWIRE0001–0005 with member/operation origin and dependency path. Reject unknown converters, conflicting wire names, unsupported polymorphism, cyclic values without reference policy and schema-breaking changes without versioning. Do not emit an unconstrained object/any fallback.
+Use KJSWIRE0001–0005 with member/operation source and dependency trace. Reject
+unknown converters, mismatched target symbols, ambiguous wire names/routes, open
+operation shapes, invalid initialization order and generator cycles. A valid
+recursive schema is not an invalid cyclic runtime value; reference policy resolves
+that separate concern. No unsupported branch silently emits object/any.
 
-## Validation and expected results
+Reconstruct E01/E08 metadata extraction and compare every creator/default/init/
+callback/getter/field/order/predicate/nullability decision. Include attributes on
+fields, negative order, strange UTF-16 wire names, read-only/write-only properties,
+required init, positional records and closed generic/nested contracts. Extend the
+same registry with Populate, polymorphism/reference and explicit custom codecs.
+Verify position-only edits retain semantic content but refresh diagnostics, and
+changing a writer predicate, read mode or callback changes the content hash.
 
-Positive: the ten-kind invoice fixture, required string, optional-null note, recursive lists, a closed generic DTO and generated DTO metadata. Negative: duplicate route, invalid path token, two bodies, open generic, arbitrary converter, callback outside the verified serializer policy and missing generator stage. Verify position-only edits preserve semantic hash while changing diagnostic locations. Compile real context output and compare official metadata; the same-pass generator false/explicit-stage true control must stay visible.
-
-Turn FS-E08's eight DTO plans into actual extractor fixtures: parameterless and
-JsonConstructor selection, optional argument 41, ordinary initializer defaults,
-required synthetic init/set slots, positional records, callbacks and exact member
-references. Inspect official generated metadata and compare plan schedules.
-Changing read mode or creator order changes the semantic hash; changing only a
-source location does not. Never execute a user constructor/getter to extract a plan.
-
-Future product acceptance command (not a command executed by this document PR):
+The Contracts-generated DTO must appear in actual source-generated .NET metadata;
+the same-driver false/explicit-stage true control remains a required regression.
 
 ```bash
 node tests/JavaScript/Conformance/run.mjs --suite wire-model --configuration Release --require-generated
 ```
 
-Traverse each interned type once per policy/context; test a diamond and recursive graph to detect exponential expansion. Position-only edits must not regenerate unchanged codec models. No runtime schema graph is bundled solely because extraction used one.
+Traverse each interned type once per policy/context, including diamonds/cycles.
+Retain no provider Compilation/JsonTypeInfo/delegate in the owned cross-module
+artifact or browser bundle.
 
-## Delivery and coordination
+## Delivery
 
-Deliver attributes, immutable model, extractor, compatibility checker and fixtures. JS-WIRE-CODECS/CLIENT/SERVER consume this one model. This task does not own HTTP transport, arbitrary serializer implementation or a running application.
-
-Keep fixtures/source under owned product paths only after separate implementation
-authorization. No public publish, deployment, main push or merge is implied by this
-packet. Foundation's seeded declarations transfer to this owner at acceptance;
-use the actual frozen types for doubles, never create a parallel contract model.
+Deliver the one declaration unit, authoring attributes, extractor/validator and
+metadata agreement fixtures. Materialization and Codecs consume this model;
+transport, endpoint registration and actual reader/writer algorithms have other
+owners. No duplicate Model directory redefines canonical C10 records.

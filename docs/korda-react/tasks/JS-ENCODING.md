@@ -1,0 +1,140 @@
+# JS-ENCODING — Stateful encoders, decoders and fallback buffers
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Frozen outcome, source pin and dependency boundary
+
+Implement Design round-two **0.2.0 candidate**, publication pin `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
+`docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
+`bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B21**.
+Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
+license to duplicate superseded contract declarations. Linux is the host baseline.
+
+Start dependency: **JS-FOUNDATION**. Final acceptance dependencies:
+**JS-DECLARATIONS, JS-LOCATIONS, JS-NUMERICS, JS-EXCEPTIONS, JS-JS-AST, JS-VALIDATION, JS-UNICODE, JS-TEXT**.
+Use the actual frozen interfaces and contract fixtures immediately after Foundation;
+full dependency implementations are acceptance gates, not reasons to serialize all work.
+The generated-C# caller gate consumes JS-LOCATIONS → JS-FRONTEND →
+JS-STATIC-IL-IMPORT transitively. Frozen source-free IR fixtures can establish
+local protocol invariants, but cannot substitute for that real compiler chain.
+Foundation seeds specified declarations in their final owner files, then transfers them.
+It never edits those domain files concurrently afterward. JS-INTEGRATION owns shared
+solution/workspace registration and lockfiles; this packet changes none of them.
+
+## Exclusive product ownership
+
+| Path | Responsibility |
+|---|---|
+| `packages/javascript/runtime/encoding/` | Algorithm, owned typed state and data assets |
+| `src/JavaScript/Korda.JavaScript.Library/Encoding/` | Exact member contribution and helper registration |
+| `tests/JavaScript/Encoding/` | Generated C# oracle/negative/cost fixtures |
+| `tests/JavaScript/Conformance/Fixtures/encoding/` | Generated C# oracle/negative/cost fixtures |
+
+No wildcard parent runtime directory is owned. Parent facade tasks consume this
+module's contribution without duplicating its algorithms or exact-member registry.
+Shared IDs/records come only from `Korda.JavaScript.Contracts`; provider objects,
+reflection handles and prototype case names never become public protocol fields.
+
+## Mature-source and present research evidence
+
+Source pin: **dotnet/runtime v11.0.0**,
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT, preserving upstream notices and any
+separate data license. Paths: **CoreLib System/Text/{Encoding,EncodingNLS,UTF8Encoding,UnicodeEncoding,UTF32Encoding,ASCIIEncoding,EncoderNLS,DecoderNLS,EncoderFallback,DecoderFallback}.cs**.
+Source functions: **Encoding.GetBytes/GetString; UTF8Encoding.GetByteCount/GetCharCount/GetPreamble/GetMaxByteCount; DecoderNLS.DrainLeftoverDataForGetChars/Convert; EncoderNLS.Convert; fallback buffer InternalFallback**.
+
+Research status: BCL-R2-E08: one-shot UTF-8, strict fallback index/units, BOM identity and maximum counts; 511 official decode data adaptations plus 49 targeted requests. Stateful/custom fallback and other encodings remain unverified.
+That status is distinct from this future product task's acceptance. A fixed source
+file or a passing fixture does not certify every overload/branch on its containing type.
+
+## Input, representation and result contract
+
+Input is an already-bound `SymbolReference` with its owning module, exact canonical
+signature, explicit closed type/method arguments, checked/ref semantics and ordered
+evaluated arguments. Use `IRuntimeHelperCatalog.Find(SymbolReference,
+ImmutableArray<TypeId>, ImmutableArray<TypeId>)`; its resolver has an explicit owning
+module for local IDs. Return `RuntimeMemberImplementation` and `RuntimeTypePolicy`
+from the complete C05 declarations. Each implementation records source authority/path/
+symbol, content hash, exact helper signature, effects, ABI version and dependencies.
+The call boundary is **Managed**. Source callbacks run through exact managed slots;
+BCL-private catches are real EH activations before callback invocation.
+
+Owned internal state: **Encoding policy: code page, endian/BOM, replacement-or-exception/custom fallback, read-only/clone state. Encoder retains pending high surrogate and fallback cursor; decoder retains pending bytes and fallback cursor. Convert reports consumed input, written output and completed independently, with caller-owned typed destination slice.**
+
+Type-policy copy/default operations are semantic, not JSON cloning. Ref/out accesses
+use managed locations. Runtime results include exact values, managed exceptions and
+observable post-failure state. Helper registration cannot rewrite a signature's meaning
+based on the requested fixture. Generic dictionaries and runtime descriptors remain
+available even if a specialization erases some proven unnecessary work.
+
+## Ordered algorithm implementation
+
+1. Port one-shot wrappers and scalar fast/slow fallback loops, preserving null/range parameter order and original index units. Use JS-UNICODE scalar kernels and JS-TEXT managed string creation/identity.
+2. Implement stateful GetEncoder/GetDecoder with pending input, flush semantics and exact fallback state. Read-only singleton configuration, mutable clone and custom fallback objects use managed dispatch.
+3. Port Convert partial-buffer behavior. Count-only calls must not consume pending state as a side effect; completed is not equivalent to input exhausted. Destination shortage, fallback recursion and callback exceptions preserve partial writes/indices.
+4. Implement UTF-8/UTF-16/UTF-32/ASCII with endian/preamble policies and malformed input grouping. GetBytes never prepends a BOM implicitly; nonempty preamble arrays are fresh where required.
+5. Port maximum count overflow checks and encoding equality/hash configuration behavior. Native TextEncoder/TextDecoder may specialize only exact option/overload combinations with proof; defaults are not assumed.
+6. Register exact array/span/pointer overloads and typed-buffer lifetime requirements. A pointer overload can use a checked arena adapter; an unprovided arena is an exact capability diagnostic rather than an accidental JS RangeError.
+
+## Per-overload admission and diagnostics
+
+Join the exact BCL member ledger by full assembly/load scope/canonical signature,
+including accessors and explicit interface implementations. For each admitted overload
+record input layout, source function, selected branch, validation order, helper/body
+closure, copy/identity requirements, data/host policy and actual conformance IDs.
+A registered but uncalled helper is not observed invocation; an observed call is not
+complete branch/assertion coverage. Source-derived generic bodies can implement many
+overloads, but every public mapping remains exact and auditable.
+
+Malformed module-local type/member references or incompatible runtime ABI are rejected
+before execution (`KJSB2801`). A missing exact overload or dependency reports the member
+and dependency path (`KJSB2802`); no `any`, stub result, native coercion or broad catch
+is inserted. An unprovided required data/host policy reports its explicit requirement
+(`KJSB2803`). Ordinary invalid managed API arguments raise the source-defined managed
+exception; they are not compiler diagnostics and must retain timing/ParamName/identity.
+
+## Positive, negative and integration fixtures
+
+| Input/operation | Required observation |
+|---|---|
+| 511 official UTF8 decode data rows and slices | All returned UTF-16 code units agree with .NET. |
+| Strict malformed UTF8 / isolated UTF16 surrogate | Managed fallback exception type, byte/char index and original units agree. |
+| Split 4-byte sequence over several calls; flush false then true | No premature replacement, exact consumed/written/completed results. |
+| Output destination stops inside fallback expansion | Correct partial writes and retained fallback cursor on next Convert. |
+| Preamble mutation / negative and overflowing maximum count | Later preamble unaffected; exact parameter name/error; no native allocation attempt before validation. |
+
+Official test adaptation anchors: **System.Runtime/tests/System.Text.Encoding.Tests/UTF8Encoding/{UTF8EncodingDecode,UTF8EncodingEncode,UTF8EncodingGetDecoder,UTF8EncodingGetEncoder,UTF8EncodingGetMaxByteCount}.cs; UnicodeEncoding/UTF32Encoding/ASCIIEncoding and fallback tests**. Preserve test method and data
+provenance. Generate .NET oracle and ordinary/optimized JS from the same real C#
+source. Assert return values, mutation/copy/identity, callback order, exception phase
+and cleanup. Handwritten IR fixtures are allowed for malformed protocol verification,
+with an explicit structural-fixture label; they do not satisfy source-to-JS acceptance.
+The generated lane must have actual compiler/helper provenance and complete publication,
+not stale files left by a failed previous compilation.
+
+Expected IR has bound exact calls and typed locations/copies; after representation
+lowering it has declared helper requirements and no unrecognized fallback. Expected JS
+contains ordinary generated functions calling the managed helper/descriptor ABI, with
+source maps and stable module identities. No browser CLR/Wasm or ordinary-code interpreter
+is introduced. Domain interpreters such as Regex execution have their separately specified
+purpose and are not a substitute for compiling ordinary C#.
+
+## Validation commands and cost gates
+
+```sh
+dotnet test tests/JavaScript/Encoding/Encoding.Tests.csproj --configuration Release
+node tests/JavaScript/Conformance/run.mjs --suite encoding --configuration Release --require-generated
+```
+
+Cost contract: O(input+output) conversion; O(1) pending state plus bounded fallback buffer; avoid full-output allocation for counts and unnecessary copies for caller-provided spans. Pin encoding/fallback/data policy in relevant cached helper artifacts.
+Measure cold/warm construction, steady operations and failure paths on declared Linux
+Node/browser versions. Publish operation counts, allocated bytes and data/module bytes;
+avoid arbitrary millisecond thresholds without a recorded hardware baseline. Regression
+gates compare the chosen algorithm's growth/complexity and the accepted measured baseline.
+
+## Completion evidence and handoff
+
+Deliver the exact implementation contribution, canonical protocol/asset hashes, upstream
+port/license map, generated positive/negative reports, observed invocation records and
+unresolved member list. Domain acceptance requires all its declared fixtures and zero
+unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
+closure. Any remaining algorithm or host/data difference stays named with its alternative
+route and next concrete experiment; implementation difficulty is not impossibility.

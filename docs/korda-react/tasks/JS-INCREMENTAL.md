@@ -4,8 +4,15 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement JS-C04 v0.1.0 section 7 and the JS-C12 build seam from Korda-Design
-`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `docs/korda-react/compiler-backend.md` and
+Canonical declarations are Design `public-contracts-core.md` and
+`public-contracts-backend.md`, compiled in the single provider-free
+`Korda.JavaScript.Contracts` assembly. The algorithm documents explain invariants;
+the canonical units supply the complete signatures. Foundation seeds each complete
+file once and transfers it to the one declared owner; consumers never duplicate
+or edit another owner's shared records.
+
+Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -19,7 +26,7 @@ create a cycle. Frontend/build integration acceptance is owned downstream.
 ## Exclusive files and exact upstream sources
 
 Own `src/JavaScript/Korda.JavaScript.Incremental/`:
-`Keys/CacheKey.cs`, `DependencyFingerprint.cs`, `ConfigurationFingerprint.cs`,
+`Keys/FingerprintBuilder.cs`, `DependencyFingerprintBuilder.cs`, `ConfigurationFingerprintBuilder.cs`,
 `Graph/DependencyIndex.cs`, `DirtyPropagation.cs`,
 `Storage/ContentStore.cs`, `EntryManifest.cs`, `AtomicPublisher.cs`,
 `Pipeline/IncrementalPlanner.cs`, `FragmentReuse.cs`, `GenerationLease.cs`,
@@ -44,13 +51,17 @@ acceptance case here, not an optional performance scenario.
 
 ## Types and ordered implementation
 
-`PlanBuild(InputSnapshot, PreviousManifest) -> BuildPlan` identifies reuse,
-recompute and removed-output actions. `Execute(BuildPlan, Services) -> BuildResult`
-uses actual domain services from acceptance dependencies. Services are injected
-through final frozen contracts, not a duplicate mock compiler.
+Implement canonical `ISemanticArtifactCache` and `IInvalidationPlanner` using
+`SemanticCacheKey`, typed `CacheFingerprint`, `CacheEntry`, `DependencyChange`
+and `InvalidationResult`. Their declaration unit is wholly owned by JS-EMITTER;
+this task implements the services. JS-BUILD owns the outer BuildRequest/BuildPlan
+orchestration and consumes these services. Internal work/reuse plans may not
+become a second public build contract.
 
 1. Hash source/generated-source, relevant options, reference shapes and target
-   profile for frontend keys. Hash semantic body + pass versions/config + runtime
+   profile, official emitter/importer implementation, PE/RVA/PDB inputs and exact
+   source-plan correlation data for frontend keys. A source-presence/Props intent
+   edit cannot reuse an old IL-equivalent native plan. Hash semantic body + pass versions/config + runtime
    ABI + external binding descriptors + observed dependencies for fragment keys.
    Hash retained/root set + names + format + emitter versions/options + origins
    for print keys. Runtime implementation/npm/assets/config feed downstream bundle
@@ -96,6 +107,7 @@ through final frozen contracts, not a duplicate mock compiler.
 | Private non-inlined callee body changes 41→42 | Changed callee result visible; unchanged callers not needlessly rebound; final output equals clean build |
 | Inline library `x+1`→`x+2`, consumer source unchanged | Body dependency invalidates consumer fragment; result 42→43; no stale inline body |
 | Add overload/change constraint/ref kind | Affected callsites rebind or diagnose; unrelated modules reuse |
+| Native source-presence or UTF-16 attribute carrier changes with equivalent ordinary IL | Source-plan and binding fingerprint invalidates the affected seam; PDB position alone is not a semantic identity |
 | Compile-time constant/default/attribute changes | Consumers observing that category invalidate despite stable source text |
 | Struct field layout / generic interface / closed union case changes | Copy/dictionary/dispatch/exhaustiveness dependencies invalidate |
 | Comment or line insertion only | Semantic hash/work reused, C# map locations updated |

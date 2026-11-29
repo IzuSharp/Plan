@@ -6,8 +6,14 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C09 v0.1.0 in
+Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C09 v0.2.0 in
 `docs/korda-react/interop-bindings.md`; consume JS-C06/C07 without redefining them.
+
+
+The complete 0.2 declaration units in Design `public-contracts.md` and
+`public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
+immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
+React authoring facades remain separate. All execution/host acceptance is Linux.
 
 ## Dependencies and files
 
@@ -17,11 +23,14 @@ acceptance generates declarations through the real binding pipeline and executes
 native calls through the actual interop implementation. Native iterable and
 collection adapters use the real iterator protocol and cleanup implementation.
 
-Own `src/JavaScript/Korda.JavaScript.Browser/{Bindings,Profiles,Adapters,Metadata}/`,
+Own the shared `src/JavaScript/Korda.JavaScript.Contracts/Host/HostContracts.cs`
+declaration unit after Foundation handoff and `src/JavaScript/Korda.JavaScript.Browser/{Bindings,Profiles,Adapters,Metadata}/`,
 `packages/javascript/browser-bindings/`, `tests/JavaScript/Browser/`, and
 `tests/JavaScript/Conformance/Fixtures/dom/`. The shared Conformance runner belongs
 to JS-VALIDATION. JS-REACT-ECOSYSTEM owns React SyntheticEvent/DOM Props, not this
-native browser package. Coordinate tool/lock updates with JS-PACKAGES.
+native browser package. Coordinate shared tool/lock/registration updates with
+JS-INTEGRATION and local archive/provenance checks with JS-PACKAGES. Public
+publication requires separate authorization.
 
 ## Source basis
 
@@ -86,8 +95,18 @@ profile predicate, native module/global, optional adapter and lifetime.
 
 The research Chromium run establishes finite React/Radix DOM/ref/focus evidence;
 it does not accept all these native API families. Use Chromium plus Firefox and
-WebKit in product acceptance where supported, and record any objectively unavailable
+WebKit on Linux in product acceptance where supported, and record any objectively unavailable
 engine instead of substituting jsdom for it.
+
+## Host condition and actual artifact admission
+
+Use separate Linux browser/worker/Node roots and library/type inputs. Record the
+actual runtime branch selected by package conditions together with its declaration
+branch. R2-N15 verifies that a Node-only module cannot enter a browser bundle and
+that DOM declarations are absent in its Node-only TS configuration. These controls
+are inputs to the product host diagnostic, not a replacement for typed DOM event,
+fetch/abort and browser lifecycle execution. Admit compiler artifacts and browser
+bundle input/output hashes before running the host comparator.
 
 ## Commands, costs and review
 
