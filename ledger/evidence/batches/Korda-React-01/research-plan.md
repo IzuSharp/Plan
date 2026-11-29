@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.1. Date: 2026-11-29.
+Revision: 2.2. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -41,6 +41,14 @@ limits and revision linkage. This checkpoint does not close the expanded mandate
 The selected hybrid main frontend reuses official Roslyn synthesis after public
 source-semantic capture; complete canonical import and all remaining research
 obligations are still required.
+
+The next Design increment, `1b75eb4fa6fe69dfdec75ec528cc1f9902857b3d`, records
+20 contract/protocol checks, explicit native UTF-16 and pre-Emit carrier contracts,
+actual generated read/write/HTTP materialization and original C# debugger evidence.
+Writer coverage is 36 cases per variant; 65,544 default-encoder inputs test one
+scalar algorithm. The maintained handoff and dedicated Design validation ledgers
+record exact bounds. These published increments do not close the canonical IR
+integration or remaining BCL/npm/plan reconciliation work.
 
 Executable language coverage must trace real C# source through official .NET
 execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual

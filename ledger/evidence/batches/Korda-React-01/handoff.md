@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.1, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.2, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -33,7 +33,7 @@ evidence changes them. The 48-task count may grow where implementation ownership
 and independent algorithms justify subdivision. No medium-scale complete React
 application is added to current acceptance.
 
-## Published round-two contract and language checkpoint
+## First round-two contract and language checkpoint
 
 Design commit **10d4a33981d75215994e94c57c3cc1270a36c922** is published on the same
 branch and PR #25. It follows the Linux/status checkpoint
@@ -73,6 +73,41 @@ packets and independently owned algorithm splits are being assembled. Do not tre
 that historical pin as the final 0.2 graph or begin product execution from it.
 Continue genuine generated-code and source-port research, then reconcile the
 complete graph, ownership and final immutable Design pin.
+
+## Published native-text, Full Stack and debugging increment
+
+Design **1b75eb4fa6fe69dfdec75ec528cc1f9902857b3d** follows the first contract
+checkpoint. Its reviewed tree is `d8510aa98c04688cf2ef1f7b32d6041e191cff23`.
+The Plan base for this maintained update is
+`91f6a4a57dd5c344572e5e487f2a391289050c2a`.
+
+- All sixteen complete declaration units still match the actual compiled sources.
+  Independent producer/consumer checks now total **20**, including exact native
+  UTF-16 payload round trips and invalid-unit rejection. The contract assembly
+  remains provider-free. These checks do not imply whole-compiler coverage.
+- The source/Emit bridge now records stable source type/method shapes, exact call
+  carriers, module/origin ownership and post-import remaps. Arbitrary JavaScript
+  names, literals, module specifiers and import/export names use UInt16 payloads
+  through BindingGraph and the backend declaration/JavaScript AST contracts.
+- Actual generated Code First readers/callbacks cover 42 synchronous .NET
+  observations, four exception-search cases and 41 real asynchronous HTTP cases
+  in each emitted variant. Six separate transport failure/cancellation/cleanup
+  branches preserve original token/exception identities and release ownership.
+- Independent writer metadata and real generated getters/predicates/callbacks
+  cover **36 cases per variant**. A scalar port of the default BasicLatin encoder
+  matches .NET on **65,544 string inputs**. That input count concerns one encoding
+  algorithm; it is not a language/member count or custom-encoder acceptance.
+- Original C# portable-PDB origins reach both outputs and a real Node Inspector
+  breakpoint, paused argument and mapped throw. Generated control has explicit
+  separate provenance. This two-method experiment does not establish complete
+  browser/IDE debugging or all local-variable expression evaluation.
+
+The current provider/lineage hashes were rechecked across these generated artifacts.
+The complete ten-file staged diff and exact contract/source equality were reviewed;
+remote and local tree hashes agree. Ordinary Design documentation CI selected zero
+executable checks. No experimental code, raw metadata, raw results or dependencies
+were published. Canonical producer/verifier/consumer integration, the expanded BCL
+and npm evidence joins, final graph ownership and immutable Design pin remain active.
 
 ## Authoritative scope and continuation boundary
 
