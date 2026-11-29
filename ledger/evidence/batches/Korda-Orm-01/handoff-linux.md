@@ -1,6 +1,6 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **fourth-round research and contract integration complete; final paired delivery checks in progress**.
+Status: **fourth-round research, contract integration and paired document delivery complete**.
 The current proposed contract is **ORM-C01–C09 version0.4.0** with **39 planned
 candidates** and eight public products. Full reviewed jOOQ SQL scope and the shared
 compile/runtime semantic pipeline remain intact. Product implementation, merge,
@@ -121,8 +121,24 @@ unchanged. Local and published trees were compared and are identical.
 The final scope/link/fence/whitespace audit passed for 20 Design Markdown files
 and 35 Plan files (34 Markdown plus the existing graph). Independent final review
 found no blocking contract, DAG, ownership, evidence or performance-gate issue.
-Plan now pins that full Design SHA. Its substantive publication and exact-head
-remote checks are the remaining delivery step.
+Plan now pins that full Design SHA. Substantive Plan commit
+`9382df5091292e3f123300d98f336448e387f251` passed
+[Document CI46239508919](https://github.com/IzuSharp/Plan/actions/runs/46239508919);
+the run's head_sha was checked against that published commit. Its local standard
+whole-PR selection passed five checks: 48 CI self-tests, historical graph schema,
+the independent ORM graph schema, 39 unique ORM task IDs/references and 114
+historical task IDs/references. Local and published substantive trees matched.
+The shallow checkout ancestry was recovered before running the normal base/head
+selection; no CI logic or classification was changed to obtain a pass.
+
+This final evidence checkpoint changes only the maintained plan/handoff outcome
+record. It does not change contracts, task packets or the graph. Its own future
+SHA cannot be embedded in its contents; the
+[Plan #39 Checks tab](https://github.com/IzuSharp/Plan/pull/39/checks) records the
+actual latest head and must pass again before reporting final delivery. The same
+rule applies to any subsequent metadata-only follow-up. The coordinator verifies
+both PR heads, open/unmerged state, full Design pin and clean matching local trees
+after that final check; no prior green run substitutes for a new head.
 Only formal Markdown and the existing implementation graph are changed. No product
 source, document-CI logic, raw prototype, generated source, script, database,
 benchmark data, log, binary or archive is part of this round's Git changes.

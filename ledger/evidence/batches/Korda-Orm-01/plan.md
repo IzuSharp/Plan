@@ -1,6 +1,6 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **fourth-round research and contract integration complete; final paired delivery checks in progress**.
+Status: **fourth-round research, contract integration and paired document delivery complete**.
 The third-round research and substantive paired document checks remain historical
 evidence. The earlier two rounds retain their bounded
 source/native evidence and mature execution choice. The retained third round fixes ordinary Fluent SQL precompilation across the full
@@ -78,9 +78,14 @@ services, logs and samples stay outside both repositories and are never uploaded
    anonymous-symbol identity, scalar/DynamicRecord and hidden dependency gaps.
    Separate public signature/negative compilation checks supplement the native
    probes; neither substitutes for actual final product implementations.
-6. **In progress:** publish the final reviewed Design, pin its full immutable SHA
-   in Plan, run normal local and exact-head GitHub document checks, update the same
-   PR descriptions and record observed results in the maintained handoff.
+6. **Complete:** published Design `524bf3d71568ee2aa37a8a8baa502193bec498d5`
+   and fixed that full SHA in Plan. Its exact-head Documentation CI46239339062
+   passed. Substantive Plan `9382df5091292e3f123300d98f336448e387f251` passed
+   [Document CI46239508919](https://github.com/IzuSharp/Plan/actions/runs/46239508919)
+   and the ordinary local five-check PR selection. The maintained handoff records
+   these observed results; any later metadata-only checkpoint also requires its
+   own latest-head PR check before final delivery. Both existing PRs remain open
+   and unmerged, and product implementation remains unauthorized.
 
 Ordinary provider consumers need no direct tool reference, DTO annotation,
 profile JSON, mode property or Interceptor configuration. Auto may retain a legal
