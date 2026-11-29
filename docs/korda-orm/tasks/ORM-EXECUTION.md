@@ -1443,3 +1443,7 @@ an extra query; ordinary Runtime still owns execution/materialization iteration.
 ### Routine metadata and typed statement integration
 
 Apply Design precompile-coverage §4.1 statement admission to SqlStatement Execute/ExecuteAsync, bound/compiled commands and every AsCommand/batch preflight. Use an active caller transaction for native savepoint SQL and retain the driver's original nonquery integer. Exercise driver-owned Begin/Commit/full Rollback, the [1,2] recovery vector, SET LOCAL rollback, nested block admission, and a rejected pipeline without partial consumption. Existing Own/Borrow, lease/CAS, cancellation, cleanup and transaction-association rules continue to apply.
+
+### X01 declared result queries
+
+Verify a declared whole-query projection through the existing reader preparation and static mapping path. Actual metadata/codec mismatch uses KORM-MAP-002 and required NULL uses KORM-MAP-003. SQL declaration gives no proof of physical column metadata or database effects.
