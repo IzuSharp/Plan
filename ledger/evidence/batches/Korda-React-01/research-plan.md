@@ -1,9 +1,85 @@
 # Korda-React-01 research and delivery plan
 
-Status: reviewed round-two design and detailed implementation plan.
+Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 2.7. Date: 2026-11-29.
+Revision: 3.0. Date: 2026-11-29.
+
+## Round three: restore, reproduce and close remaining research
+
+The current instruction reopens the complete research acceptance gate. Previous
+reviewed deliveries remain valid for their recorded bounds; neither document CI
+nor a future task closes an unexecuted or failing semantic branch. Linux remains
+the only operating-system scope, with Linux x64 as the actual experiment baseline.
+
+Remote PRs were read at startup: Design #25 is open and unmerged at
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456`; Plan #42 is open and unmerged at
+`3eab85454533a9c49bd597e9d6155e201c21afd5`. Both use `task/Korda-React-01`.
+The existing clean task/repository-named worktrees match those exact commits.
+Current main, AGENTS, phase boundaries and document routing were checked. The
+prior experimental compiler, Runtime/BCL ports, fixed upstream sources, contracts,
+interop and Full Stack experiments are accessible locally. Reuse them after
+checking their source/provider lineage; do not reconstruct missing work by assertion.
+
+### Remaining capability register and first connected experiments
+
+The following are research closure groups, not replacements for the existing
+193 historical language IDs, 24 supplements, 60 Kotlin IDs or exact BCL member IDs.
+Each detailed evidence update must retain those identities and identify its exact
+source, branch, input, expected observation, actual result, design correction and
+future implementation owner. Counts remain separate by evidence axis.
+
+| ID | Starting evidence and unresolved branch | First actual closure work | Owners / task anchors | Starting status |
+| --- | --- | --- | --- | --- |
+| R3-LANG | 193 historical entries: 70 linked generated subsets, 10 compile/.NET-only, one manual model, 110 without local evidence, two non-executable entries; 24 supplements require independent review | Recompute joins, execute uncovered executable semantics and compile-only bindings/diagnostics; adapt pinned Roslyn tests and high-risk combinations | Language; JS-LANGUAGE-COVERAGE, JS-FRONTEND | Partial validation; individual unverified rows remain open |
+| R3-FLOAT | Generated Single negation 46/48 and roundtrip 6/8; isolated raw model is not integrated evidence | Preserve raw NaN bits through actual shared IL/IR lowering, value/field/array/generic/box/ref/memory paths and conversions; rerun original failures | Language; JS-NUMERICS, JS-LOCATIONS | Actual validation failed |
+| R3-IL | Bounded typed CFG and a separate 18-input C03 producer/verifier/emitter | Audit opcode/prefix/stack/metadata/EH/generic coverage, integrate actual canonical contracts, reject invalid inputs and check source/PDB joins | Language; JS-STATIC-IL-IMPORT, JS-IR | Partial validation |
+| R3-ASYNC | Selected Task/ValueTask/awaiter/iterator paths only | Custom builders, scheduler/context flow, cancellation and exception/finally interactions through emitted source | Language; JS-ASYNC, JS-TASKS-CANCELLATION | Partial validation |
+| R3-DYNAMIC | Selected metadata, expression and dynamic cases | Closed generic/cross-module identity, runtime-created types and separately rooted Portable IL execution | Language; JS-METADATA-REFLECTION, JS-DYNAMIC-BINDER, JS-PORTABLE-IL | Partial validation |
+| R3-BCL | 11,076 selected declarations; 179 registered, 362 referenced and 336 attempted rows are distinct | Trace actual source-body dependency closures and official tests to exact members; extend implementation algorithms and real generated calls without rescanning an equivalent index | BCL; JS-BCL and algorithm tasks | Partial validation |
+| R3-COLLATION | Generated comparison consumes native-produced elements; separate JS trie reader | Portable text-to-element iteration, options, sort keys and search against fixed ICU/.NET controls | BCL; JS-COLLATION, JS-TIME-GLOBALIZATION | Partial validation |
+| R3-DECIMAL | Earlier selected semantic models do not prove complete source-compiled Decimal bits/rounding | Compile adapted Runtime algorithms, check scale/sign/rounding/overflow and actual callers; extend BigInteger/generic-math dependencies | BCL; JS-DECIMAL, JS-NUMERICS, JS-MATH | Partial validation / manual-model branches |
+| R3-NPM | Actual Checker, facade and selected package consumers | Complex type projection and new real router/state/form/component consumers with positive and negative C# and TS checks | Interop; JS-BINDING-PROJECTION, JS-NPM-CONFORMANCE | Partial validation |
+| R3-REACT | Actual Props/SSR/hydration; unsafe opaque-wrapper memoization has a stale-state counterexample | Determine safe generated forms and explicit opt-out boundaries; exercise missing Hooks/context/ref/lazy/suspense/portal behavior | Interop; JS-REACT-LOWERING, JS-REACT-ECOSYSTEM | Partial validation; rejected optimization remains rejected |
+| R3-WORKER | Bounded Int32 shared queue only | Separate actual host restrictions from unfinished managed-storage designs; validate feasible shared state and handle/ownership alternatives | Interop plus BCL; JS-CONCURRENT-COLLECTIONS, JS-IO-HOST | Partial validation |
+| R3-WIRE | 54 graph cases and HTTP cases; stateful services/configured converters/modifier closures not closed | Compile actual service/configuration/closure bodies, preserve instance identity and exact reader/writer lifetime/errors, extend policy and generic/cross-module cases | Coordinator; JS-WIRE-MODEL, JS-WIRE-MATERIALIZATION, JS-WIRE-CODECS | Partial validation |
+| R3-TOOLS | Bounded original-source Node debugging and module/build experiments | Verify cross-module identities, invalidation, maps, local build and package boundaries; join each Kotlin row to actual scoped evidence | Coordinator; JS-MODULE-LINK, JS-INCREMENTAL, JS-BUILD, JS-DEBUG | Partial validation |
+
+Do not collapse sufficiently researched/validated, partial, compile-only,
+manual-model, unverified, failed, demonstrated platform restriction and objective
+environment block into one status. A capability group closes only its actual
+asserted branches. Repeated input permutations do not create new feature coverage.
+
+### Parallel ownership and review
+
+Four actual agents are available: one coordinator and three parallel domain
+owners. Language owns shared experimental compiler core; BCL and interop own their
+extensions and fixtures and coordinate changes to shared representations. The
+coordinator owns Full Stack/toolchain, formal plan/handoff, aggregate coverage,
+contract amendments, graph/pin reconciliation and publication. Formal domain
+writing proceeds alongside experiments with exclusive files. Rotate independent
+reviewers across source, generated output, oracle and documented claims before
+publishing each substantive increment.
+
+All experiment implementations, inputs, generated outputs and raw observations
+stay outside Git and external storage. Commit only maintained designs, algorithms,
+precise reusable test definitions, source maps, concise verified conclusions and
+implementation packets. The existing prose registration covers this plan/handoff;
+no new workflow, runner or product CI is needed. Existing product tasks remain
+`planned_candidate` with `implementation_authorized: false`. Both existing PRs
+remain unmerged; final Plan pins must identify the actual resulting Design commit.
+
+### Next actions
+
+1. Reproduce the two failed Single controls and audit all existing evidence joins.
+2. Execute the four independent work streams above on recovered real dependencies.
+3. Repair failures, rerun affected connected suites and update exact algorithms and
+   task packets; retain unresolved branches explicitly.
+4. Independently review, run applicable document CI, publish incremental maintained
+   conclusions and reconcile immutable Design/Plan versions.
+
+The following round-two sections are preserved historical research and delivery
+records. Their completion statements do not close the expanded round-three gate.
 
 ## Round two: Linux-only implementation-level research
 

@@ -1,8 +1,38 @@
 # Korda-React-01 maintained handoff
 
-Status: reviewed round-two design and detailed implementation plan.
-Revision 2.7, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Status: round-three research active; full research acceptance remains open.
+Revision 3.0, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
+
+## Round-three restored baseline and active closure work
+
+The actual startup PR heads are Design
+`95ce19726f6d9f36a420a1d7cafdf4983ef64456` and Plan
+`3eab85454533a9c49bd597e9d6155e201c21afd5`. Both existing PRs are open and
+unmerged on `task/Korda-React-01`; current main/AGENTS/CI rules were checked.
+Existing clean task-named worktrees match those commits. Prior temporary compiler,
+Runtime/BCL, canonical-contract, interop and Full Stack experiments and fixed
+upstream sources were found locally. This is recovery of real inputs, not a claim
+that every old result is still valid after a shared implementation changes.
+
+The expanded mandate requires actual closure of remaining language/BCL/interop/
+Full Stack semantics. The [research plan](research-plan.md#round-three-restore-reproduce-and-close-remaining-research)
+records thirteen closure groups and four concurrent owners. The baseline retains
+the two generated Single signaling-NaN failures, native-element collation boundary,
+stateful serializer gaps and partial canonical/feature/member coverage. None is
+closed by its future implementation task. Full task scope and authorization remain
+unchanged; no product work, merge or main push is authorized.
+
+The next connected experiments are raw floating carriers in the shared compiler,
+portable collation and Decimal source algorithms, complex npm/Props behavior, and
+compiled stateful serializer/configuration/closure paths. Language and BCL owners
+audit exact feature/member evidence while extending real tests. Only formally
+reviewed conclusions and reproducible algorithms/test definitions are published;
+raw local experiments and session state remain outside Git and external storage.
+
+Current research status is **incomplete**. The round-two final baseline below is
+historical evidence for its explicitly bounded observations, not round-three
+acceptance. This section will record actual technical increments as they close.
 
 ## Final round-two reviewed baseline
 
