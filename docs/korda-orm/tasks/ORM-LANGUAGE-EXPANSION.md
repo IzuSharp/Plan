@@ -489,3 +489,7 @@ physical use; otherwise reject the variant before rendering.
 ### Q03 PostgreSQL tuple identifiers
 
 Implement the qualified PostgreSQL heap locator and its immutable relation getter/replacement. Resolve lexical aliases and relation scope, validate explicit heap/table evidence and retain the exact result descriptor. Test genuine PostgreSQL 18 ctid, SQLite rowid/_rowid_ with complete lexical/source and spelling-specific shadowing evidence, including a competing explicitly named _rowid_ in a second joined table, declared PostgreSQL oid and unsupported profiles. Separate parser/rendering proofs from binary codec admission.
+
+### A02 parameter value inspection and forced rendering
+
+Follow Design A02 parameter value inspection and forced rendering. Keep the two host raw-value getters as non-language. Preserve the five available upstream rendering-policy signatures as unsupported-mode with their individual source evidence and a02.parameter-render-mode or a02.subtree-render-mode. Preserve frozen named, indexed and repeated slots through field, predicate and nested-query composition. Do not synthesize a public CLR or SQL operation for these five declarations.
