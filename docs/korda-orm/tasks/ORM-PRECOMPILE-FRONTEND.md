@@ -602,3 +602,7 @@ contract, and defers provider preparation to C09 entry preflight. Recognize it b
 its exact symbol and preserve the complete single-use proof; method-name matching
 or an inferred Session is insufficient. Raw command construction continues to use
 the independent ordinary-generator parameter plan.
+
+### A02 integer value carriers
+
+Recognize only the exact constant BigInteger constructor/digit recipes and typed nullable NULL in the Design section A02 integer value carriers. Preserve dynamic ordinary bound inputs as source-ordered captures. Cover invalid and dynamic strict structural arguments.

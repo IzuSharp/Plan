@@ -1451,3 +1451,9 @@ Verify a declared whole-query projection through the existing reader preparation
 ### X01 declared commands, storage and parts
 
 Verify the distinct zero-rowset result contract of the declared nonreturning command against the actual provider protocol and affected-row count. An unexpected result set must fail the declared result contract. Keep session raw SQL and the explicit terminal declaration on their established binding and execution paths.
+
+### A02 integer value carriers
+
+Implement checked closed scalar readers and exact provider codecs for the five A02 integer carriers per the Design section A02 integer value carriers. Preserve logical widths while using the defined per-profile physical ranges. Validate bind ranges before acquiring a connection, preserve NULL and fail checked result conversion for fractional or out-of-domain values. Static registration and provider driver proofs belong to their normal owners.
+
+Exercise mixed bound, structural and typed-NULL projections whose physical wire is wider than the declared CLR carrier. Check actual integral wire kind, signedness and range before narrowing or materialization.

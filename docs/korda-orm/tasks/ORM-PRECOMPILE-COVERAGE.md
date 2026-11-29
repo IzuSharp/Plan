@@ -355,3 +355,7 @@ Map each of the four D05 raw result-query signatures and their X01 wrappers to t
 ### X01 declared commands, storage and parts
 
 Require exact declared role, static profile and text, ordered typed inputs, and the selected field result descriptor for strict Bind. Reject unaccounted physical parameters in literal-only text, unknown scalar metadata and unsupported command categories. Keep generic row-count statement and arbitrary storage parity pending beyond their demonstrated subsets. Attribute equivalent/unavailable and pending source decisions as required by the source catalogue.
+
+### A02 integer value carriers
+
+Keep all eighteen A02 integer source declarations as distinct full-signature entries. Prove exact typed capture and result carrier, canonical BigInteger literal encoding, and the profile-specific range rejection vectors in the Design section A02 integer value carriers.

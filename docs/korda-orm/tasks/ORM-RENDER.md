@@ -257,3 +257,7 @@ Implement exact-profile whole-query emission and parent-owned parentheses. Verif
 ### X01 declared commands, storage and parts
 
 Render a declared nonreturning command in physical hole order and its exact profile. Exercise one restricted UPDATE, reject an outer unguarded UPDATE with only a subquery WHERE, and require explicit all-rows intent to execute the unguarded form. Reject RETURNING, session commands and statement separators before emission. Verify CREATE TABLE storage in all four pinned engines, including the PostgreSQL structural fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB. Verify persisted-parameter and wrong-profile diagnostics.
+
+### A02 integer value carriers
+
+For the five A02 integer carriers apply the literal grammar, signedness, canonical encodings and profile range checks from the Design section A02 integer value carriers. Keep value slots symbolic. Preflight oversized structural literals before a command can execute.
