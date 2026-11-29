@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.0, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.1, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -16,7 +16,7 @@ execution baseline. Browser, Node, .NET and Native AOT work runs on Linux.
 Other operating-system ports and platform matrices are outside current work,
 not failures or future acceptance prerequisites of this round.
 
-Remote heads were rechecked at continuation: Design
+At the opening of round two, remote heads were rechecked: Design
 35a2f96fd5d0f567671989b9daf4d0eb426846ad and Plan
 847d03abb5823ce1b6b1ed30035cd7c85d63deb2. Existing PRs #25/#42 remain open and
 unmerged. Continue from those effective checkpoints without overwriting history.
@@ -27,11 +27,52 @@ real complex npm/Props consumers, compiled shared interfaces and Code First
 materialization through actual compiled method bodies. Independent streams may
 proceed concurrently; the coordinator owns this record and the final evidence join.
 
-No new round-two coverage result is claimed at this opening checkpoint. Preserve
-first-round .NET-only, generated-subset and manual-model classifications until
-new actual evidence changes them. The 48-task count may grow where implementation
-ownership and independent algorithms justify subdivision. No medium-scale complete
-React application is added to current acceptance.
+The first published technical increment is recorded below. First-round .NET-only,
+generated-subset and manual-model classifications are preserved unless precise new
+evidence changes them. The 48-task count may grow where implementation ownership
+and independent algorithms justify subdivision. No medium-scale complete React
+application is added to current acceptance.
+
+## Published round-two contract and language checkpoint
+
+Design commit **10d4a33981d75215994e94c57c3cc1270a36c922** is published on the same
+branch and PR #25. It follows the Linux/status checkpoint
+2803e2760254a57326618e0277ea0e4ce95a8a24. The Plan base for this maintained update
+is c1d1e4a212dadf5b0d315e4ae98af476a6d7e4b1; Git history identifies the commit
+containing this update without a self-referential SHA.
+
+- Sixteen complete declaration units now form one pure Contracts assembly with
+  one owner per file. Actual independent producer/consumer compilation has zero
+  warnings/errors and 18 structural/protocol checks pass. These are contract
+  observations, not 18 generated language features.
+- Canonical 0.2 candidate declarations fix source/module identities, exact payloads,
+  typed regions/filter results, accessibility and metadata, native omission and
+  evaluation order, TS resolution configuration, read/write construction plans,
+  target profile content, artifact/cache identity and ecosystem-specific package
+  range expressions. Algorithm providers and React authoring facades stay separate.
+- The attributable language checkpoint has 83 distinct scenario entries and 86
+  input cases per ordinary/optimized variant through actual C# -> Roslyn Emit ->
+  verified bounded static IL -> owned typed nodes -> lowered JS -> .NET differential.
+  Thirteen scenarios adapt real pinned Roslyn source tests; two observe completion
+  without an extra output assertion. The corpus remains bounded.
+- A separate 34-snippet compile-time corpus has 16 accepted cases, 17 required
+  errors and one required nullable warning. It is not JS execution evidence.
+- Main-route design now selects public Roslyn source binding/semantic plans plus
+  official Emit synthesis and verified static IL import. The current experimental
+  typed CFG is not yet the complete canonical region contract. Full import/freeze,
+  remaining language/BCL algorithms and connected ecosystem tests stay open.
+
+All seven changed Design files were reviewed as complete staged diffs across the
+independent owners. Staged declaration fences were checked identical to the actual
+compiled units. The applicable Design documentation route selected zero executable
+checks; this is ordinary-Markdown classification, not a compiler test-suite pass.
+No temporary compiler/runtime/test project or raw output was published.
+
+The existing 48-node graph still pins the first-round revision while the revised
+packets and independently owned algorithm splits are being assembled. Do not treat
+that historical pin as the final 0.2 graph or begin product execution from it.
+Continue genuine generated-code and source-port research, then reconcile the
+complete graph, ownership and final immutable Design pin.
 
 ## Authoritative scope and continuation boundary
 
@@ -48,7 +89,7 @@ execution is authorized. Historical database/ORM graphs, contract identities
 and acceptance states are unchanged. Every future node remains planned_candidate
 with implementation_authorized false.
 
-## Published revisions and exact linkage
+## Historical round-one revisions and exact linkage
 
 | Repository | Starting/current main baseline | Published task revision | Review PR |
 | --- | --- | --- | --- |
@@ -67,7 +108,7 @@ proposed version 0.1.0. There is no moving-main substitute or provisional pin.
 The commit containing the final handoff is identified by Git history/PR head;
 this file does not manufacture a self-referential commit hash.
 
-## Final architecture and important decisions
+## Historical round-one architecture and important decisions
 
 - Public Roslyn binding plus explicitly verified syntax/semantic adapters and
   selected synthesis/lowering ports feed one owned BoundModule IR. Stable
@@ -111,7 +152,7 @@ The authoritative details and alternatives are in the pinned
 [Design](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react).
 This handoff is an index, not a second definition of those contracts.
 
-## Coverage and actual bounded evidence
+## Historical round-one coverage and actual bounded evidence
 
 The maintained coverage join contains **193 official C# history entries + 24
 base/current supplements**, **34 BCL families**, and **60 Kotlin parity rows**.
@@ -138,7 +179,7 @@ Razor, Native AOT/ILLink, ICU, client generators and other sources have narrow
 reuse/port decisions and licensing records. No complete upstream suite execution
 or unmeasured product performance is claimed.
 
-## Independent review and parallel plan
+## Historical round-one review and parallel plan
 
 Four actual owners worked concurrently, both in research and formal writing.
 C# and Kotlin/backend owners reviewed one another's contracts; the C# owner also

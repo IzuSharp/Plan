@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.0. Date: 2026-11-29.
+Revision: 2.1. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -15,7 +15,7 @@ outside this round and are not outstanding acceptance gates. Host restrictions
 inside Linux/browser/Node remain distinct from language support.
 
 Continue existing PRs Design #25 and Plan #42 on task/Korda-React-01. Remote PR
-heads were checked: Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad and Plan
+heads at round-two opening were checked: Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad and Plan
 847d03abb5823ce1b6b1ed30035cd7c85d63deb2, both open and unmerged. Retain all valid
 first-round evidence, source pins and design decisions unless new evidence requires
 a specific correction. Do not restart the project or create another direction.
@@ -25,10 +25,22 @@ a specific correction. Do not restart the project or create another direction.
 The published first-round profile already contains B01–B34. Earlier summary text
 counted 33; correcting that omission does not add or validate a family.
 
-Audit all 193 historical C# rows, 24 supplements, 34 BCL families and 60 Kotlin
-rows before claiming a coverage improvement. The user's reported first-round
-unverified counts are audit inputs, not yet independently recomputed results.
-Count distinct capability/member cases separately from input permutations.
+The published starting matrix was independently recomputed: among 193 historical
+C# rows, 173 had no registered local evidence, five had .NET-only evidence, two had
+bounded generated numeric evidence, eleven had manual-model subset evidence and
+two were documentation/compiler-service entries. The 24 supplements had no per-row
+local evidence column. Keep all 34 BCL families and 60 Kotlin parity rows in scope.
+Join new evidence to the exact row/member and branch; count distinct capabilities
+separately from input permutations.
+
+The first round-two technical Design checkpoint is
+10d4a33981d75215994e94c57c3cc1270a36c922: 16 compiled contract units, 18 structural
+checks, 83 bounded generated scenario entries / 86 inputs per variant, and a
+separate 34-snippet compile-time corpus. The maintained handoff gives the exact
+limits and revision linkage. This checkpoint does not close the expanded mandate.
+The selected hybrid main frontend reuses official Roslyn synthesis after public
+source-semantic capture; complete canonical import and all remaining research
+obligations are still required.
 
 Executable language coverage must trace real C# source through official .NET
 execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual
