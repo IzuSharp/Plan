@@ -275,3 +275,16 @@ request value or driver reflection chooses support. Add a missing/changed transp
 fixture expecting KORM-DIALECT-001 and no emitted template, plus the fixed-profile
 compiled/runtime parity fixture. Current execution always uses CanPrepare=false;
 future prepared transport requires a new reviewed capability/profile contract.
+
+### E13 ordinary JSON aggregate limits
+
+Apply the exact effective-row, encoding, volatility and byte rules in Design
+`precompile-coverage.md` §6.2. Exercise two 18-character ASCII strings at session
+limits 32, 40 and 41. Verify the entire final value, multibyte/escaped values,
+SQL NULL, empty input and independent object-aggregate behavior. For an
+unproved variant reject before render with `KORM-DIALECT-001`. Real MariaDB
+overflow must stop delivery of the ordinary JSON value. Preserve a server
+cardinality error as its ordinary SQLSTATE and driver error number. Include the 8,018-byte direct
+object result versus four bytes after materialization at cap 4, repeated outer
+aggregation, duplicate keys, first-key lookup, SQL NULL keys/values and one
+case-insensitive DISTINCT key represented by A versus a.
