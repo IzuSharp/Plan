@@ -363,3 +363,7 @@ Keep all eighteen A02 integer source declarations as distinct full-signature ent
 ### Q03 PostgreSQL tuple identifiers
 
 Cover the constant-component SqlTupleId constructor, tag 17, typed nullable NULL, signed/range mistakes, bound computed value and rejection of dynamic structural components. Compare shape, captures, physical occurrences, literal fingerprint and static reader/codec requirements between strict and native frontends.
+
+### A02 parameter value inspection and forced rendering
+
+Accept unsupported-mode only for the two explicit Param flag setters and three DSL.inlined overloads enumerated in Design A02 parameter value inspection and forced rendering. Require each exact source declaration, reason, empty CLR binding and four-profile negative corpus. Report these five separately from host-only inspections, accepted bindings, aliases, absent-in-pin and pending work. Mutate a flagged row, add a sixth, remove a reason or add a public binding and the coverage checker must fail.
