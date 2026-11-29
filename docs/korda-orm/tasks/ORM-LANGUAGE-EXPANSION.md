@@ -473,6 +473,19 @@ Implement the X01 declared nonreturning DML, storage, literal and ordered-list r
 
 Publish the complete eighteen pinned A02 inline/val/value declarations for primitive and boxed signed byte, UByte, UShort, UInteger and BigInteger. Test the exact closed CLR and SQL identities from the Design section A02 integer value carriers before publishing per-signature bindings.
 
+### E13 MariaDB aggregate integrity
+
+Keep ordinary SQL/JSON values and positional nested collections on their own
+result contracts. Implement the E13 single-command guard in Design
+`precompile-coverage.md` §6.2 only for a proved effective input. Record the exact
+availability for default/explicit NULL, omitted NULL, DISTINCT, ordering, filter
+and query-source forms. Return SQL NULL for an empty aggregate and `[]` for an
+empty query constructor. A subquery proved to yield at most one row can use
+`JSON_ARRAY` directly. Compile-time and Fluent construction use the same gate. Preserve SQL input collation, equality,
+chosen DISTINCT representative and ordering. Track the zero-row versus one-NULL
+case. Admit object aggregation only where result width is proven through every
+physical use; otherwise reject the variant before rendering.
+
 ### Q03 PostgreSQL tuple identifiers
 
 Implement the qualified PostgreSQL heap locator and its immutable relation getter/replacement. Resolve lexical aliases and relation scope, validate explicit heap/table evidence and retain the exact result descriptor. Test genuine PostgreSQL 18 ctid, SQLite rowid/_rowid_ with table and shadowing evidence, declared PostgreSQL oid and unsupported profiles. Separate parser/rendering proofs from binary codec admission.
