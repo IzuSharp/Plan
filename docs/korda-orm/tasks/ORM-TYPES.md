@@ -297,4 +297,4 @@ Add the fixed int8, uint8, uint16, uint32 and decimal-integer identities, exact 
 
 ### Q03 PostgreSQL tuple identifiers
 
-Add the immutable Contracts SqlTupleId(uint BlockNumber, ushort OffsetNumber) and closed Types TupleId/NullableTupleId descriptors for postgresql.tid per Design §2.1. Verify scalar/list snapshots, typed NULL, all 48 bits, exact carrier and facet rejection, and tag 17 little-endian structural goldens. Keep PostgreSQL driver libraries outside this node.
+Consume the foundation-owned SqlTupleId and TypedLiteral.TupleIdValue to define the closed Types TupleId/NullableTupleId descriptors for postgresql.tid per Design §2.1. Verify scalar/list snapshots, typed NULL, all 48 bits, exact carrier and facet rejection, and tag 17 little-endian structural goldens. Keep PostgreSQL driver libraries outside this node.

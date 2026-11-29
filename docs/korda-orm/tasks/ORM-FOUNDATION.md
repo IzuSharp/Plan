@@ -273,3 +273,7 @@ behavior, while downstream tasks require their real peers before acceptance.
 ### E05 offset-time integration
 
 Contracts defines the immutable SqlOffsetTime carrier and structural literal payload for E05. Test signed offset seconds, nanoseconds of day and the 24-hour endpoint independently of provider code.
+
+### Q03 PostgreSQL tuple identifiers
+
+Define the immutable Contracts SqlTupleId(uint BlockNumber, ushort OffsetNumber) and the closed TypedLiteral.TupleIdValue alternative for Q03. Reserve structural tag 17 and its little-endian component order in the canonical contract. Check component-wise equality, zero and maximum bit patterns, and isolation from provider dependencies. The Types owner consumes this shared declaration.

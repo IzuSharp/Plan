@@ -488,4 +488,4 @@ physical use; otherwise reject the variant before rendering.
 
 ### Q03 PostgreSQL tuple identifiers
 
-Implement the qualified PostgreSQL heap locator and its immutable relation getter/replacement. Resolve lexical aliases and relation scope, validate explicit heap/table evidence and retain the exact result descriptor. Test genuine PostgreSQL 18 ctid, SQLite rowid/_rowid_ with table and shadowing evidence, declared PostgreSQL oid and unsupported profiles. Separate parser/rendering proofs from binary codec admission.
+Implement the qualified PostgreSQL heap locator and its immutable relation getter/replacement. Resolve lexical aliases and relation scope, validate explicit heap/table evidence and retain the exact result descriptor. Test genuine PostgreSQL 18 ctid, SQLite rowid/_rowid_ with complete lexical/source and spelling-specific shadowing evidence, including a competing explicitly named _rowid_ in a second joined table, declared PostgreSQL oid and unsupported profiles. Separate parser/rendering proofs from binary codec admission.
