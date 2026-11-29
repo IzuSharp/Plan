@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.3, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.4, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -147,6 +147,40 @@ Design documentation CI selected zero executable checks. Only formal documents
 were published. Persistent/frozen/concurrent collections and other explicitly
 unclosed foundational work continue; this increment does not declare BCL parity
 or the expanded research mandate complete.
+
+## Published hybrid frontend and canonical region increment
+
+Design **a860c463aaa3e620e3c3c697172db4cd7b5520ed** publishes eleven reconciled
+architecture, frontend, backend, IR, language and runtime documents. Its reviewed
+local and remote tree is `27882324a38ada7d7b2f437966feb6cbeb6e5be5`. The Plan
+base for this maintained update is `0fa7fa0a1c949806514f21fb67f688dfcf36eea3`.
+
+The main source route consistently uses public binding and durable semantic
+carriers, official Emit synthesis, verified static IL and owned canonical regions.
+R2-L01–L15 now record 120 distinct source scenarios and 123 inputs per ordinary/
+optimized variant. Named generated subsets join 68 of the retained 193 historical
+language rows and 17 of 24 supplements; nine additional historical rows have
+compile-time-only evidence. These are evidence links, never completed-feature
+percentages. Every original authority/obligation row is preserved.
+
+R2-L16 independently materializes the actual shared C03 declarations, verifies
+them in a separate compiled consumer and emits static JS without reading original
+IL. Its exact-member catalog is part of the verified closure; the proof binds
+module, catalog and declaration-assembly bytes. Nine methods become 337 canonical
+expressions and 40 regions. Eighteen inputs, three controlled suspension snapshots
+per variant and fifteen malformed/provenance inputs pass their respective
+comparison/refusal gates. The two Babel modes are formatting variants only.
+Full module identity, EH arm paths and conservative load/store effects are checked;
+the experimental flat runtime ABI explicitly rejects cross-module name collisions.
+
+All eleven complete staged changes were reviewed. The eight domain-file hashes
+match their independently audited freeze, all committed local document links
+resolve, and the canonical comparison/refusal suite was rerun successfully.
+Ordinary Design documentation CI selects zero executable checks. This checkpoint
+does not accept every IL/IR form, full module loading or the complete target.
+TypeScript index read/write semantics, broader real npm consumers, Full Stack
+graph/reference/polymorphism and the remaining BCL algorithm work continue before
+final contract, graph and immutable-pin reconciliation.
 
 ## Authoritative scope and continuation boundary
 

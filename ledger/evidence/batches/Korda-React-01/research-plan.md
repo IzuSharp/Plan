@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.3. Date: 2026-11-29.
+Revision: 2.4. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -58,6 +58,15 @@ are separate evidence axes. Dynamic Runtime Regex source compilation now matches
 2,564 requests per variant; the maintained handoff states the actual limits.
 Remaining persistent/concurrent, numeric/globalization and connected ecosystem
 mechanisms continue as research rather than being transferred to Foundation.
+
+Design `a860c463aaa3e620e3c3c697172db4cd7b5520ed` reconciles the selected hybrid
+frontend across eleven architecture/language documents. L01–L15 reach 120 distinct
+scenarios / 123 inputs per ordinary/optimized variant. The separate actual C03
+producer/verifier/consumer lane checks 18 inputs, three suspension snapshots per
+formatting variant and fifteen rejection cases. Its proof binds both canonical
+module and exact-member catalog; formatting is not optimization evidence. The
+maintained handoff records limits and the reviewed tree. Complete IL/canonical
+coverage, real ecosystem connections and the final graph remain required work.
 
 Executable language coverage must trace real C# source through official .NET
 execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual
