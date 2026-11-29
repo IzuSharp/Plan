@@ -331,3 +331,7 @@ Source/package catalogues use ContractVersion=0.4.0 and the retained
 RulesVersion=0.3.0. Keep the exact 66 source / 68 packaged payload inventory and
 canonical hash protocol. The new contract revision does not justify reducing,
 renaming or silently reclassifying any existing required SQL operation.
+
+### Routine metadata and typed statement integration
+
+Register the §4.1 R01 metadata constructors and getters, R02 terminal overloads and R03 block construction/ordered child getter by exact symbol. A generated static statement must use the common statement plan and FromCompiledCommand admission enum. Verify identical runtime/compiler SQL, layout, fingerprint, feature requirements and original argument scheduling; unknown enum input fails KORM-BIND-002. Exercise empty/nonnull routine-return alternatives, independent mode/membership and opaque/nested block effects.
