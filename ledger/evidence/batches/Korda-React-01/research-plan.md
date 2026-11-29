@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.2. Date: 2026-11-29.
+Revision: 2.3. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -49,6 +49,15 @@ Writer coverage is 36 cases per variant; 65,544 default-encoder inputs test one
 scalar algorithm. The maintained handoff and dedicated Design validation ledgers
 record exact bounds. These published increments do not close the canonical IR
 integration or remaining BCL/npm/plan reconciliation work.
+
+Design `c236daf82177796a2c02f7febaf22733ebe20a48` next publishes the curated
+34-family exact BCL index and E01–E12 algorithm/evidence records: 206 types,
+11,076 declarations and 1,544 separately linked accessors. Its 207-key helper
+registry, 179 registered rows, 301 static rows and 289 attempted-invocation rows
+are separate evidence axes. Dynamic Runtime Regex source compilation now matches
+2,564 requests per variant; the maintained handoff states the actual limits.
+Remaining persistent/concurrent, numeric/globalization and connected ecosystem
+mechanisms continue as research rather than being transferred to Foundation.
 
 Executable language coverage must trace real C# source through official .NET
 execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual

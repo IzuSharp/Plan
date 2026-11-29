@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.2, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.3, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -108,6 +108,45 @@ remote and local tree hashes agree. Ordinary Design documentation CI selected ze
 executable checks. No experimental code, raw metadata, raw results or dependencies
 were published. Canonical producer/verifier/consumer integration, the expanded BCL
 and npm evidence joins, final graph ownership and immutable Design pin remain active.
+
+## Published exact BCL member and algorithm increment
+
+Design **c236daf82177796a2c02f7febaf22733ebe20a48** publishes the curated BCL
+index, all 34 family shards, concrete algorithm adaptations and the E01–E12
+validation ledger. The reviewed local and remote tree is
+`ad12accce510aca20cbcb99c5f97b0a87f6b2e0a`. The Plan base for this update is
+`b281fbf59d8b487a59fc657e83320894a4542828`.
+
+The normative target selects 206 types with **11,076 non-accessor declarations
+and 1,544 linked accessors**. Explicit-interface accessors are classified using
+the actual accessor symbol set, correcting an earlier double-classification
+without removing APIs. The independent full-reference census and unassigned
+review surface remain separate from the curated target; neither is an executable
+support manifest.
+
+The current 207-key experimental BCL registry joins 179 declaration rows. Actual
+generated suites join 301 statically referenced and 289 observed-attempt rows.
+Only 28 suites with matching complete publication, artifact and current provider
+hashes contribute to that snapshot. These are six separate quantities: selected
+declarations, registered keys, static references, attempted invocations, asserted
+semantic cases and input variants. An attempted invocation can throw and does not
+establish complete overload or branch support.
+
+The dynamic Regex lane now compiles actual pinned Runtime parser, writer,
+character-class and capture/backtracking bodies: 20 source files, 35 types,
+228 methods and 13,573 typed nodes. It matches original .NET Regex on 2,564
+match/parse requests in both generated variants, including 898 official parser
+inputs. The separate 112-input sorting/text lane checks comparer traces, partial
+mutation, library-owned catch/filter timing and parser leaf dependencies.
+Other source-backed collections, LINQ, UTF-8/Rune and calendar results retain
+their exact per-suite limits in the ledger.
+
+All 37 formal files were reviewed; their staged bytes match the independently
+audited snapshots and the reference-symbol/member/accessor checks. Ordinary
+Design documentation CI selected zero executable checks. Only formal documents
+were published. Persistent/frozen/concurrent collections and other explicitly
+unclosed foundational work continue; this increment does not declare BCL parity
+or the expanded research mandate complete.
 
 ## Authoritative scope and continuation boundary
 
