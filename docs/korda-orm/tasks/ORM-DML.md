@@ -51,9 +51,9 @@ public static Assignment Set<T>(Field<T> column, T value);
 
 // DmlOperations extension methods, all immutable
 public static InsertBuilder Values(this InsertBuilder command, params IField[] row);
-// Generate each degree N from 1 through 22, in argument order.
-// public static InsertBuilder Values<T1,...,TN>(this InsertBuilder command,
-//     Field<T1> value1, ..., Field<TN> valueN);
+public static InsertBuilder Values<T1>(this InsertBuilder command, Field<T1> value1);
+public static InsertBuilder Values<T1,T2>(this InsertBuilder command, Field<T1> value1, Field<T2> value2);
+// Repeat through degree 22 with one unconstrained Ti and Field<Ti> valuei per position.
 public static InsertBuilder FromSelect<T>(this InsertBuilder command, Query<T> source);
 public static InsertBuilder DefaultValues(this InsertBuilder command);
 public static ConflictBuilder OnConflict(this InsertBuilder command, params IField[] columns);
