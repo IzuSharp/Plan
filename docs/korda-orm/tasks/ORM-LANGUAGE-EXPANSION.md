@@ -463,4 +463,4 @@ Record both checked UTC candidates and pending original-offset behavior on the t
 
 ### X01 declared result queries
 
-Implement §6 X01 declared result queries and the four D05 view-body variants. Keep static scalar projection witnesses independent of the neutral query and captures. Verify accepted SELECT/WITH text, nested clause order, output degree and stable lexical failures.
+Implement §6 X01 declared result queries and the four D05 view-body variants. Keep static scalar projection witnesses independent of the neutral query and captures. Verify accepted SELECT/WITH text, nested clause order, output degree, SELECT INTO at the main query depth, executable MySQL/MariaDB comments and stable lexical failures.
