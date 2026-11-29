@@ -145,6 +145,10 @@ with the existing capture rules; compiler callers supply placeholders and an
 independent evaluation schedule. A semantic operation's SQL/type validation is
 implemented once.
 
+### Declared SQL composition (X01)
+
+Use the pinned Design section 4 node payloads and the X01 composition rules in section 6. Test quoted text containing brace and question marks next to actual typed holes, repeated physical occurrences, profile mode changes, scope rejection and a table fragment with an explicit ordered result shape. Publish the operation, result and constant-structure recipes for compiler binding. The existing low-level terminal declaration uses its physical layout as specified in ORM-RENDER.
+
 ### Exact DDL command seam
 
 Add the `public sealed DdlCommand` Contracts handle from Design section 4.1. It
