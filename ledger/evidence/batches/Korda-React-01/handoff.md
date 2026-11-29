@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.5, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.6, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -212,6 +212,62 @@ results retain their distinct original-oracle and generated-code scopes. Ordinar
 Design documentation CI selected zero executable checks. Only formal documents
 were published. Fixed Unicode/provider identity, numerical algorithms, final
 interop/Full Stack contracts and graph reconciliation remain active research.
+
+## Published typed interop and graph-serialization increment
+
+Design **af629379bd28c5b3c88ee180111b201dceb442d0** publishes six reviewed
+interop/Props/source/evidence documents, with tree
+`3804daaa7dcbc26d3218402b859bef1a497826de`. Design
+**d9fd771969f2337c519237c5418077bfd69933b7** follows with five reviewed
+contract/Full Stack documents, tree `70a8bac8b08dfb36306b229ebf5c1b76bb532892`.
+The Plan base for this maintained update is
+`58b2c99d29cf9e5f5ba0412adca439183d959a0a`.
+
+The single declarative Props model now has connected real C# component bodies,
+generated npm facades, native callback identity and omitted/undefined/null
+semantics. Thirty structural C# consumer units and thirty-three real npm units
+have separate positive/negative compilation observations. Fourteen core React
+browser comparisons, real component-library updates/form validation, table state
+and actual client navigation agree with native controls. Four Node scenarios
+execute through generated C# in each variant; four builtin-browser negatives
+remain host diagnostics. Export evidence separately covers seventeen runtime
+scenarios per variant, ABI-derived declarations, strict TS6/TS7 consumers and
+actual emitted TypeScript execution. React Compiler's forced opaque-wrapper
+stale-state negative remains recorded; optimization is gated on visible Hook IR.
+
+At this checkpoint the sixteen complete Contracts units compile together as
+802 public types with **72 protocol observations**, zero warnings/errors and only
+System.Runtime/Collections.Immutable/Collections references. Exact closed wire
+member identities, current-object versus retained-service arguments/receivers,
+ordered delegates, reference/polymorphic policies, raw UTF-16 names and reader
+input leases are explicit. The final contract audit continues; a later amendment
+must rebuild affected producers/consumers rather than inheriting this pass.
+
+Graph generation selects 95 typed read/write plans from 322 effective type records
+under fourteen real serializer profiles. Original DTO/classifier bytes are
+preserved. Fifty-four synchronous cases agree with original STJ, generated .NET
+and both JS variants. Nine payloads across two capacities and three actual
+classifiers give **54 HTTP requests per variant** on both Node and Linux Chromium.
+The browser additionally repeats all 54 graph and seventeen enum controls.
+Independent review found and closed mixed class/interface fallback ambiguity,
+unknown dollar-prefixed metadata, typed constructor defaults and clipped non-final
+reader windows. Complete supplied suffixes, offsets and actual final flags now
+match the .NET oracle. Stateful configured converters and untested provider modes
+remain separate implementation obligations, not inferred passes.
+
+The existing read/write/HTTP and cancellation/cleanup corpus also runs in Linux
+Chromium with no Node Buffer shim. Actual PreserveReferenceResolver source bodies
+match the internal .NET implementation over 24 inputs per generated variant.
+All affected publications were rebuilt after the common signed-zero lowering
+repair and admitted against current provider hashes; all reported browser lanes
+have zero page errors/residual EH activations. Protocol, scenario, input, variant
+and host counts remain distinct.
+
+The complete formal diffs and frozen source identities were reviewed; applicable
+ordinary-Markdown CI selected zero executable checks. Only maintained documents
+were committed. Current BCL math/normalization/collation and final contract/graph
+reconciliation continue. This is not a declaration of complete language/BCL/npm
+parity or product implementation authority.
 
 ## Authoritative scope and continuation boundary
 

@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.5. Date: 2026-11-29.
+Revision: 2.6. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -19,6 +19,22 @@ heads at round-two opening were checked: Design 35a2f96fd5d0f567671989b9daf4d0eb
 847d03abb5823ce1b6b1ed30035cd7c85d63deb2, both open and unmerged. Retain all valid
 first-round evidence, source pins and design decisions unless new evidence requires
 a specific correction. Do not restart the project or create another direction.
+
+### Latest published integration checkpoint
+
+Design `af629379bd28c5b3c88ee180111b201dceb442d0` records the reviewed typed
+interop/npm/Props and independent export lanes. Design
+`d9fd771969f2337c519237c5418077bfd69933b7` records 72 compiled contract-protocol
+checks and actual graph serialization: 54 synchronous scenarios, 54 HTTP requests
+per variant/host and seventeen separate enum controls. The complete source/binding
+artifacts were rebuilt under the corrected common lowering and admitted before
+Node/Chromium execution. The maintained handoff records exact scope and independent
+review corrections; these counts do not imply full product coverage.
+
+Continue the remaining normalization/math/collation source/data closure and final
+contract audit, then reconcile every owner packet, graph edge, write scope and
+immutable Design pin. The historical graph remains inactive while that assembly
+is in progress. No temporary implementation or raw result is part of publication.
 
 ### Required delta and closure rule
 
