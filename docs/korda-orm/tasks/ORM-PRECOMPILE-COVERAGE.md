@@ -351,3 +351,7 @@ Retain the four source identities and independent UTC/original-offset dispositio
 ### X01 declared result queries
 
 Map each of the four D05 raw result-query signatures and their X01 wrappers to the shared declared-query factory. Verify a static profile, text, hole types and result shape; witness values and source relations cannot enter the compiled plan.
+
+### X01 declared commands, storage and parts
+
+Require exact declared role, static profile and text, ordered typed inputs, and the selected field result descriptor for strict Bind. Reject unaccounted physical parameters in literal-only text, unknown scalar metadata and unsupported command categories. Keep generic row-count statement and arbitrary storage parity pending beyond their demonstrated subsets. Attribute equivalent/unavailable and pending source decisions as required by the source catalogue.

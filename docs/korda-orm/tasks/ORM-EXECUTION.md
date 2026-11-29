@@ -1447,3 +1447,7 @@ Apply Design precompile-coverage §4.1 statement admission to SqlStatement Execu
 ### X01 declared result queries
 
 Verify a declared whole-query projection through the existing reader preparation and static mapping path. Actual metadata/codec mismatch uses KORM-MAP-002 and required NULL uses KORM-MAP-003. SQL declaration gives no proof of physical column metadata or database effects.
+
+### X01 declared commands, storage and parts
+
+Verify the distinct zero-rowset result contract of the declared nonreturning command against the actual provider protocol and affected-row count. An unexpected result set must fail the declared result contract. Keep session raw SQL and the explicit terminal declaration on their established binding and execution paths.

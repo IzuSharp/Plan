@@ -253,3 +253,7 @@ Gate the UTC-only offset date-time path on verified profile settings and existin
 ### X01 declared result queries
 
 Implement exact-profile whole-query emission and parent-owned parentheses. Verify repeated physical hole order, statement-role failures before output and stored DDL parameter rejection. Create and query the two-row declared view on each of the four baseline engines.
+
+### X01 declared commands, storage and parts
+
+Render a declared nonreturning command in physical hole order and its exact profile. Exercise one restricted UPDATE, reject an outer unguarded UPDATE with only a subquery WHERE, and require explicit all-rows intent to execute the unguarded form. Reject RETURNING, session commands and statement separators before emission. Verify CREATE TABLE storage in all four pinned engines, including the PostgreSQL structural fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB. Verify persisted-parameter and wrong-profile diagnostics.

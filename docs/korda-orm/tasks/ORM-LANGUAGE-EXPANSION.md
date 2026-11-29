@@ -464,3 +464,7 @@ Record both checked UTC candidates and pending original-offset behavior on the t
 ### X01 declared result queries
 
 Implement §6 X01 declared result queries and the four D05 view-body variants. Keep static scalar projection witnesses independent of the neutral query and captures. Verify accepted SELECT/WITH text, nested clause order, output degree, SELECT INTO at the main query depth, executable MySQL/MariaDB comments and stable lexical failures.
+
+### X01 declared commands, storage and parts
+
+Implement the X01 declared nonreturning DML, storage, literal and ordered-list roles in Design §6. Preserve the upstream generic query and storage source denominators. Keep unsupported command kinds and unverified options visible in each source row. Distinguish fixed literal-only text from active template markers, including PostgreSQL's JSON question-mark operator. Verify nested lists, empty lists, repeated occurrences, a typed scalar hole with a known descriptor and an unknown text result without one.
