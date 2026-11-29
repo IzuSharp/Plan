@@ -343,3 +343,7 @@ Require complete method binding for each Appendix C E04 legacy binary-string dec
 ### E05 elapsed day-to-second intervals
 
 Check all eight no-unit timestamp difference source identities against the §2.1 DayToSecond rules, physical codec prerequisites and the exact static/runtime Native AOT outcome.
+
+### E05 offset-date-time source disposition
+
+Retain the four source identities and independent UTC/original-offset dispositions at both frontends. Check same-instant/different-offset counterexamples. Require per-profile codec and session evidence before promoting any executable capability.

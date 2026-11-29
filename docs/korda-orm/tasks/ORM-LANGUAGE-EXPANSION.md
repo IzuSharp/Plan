@@ -456,3 +456,7 @@ Map each of the 33 pinned legacy Java String E04 overloads in Design precompile-
 ### E05 elapsed day-to-second intervals
 
 Implement the eight no-unit timestampDiff/localDateTimeDiff source forms as first minus second with the §2.1 signed day-time interval descriptor. Preserve scalar DatePart count forms separately, ordered source captures, max endpoint precision and NULL propagation.
+
+### E05 offset-date-time source disposition
+
+Record both checked UTC candidates and pending original-offset behavior on the three offsetDateTime overloads and currentOffsetDateTime. Keep Instant normalization distinct. Verify rejection of nonzero offsets, malformed strings, absent default-zone policy, and UTC NULL/precision preservation.
