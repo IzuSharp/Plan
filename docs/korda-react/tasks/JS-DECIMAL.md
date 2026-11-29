@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
+Implement JS-C05 version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
 `runtime-semantics.md` Decimal section, B03/B04 in `csharp-target-profile.md`,
 `dotnet-sources.md` DS-15 and `semantic-validation.md` SV-05. Use BigInt-backed
 96-bit coefficient, scale and sign with .NET rounding/overflow policy. Do not
@@ -92,3 +92,18 @@ Record bit-level coverage, exact source ports, license notices, missing symbols
 and generated-program provenance. SV-05 is a manual numeric model with known
 representation gaps; it is not task acceptance. Shared registration/graph stays
 with the coordinator.
+
+
+## Round-three research continuation
+
+Round-three research now has 5,974 real generated requests per emitted variant,
+zero differences, including 452 adapted official Runtime data rows with independent
+expected-value checks. Thirty exact Decimal keys and an immutable coefficient/
+scale/sign policy are registered; registration and invocation are distinct. The
+caller is generated C# and the arithmetic is an explicit BigInt adaptation of
+Decimal/DecCalc, not claimed as compiled DecCalc source. Constructor receiver
+writeback, UInt64 transport, shared typed Int64 call normalization and currency-zero
+scale were separately corrected. Generic Math, object overloads, remaining exact
+conversions and text/facade closure remain required. Design
+`bcl-validation-round3.md` BCL-R3-E03 and `bcl-implementation-round3.md` hold the
+bounded evidence. This does not accept the task or the complete Decimal type.

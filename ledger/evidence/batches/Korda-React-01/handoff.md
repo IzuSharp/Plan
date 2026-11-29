@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.0, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.1, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -33,6 +33,38 @@ raw local experiments and session state remain outside Git and external storage.
 Current research status is **incomplete**. The round-two final baseline below is
 historical evidence for its explicitly bounded observations, not round-three
 acceptance. This section will record actual technical increments as they close.
+
+## Round-three checkpoint one: published research increments
+
+Design is now published at
+[`5cca599d8d9e5c44b654194c81f0eb63837249f4`](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react),
+with content tree `c91e7ae331335979beba104bc21a30bb42495a53`. The remote tree equals
+the reviewed local commit tree. The existing PR remains open and unmerged. Local
+incremental document routing passed with zero selected checks, as required by the
+ordinary-prose registry; this is not a compiler semantic gate.
+
+| Domain | Actual increment and remaining boundary |
+| --- | --- |
+| Raw values/language | Original Single 48/8 controls repaired in the real compiler; the earlier 550-input model now executes through actual C# generation; 2,947 cross-width inputs, modern and official Roslyn cases, custom builders/context and a further 30 source scenarios are recorded. The first matrix join leaves 58 historical rows wholly without evidence; the new 30-case batch has not yet been joined. Whole-feature acceptance is still open. |
+| Decimal/text | 5,974 Decimal inputs per JS variant, 452 adapted independent upstream expectations, and 1,561 ordinal/parse inputs. Exact public member admission remains separate from helpers and compiled renamed kernels. |
+| Portable collation | Raw text and binary data now feed actual compiled iterator/key/compare bodies: 80,640 semantic observations plus 505 initialization requests; independent native ICU confirms the semantic results. Search and public facade closure remain active. |
+| React/TypeScript/native ABI | Safe React Compiler forms, seven rejected Hook-flow shapes, 96 paired DOM checks; current Hooks/exotic APIs with 196 paired checks; 65 concrete TS roots, 25 C# consumer checks and 21 runtime scenarios; 29 native/Promise boundary checks per variant. Full API/npm/worker coverage remains open. |
+| Stateful wire services | 31 scenarios / 124 inputs agree with original STJ, generated .NET and both JS variants in Node and Chromium. Lazy metadata selection, retained converter/closure identity, trailing-root failures and 176 writer disposals are explicit. Arbitrary modifiers and cross-module services remain separate work. |
+| Generators | Eight real generated source sets execute in .NET and both JS variants. Four adapted Roslyn driver assertions, two diagnostic controls and four official STJ generator input generations are separate compile-time evidence. Complete SDK/cache/debug acceptance remains open. |
+
+The formal Design ledgers are language-validation-round3, bcl-validation-round3,
+bcl-implementation-round3, npm-round3-validation, full-stack-validation-round3
+and toolchain-validation-round3; review-round3 records independent checks and
+resolved review findings. Exact algorithms and affected Plan packets were updated.
+All graph/task Design pins now identify this published revision. Graph topology,
+75 planned_candidate statuses and implementation_authorized=false are unchanged.
+
+Experimental compiler changes continue. Each reported publication identifies its
+own tested revision; later shared changes require affected rebuilds. Do not
+reinterpret this checkpoint as one final frozen-core regression. Next work is the
+remaining language/metadata inventory and real IL validation, collation search,
+remaining exact BCL algorithms, independent assembly/codec identity and remaining
+host/tooling gates. Full round-three research acceptance remains incomplete.
 
 ## Final round-two reviewed baseline
 

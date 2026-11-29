@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -70,6 +70,15 @@ run lineage plus modified runtime/provider/binding content as independent stale
 artifact failures, including an old success file left beside a failed compile.
 
 ## Delivery and coordination
+
+Round-three research adds TG-R3-01/02 in Design
+`toolchain-validation-round3.md`: run a real classic and incremental generator,
+mutate AdditionalText/configuration and retain qualified tracked-step reasons;
+compare original driver Emit, reconstructed source compilation and both JS modes.
+The same-driver DTO consumer returns 23 while the explicitly staged driver
+returns 123. Preserve that phase-order negative control. Four adapted Roslyn
+driver assertions and the actual STJ incremental generator add separate
+compile-time evidence; they are not evidence for the complete SDK/cache.
 
 Deliver SDK targets, CLI/service, worker lifecycle and real local-build fixtures. JS-INCREMENTAL owns cache semantics; this task owns snapshots/events. JS-INTEGRATION registers final optional generators and tests the complete public project workflow.
 

@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -172,3 +172,16 @@ type identity, exact generic/field/virtual semantics, source/license provenance 
 helper dependencies. It is not a runtime IL interpreter or an automatic claim that
 all binary NuGet/Runtime assemblies are compatible. Leaf native/intrinsic adapters
 are explicit exact members; missing closure is a diagnostic.
+
+
+## Round-three research continuation
+
+The round-three audit retains all 206 selected types, 11,076 declarations and
+1,544 accessors. The prior 179/362/336 registration/static/attempted-invocation row
+counts belong to their recorded round-two publication. Provider/compiler changes
+require reruns before a current join. New portable collation and Decimal experiments
+supply algorithm evidence and exact private contributions; renamed algorithms do
+not automatically admit original public facade rows. Design
+`bcl-implementation-round3.md` states concrete remaining numeric, collection/LINQ,
+text/encoding, Regex and time/globalization closure. Keep these failures visible;
+adding plan tasks or counting successful requests cannot close untested members.

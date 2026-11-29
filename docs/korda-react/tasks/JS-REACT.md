@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C08 v0.2.0 in
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C08 v0.2.0 in
 `docs/korda-react/react-props.md`; consumes JS-C06/C07 and JS-C03 intrinsic seams.
 
 
@@ -150,3 +150,20 @@ example or a microbenchmark does not accept the entire React API inventory.
 
 Return the actual runtime/declaration pins, full API coverage state, compiler and
 browser test provenance, emitted-shape counts and remaining risks for review.
+
+## Third-round current runtime APIs
+
+Design R3-N02 executes generated source against real useSyncExternalStore,
+transition/deferred state, effect events, async action state, use(Task), Activity
+and Fragment refs. Four browser configurations cover ordinary/optimized output
+and production/development React. Reproduce subscription cleanup, latest committed
+handler state, actual await, retained Activity state/effect reconnect, Fragment
+focus/rectangles and ref cleanup. Per-root useId observations are separate from
+hydration-ID stability acceptance.
+
+Task/Promise adaptation preserves stable identity for its conversion contract;
+a new Promise on each render cannot back use(Task). Native cleanup callbacks use
+the declared boundary. Keep imperative/optimistic hooks, additional Fragment APIs,
+streaming SSR/abort, ViewTransition, StrictMode and all remaining stable APIs in
+the denominator. These finite cases add no alternate Props authoring model and
+do not accept every signature or scheduler edge.

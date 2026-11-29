@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+Implement the proposed 0.2.0 contracts from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -148,3 +148,15 @@ This is module-plus-resolver closure evidence, not all-opcode completion. Ordina
 loads/stores conservatively retain Throw until a proof narrows their effect;
 unrepresented unsigned/unordered operations fail rather than becoming signed.
 The detailed source/negative cases and hash obligations are in the Design ledger.
+
+R3-L02/L03 add actual managed calli paths using the framework's
+StandaloneSignature decoder, with exact parameter/return/modifier/convention
+facts and no runtime IL interpretation. R3-L05 exposes covariant return
+MethodImpl rows that GetBaseDefinition alone misses; retain and resolve those
+explicit mappings. Module initializers come from the actual PE module cctor.
+Conversion operator identities include return type, and same-width integer stack
+categories must normalize to declared signedness at typed call/store boundaries.
+These are bounded CFG execution results; they do not extend C03 coverage until
+the canonical producer, compiled verifier and independent consumer execute the
+same shapes. Invalid stack merges, prefix consumers and all-opcode canonical
+admission remain required gates.

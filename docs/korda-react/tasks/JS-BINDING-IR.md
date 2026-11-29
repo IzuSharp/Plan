@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0 in
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -133,3 +133,15 @@ files. A failed/cancelled graph creates no published package.
 Return the reviewed schema/hash vectors, compatibility/version decision and
 actual validation commit. Changes to shared data kinds require coordinated owner
 review; downstream packages must not maintain private incompatible graph copies.
+
+## Third-round tuple meaning and graph evidence
+
+R3-N03 in Design `npm-round3-validation.md` extracts 60 selected official TS
+aliases plus five targeted inputs. The compact research graph is not a completed
+C07 wire implementation. Canonical TupleElement.Type denotes the declared/write
+value domain; Optional additionally admits undefined in the derived read view.
+Preserve label, element kind and readonly status. This meaning uses the existing
+record and does not authorize a private alternate tuple schema. Fingerprints
+must retain the declared domain, kind and all semantic edges; a read projection
+must not erase the exact-optional write distinction. Test graph round trips and
+closed variadic suffixes independently from generated execution.

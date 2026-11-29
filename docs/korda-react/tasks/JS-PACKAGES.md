@@ -1,6 +1,6 @@
 # JS-PACKAGES — Package independent NuGet/npm layers and verify fresh consumers
 
-Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

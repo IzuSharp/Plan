@@ -1,7 +1,7 @@
 # JS-REACT-LOWERING — Ordered Props lowering and proven React transforms
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C03/C06/C08 0.2.0 in the complete
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C03/C06/C08 0.2.0 in the complete
 Design public contracts, `react-props.md` and `interop-implementation.md`.
 
 ## Dependencies and exclusive files
@@ -142,3 +142,21 @@ Fresh compatible Props adds zero redundant copy; reused Props adds at most the
 necessary shallow copy. Measure warmed mount/update/unmount, retained roots and
 emitted bytes against equivalent native components. Research dispatch scaffolding
 is not evidence that final zero-overhead emission is already implemented.
+
+## Third-round safe compiler-region baseline
+
+Design R3-N01 derives a direct Context/Props region from the admitted bound body
+and keeps state/lifecycle managed bodies behind an always-invoked custom Hook
+containing use no memo. The actual React Compiler may infer the public wrapper
+because its Hook call is visible; it does not thereby optimize the opaque body.
+Retain the ordinary no-memo public wrapper when even that proof is unavailable.
+
+Reconstruct the three positive regions and seven rejection controls: direct and
+hidden conditional Hooks, conditional helper call, loop, early return, protected
+Hook and an indirect render delegate lacking an effect summary. Build CFG edges
+from semantic branch kinds; a br-prefix test misses ble. Propagate Hook effects
+through known managed helpers and bind every proof to its exact body. Preserve
+React use's distinct legal control-flow rules. Require the actual eight browser
+configurations and 96 native/generated DOM comparisons, state 0→1→2, prop/context
+updates, effects 3/3 and refs 4/4 for that fixture. The historical forced opaque
+memo wrapper remains a negative; CompileSuccess is not semantic acceptance.

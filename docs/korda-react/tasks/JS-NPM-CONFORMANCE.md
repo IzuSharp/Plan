@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C06/C07/C09/C13/C15 0.2.0 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -143,3 +143,20 @@ against direct native controls. Compatible calls add no per-call dictionary or
 reflection lookup; explicit copy/validation/nominal/identity adapters have stated
 costs. No-op regeneration changes zero files. A single passing library or store
 does not accept the whole npm matrix; unresolved roots remain visible work.
+
+## Third-round corpus and counting rules
+
+Add Design `npm-round3-validation.md` R3-N01–N04 to the reconstructible research
+baseline. Keep separate: 60 adapted upstream TS aliases and five targeted inputs;
+25 C# surface checks; 21 tuple scenarios per output variant; three eligible React
+regions and seven CFG negatives; eight Compiler browser configurations with 96
+DOM pairs; four current-React configurations with 196 DOM pairs; and 29 native
+boundary checks per variant, of which 22 execute source scenarios and seven are
+explicit adapter/identity/scheduling controls. Node repetition is not another
+feature, and a facade compile is not native execution.
+
+Retain the forced opaque memo stale-state negative, original upstream declaration
+failures and all remaining npm/package/host obligations. Admit current source,
+provider, binding and bundle hashes before execution; a shared-provider change
+invalidates earlier admission. No successful finite graph or runtime case accepts
+canonical C07 serialization, independent package distribution or full npm parity.

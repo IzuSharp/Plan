@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, `docs/korda-react/compiler-backend.md` and
+`5cca599d8d9e5c44b654194c81f0eb63837249f4`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -122,6 +122,15 @@ The real source-generated integrated lane additionally changes source-generator
 inputs, NuGet reference versions and MSBuild defines. It belongs to JS-BUILD/
 JS-INTEGRATION, which consume this accepted service. Handcrafted dependency graphs
 are labeled graph fixtures and do not claim frontend dependency extraction.
+
+TG-R3-01/04 in Design `toolchain-validation-round3.md` now execute actual generator
+input transitions: no change, semantically irrelevant AdditionalText edit,
+semantic AdditionalText edit, AnalyzerConfig change and equivalent DTO whitespace
+versus a changed property type. Generator identity qualifies every tracked step;
+the classic and incremental SourceOutput reasons may legitimately differ.
+Do not infer downstream semantic-cache reuse or regenerated source maps merely
+from an unchanged generated-source hash. Preserve clean-build equivalence as the
+oracle for those separate product layers.
 
 ## Future commands and quantitative gates
 

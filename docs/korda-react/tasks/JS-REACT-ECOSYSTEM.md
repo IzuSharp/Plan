@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C08/C09 v0.2.0,
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 
@@ -145,3 +145,18 @@ Return the exact generated packages, source/lock identities, full stable API
 inventory, positive/negative/runtime/browser results and clear remaining framework
 integration work. A successful Counter or one Dialog is finite evidence, not
 acceptance of Kotlin Wrappers/npm product parity.
+
+## Third-round source-to-browser integration
+
+Design R3-N01/R3-N02 adds eight React Compiler mode/configuration executions and
+four current-runtime API executions with actual generated C# bodies. Keep native
+controls independent and verify both compiler publications and browser bundle
+inputs/outputs. The direct Context region and guarded custom-Hook wrappers must
+retain state/props/context, effects and ref cleanup with the plugin on and off.
+External-store, effect-event, action-state, use(Task), Activity and Fragment
+scenarios retain their own observable expectations and cleanup counts.
+
+These additions supplement R2-N11/N14's real router/state/form/component consumers;
+they do not accept more npm packages by association. Continue meaningful package
+lifecycle, cancellation, server stream/error and hydration cases. Worker/Node host
+capabilities and arbitrary shared managed objects require separate evidence.

@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`, target profile
+Implement JS-C05 round-two candidate version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
@@ -125,3 +125,16 @@ objects when required and separately verifies proven primitive-erased paths.
 Report exact symbol/overload coverage, port provenance and actual generated output.
 No claim that native JS string/encoding APIs automatically supply the whole BCL.
 Shared manifest schema, project and graph registration stay with the coordinator.
+
+
+## Round-three research continuation
+
+BCL-R3-E01 adds generated differential evidence for exact static
+String.Equals(String,String,StringComparison) in Ordinal/OrdinalIgnoreCase modes
+and Int32.Parse(String) under a declared invariant NumberFormatInfo profile:
+1,561 inputs per emitted variant, zero differences. The leaf uses Unicode 16 simple
+uppercase with Runtime's ordinal exceptions and source-defined Integer grammar,
+including format/overflow precedence and trailing NUL. Culture comparisons and
+arbitrary current-culture parsing require their provider closure; the compiler must
+reject an unbound comparison mode rather than discard it. This is bounded research
+in Design `bcl-validation-round3.md`, not acceptance of every text overload.

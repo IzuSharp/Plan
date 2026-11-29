@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0,
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -132,3 +132,18 @@ native-adapter replacement, rather than assume Go is always faster.
 
 Record package integrity/source provenance, actual corpus outcomes and resource
 results in the product task review. Raw logs/caches stay outside document repos.
+
+## Third-round original type-declaration corpus
+
+Reconstruct Design R3-N03's 60 concrete aliases from the pinned conditional,
+mapped, variadic-tuple and template-literal conformance files, retaining exact
+AST type/interface dependency closures, original spans and file hashes. Exported
+aliases are an adaptation; excluded executable bodies and intentional assignment
+errors mean this is not the complete TypeScript upstream harness. Five additional
+exact-optional/readonly/null inputs remain separately counted.
+
+For optional tuples query the actual property symbol's declared/write type and
+retain the checked read view separately. Do not remove undefined by string
+processing. The executed graph has 65 roots and 131 type nodes with no unresolved
+replacement types. Product acceptance still requires canonical C07 identities,
+protocol serialization, upgrade regressions and open variadic/type-scope coverage.

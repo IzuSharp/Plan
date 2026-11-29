@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`,
+Implement JS-C01/03/05 version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -64,6 +64,10 @@ for actual ports and record the exact selected upstream test methods.
    the left NaN when both operands are NaN; establish each width/conversion/API's
    complete policy independently. Number is not a lossless intermediate for these
    storage operations. DS-38 pins the JIT sign-mask source.
+   R3-L01 supplies the executed repair: immutable NaN bit carriers for all three
+   IEEE widths, retained through typed copies and integer-backed raw memory.
+   Half negation follows Half-to-Single, negation and Single-to-Half, as the actual
+   pinned library defines; it is not the Single/Double sign-XOR primitive.
 6. Implement the full conversion table: integral widths, enum, floating/integral,
    decimal boundary hooks, nullable lifting, native integers and generic math.
    Freeze runtime-dependent out-of-range cases against the selected .NET oracle.
@@ -103,11 +107,14 @@ numerics --configuration Release --require-generated`.
 
 Reconstruct R2-L17's 16 storage patterns, 420 arithmetic pairs/operators and two
 invalid unboxes from the language ledger. Its 550 passing model observations are
-an algorithm oracle, not acceptance of this component. Execute the actual numeric
-helpers/lowering against the real shared records here; JS-LANGUAGE-COVERAGE must
-also pass the 48 source negations and eight direct-roundtrip inputs through the
-complete compiler. The research's two signaling-NaN failures remain required
-positive product cases, not expected failures or normalized comparisons.
+an historical algorithm oracle. R3-L01b now executes the same C# and 550 inputs
+through the shared static compiler and passes both variants. R3-L01a independently
+reproduces the old failures and then passes all unchanged 48 negation and eight
+roundtrip controls. R3-L01c passes another 2,947 inputs for Double/Half storage,
+arithmetic, all six directed width conversions and Single raw ref/arena paths.
+These are bounded research results, not acceptance of this product component or
+new feature counts. Keep the original signaling-NaN values as positive cases;
+never convert them to expected failures or value-normalized comparisons.
 
 Performance gates: no allocation/helper import for the proven ordinary Int32
 Add/Mul fast path. BigInt fixed-width operations use bounded-width values rather

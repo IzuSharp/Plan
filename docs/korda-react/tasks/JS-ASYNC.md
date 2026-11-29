@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `95ce19726f6d9f36a420a1d7cafdf4983ef64456`.
+Implement proposed contracts0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -81,3 +81,22 @@ must not gain forced scheduler turns. State-machine locals are bounded by actual
 liveness; verify suspend/resume region identity and finally completion directly.
 Full custom-builder/context/async-void coverage remains a gate, not an inference
 from the bounded round-two completed/pending probes.
+
+## Round-three implementation evidence
+
+R3-L04 now executes a source-defined generic custom builder selected by a
+method-level attribute. Its emitted Create/Start/get_Task/await/SetResult and
+SetException bodies retain traces 1342, 13724 and 13725 for completed, pending
+and faulted paths. A caller filter and awaited finally extend the fault trace
+to 1372589. This is source execution, not a manually invoked builder model.
+
+Builder.Start must restore the caller's logical context after initial MoveNext.
+Continuation registration captures an immutable AsyncLocal map; updates use
+copy-on-write and resume reinstates/restores context around MoveNext. Safe token
+registration captures the map; UnsafeRegister does not. R3-L04's ten cases pass
+both JS variants with independent .NET observations and zero remaining EH frames,
+including ConfigureAwait(false) retaining ExecutionContext, Capture/Run,
+flow suppression disposal and synchronous Delay(0). R3-L05 executes ref-like
+values in separate segments on opposite sides of an await. Full scheduler,
+notification/failure and async-void coverage remains required. The precise source
+and algorithm map is Design's language-validation-round3.md.

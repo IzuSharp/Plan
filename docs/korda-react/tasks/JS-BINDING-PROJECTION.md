@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 0.2.0 in Design
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 0.2.0 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -146,3 +146,19 @@ Track unique visited graph edges, memo hits, expansion depth, source/declaration
 bytes, cold/warm time and peak memory. A no-op request returns the cached immutable
 result; changing one argument invalidates its dependency closure. Termination and
 determinism are hard gates. Never meet a budget by widening a failed type.
+
+## Third-round tuple projection and execution baseline
+
+Design R3-N03 connects 65 Checker roots to 77 generated C# declarations, 25
+positive/negative C# consumers and 21 actual tuple scenarios per emitted variant.
+Generate legal-arity constructors, read types including optional undefined and
+write methods using the declared write domain. Required undefined is not omitted;
+readonly views expose no setter. Resolve fixed suffix indices from actual rest
+length, including empty rest. A rest-destructuring result is a declared snapshot,
+not a hidden live view. Retain native tuple identity for direct reads/writes.
+
+Reproduce tuple-union length/element guards and symbol alternatives; do not turn
+finite guards into general recursive assignability or invent exclusive tags for
+overlapping alternatives. Open variadic relations continue through closed Checker
+specialization or a verified generic facade, with an exact diagnostic when no
+projection has yet been proved. They are not widened to object/any.

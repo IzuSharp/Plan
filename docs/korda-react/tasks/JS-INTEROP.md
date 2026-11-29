@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C06 v0.2.0 in
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -163,3 +163,21 @@ Return the real implementation/validation commit, exported ABI fixtures, measure
 costs and remaining profile limits. Reject lossy type fallback, global receiver
 binding and blanket Task=Promise substitutions. Changes to shared ABI return to
 the contract owner with coordinated versioning; no unilateral interface drift.
+
+## Third-round generated boundary baseline
+
+Design `npm-round3-validation.md` R3-N04 replaces the earlier model-only gap with
+22 generated source scenarios and seven explicit adapter controls per ordinary/
+optimized output. Reconstruct native swallow/rethrow/replacement, repeated
+reentry, ignored throwing filters and async callback finally order. Preserve the
+original managed error identity and wrap arbitrary native throw/reject values,
+including zero, undefined, null, false, Error, object and symbol, without exposing
+an internal EH token. A broad Error catch predicate is not managed provenance.
+
+Promise rejection explicitly selects faulted state; distinguish omitted error
+from explicit undefined. Finish result conversion before task completion so a
+continuation error cannot trigger double completion. Cache Task/Promise and
+callback views by result and exception ABI, and permit reverse identity only for
+the same contract. Verify completed internal await separately from Promise
+microtask timing. Cancellation, realms, async-void and all untested result forms
+remain required gates; React suspension has its separate declared protocol.

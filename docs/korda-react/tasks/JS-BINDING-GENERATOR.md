@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; JS-C07 v0.2.0 in
+Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -140,3 +140,16 @@ files; a single shape change touches only its dependency closure. Stop generatio
 with actionable diagnostics rather than weaken types under resource pressure.
 Return source/manifest golden hashes, actual compiler diagnostics and extension
 provenance with the reviewed implementation commit.
+
+## Third-round generated tuple surface
+
+Reconstruct R3-N03 from Design `npm-round3-validation.md`: the facade compiles
+with zero warnings/errors after suppressing only CS9113 for intentionally unused
+external-attribute parameters. Required arity, optional omission, explicit
+undefined, nullable values and readonly mutation have independent consumer
+positives/negatives. Generate constructor/accessor native metadata from the
+projection plan and bind the exact emitted members; a compiling stand-in body
+alone is insufficient. Actual C# consumers execute tuple construction, suffix
+indexing, mutation/identity and rest-copy behavior in both output variants.
+Preserve the original upstream declaration lineage and distinguish the five
+additional boundary cases from the sixty adapted upstream aliases.

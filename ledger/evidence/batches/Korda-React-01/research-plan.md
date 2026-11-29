@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.0. Date: 2026-11-29.
+Revision: 3.1. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -68,6 +68,24 @@ implementation packets. The existing prose registration covers this plan/handoff
 no new workflow, runner or product CI is needed. Existing product tasks remain
 `planned_candidate` with `implementation_authorized: false`. Both existing PRs
 remain unmerged; final Plan pins must identify the actual resulting Design commit.
+
+### Published checkpoint one
+
+The first technical Design increment is
+`5cca599d8d9e5c44b654194c81f0eb63837249f4`; exact outcomes and continuing gaps are
+recorded in the maintained handoff's round-three checkpoint-one section. The
+Single failure controls now pass in the shared generated route, the portable
+collation lane no longer consumes expected native elements, and the new service
+and generator lanes execute real source bodies. These resolve specified branches,
+not complete R3-LANG/BCL/IL/NPM/TOOLS groups. The Plan graph and packets consume
+that actual immutable Design revision while retaining all 75 unauthorized
+planned candidates and the existing dependency topology.
+
+Independent review checked source/oracle/output lineage and corrected the
+source-generator origin recipe and executable tracked-step assertions. The
+stateful lane additionally caught and repaired trailing-input and lazy-metadata
+identity errors after the initial 80-input subset passed; its final 124-input
+corpus replaces, rather than adds to, that subset for coverage totals.
 
 ### Next actions
 

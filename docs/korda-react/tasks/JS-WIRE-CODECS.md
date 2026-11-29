@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [95ce19726f6d9f36a420a1d7cafdf4983ef64456](https://github.com/IzuSharp/Korda-Design/tree/95ce19726f6d9f36a420a1d7cafdf4983ef64456/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
@@ -98,6 +98,17 @@ unchecked JSON.parse/stringify is not a matched codec baseline. Assert numeric-o
 roots do not include unrelated scalar or React helpers.
 
 ## Delivery
+
+Round-three FS-R3-E01 adds 31 stateful scenarios / 124 inputs, independently
+matching original STJ, generated C#/.NET and ordinary/optimized JS in Node and
+Chromium. Retain its configured converter identity, live captured-cell,
+multicast last-result, before/after effect, lazy metadata-selection and
+post-converter trailing-input controls. The same test subset does not establish
+independent module linkage or every options member. In particular, freezing
+options is not eager resolution of all type contracts, and a mutable external
+registration dictionary must not be consulted again to replace already selected
+delegates. See Design `full-stack-validation-round3.md` and implementation
+section 13 for the exact provider/ownership boundary.
 
 Deliver codec registry/root integration, generated managed facade artifacts,
 .NET context/config writer and exact typed corpus. JS-CLIENT owns transport and

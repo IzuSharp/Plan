@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependency boundary
 
 Implement Design round-two **0.2.0 candidate**, publication pin
-`95ce19726f6d9f36a420a1d7cafdf4983ef64456`, JS-C05/C14/C15 and B18, using the canonical declarations
+`5cca599d8d9e5c44b654194c81f0eb63837249f4`, JS-C05/C14/C15 and B18, using the canonical declarations
 in `public-contracts.md`. Read `bcl-implementation.md` section 20 and
 `bcl-validation.md` BCL-R2-E18 before implementation. Linux is the build/oracle
 host. The product algorithm runs as ordinary generated JavaScript with versioned
@@ -173,3 +173,17 @@ negative evidence, pack format checks, cost profile and independently tested fac
 integration. Public API coverage remains per member and option. The mature
 iterator/key/search route is selected; branches not yet exercised by E18 remain
 explicit product acceptance work, not proof that collation is unavailable in JS.
+
+
+## Round-three research continuation
+
+BCL-R3-E04 now executes actual portable UTF-16/FCD text-to-CE, numeric/context
+iteration, complete sort-key generation and comparison bodies. The 81,145 generated
+requests include 505 data initializations and 80,640 semantic observations; both
+emitted variants agree with the source-port .NET oracle, and all 80,640 independently
+agree with native ICU 76. CHECK_FCD selection and omitted tailoring unsafe-set
+inheritance were corrected using failed controls. This replaces the earlier
+comparison-only experiment's native CE input boundary. Public CompareInfo/SortKey/
+CultureInfo facade mapping, reverse/search offsets and all option/data validation
+remain separate acceptance work. Use Design `bcl-validation-round3.md` E04 and
+`bcl-implementation-round3.md`; no family-wide completion is inferred.
