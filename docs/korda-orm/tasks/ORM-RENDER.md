@@ -261,3 +261,7 @@ Render a declared nonreturning command in physical hole order and its exact prof
 ### A02 integer value carriers
 
 For the five A02 integer carriers apply the literal grammar, signedness, canonical encodings and profile range checks from the Design section A02 integer value carriers. Keep value slots symbolic. Preflight oversized structural literals before a command can execute.
+
+### Q03 PostgreSQL tuple identifiers
+
+Implement typed PostgreSQL tuple-id structural literal spelling and bind/result descriptors against Design §2.1. Use component values with invariant formatting and a fixed pg_catalog.tid cast for structural literals. Preserve ordinary value occurrences, alias hygiene and SQL NULL. Keep physical binary decoding in the driver.

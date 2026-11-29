@@ -294,3 +294,7 @@ Define DayToSecond and its nullable lift for interval-day-second / TimeSpan, p0โ
 ### A02 integer value carriers
 
 Add the fixed int8, uint8, uint16, uint32 and decimal-integer identities, exact CLR carriers, their Nullable-prefixed variants and closed identity snapshots specified in the Design precompile-coverage section A02 integer value carriers. Use the existing structural integer tags for small carriers and new canonical tag 16 for BigInteger. Verify source type, SQL facet identity, nullable propagation, sign-extension boundaries and frozen typed values. The exact CLR carrier allowlist in this packet is extended by these five immutable carriers.
+
+### Q03 PostgreSQL tuple identifiers
+
+Consume the foundation-owned SqlTupleId and TypedLiteral.TupleIdValue to define the closed Types TupleId/NullableTupleId descriptors for postgresql.tid per Design ยง2.1. Verify scalar/list snapshots, typed NULL, all 48 bits, exact carrier and facet rejection, and tag 17 little-endian structural goldens. Keep PostgreSQL driver libraries outside this node.
