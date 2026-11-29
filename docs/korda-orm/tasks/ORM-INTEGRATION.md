@@ -4,10 +4,12 @@ Status: `planned_candidate`; product implementation is not authorized by this pl
 
 ## Frozen decision and input contract
 
-Compose the graph-pinned Design `implementation-spec.md`, `contracts.md` ORM-C01–C06,
+Compose the graph-pinned Design `implementation-spec.md`, `contracts.md` ORM-C01–C09 version0.4.0,
 `mature-execution.md`, `generation-integration.md` and the accepted leaf modules.
 The selected executor is Dapper.AOT's existing Command/RowFactory runtime. Do not
-substitute a Korda reader loop, reflection mapper, JDBC bridge or a new scheduler.
+substitute a new single-result reader loop, reflection mapper, JDBC bridge or
+scheduler. The C09 multiple-result loop is the precisely attributed adaptation,
+with its own ownership/error tests in execution-batch-results, not a new engine.
 The original Dapper.AOT controlled-bag route and direct providers are independent
 controls. The integration task consumes the exact generated Korda adapters, not the
 small research probe's permissive UserRows implementation.
@@ -16,7 +18,7 @@ Start after ORM-FOUNDATION supplies the frozen source signatures and fixture typ
 The fixture runner and profile routing can be authored immediately against its test
 doubles. Acceptance requires the real mandatory modules listed in the graph:
 language/types, renderers and four dialect profiles, schema/schema-tool/generator, execution and
-three provider leaves, advanced/nested, oracle, CI and exact package outputs. Parser
+three provider leaves, Raw/Batch/MultipleResults, advanced/nested, oracle, CI and exact package outputs. Parser
 remains optional. No provider waits for another provider's implementation to start.
 
 ## Files owned by this task
@@ -59,7 +61,7 @@ INSERT INTO users VALUES
 Generate the table model from its offline schema input. Define known result types
 User `(long Id, string Name, long? Age)`, JoinedUser `(long Id, string Name, string?
 Department)`, and DepartmentTotal `(string Department, long Total, long? MaxAge)`.
-Use the final generation attributes and factory registration from implementation-spec;
+Use automatic unannotated result discovery and final-consumer registrar roots from implementation-spec;
 do not write a test-only reflection mapper or bypass the generated factory.
 
 Build a query from typed users.Id/Name/Age/Active fields. All projection labels and
@@ -211,3 +213,82 @@ PC08 same-obj Off→On→Off mode invalidation and real binary behavior; PC09 di
 and explicit runtime opt-out manifests; PC10 no runtime Roslyn/EF/build-host assets.
 The exact broad semantic/source-order/lifetime fixture inventory is owned by
 ORM-PRECOMPILE-VERIFY and consumed here without duplicating another test protocol.
+
+
+## Fourth-round ordinary consumers and composed execution
+
+The new acceptance inputs are ORM-RAWSQL, ORM-BATCH and ORM-MULTIRESULT in addition
+to the existing graph. Add AutoCases.cs, RawCases.cs, BatchCases.cs,
+MultipleResultCases.cs and ConvenienceCases.cs in this task's existing directory.
+Use actual source/product packages and the final generated shared interfaces. The
+bounded research probes are neither test doubles for a missing product nor proof
+that final public declarations already compile. Keep all earlier cases and the
+complete SQL corpus; no fourth-round feature replaces their gates.
+
+### Automatic compilation and mapping
+
+| ID | Required public scenario | Exact outcome |
+| --- | --- | --- |
+| INT-AUTO01 | Application references only one provider; unannotated local and external record/init/struct DTOs | Ordinary build/native publish/run succeeds; Auto and normal SG activate once; no direct tool/config/Interceptor/attribute requirement |
+| INT-AUTO02 | Same obj/bin Auto→Off→Auto, unchanged source and fixed/finite/dynamic sites | Actual result and classification/counters switch correctly; all three native executables run; no stale generated source and original files unchanged |
+| INT-AUTO03 | Captures and a side-effecting later Session expression, actual valid profile not in candidate set | Frozen replay builds the shared AST once, snapshots/getters/selectors once, preserves throw order and original bind boundary; exact hit builds no AST |
+| INT-AUTO04 | Deliberately removed known binding versus ambiguous binding and corrupt emitted C# | Auto missing binding runs original source with manifest while completeness check fails; Require fails; ambiguity/corrupt output fail Auto |
+| INT-AUTO05 | Two provider packages and a transitive query-bearing library | Exact candidate union/deduplication, one tool/analyzer import, per-project transformation, producer/raw registrar roots and no runtime tool DLL |
+| INT-AUTO06 | No optimization candidate, unknown helper, dynamic cardinality or explicit Off | Legal static runtime path remains AOT-compatible; invalid actual SQL/profile still fails; no catch-and-retry of a failed execution |
+
+### Natural Raw SQL
+
+| ID | Required public scenario | Exact outcome |
+| --- | --- | --- |
+| INT-RAW01 | Runtime text `SELECT id AS Id,name AS Name,age AS Age FROM users WHERE age>=@age ORDER BY id`, anonymous age=20L | User IDs1/4 with correct values; generated getter once and no user mapping/parameter interface |
+| INT-RAW02 | Reorder aliases/name case, then missing/duplicate/ambiguous columns and required NULL | Valid Raw name mapping succeeds; invalid rowful schema/NULL fails its exact code; declared Fluent ordered checks remain strict |
+| INT-RAW03 | External record/struct/init class, closed generic result and arguments in a library | Native direct constructors/typed reads work; referenced registrar is rooted; no library-initializer-only assumption |
+| INT-RAW04 | Explicit typed NULL, repeated names, unused fields, quoted/comment/literal parameter-looking text and injection-shaped value | Correct provider semantics and unchanged SQL text; values remain parameters, no regex name/statement/list rewriting |
+| INT-RAW05 | PG typed array ANY/ALL including empty/null and explicit contiguous $1 bag; other provider unsupported array/unnamed bag cells | Exact PG semantics and provider types; unsupported cells fail before command creation, never IEnumerable→IN rewriting |
+| INT-RAW06 | Erased unknown object, unsupported carrier, throwing getter and dynamic-column result | Exact generator/runtime diagnosis before send; known typed bag/DynamicRecord alternatives work without reflection |
+| INT-RAW07 | Sync/async/stream, pre-cancel, early break, schema/conversion/provider error then next query | Actual common session/command state and cleanup; no independent Raw executor or hidden retry |
+
+### Batch and multiple results
+
+| ID | Required public scenario | Exact outcome |
+| --- | --- | --- |
+| INT-BAT01 | Mixed bound Fluent update plus Raw UPDATE in one plan, independent same-named parameters | Two intended rows change; inputs stay isolated; actual ProviderBatch/Sequential and count availability reported |
+| INT-BAT02 | SQLite Auto and NativeRequired; each network provider native and explicit Sequential | SQLite Auto runs ordered sequential commands; NativeRequired fails before creation; network lane actually uses its DbBatch API |
+| INT-BAT03 | Existing caller transaction, explicit None conflict, owned Atomic success/failure | Existing remains borrowed and caller rollback restores fixture; None conflict fails; Atomic commits only on success and reports rollback/unknown accurately |
+| INT-BAT04 | Invalid final entry, duplicate entry, cross-plan claim race, reused original after AsCommand | No dispatch before full preflight/admission; consumed-prefix/fresh-suffix ownership follows C09; originals cannot execute after transfer |
+| INT-BAT05 | Closed/open borrowed connection, explicit/default/zero/conflicting timeout, cancellation and partial server failure | Exact restoration, capability and timeout rules; no false count/rollback or automatic replay |
+| INT-BAT06 | Empty plan and ExecuteMany versus multi-row INSERT/native batch | Empty opens nothing after argument/session/cancel checks; distinct operation/transport semantics stay visible |
+| INT-GRID01 | Single Raw text returns User then DepartmentTotal then long count | Three differently typed rowsets map in order; untyped requested-T binding happens at Read, with abort on failure; result index advances once and one lease owns resources |
+| INT-GRID02 | Two/three-result convenience with exact, missing, extra and empty rowsets | Known tuple types prebind before dispatch; exact arity required and no tuple escapes before successful Complete; empty rowsets preserve no-Tokenize boundary |
+| INT-GRID03 | Multiple declared Fluent rowsets, intervening nonquery statuses | Strict per-result contracts align after zero-field statuses; actual reader order is not assumed equal to command index |
+| INT-GRID04 | Unknown-arity Raw plus strict declared Fluent rowset | GRID-BOUNDARY before send; all-Raw or explicit declared-result alternative works without weakening Fluent mapping |
+| INT-GRID05 | Row-stream partial exit followed by next result; grid early Dispose | Row stream advances once and next result remains usable; grid cleanup releases lease and withholds outputs; SQLite unread-statement effects are explicitly observed |
+| INT-GRID06 | Read/NextResult/Dispose/connection-close failures, including simultaneous faults | Preserve primary exception in owned lease, record secondary failures, dispose every owned resource once and keep borrowed resources untouched |
+| INT-GRID07 | Async Read/Skip/Stream/Complete, precancel/timeout and overlapping calls | Async provider navigation/disposal where supported; no sync-finally hidden path, parallel reader or duplicate enumeration |
+| INT-GRID08 | Provider-native batch result reader on PG/MySQL/Maria; SQLite text/sequential | Actual provider route/SQL/results verified, not only a fake or the earlier rejected WrappedDbDataReader candidate |
+
+INT-BAT03 uses transactional DML. It does not claim to make MySQL implicit-commit
+DDL or arbitrary procedure bodies transactional. Known nontransactional Fluent
+statements are rejected in Atomic; Raw author-controlled SQL retains the provider
+boundary. Do not claim confirmed rollback after an uncertain server outcome.
+MySqlConnector per-command batch RecordsAffected is unknown, not zero. Preserve
+provider total counts and explicit unavailable sentinels separately.
+
+### Conveniences and output completion
+
+| ID | Required public scenario | Exact outcome |
+| --- | --- | --- |
+| INT-CONV01 | First/FirstOrDefault/Single/SingleOrDefault sync/async over 0/1/2 rows | Required/optional/cardinality policies match C09; nonnullable value default is not Nullable<T> |
+| INT-CONV02 | ExecuteScalar with no row, required/nullable SQL NULL and overflow | No row is declared default(T); required NULL and conversion overflow remain errors; extra rows/columns ignored by the scalar contract only |
+| INT-CONV03 | Typed returned row using each supported explicit RETURNING route | Correct actual result, unsupported capability before send; provider-specific key/follow-up SELECT extensions remain outside this candidate and are never implicit |
+| INT-CONV04 | Supported procedure OUT/INOUT slots; PostgreSQL CALL result-row policy; SQLite rejection | Typed input snapshot once; outputs visible only after successful Complete/nonquery completion, cleanup and owned commit; unsupported direction/provider before send |
+| INT-CONV05 | Early grid disposal, mapping/cleanup/commit failure and output-slot reuse/race | Destination remains unavailable on failure; exact single claim/publication and no user-object mutation or Reset |
+
+Run the same existing `check.py --profile ... --mode native --cases all` commands;
+`all` now includes these cases and their expected unsupported cells. Extend its
+closed case selector with `auto`, `raw`, `batch`, `grid`, and `conveniences` for
+scoped local work. A selected network profile requests only that provider's
+service; deterministic fault suites use no database. Every required public case
+runs from the emitted native executable, with dynamic code false, and exact
+archives are restored into isolated caches. No skipped service, empty selection,
+old probe or declaration-only build counts as a product pass.

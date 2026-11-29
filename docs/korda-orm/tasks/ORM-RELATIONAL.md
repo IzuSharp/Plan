@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.4.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 

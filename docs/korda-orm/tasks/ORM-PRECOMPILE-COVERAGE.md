@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and inputs
 
 Use the immutable Design commit recorded in `../implementation-graph.json`,
-contracts 0.3 / ORM-C07–ORM-C08, and Design's `precompile-coverage.md`,
+contracts 0.4 / ORM-C07–ORM-C08, and Design's `precompile-coverage.md`,
 `compile-time-design.md` and `compile-time-sources.md`. Preserve ORM-C01–ORM-C06.
 The final scope is the reviewed jOOQ SQL surface, not the small research prototype.
 
@@ -301,3 +301,33 @@ limitations. Do not claim final native full-language acceptance until Integratio
 has run the real compile/execute corpus. Do not shrink the denominator to the
 prototype or replace missing semantics with raw SQL. No raw source, experimental
 script, generated output or test log is committed with this plan.
+
+
+## Fourth-round Auto boundary and frozen replay coverage
+
+Keep the full reviewed source denominator and all existing PCOV gates. Add
+PCOV-20: deliberately remove one available Where/function binding. An ordinary
+Auto consumer retains the original site with RuntimeMissingBinding/ORMPC002 and
+runs natively with static mapping; the catalogue completeness command fails.
+Require fails before emitting replacement source. Restore the binding and require
+both the consumer and completeness check to pass. Do not use Auto's build success
+as evidence that the missing operation is implemented.
+
+Add PCOV-21: duplicate or wrong-signature binding fails ORMPC026 even in Auto;
+invalid SQL semantics and generated compilation errors never become ordinary
+misses. Add PCOV-22: an absent optimization candidate is distinguishable from an
+invalid actual provider profile and a capability-unsupported explicit requirement.
+Use compile-time-design's exact candidate omission and profile replay policy.
+
+Every accepted binding now records its ReplayRecipeId, the exact accessible public
+pure API that reconstructs structure from frozen tokens on a profile miss. Ordinary
+Field/Param operations use CompiledSqlValues.FromCaptured; list membership uses
+its frozen In/NotIn bridges; Limit/Offset use CompiledSqlReplay. Preserve the
+original validation barriers. A missing proved recipe prevents replacement of the
+whole site and keeps internal coverage red; it does not permit a call to internal
+SqlSemanticBuilder from application-generated code or a second snapshot.
+
+Source/package catalogues use ContractVersion=0.4.0 and the retained
+RulesVersion=0.3.0. Keep the exact 66 source / 68 packaged payload inventory and
+canonical hash protocol. The new contract revision does not justify reducing,
+renaming or silently reclassifying any existing required SQL operation.

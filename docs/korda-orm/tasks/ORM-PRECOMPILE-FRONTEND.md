@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and inputs
 
 Implement the compile-time frontend in the immutable Design revision selected by
-`../implementation-graph.json`, contracts **0.3**, ORM-C07/ORM-C08,
+`../implementation-graph.json`, contracts **0.4**, ORM-C07/ORM-C08,
 `compile-time-design.md`, `compile-time-sources.md` and `precompile-coverage.md`.
 Preserve ORM-C01–ORM-C06. This packet fixes analysis and lowering; it does not
 authorize a product change or reopen the selected runtime, query API or compiler
@@ -58,7 +58,7 @@ Korda's SQL semantics or an existing whole-C# query rewrite implementation.
 | `src/Orm/Compiler/Metadata/SchemaSymbolResolver.cs` | Generated schema/member identity and fingerprint verification |
 | `Metadata/CompiledSchemaReader.cs` | Exact assembly-attribute protocol, chunk/hash/schema validation and referenced schema inventory |
 | `Metadata/ClrIdentityBuilder.cs` | Roslyn type symbol to the exact portable CLR identity in ORM-C07 |
-| `Metadata/ProfileResolver.cs` | Exact configured/schema-inferred profile selection, pure four-family rules attachment and capability evidence |
+| `Metadata/ProfileResolver.cs` | Automatic provider/schema/session candidate discovery, advanced explicit selection, pure rules and capability evidence |
 | `src/Orm/Compiler/Lowering/SemanticLowerer.cs` | Catalog operation to the common non-generic `SqlSemanticBuilder` entry |
 | `Lowering/SemanticBuildContext.cs` | Query-local relation/alias/scope identities; no application values |
 | `Lowering/ParameterOccurrencePlanner.cs` | Link evaluation captures to final renderer occurrences without changing evaluation order |
@@ -78,7 +78,8 @@ definition of a shared plan, descriptor, diagnostic code or SQL node.
 
 Consume the ORM-C07 analysis input supplied by the build host. It contains the
 original Roslyn compilation, the already generated physical schema declarations,
-verified declarative schema metadata, explicit profile set, operation catalog and
+verified schema metadata, private provider profile catalogues, optional explicit
+profile selection, operation catalog and
 compiler options. Original source, file/span identity, `Compilation` and
 `SemanticModel` remain build-only objects; no Roslyn object is serialized into
 application code or stored in a pure runtime contract.
@@ -168,20 +169,18 @@ error into successful runtime fallback.
     static structure. A `static readonly` field, property or apparently pure
     helper call is not a C# constant. SQL type/converter declarations use their
     metadata protocol; snapshot delegates remain runtime actions.
-    Resolve profiles exactly as Design section 6's consumer configuration defines.
-    Consume the strict parsed KordaOrmProfilesFile/default-file model, or its sole
-    permitted verified-schema inference. Resolve Policy and ProfileNames
-    inheritance independently: nearest non-null method/type/assembly selection,
-    then defaultProfiles; Build Require cannot be weakened by an Auto attribute.
-    Every selected name must exist exactly once, and its complete settings and
-    version interval must pass the corresponding pure dialect rules. Attach those
-    rules through a closed DatabaseFamily switch in this host-owned resolver;
-    Compiler may reference the four pure dialects but Rendering remains independent
-    of concrete dialects. Never invoke an application profile factory or infer the
-    family from a driver/package/name. A project with no enabled candidates needs
-    no profile configuration; an active candidate with no unambiguous allowed
-    profile fails ORMPC006. Preserve
-    the selected identities in each site/variant plan and input fingerprint.
+    Resolve profiles using Design section 6's candidate hierarchy: authoritative
+    explicit selection when present, verified schema metadata, exact Session/provider
+    symbols, then versioned catalogues supplied by installed Korda provider products.
+    Never infer a real server version from a package, variable name or connection
+    string. Reference metadata describes possible templates; actual Session identity
+    chooses at runtime. Validate complete candidate settings using the same pure
+    dialect rules. Multiple candidates are bounded/deduplicated by exact identity.
+    Omit opportunistically incompatible candidates with a reason; an explicitly
+    required or proved unsupported target still fails ORMPC009. No candidate is
+    ORMPC027 under Auto/Require policy, not mandatory user configuration. Malformed
+    authoritative inputs remain ORMPC006/007. Preserve candidate identity, origin,
+    rejected-capability reason and replay proof in the plan/InputHash.
 
 ### 3. Plan the original runtime evaluations
 
@@ -422,7 +421,7 @@ translate internal failures into dynamic queries.
 | Condition | Required code |
 | --- | --- |
 | Catalog/tool/shared-semantic identity mismatch | ORMPC001 |
-| Missing or ambiguous binding for a supported Korda method | ORMPC002 |
+| Missing legal-operation binding / ambiguous or wrong binding | ORMPC002 Auto miss + internal coverage failure / ORMPC026 fatal |
 | Escaped/mutated/unproved query region, loop or disallowed control flow | ORMPC003 |
 | Structural input is not constant/verified metadata | ORMPC004 |
 | Unsupported C# conversion/context/ref lifetime | ORMPC005 |
@@ -505,10 +504,10 @@ does not prove evaluation behavior.
 | PCF-47 | Correct schema payload but wrong Tables/column/As signature or an unmarked user getter | Present mapped contract mismatch fails; unmarked getter is not trusted generated structure |
 | PCF-48 | Between(ReadLower(), ReadUpper()) and expanded In(ReadA(), ReadB()) with a throwing first snapshot | Group inputs/conversions complete first; helper executes original capture sequence; later outer operations stay unexecuted |
 | PCF-49 | Assembly/type/method ProfileNames inherit and override across PostgreSQL-only and SQLite-only sites in one application | Each site renders only its selected declared subset; policy resolution remains independent |
-| PCF-50 | Duplicate/unknown/empty profile selection, invalid settings/version interval or ambiguous schema inference | ORMPC006 at the responsible configuration/attribute; no business profile factory runs |
+| PCF-50 | Duplicate/unknown/empty profile selection, invalid settings/version interval or unavailable schema inference | Malformed explicit declarations fail ORMPC006; ordinary inference miss is ORMPC027; no business factory runs |
 | PCF-51 | Missing profile file with no enabled sites, one content-equal verified schema profile, or conflicting schemas | Follow the exact no-candidate/single-inference/error branches; never choose an installed provider heuristically |
 | PCF-52 | Schema version token normalizes omitted patch or allowed suffix and lies in the declared family series | Inferred profile uses the canonical whole supported interval/placeholders and unchanged validated settings, equal to the ordinary runtime default profile |
-| PCF-53 | Empty defaultProfiles with explicit inherited selections, then an unselected active site | Only fully selected sites compile; missing default selection fails ORMPC006 |
+| PCF-53 | Empty defaultProfiles with explicit inherited selections, then an unselected active site | Only fully selected sites compile; missing ordinary selection is ORMPC027 under Auto/Require policy |
 | PCF-54 | Two same-named scalar Params with distinct source identities and opaque frozen ParameterValues | Fixed SQL compiles; lookup uses each original handle.Id, tokens map to template-local occurrences, and no snapshot runs again |
 | PCF-55 | Fixed list arities zero/two, wrong count/type, and a lowering that removes occurrences | ListShape inputs survive; ValidateCapturedList checks missing/type/count before occurrences, including zero; no enumeration or snapshot repeats; zero-token Args require the successful binding marker |
 | PCF-56 | Explicit Bind/RenderAndBind followed by observable session/token expressions; missing value or direct negative frame offset | Binding failure remains at the original source boundary and suppresses later terminal expressions; n+5 with n=-2 carries no child nonnegative constraint |
@@ -545,3 +544,61 @@ requires the approved plan format, complete family adapters, all specified
 diagnostics and passing fixtures. Record the actual implementation commit and
 limitations; stop without merging, publishing packages or authorizing another
 product task.
+
+## Fourth-round transparent-optimization implementation
+
+Add `Analysis/OptimizationDisposition.cs` and `Analysis/CaptureReplayPlanner.cs`
+under this task's existing ownership. The former distinguishes RuntimeDynamic,
+RuntimeOptimizationMiss, RuntimeProfileUnknown and integrity errors. The latter
+projects the already-proved EvaluationGroups/BindingBoundaries into the ORM-C07
+CaptureReplayPlan consumed by Emit. Do not add another runtime AST or value model.
+
+For each candidate, first verify exact symbol/catalogue cohort integrity. Zero
+known bindings records ORMPC002 and preserves the whole original site in Auto;
+multiple bindings or wrong signatures fail ORMPC026. Do not catch a lowerer's
+exception as a miss. Next classify static structure, validate SQL semantics when
+known, resolve candidate profiles and build bounded variants. Only after every
+retained evaluation event has a typed frozen input may a profile-dispatch/replay
+plan be admitted. Explicit Param handles and zero-list shapes retain their source
+identity; generated normalized SlotIds are never used to rediscover source values.
+
+A replay plan contains exact public-Fluent ReplayRecipeIds and frozen-value bridge calls, original
+explicit binding boundaries, result mapping and variant identity. It contains no
+user expression/getter/snapshot/delegate invocation. If an original capture or
+validation event cannot be preserved, use ORMPC012 and retain the original entire
+region. The runtime actual-profile decision must remain after the original
+terminal receiver/arguments; do not evaluate a Session factory early.
+
+Add these acceptance fixtures to the existing frontend verifier:
+
+| ID | Input and required result |
+| --- | --- |
+| PCF-59 | Known legal runtime operation deliberately removed from binding table: Auto yields RuntimeOptimizationMiss with its exact method ID, Require/coverage fails; duplicate table row fails both |
+| PCF-60 | One provider product, no profile file: its pure default catalogue produces candidates without executing connection/business code |
+| PCF-61 | Two providers and an opaque Session: each compatible candidate is explicit; actual-profile miss has a frozen replay proof or whole-original fallback |
+| PCF-62 | Unknown but valid runtime settings: no guessed static identity and no configuration-required build error |
+| PCF-63 | Candidate rejects a feature but another target supports it: omit opportunistic template; explicit unsupported target remains ORMPC009 |
+| PCF-64 | Snapshot/selector/terminal side effects around profile miss: one ordered capture graph and no callback in replay |
+| PCF-65 | Missing/empty list and pure constraints: replay retains all original list-shape inputs and validation events |
+| PCF-66 | First/FirstOrDefault/Single/SingleOrDefault plus Async: exact resolved terminal, cardinality and result-nullability metadata reach the matching compiled endpoint |
+| PCF-67 | Bound query/mutation followed by AsCommand: a complete single-use region records command construction, immediate pure validation and the original render/bind profile; no Session evaluation is invented |
+| PCF-68 | Escaped/reused bound AsCommand input: retain original ownership/transfer behavior rather than creating fresh compiled entries |
+
+The existing command `python3 tests/Orm/Precompile/Frontend/verify.py` runs these
+cases with synthetic contracts; final acceptance still requires the real shared
+SQL modules/catalogue. Startup dependencies remain unchanged. An Auto compatibility
+pass cannot satisfy the strict full-language coverage dependency or final stop gate.
+
+ReplayRecipeId must bind an exact accessible public symbol. Use the five frozen
+bridge signatures in Design section 6: FromCaptured, In, NotIn, Limit and Offset.
+Pure-structure calls retain original semantics; no generated method calls internal
+SqlSemanticBuilder or SqlNode. Retain schema handles at their original proved
+barriers. Missing public recipe/handle proof keeps the whole original region and
+fails any mandatory internal optimization coverage fixture.
+
+AsCommand is a command-construction terminal, not a database dispatch. Its C07
+record retains the source binding/profile boundary and exact row/no-row result
+contract, and defers provider preparation to C09 entry preflight. Recognize it by
+its exact symbol and preserve the complete single-use proof; method-name matching
+or an inferred Session is insufficient. Raw command construction continues to use
+the independent ordinary-generator parameter plan.

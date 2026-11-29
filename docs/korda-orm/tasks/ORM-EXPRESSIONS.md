@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.4.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -500,3 +500,24 @@ EXP-30 exact nullable quantified truth table in projection and filter positions;
 EXP-31 NULL-retaining aggregate FILTER negative cases; and EXP-32 source/SQL
 parameter-order independence for nested expressions. Broader overload generation
 and the full family fixtures are required in the expansion/coverage tasks.
+
+
+## Fourth-round frozen replay infrastructure
+
+Own Language/Expressions/CompiledSqlValues.cs, namespace Korda.Orm.Compilation,
+with the exact public FromCaptured<T>(in CapturedParameter<T>),
+In<T>(Field<T>,ImmutableArray<CapturedParameter<T>>) and NotIn<T> signatures in
+Foundation/compile-time-design. These narrowly exposed generated-code helpers
+reuse the existing frozen typed cells through the Contracts primitive. They do
+not call ParameterCapture.Capture, enumerate input values again or evaluate a
+user getter. Build the same semantic nodes and value sidecar as the ordinary
+operation; keep public scalar type/nullability checks and reject default/incorrect
+metadata. The empty immutable token array still creates a valid logical list shape
+for IN/NOT IN lowering, distinct from a missing list binding.
+
+Add EXP-33 independent consumer accessibility with no friendship; EXP-34 mutable
+captured scalar replay invokes its snapshot once across original capture/replay;
+EXP-35 list token replay preserves repeated identity and empty-shape truth rules;
+EXP-36 default/wrong-type/nullability token fails without provider/SQL work. Run
+these through the existing pure managed/native entry. Full emitted profile-miss
+execution is Verify's integration responsibility, not a second compiler here.

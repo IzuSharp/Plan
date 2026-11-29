@@ -4,7 +4,7 @@ Status: `planned_candidate`; product implementation is not authorized.
 
 ## Inputs, scope and dependency gate
 
-Use contracts v0.3.0 and implementation-spec sections 3–6 at the immutable Design
+Use contracts v0.4.0 and implementation-spec sections 3–6 at the immutable Design
 commit in implementation-graph.json. Read jOOQ 3.21.10 commit
 `3c58109e7ab69772de75e640852935ee7e284177`: DefaultRenderContext.visit0/scopeEnd0,
 DefaultVisitContext, AbstractContext, Val.accept, ParamCollector.bindInternal,

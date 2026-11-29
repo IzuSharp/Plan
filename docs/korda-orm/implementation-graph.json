@@ -5,7 +5,7 @@
   "implementation_authorized": false,
   "design": {
     "repository": "IzuSharp/Korda-Design",
-    "commit": "bf900cc93f6d0270244190376e97420f30a42ccb",
+    "commit": "524bf3d71568ee2aa37a8a8baa502193bec498d5",
     "contracts": [
       "ORM-C01",
       "ORM-C02",
@@ -14,7 +14,8 @@
       "ORM-C05",
       "ORM-C06",
       "ORM-C07",
-      "ORM-C08"
+      "ORM-C08",
+      "ORM-C09"
     ]
   },
   "nodes": [
@@ -34,7 +35,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-FOUNDATION.md",
       "write_scopes": [
@@ -67,10 +69,11 @@
       ],
       "validation": [
         "Compile the exact split-assembly signature surface, extended positive Fluent consumers and FND-05/06 negative generic cases.",
-        "Execute FND-01..23 identity, capture, portable metadata and shared compiler-model invariants; reference declarations are not a passing behavioral stub.",
+        "Execute FND-01..29 identity, capture, portable metadata and shared compiler-model invariants; reference declarations are not a passing behavioral stub.",
         "Run worker.py check-index and verify the fixed project/reference/friend-assembly map.",
-        "Compile C01-C08 in the fixed assembly direction, including schema attributes, shared SqlSemanticBuilder, captured tokens and compiler/build projects.",
-        "Keep Foundation acceptance to concrete data invariants and signatures; real Renderer and Roslyn adapter behavior belongs to their downstream module gates."
+        "Compile C01-C09 in the fixed assembly direction, including schema attributes, shared SqlSemanticBuilder, captured tokens and compiler/build projects.",
+        "Keep Foundation acceptance to concrete data invariants and signatures; real Renderer and Roslyn adapter behavior belongs to their downstream module gates.",
+        "Compile public replay bridges, mapping/raw registrar identities and all C09 entry/target/result/output signatures in separate consumer assemblies; execute pure frozen token/list/validation invariants without requiring provider implementations."
       ]
     },
     {
@@ -129,7 +132,8 @@
       "validation": [
         "Run tests/Orm/Query/verify.py with immutable clause, scope, projection and dynamic-record fixtures.",
         "Compile scalar/typed-row/DTO projection APIs; test Limit versus LimitLiteral and expected type mismatch diagnostics.",
-        "Verify final query handles carry captured sidecars separately from node graphs/templates."
+        "Verify final query handles carry captured sidecars separately from node graphs/templates.",
+        "Implement and natively verify public frozen Limit/Offset replay bridges without recapture or shifted guard timing."
       ]
     },
     {
@@ -158,7 +162,8 @@
       "validation": [
         "Run tests/Orm/Expressions/verify.py and EXP-01..12 including all SQL three-valued truth combinations.",
         "Compile concrete operand/row/CASE overloads and negative mismatches; verify fixed aggregate descriptors/conversion IDs.",
-        "Real SQL outcomes remain separate oracle/integration gates, not inferred from a local evaluator."
+        "Real SQL outcomes remain separate oracle/integration gates, not inferred from a local evaluator.",
+        "Implement and natively verify public frozen scalar/In/NotIn replay bridges, repeated capture identity and valid empty-list shape."
       ]
     },
     {
@@ -518,22 +523,154 @@
         "ORM-C04",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-EXECUTION.md",
       "write_scopes": [
-        "src/Orm/Execution/",
+        "src/Orm/Execution/CommandOptions.cs",
+        "src/Orm/Execution/ProviderServices.cs",
+        "src/Orm/Execution/ProviderCodecCatalog.cs",
+        "src/Orm/Execution/ProviderCodecCatalogBuilder.cs",
+        "src/Orm/Execution/ProviderCodecs.cs",
+        "src/Orm/Execution/AssemblyInfo.cs",
+        "src/Orm/Execution/BoundArguments.cs",
+        "src/Orm/Execution/LayoutCommandFactory.cs",
+        "src/Orm/Execution/OrmSession.cs",
+        "src/Orm/Execution/InvocationLease.cs",
+        "src/Orm/Execution/QueryExecutionExtensions.cs",
+        "src/Orm/Execution/MutationExecutionExtensions.cs",
+        "src/Orm/Execution/MappingAttributes.cs",
+        "src/Orm/Execution/ScalarCompiledMapping.cs",
+        "src/Orm/Execution/BuiltInMapping.cs",
+        "src/Orm/Execution/RowMappings.cs",
+        "src/Orm/Execution/DynamicRecordCompiledMapping.cs",
+        "src/Orm/Execution/SingleUseStream.cs",
+        "src/Orm/Execution/Mapping.cs",
+        "src/Orm/Execution/ParameterTarget.cs",
+        "src/Orm/Execution/ExecutionCommand.cs",
+        "src/Orm/Execution/ExecutionCommandExtensions.cs",
+        "src/Orm/Execution/ProviderExecutionCapabilities.cs",
+        "src/Orm/Execution/ParameterNameRules.cs",
+        "src/Orm/Execution/IExecutionArguments.cs",
+        "src/Orm/Execution/IExecutionReaderLease.cs",
+        "src/Orm/Execution/DeclaredExecutionResult.cs",
+        "src/Orm/Execution/OutputValue.cs",
+        "src/Orm/Execution/PendingOutputValues.cs",
+        "src/Orm/Execution/SingleExecutionContext.cs",
+        "src/Orm/Execution/Compiled/",
+        "src/Orm/Execution/Metadata/",
         "tests/Orm/Execution/"
       ],
       "validation": [
         "Run tests/Orm/Execution/check.py --mode managed and --mode native using the actual pinned Dapper runtime and EX fault matrix.",
         "Verify preflight/lease/consumption, command-local cleanup, primary exceptions, stream ownership and exact Timeout semantics.",
-        "Compile all mature factory endpoints and test scalar/closed Row/DynamicRecord/static custom mapping without fallback."
+        "Compile all mature factory endpoints and test scalar/closed Row/DynamicRecord/static custom mapping without fallback.",
+        "Verify shared ParameterTarget/closed argument/result adapters, generated-registration idempotence, AsCommand transfer, original cardinality methods and output staging/publication; do not claim the Raw/Batch/MultipleResults leaf implementation."
+      ]
+    },
+    {
+      "id": "ORM-BATCH",
+      "title": "Execute true provider batches with explicit sequential and transaction semantics",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Batch execution owner",
+      "start_dependencies": [
+        "ORM-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "ORM-EXECUTION",
+        "ORM-TYPES",
+        "ORM-RENDER"
+      ],
+      "contracts": [
+        "ORM-C01",
+        "ORM-C03",
+        "ORM-C04",
+        "ORM-C06",
+        "ORM-C09"
+      ],
+      "packet": "docs/korda-orm/tasks/ORM-BATCH.md",
+      "write_scopes": [
+        "src/Orm/Execution/Batch/",
+        "tests/Orm/Batch/"
+      ],
+      "validation": [
+        "Run tests/Orm/Batch/check.py --mode managed and --mode native over the complete deterministic preflight/claim/transaction/cleanup matrix.",
+        "Implement native DbBatch and observable sequential fallback through common closed argument targets; do not depend on Raw or mapped grid implementation.",
+        "Real provider integration verifies transaction/timeout/count/isolation/cancellation behavior; Repeat/ExecuteMany/multi-row INSERT retain distinct meanings."
+      ]
+    },
+    {
+      "id": "ORM-MULTIRESULT",
+      "title": "Read ordered typed result grids with mature-source algorithms and exact ownership",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Multiple-result owner",
+      "start_dependencies": [
+        "ORM-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "ORM-EXECUTION",
+        "ORM-BATCH"
+      ],
+      "contracts": [
+        "ORM-C01",
+        "ORM-C04",
+        "ORM-C05",
+        "ORM-C06",
+        "ORM-C09"
+      ],
+      "packet": "docs/korda-orm/tasks/ORM-MULTIRESULT.md",
+      "write_scopes": [
+        "src/Orm/Execution/MultipleResults/",
+        "tests/Orm/MultipleResults/"
+      ],
+      "validation": [
+        "Run tests/Orm/MultipleResults/check.py --mode managed and --mode native, including ordered/empty/missing/extra/stream/cancel/combined-error cases.",
+        "Compose the common unmapped reader lease with source-attributed typed RowFactory loops; implement BatchPlan result partials without a Batch-to-Grid dependency.",
+        "Preserve actual Raw versus declared result provenance, explicit mapping carriers, exact-arity helpers and output publication only after successful full completion."
+      ]
+    },
+    {
+      "id": "ORM-RAWSQL",
+      "title": "Generate natural Raw SQL parameter capture and actual-column typed mapping",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Raw SQL owner",
+      "start_dependencies": [
+        "ORM-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "ORM-TYPES",
+        "ORM-EXECUTION",
+        "ORM-GENERATOR",
+        "ORM-SQLITE-DRIVER",
+        "ORM-MULTIRESULT"
+      ],
+      "contracts": [
+        "ORM-C01",
+        "ORM-C03",
+        "ORM-C04",
+        "ORM-C05",
+        "ORM-C06",
+        "ORM-C09"
+      ],
+      "packet": "docs/korda-orm/tasks/ORM-RAWSQL.md",
+      "write_scopes": [
+        "src/Orm/Execution/Raw/",
+        "src/Orm/Generation/Raw/",
+        "tests/Orm/RawSql/"
+      ],
+      "validation": [
+        "Run bash tests/Orm/RawSql/check.sh --mode contracts, --mode generator and --mode native --provider sqlite with exact diagnostic controls, known anonymous/named arguments and unannotated external DTOs.",
+        "Use closed capture registrars, immutable typed bags and one BindRaw mapping plan; retain provider-owned placeholder/array behavior and reject unknown object/list rewriting.",
+        "Run real SQLite acceptance and final four-profile integration, including shared Command/Batch/Grid/output/lifetime paths; no reflection mapper or separate executor."
       ]
     },
     {
       "id": "ORM-GENERATOR",
-      "title": "Generate mature row factories and explicit final-consumer registration roots",
+      "title": "Automatically generate closed mappings and final-consumer registrar roots",
       "status": "planned_candidate",
       "track": "primary",
       "owner_role": "Generator owner",
@@ -552,17 +689,28 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-GENERATOR.md",
       "write_scopes": [
-        "src/Orm/Generation/",
+        "src/Orm/Generation/Korda.Orm.Generators.csproj",
+        "src/Orm/Generation/RowGenerator.cs",
+        "src/Orm/Generation/IsExternalInit.cs",
+        "src/Orm/Generation/Model/",
+        "src/Orm/Generation/Discovery/",
+        "src/Orm/Generation/Analysis/",
+        "src/Orm/Generation/Emission/",
+        "src/Orm/Generation/Diagnostics/",
+        "src/Orm/Generation/Input/",
+        "src/Orm/Generation/Compatibility/",
         "tests/Orm/Generation/"
       ],
       "validation": [
         "Run bash tests/Orm/Generation/check.sh with exact ORMGEN positive/negative diagnostic and portable-host cases.",
         "Run native final-consumer roots for cross-assembly DTOs/closed Rows, nullable/init/record and strict mapping wrappers.",
-        "Inspect generated code/analyzer private closure; physical and incremental schema generation cannot duplicate declarations."
+        "Inspect generated code/analyzer private closure; physical and incremental schema generation cannot duplicate declarations.",
+        "Discover unannotated local/external record/init/struct/closed generic DTOs, compare canonical mapping fingerprints and root producer/consumer registrations; normal generator compiles independently of the optional Raw partial implementation."
       ]
     },
     {
@@ -578,7 +726,9 @@
         "ORM-EXECUTION",
         "ORM-SCHEMA",
         "ORM-ADVANCED-TYPES",
-        "ORM-POSTGRES-DIALECT"
+        "ORM-POSTGRES-DIALECT",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -586,7 +736,8 @@
         "ORM-C04",
         "ORM-C05",
         "ORM-C06",
-        "ORM-C07"
+        "ORM-C07",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-POSTGRES-DRIVER.md",
       "write_scopes": [
@@ -596,7 +747,8 @@
       "validation": [
         "Run Providers/PostgreSql/check.py managed/native with KORDA_TEST_POSTGRES and exact profile/catalog fixtures.",
         "Test closed scalar/JSONB/array/range codecs, cancellation/timeout/transactions and resource reuse.",
-        "Require typed parameter occurrence order, preflight validation and native DTO mapping; no dynamic JSON/unmapped-type fallback."
+        "Require typed parameter occurrence order, preflight validation and native DTO mapping; no dynamic JSON/unmapped-type fallback.",
+        "Run actual native DbBatch/text/sequential grid and raw codec/output capability cases for this provider only; preserve count, timeout, transaction and cancellation boundaries."
       ]
     },
     {
@@ -612,7 +764,9 @@
         "ORM-EXECUTION",
         "ORM-SCHEMA",
         "ORM-ADVANCED-TYPES",
-        "ORM-SQLITE-DIALECT"
+        "ORM-SQLITE-DIALECT",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -620,7 +774,8 @@
         "ORM-C04",
         "ORM-C05",
         "ORM-C06",
-        "ORM-C07"
+        "ORM-C07",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-SQLITE-DRIVER.md",
       "write_scopes": [
@@ -630,7 +785,8 @@
       "validation": [
         "Run Providers/Sqlite/check.py --mode managed and --mode native with disposable local databases.",
         "Verify storage classes/canonical types/DQS flags, nullability, busy timeout, transactions and owned/borrowed cleanup.",
-        "Do not claim in-flight sqlite3_step cancellation; inspect exact driver-native package closure."
+        "Do not claim in-flight sqlite3_step cancellation; inspect exact driver-native package closure.",
+        "Run actual native DbBatch/text/sequential grid and raw codec/output capability cases for this provider only; preserve count, timeout, transaction and cancellation boundaries."
       ]
     },
     {
@@ -647,7 +803,9 @@
         "ORM-SCHEMA",
         "ORM-ADVANCED-TYPES",
         "ORM-MYSQL-DIALECT",
-        "ORM-MARIADB-DIALECT"
+        "ORM-MARIADB-DIALECT",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -655,7 +813,8 @@
         "ORM-C04",
         "ORM-C05",
         "ORM-C06",
-        "ORM-C07"
+        "ORM-C07",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-MYSQL-DRIVER.md",
       "write_scopes": [
@@ -665,7 +824,8 @@
       "validation": [
         "Run Providers/MySql/check.py for both mysql-8.4 and mariadb-11.8 native profiles and separate connection environment inputs.",
         "Verify unsigned/decimal/temporal/JSON codecs, modes, catalog metadata, cancellation/timeout and subsequent reuse.",
-        "Reject family/version/mode or codec mismatch before execution and retain separate family evidence."
+        "Reject family/version/mode or codec mismatch before execution and retain separate family evidence.",
+        "Run actual native DbBatch/text/sequential grid and raw codec/output capability cases for this provider only; preserve count, timeout, transaction and cancellation boundaries."
       ]
     },
     {
@@ -803,7 +963,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PRECOMPILE-FRONTEND.md",
       "write_scopes": [
@@ -842,7 +1003,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md",
       "write_scopes": [
@@ -854,7 +1016,8 @@
         "Run tests/Orm/Precompile/Emission/verify.py over every EMIT fixture and compile independent generated consumers against the public infrastructure.",
         "Emit static templates, typed readonly args and direct physical writer calls; preserve original C# values, conversions, grouped snapshots, caller information and branch effects.",
         "Rebind full transformed sources and reject changed enclosing symbols or errors; generated runtime execution cannot construct/traverse a SQL AST or call the renderer.",
-        "Preserve original explicit Bind and single-use invocation boundaries, opaque frozen-token extraction and pure validation before codec preparation, including zero-token binding markers."
+        "Preserve original explicit Bind and single-use invocation boundaries, opaque frozen-token extraction and pure validation before codec preparation, including zero-token binding markers.",
+        "On a valid profile miss emit only proved public frozen replay bridges; compiled factories share ParameterTarget and expose AsCommand/First/Single endpoints without recapture or invocation reuse."
       ]
     },
     {
@@ -880,7 +1043,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PRECOMPILE-BUILD.md",
       "write_scopes": [
@@ -894,7 +1058,8 @@
       "validation": [
         "Run tests/Orm/Precompile/Build/verify.py using ordinary build/publish and the real host; no database, application startup, custom consumer script or preliminary application build.",
         "Validate complete requests/results, physical schema ownership, exact references, atomic output publication, failure cleanup and Build-lifetime root exclusion.",
-        "Execute On-Off-On, warm cache, changed/renamed/corrupt inputs, retained FileWrites, multi-target/design-time and separate-root concurrency fixtures; inspect actual managed/native behavior, not timestamps alone."
+        "Execute On-Off-On, warm cache, changed/renamed/corrupt inputs, retained FileWrites, multi-target/design-time and separate-root concurrency fixtures; inspect actual managed/native behavior, not timestamps alone.",
+        "Provider-only direct/transitive and multiple-provider projects automatically import one exact tool/analyzer cohort; Auto/Off retain Native AOT and invalid generated output still fails."
       ]
     },
     {
@@ -914,7 +1079,9 @@
         "ORM-SQLITE-DRIVER",
         "ORM-MYSQL-DRIVER",
         "ORM-NESTED",
-        "ORM-ADVANCED-TYPES"
+        "ORM-ADVANCED-TYPES",
+        "ORM-RAWSQL",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -924,7 +1091,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PRECOMPILE-VERIFY.md",
       "write_scopes": [
@@ -935,7 +1103,8 @@
       "validation": [
         "Run tests/Orm/Precompile/verify.py with the full admitted operation/profile corpus and all source-evaluation/lifecycle negative fixtures.",
         "Publish and execute the public compiled path through unchanged Dapper.AOT Runtime and each real database; preserve strict DTO/nested mapping and original session semantics.",
-        "Combine source call-graph inspection, runtime AST/render/layout fault hooks, consumer manifests and independent SQL/result oracles; a skipped cell or miniature prototype does not satisfy product acceptance."
+        "Combine source call-graph inspection, runtime AST/render/layout fault hooks, consumer manifests and independent SQL/result oracles; a skipped cell or miniature prototype does not satisfy product acceptance.",
+        "Run transparent Auto/Off/native dynamic and missing-binding cases with independent internal coverage failure controls; explicit Require and the complete SQL corpus remain mandatory optimization gates."
       ]
     },
     {
@@ -1017,7 +1186,8 @@
       "contracts": [
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-CI.md",
       "write_scopes": [
@@ -1033,7 +1203,8 @@
       "validation": [
         "Run existing check-index, Tooling unittest, impact and worker commands with actual temporary Git/process fixtures CI-01..32.",
         "Verify source/test/metadata ownership, linked generator inputs, provider-specific services and no Markdown-triggered product builds.",
-        "Exercise exact owned NuGet DAG staging/validation with target-only publication and unchanged legacy package policy."
+        "Exercise exact owned NuGet DAG staging/validation with target-only publication and unchanged legacy package policy.",
+        "Exercise CI-50..63 Execution aggregate/core/leaf routing, scoped four-provider resources, exact automatic build imports and tool fixture target-archive reuse without dependency cycles."
       ]
     },
     {
@@ -1069,7 +1240,10 @@
         "ORM-PRECOMPILE-FRONTEND",
         "ORM-PRECOMPILE-EMIT",
         "ORM-PRECOMPILE-BUILD",
-        "ORM-PRECOMPILE-VERIFY"
+        "ORM-PRECOMPILE-VERIFY",
+        "ORM-RAWSQL",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C03",
@@ -1077,7 +1251,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PACKAGE.md",
       "write_scopes": [
@@ -1088,7 +1263,8 @@
         "Build/inspect eight fixed nupkgs through NW_PACKAGE/NW_VERSION/NW_FEED/NW_INPUTS and declared dependency-feed protocol.",
         "Restore exact owned/external closure into isolated caches and run each native or explicitly host-only consumer.",
         "Verify no duplicated Execution/provider leakage, analyzer private load closure, notices/XML/API and multi-provider coexistence.",
-        "Apply the version-0.3 full catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests."
+        "Apply the version-0.4 contract / retained full SQL catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests.",
+        "Provider nuspecs have real exact Execution/Generators/Precompile dependencies; private buildTransitive assets activate ordinary consumers once and never leak tool payloads into app runtime."
       ]
     },
     {
@@ -1117,7 +1293,10 @@
         "ORM-LANGUAGE-EXPANSION",
         "ORM-PRECOMPILE-COVERAGE",
         "ORM-PRECOMPILE-BUILD",
-        "ORM-PRECOMPILE-VERIFY"
+        "ORM-PRECOMPILE-VERIFY",
+        "ORM-RAWSQL",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -1127,7 +1306,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-DOCS.md",
       "write_scopes": [
@@ -1138,7 +1318,8 @@
         "Run samples/orm/check.sh --all for exact render, DTO, schema, nested and provider profile cases from ORM-DOCS.",
         "Verify XML/signatures/defaults/cancellation/nullability and generated/manual mapping examples against accepted source.",
         "Package acceptance reruns these examples from exact candidate archives; documentation alone grants no product support.",
-        "Apply the version-0.3 full catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests."
+        "Apply the version-0.4 contract / retained full SQL catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests.",
+        "Compile and run all eighteen samples, including natural Raw, batch commands, multiple results and execution conveniences with ordinary provider-only setup."
       ]
     },
     {
@@ -1176,7 +1357,10 @@
         "ORM-LANGUAGE-EXPANSION",
         "ORM-PRECOMPILE-COVERAGE",
         "ORM-PRECOMPILE-BUILD",
-        "ORM-PRECOMPILE-VERIFY"
+        "ORM-PRECOMPILE-VERIFY",
+        "ORM-RAWSQL",
+        "ORM-BATCH",
+        "ORM-MULTIRESULT"
       ],
       "contracts": [
         "ORM-C01",
@@ -1186,7 +1370,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-INTEGRATION.md",
       "write_scopes": [
@@ -1196,7 +1381,8 @@
         "Execute separate native postgres-18/sqlite-3.45/mysql-8.4/mariadb-11.8 lanes against actual modules and exact packages.",
         "Require canonical typed optional/list/join/aggregate/DML/nested/advanced/lifetime cases and negative controls.",
         "Record native/compiler/server versions and remaining excluded cells; no skip is relabelled as full success.",
-        "Apply the version-0.3 full catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests."
+        "Apply the version-0.4 contract / retained full SQL catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests.",
+        "Execute INT-AUTO/RAW/BAT/GRID/CONV cases through final public packages, with actual transport/arity/NULL/output/unknown-outcome behavior on each applicable profile."
       ]
     },
     {
@@ -1217,7 +1403,8 @@
         "ORM-C04",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-PERFORMANCE.md",
       "write_scopes": [
@@ -1227,7 +1414,8 @@
         "Use fixed comparable public-path workload/protocol and frozen overhead/allocation/value-isolation budgets.",
         "Run two independent process campaigns with seven rotated rounds; preserve distributions and explicit invalid-measurement outcome.",
         "Separate DSL/render/bind/map/end-to-end and network noise; no benchmark in ordinary document CI.",
-        "Apply the version-0.3 full catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests."
+        "Apply the version-0.4 contract / retained full SQL catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests.",
+        "Measure matched P10 Raw/P11 Batch/P12 Grid full public paths while preserving P8/P9 <=1.15x and +256B gates; noisy research observations do not accept or weaken them."
       ]
     },
     {
@@ -1254,7 +1442,8 @@
         "ORM-C05",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-ACCEPTANCE.md",
       "write_scopes": [
@@ -1264,7 +1453,8 @@
         "Independent reviewer executes ACCEPT-API/PURE/PARAM/NULL/MAP/EMPTY/RESOURCE/ONCE/GEN/FOUR/NESTED/PACK/CI/PERF.",
         "Reconcile exact source/package/provenance/feature evidence and resolve every blocker/major before accepting.",
         "Record accepted-for-cutover-review, changes-required or measurement-unresolved; never merge/publish automatically.",
-        "Apply the version-0.3 full catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests."
+        "Apply the version-0.4 contract / retained full SQL catalogue and ordinary Fluent precompilation gates, eight-product cohort and exact final public path; prior research results are not completed product tests.",
+        "Independently run fourth-round Auto/replay/registration/Raw/Batch/Grid/output/terminal/package-routing/cost cases; all tasks remain planned and no implementation or release is authorized."
       ]
     },
     {
@@ -1283,7 +1473,8 @@
         "ORM-C04",
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-CUTOVER.md",
       "write_scopes": [
@@ -1312,7 +1503,8 @@
       "contracts": [
         "ORM-C06",
         "ORM-C07",
-        "ORM-C08"
+        "ORM-C08",
+        "ORM-C09"
       ],
       "packet": "docs/korda-orm/tasks/ORM-RETIRE.md",
       "write_scopes": [

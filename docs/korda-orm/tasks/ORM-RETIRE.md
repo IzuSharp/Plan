@@ -8,7 +8,7 @@ Start after the actual accepted/authorized CUTOVER report. Require current sourc
 commit, switched/retained-old consumer inventory, exact new package closure and a
 concrete authorized removal manifest. A documentation PR, new product build or
 historical optimization approval does not satisfy this gate.
-The accepted closure is the eight-product 0.3.0-contract cohort, ORM-C01–C08,
+The accepted closure is the eight-product 0.4.0-contract cohort, ORM-C01–C09,
 including Precompile's private host/tasks and the full mandatory SQL catalogue.
 Deletion must preserve the already accepted runtime and precompiled routes.
 

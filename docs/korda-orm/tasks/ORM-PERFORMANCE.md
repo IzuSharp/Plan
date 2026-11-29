@@ -8,12 +8,12 @@ Measure the accepted C# implementation's additional construction, rendering,
 binding, strict mapping and invocation-policy costs relative to the mature
 execution controls. The default architecture is already fixed: Dapper.AOT 1.1.0
 runtime + typed-layout factory + generated mappings, with the fixed Fluent
-compile-time route from contracts 0.3. This task verifies the separate path budgets;
+compile-time route and C09 extensions from contracts 0.4. This task verifies the separate path budgets;
 it does not choose a new executor or restart historical C++ optimization work.
 
 Read the graph-pinned Design implementation-spec, mature-execution, validation,
 execution-aot, compile-time-design, compile-time-validation and ORM-C03 through
-ORM-C08. Pin the product revision, .NET SDK/runtime,
+ORM-C08/ORM-C09. Pin the product revision, .NET SDK/runtime,
 Dapper/Dapper.AOT, three drivers, four actual server versions and release options
 before the campaign. Research figures in mature-execution are mechanism evidence:
 the small prototypes did not include the full public session lease, frozen values,
@@ -343,3 +343,74 @@ resource limits. Do not run long campaigns on every documentation change or star
 profilers indefinitely. Stop after the finite campaign, maintained source-pinned
 summary, pass/fail decisions and scoped attributable fixes. Publication, merging,
 package release and product cutover are not authorized by this packet.
+
+
+## Fourth-round Raw, Batch and multiple-result comparisons
+
+Preserve every P0–P9 workload, process-validity rule and existing gate, including
+P8/P9 <=1.15× and <=256 B/op in both valid campaigns. Auto fallback, Raw, batching,
+a different row loop or a direct-factory microprobe cannot replace that primary
+fixed/finite Fluent target. Add the following paths to the same harness and exact
+native/public package identity, with `--paths` accepting P10/P11/P12. Keep long
+campaigns manual; document CI never starts them.
+
+| Path | Timed public operation | Required matched control |
+| --- | --- | --- |
+| P10 Raw | Construct the ordinary anonymous/named input, generate/capture frozen typed values, call session.Query/QueryAsync/Stream with runtime SQL, actual-column mapping and full lifecycle | P7 with equal SQL/physical types/snapshot obligations and the same actual-column RowFactory/NULL/conversion work; a second manually captured RawParameters lane isolates automatic argument discovery cost |
+| P11 Batch | Create fresh single-use entries/plan, preflight/claim, execute native or sequential transport, complete transaction/output/cleanup and return counts | Direct provider DbBatch with identical entries/transaction/timeout/output/count semantics for native; original typed Dapper sequential commands with identical transaction for sequential |
+| P12 Grid | Acquire one real command/batch, read two or three typed rowsets, exact-arity Complete and cleanup/commit/output | A handwritten source-attributed typed grid using the same row factories, SQL, connection state and navigation/cleanup obligations; no reflective Dapper mapper or separate SELECT executions |
+
+Add W-RAW0/2/8 for 0/2/8 captured parameters and the existing 0/1/2/10/100-row
+fixtures; W-RAW-SHAPE rotates valid reordered/case aliases for the same DTO and
+keeps every negative schema case outside timing but required before measurement.
+Use explicit typed bags for dynamic cardinality and report that path separately
+from a known anonymous shape. Include immutable scalar and caller-mutable payload
+capture lanes so excluded snapshot work is not hidden in setup.
+
+Add W-BATCH1/4/16/64 with distinct same-named entry parameters and equal final
+rows. Execute each size under None, Existing and Atomic when the selected
+statements/provider support those semantics. Use transactional DML for Atomic;
+do not compare an implicit PostgreSQL transaction against MySQL autocommit or
+claim Raw DDL/procedures are generally rollbackable. Compare native versus
+sequential only within one equivalent transaction policy and report the selected
+transport. A native API call is not proof of one network round trip; record
+provider submissions and the connection/server/latency conditions. SQLite has
+only its declared sequential command-batch lane; text multiple statements are a
+separately labeled SQL route.
+
+Add W-GRID2/3 with different DTOs/scalar and 0/1/10 rows per rowset. Include equal
+buffered and streaming pairs, all-declared versus all-Raw mapping modes, and exact
+arity/Complete cost. Early disposal, failed mapping, extra results and output
+withholding are correctness cases, not deceptively faster successful runs.
+A batch/grid result cannot be compared with a control that skips commit, output
+publication, shape checking or reader/command cleanup.
+
+### Measurement and interpretation gates
+
+Run the existing two independent-process/seven-rotated-round protocol. For async
+paths use process-level allocation measurement only while the process is isolated
+and quiescent; thread-local allocation counters across awaits are invalid. Record
+elapsed distributions, total/normalized allocations, result checksums, actual
+transport and count availability. Report cold generator/registrar/profile setup
+separately; it cannot be removed from every end-to-end report or repeated inside
+only one side. Every invocation receives fresh single-use entries/output slots.
+
+Additional exact gates are correctness, native/static-code coverage, no retained
+request objects/resources after disposal, and bounded storage proportional to
+entries/columns/results. Inspect the implementation and size-series allocations
+for growth inconsistent with those structures. A registry may retain the finite
+set of generated known types; it must not retain SQL strings, request values,
+arbitrary runtime type shapes or per-invocation plans. Report ns/op and B/op deltas
+for every valid matched cell; mark invalid timing as measurement-unresolved and
+never assert general time parity from a shared-machine microprobe. These new
+operation-specific measurements do not introduce an alternative pass route or
+relax any previously frozen timing/allocation budget.
+
+The fourth-round short automatic-Fluent probe allocated 1,528 B/op on both sides,
+but its two elapsed ratios (1.569 and 0.984) were unstable. The bounded Raw probe
+allocated 1,848 B/op with ordinary anonymous arguments versus 1,824 B/op for the
+same path's handwritten typed bag; that +24 B is a measured prototype difference,
+not a full product allocation allowance. Raw elapsed medians also reversed between
+campaigns. Preserve both observations and their limited scope; do not rerun until
+a desired ranking appears. Final P7–P12 measurements use the actual complete public
+wrapper and exact packages, and full compiled gates remain unaccepted meanwhile.

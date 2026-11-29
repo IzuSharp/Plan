@@ -84,8 +84,9 @@ traces remain in the caller's scratch output directory.
    never erase repeated-slot relationships to make fingerprints match.
 5. Validate the complete machine-readable consumer coverage manifest. Under
    Require, every candidate is Compiled or an explicitly reasoned source opt-out.
-   Under Auto, dynamic fallback has its actual ORMPC reason. Known supported API
-   without its binding fails ORMPC002, even under Auto.
+   Under Auto, preserve each exact runtime/miss reason. A deliberate missing binding
+   lets a legal consumer execute natively but fails the separate catalogue/internal
+   coverage gate and Require. The two observations must be recorded separately.
 
 ## 2. Fixed baseline SQL fixture
 
@@ -259,11 +260,10 @@ stamp must update even in Off. The research target hooked only before CoreCompil
 and silently reused an Off binary on the next On publish; merely checking process
 exit0, generated-file presence or host-cache success would have missed the defect.
 
-Build negative consumers for every ORMPC001 through ORMPC025 condition defined by
+Build negative consumers for every ORMPC001 through ORMPC027 condition defined by
 Design. For dynamic diagnoses, assert Auto's exact fallback manifest and Require's
-error at the original span; source opt-outs require their reason. Errors such as
-missing binding, parity defect, broken rewritten code or stale/contradictory output
-are never downgraded to an optimized success. Inspect original path/line/column in
+error at the original span; source opt-outs require their reason. A missing binding is never reported as optimized success; a parity defect, broken
+rewritten code or stale/contradictory output remains a fatal integrity error. Inspect original path/line/column in
 diagnostics and debugger sequence points/caller information, not merely a #line
 directive's presence.
 
@@ -282,16 +282,19 @@ cancellation, synchronous/async buffered execution, deferred stream/early break,
 reader exceptions, strict missing/duplicate/NULL/type mismatch mapping, zero rows,
 nested budget failure and cleanup exceptions. Compiled entrypoints must use that
 existing lifecycle rather than bypass it to reproduce the research microprobe.
-Runtime factory/profile mismatch fails KORM-EXEC-001 before command creation and
-never rerenders SQL. ORMPC022 belongs to build-time validation of generated
-profile/layout identities; it is not substituted for a runtime execution error.
+A bound factory/template identity contradiction fails KORM-EXEC-001 before
+command creation and is never retried. A normal actual-Session candidate miss
+selects only the proved frozen-capture replay, before factory preparation, or
+retains original source when no replay exists. ORMPC022 checks contradictory
+generated profile/layout records; it does not describe a legitimate absent
+opportunistic candidate.
 
 MySQL and MariaDB are distinct runs through the shared driver package. A family
 without a valid declared lowering must produce its approved profile diagnostic;
 never run approximate SQL merely to mark all four cells green. Linux success
 cannot accept Windows, macOS, Android or iOS client AOT claims.
 
-Both MySQL/MariaDB profiles require the complete rules-version 0.3.0 settings map,
+Both MySQL/MariaDB profiles require the complete rules-version 0.4.0 settings map,
 including `command_transport="mysqlconnector.text"`. Verify this identity through
 profile configuration, capabilities, static template, FromCompiled, input/cache
 hashes and provider preflight; do not invent another public execution-contract
@@ -317,8 +320,11 @@ verified version-1 consumer-fixtures manifest and isolated NuGet.Config supplied
 by ORM-PACKAGE's existing consume path. Source mode rejects those archive-only
 arguments. The harness creates temporary consumer projects from its maintained
 fixtures; archive mode maps owned product references to the exact package IDs/
-versions in the selected profile's application context from that manifest, with
-private Generators/Precompile references, and
+versions in the selected profile's application context from that manifest.
+Ordinary provider fixtures reference only their provider product and receive the
+exact Generators/Precompile closure through its published dependencies. Explicit
+tool-reference fixtures retain only their separately declared advanced inputs.
+The harness
 rejects remaining owned-product ProjectReferences or unverified HintPath DLLs.
 Test-harness-only references remain distinct. This changes inputs to the same
 cases rather than replacing the product or implementing another package resolver.
@@ -349,3 +355,38 @@ Publish a concise source/toolchain-pinned summary and remaining platform limits.
 Return defects to their owning compiler/language/provider task. Do not narrow the
 catalog, weaken warnings/strictness, upload temporary probes or logs, merge, release
 packages or modify product scope to obtain a pass.
+
+## Fourth-round transparent native acceptance matrix
+
+Extend this task's existing native fixture runner and manifest validator; do not
+create a separate product CI campaign. Classify each consumer under its real
+compiler/generator/execution/provider dependencies. Required cases are:
+
+| Fixture | Actual native result and instrumentation |
+| --- | --- |
+| TransparentSingleProvider | One normal product PackageReference, business DTOs, no profile/compiler/interceptor configuration; fixed and bounded Fluent sites auto-compile and hit zero AST/render counters |
+| TransparentUnknownProfile | Opaque Session/valid changed settings use frozen replay or untouched source; exact values and ordering match original execution |
+| TransparentTrueDynamic | Loop/opaque helper SQL executes under Native AOT with honest RuntimeDynamic disposition |
+| TransparentBindingMiss | Remove one known binding: Auto builds/runs correct query; independent internal catalogue gate and Require fail the exact missing MethodBinding |
+| TransparentFaults | Wrong binding, corrupt output, changed enclosing C# conversion and stale result hash fail Auto; no original-source retry |
+| TransparentCaptures | Name/receiver/value/conversion/snapshot/Session order, selected branches and thrown values execute exactly once under both profile hit/miss |
+| TransparentMapping | Unannotated class/record/struct and external DTO, init/required fields, closed generic shape, producer marker, duplicate equal/conflicting identities and Raw/Multi results |
+| TransparentOff | Same source and obj/bin directory with Off: queries run natively through runtime AST and ordinary generated mapping; turn Auto back on and prove no stale binary |
+| TransparentC09Factory | Consumer-generated factory derives through protected ctor(ProviderServices) and Add(in ParameterTarget,in Args); command/batch targets preserve identical frozen values without temporary-command parameter transfer |
+| TransparentCardinality | All compiled First/Single/default/Async variants preserve original cardinality, NULL behavior, preflight and cleanup |
+| TransparentCommandEntry | Compiled AsCommand preserves options and any explicit mapping, creates a fresh single-use entry after pure validation, distinguishes NonQuery/DeclaredSingle/UnknownRaw, defers codec preparation, keeps original explicit profile evaluation and retains escaped/reused Bound ownership |
+
+Do not label compatibility fallback as a compiled pass. Full-language coverage
+continues to require all supported static bindings and the existing four-profile
+semantic/native corpus; the limited fourth-round research probe does not satisfy
+this product gate. Existing 1.15×/+256 B compiled budgets remain unchanged. Profile
+hits, profile-miss replay, original dynamic, Raw and multi-result paths have
+separate matching baselines and lifecycle semantics. Missing platform tools are
+reported as unvalidated cells, never native success.
+
+Add an unrelated-assembly replay consumer using all five public bridge signatures.
+Assert repeated source capture identity, distinct equal-valued slots, zero/missing
+list shapes, pagination guard ordering and absence of callback reexecution. Direct
+access to internal SqlSemanticBuilder/SqlNode must fail compilation. For a method
+with no complete public replay recipe, Auto preserves the whole original query
+and the mandatory compiler-coverage lane remains failing until that recipe exists.

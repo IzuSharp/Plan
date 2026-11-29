@@ -5,8 +5,8 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed result and dependencies
 
 Implement the graph-pinned Design `compile-time-design.md` sections 3–6,
-`compile-time-sources.md`, `precompile-coverage.md` and ORM-C01–ORM-C08 version
-0.3.0. Consume the exact CompiledSitePlan produced by ORM-PRECOMPILE-FRONTEND.
+`compile-time-sources.md`, `precompile-coverage.md` and ORM-C01–ORM-C09 version
+0.4.0. Consume the exact CompiledSitePlan produced by ORM-PRECOMPILE-FRONTEND.
 Generate SQL/typed capture/parameter/result wiring and intermediate C# replacements
 that remove the complete approved query construction. The original application
 source remains untouched. Do not change the selected Dapper.AOT runtime, implement
@@ -73,7 +73,8 @@ Use the Design declarations without another spelling or overload family:
 The generated code is ordinary consumer C#. It cannot call internal constructors,
 read private captured values or rely on an InternalsVisibleTo wildcard. It creates
 closed writers through ProviderServices and implements the public factory base's
-Validate and protected Add methods. The base owns defensive command initialization
+Validate and protected Add(in ParameterTarget, in TArgs) methods. Its generated
+constructor calls base(services). The base owns defensive command initialization
 cleanup and forwards to unmodified Dapper.AOT 1.1.0. No original SqlMapper call is
 emitted in the hope that another generator will intercept it.
 
@@ -89,7 +90,10 @@ For each immutable profile/variant plan, emit a static CompiledQuery or
 CompiledCommand instance. Emit a static createFactory delegate with no captured
 request state. The generated derived factory constructor prepares writers from the
 provided ProviderServices. Its Validate and Add implementations consist of direct
-typed calls in physical occurrence order. Each repeated occurrence creates its
+typed calls in physical occurrence order; Add uses PreparedParameterWriter's
+ParameterTarget overload. The Execution-owned internal BindTarget reuses that same
+body for C09 batch entries, without a temporary command or moved parameters.
+Each repeated occurrence creates its
 own provider parameter. Factory state holds only immutable descriptors, occurrences
 and prepared writers; it never holds Args, a command, a reader or an AST.
 
@@ -132,8 +136,9 @@ existing codec checks. Do not fabricate an identity snapshot for a custom type.
    Assert the descriptor identity matches the frontend
    record during generation. Metadata-only descriptors never enter runtime code.
 8. Emit static template metadata once, calling FromCompiled with semanticVersion
-   `0.3.0`. A malformed generated template is a compiler/fixture failure; there is
-   no first-invocation runtime re-render fallback.
+   `0.4.0`. A malformed generated template is a compiler/fixture failure; there is
+   no failure-triggered retry. Normal declared profile miss is handled separately
+   by the verified frozen-capture replay below.
 9. Emit Args, factory and endpoint with exact generic closures. Use per-profile
    layout/writer instances even if an Args type is shared. Keep mapping and normal
    final-consumer registrar roots visible to the ordinary generator.
@@ -369,3 +374,76 @@ zero-counter and timing results remain limited to the actually measured paths.
 | EMIT-46 per-use/variant guard | Same Param normal versus frame occurrences differ; negative arithmetic child remains allowed; removed-frame branch has no leaked guard |
 | EMIT-47 pure validation order | Simultaneous bad bound value and missing codec reports the original bind error before factory preparation; pre-cancel retains its original precedence |
 | EMIT-48 empty binding marker | Successful empty-list binding sets marker; a default/unvalidated generated Args cannot bypass its validation |
+
+## Fourth-round profile dispatch and replay emission
+
+Add `Emission/ProfileDispatchEmitter.cs` and `Emission/CaptureReplayEmitter.cs` in
+this owner's directory. Consume candidate/replay fields from C07; never discover
+a profile or decide SQL support independently of Frontend/shared rules.
+
+1. Emit the original evaluation groups and their typed frozen tokens in source
+   order. Preserve overwritten captures, selected branches and terminal arguments.
+   Evaluate Session/profile at its original operation boundary.
+2. Emit a finite exact-identity dispatch over admitted candidate profiles and the
+   already evaluated variant. A hit uses the existing static CompiledQuery/Command
+   and generated factory with zero runtime AST/render/layout construction.
+3. A normal absent candidate calls the emitted replay method only when C07 has a
+   valid CaptureReplayPlan. Pass frozen typed tokens, original explicit handles,
+   ParameterValues lookups and zero-list shapes; never pass original expression
+   delegates. The replay method calls public Fluent structure overloads plus
+   CompiledSqlValues/CompiledSqlReplay, which use the existing internal builder,
+   and the runtime render/bind path for the real profile. It must not call Capture again.
+4. If no safe replay can be emitted, return the Frontend's whole-original-source
+   disposition; do not publish a partially rewritten region. Preserve explicit
+   bound-command single consumption and repeated-use failures.
+5. Dispatch precedes provider codec preparation, command creation and execution.
+   Template/factory/layout corruption, query errors and provider errors propagate;
+   there is no catch that retries runtime SQL after any execution attempt.
+6. Emit counters/manifest evidence that separates CompiledHit from RuntimeProfileMiss.
+   A profile-miss correctness test may use AST; a compiled-hit performance test
+   must still satisfy the existing no-AST fault injection and allocation budgets.
+
+Add EMIT-49 through EMIT-56: exact-profile hit; valid profile miss; unsupported
+actual capability; Session getter after earlier values; snapshot throw suppressing
+later values; finite branch with unused value; corrupted static identity; and
+explicit token/zero-list replay. Compare original and rewritten event traces,
+results and exception types. Both the normal native verifier and public-path
+performance task consume these fixtures. Startup/acceptance dependencies remain
+the existing independent ones; this task does not own provider packages or Raw
+parameter generation.
+
+Generate one FromCaptured Field per source capture identity on the replay branch
+and reuse it for repeated occurrences. Distinct captures retain distinct slots.
+Implicit expanded lists use the public In/NotIn frozen-array bridges, including
+Empty versus default; explicit ListParam keeps its original handle/values. Emit
+Limit/Offset through CompiledSqlReplay after the original nonnegative guard event.
+An unrelated consumer assembly must compile these calls without friendship and
+fail a direct internal-node access negative control. Bridge behavior is owned by
+Expressions/Query; the emitter cannot replace it with resnapshotting public value
+overloads or a new runtime OperationId interpreter.
+
+## C09 compiled terminals and command entries
+
+Emit the exact First/FirstOrDefault/Single/SingleOrDefault and Async endpoints
+from Design section 5.2 for their resolved source terminals. Preserve cardinality,
+required-NULL and synchronous preflight behavior; do not replace Single by List
+followed by a generated count check.
+
+Emit CompiledQuery/CompiledCommand.AsCommand(in args, options = null) only for a proved complete
+single-use bound region. It runs the pure validator and creates one frozen entry;
+provider preparation waits for the entry's execution preflight. It does not call
+a Session getter or allocate an original BoundCommand merely to consume it. When
+ownership proof fails, preserve the original bound object and AsCommand's existing
+transfer/EXEC-006 behavior. The profile comes from the original render/bind event,
+with identical evaluation and failure order. A missing safe profile/recipe keeps
+the entire original region under Auto and fails the required internal coverage.
+Preserve the original options expression and order. Query entries retain the
+Execution-owned typed declared-result carrier, including an explicit mapping
+override; mutation entries are NonQuery, not UnknownRaw. Do not emit references to
+the internal carrier from the application assembly.
+
+Add EMIT-57..60 for a generated factory writing both command targets; all eight
+cardinality endpoints; compiled AsCommand with early pure failure and deferred
+codec preparation; and escaped/reused bound commands preserving ownership.
+Unrelated-assembly generated subclasses must compile using only the protected
+constructor/Add and public writer surface; internal BindTarget stays Execution-owned.

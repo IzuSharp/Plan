@@ -5,8 +5,8 @@ Status: `planned_candidate`; product implementation is not authorized.
 ## Inputs and scope
 
 Start and accept registry scaffolding after Foundation. Read the graph-pinned
-Design architecture/contracts 0.3.0 (ORM-C01–ORM-C08), full precompile coverage,
-compile-time design/build protocol and product `eng/ci/modules/README.md`,
+Design architecture/contracts 0.4.0 (ORM-C01–ORM-C09), full precompile coverage,
+compile-time design/build protocol, execution-batch-results, Raw SQL and product `eng/ci/modules/README.md`,
 impact.py, catalog.py, worker.py and existing module JSON. The inspected product
 commit is 36bd5ba169b628ba4d61dd9fe260eaef5ff15599; reconcile any subsequently
 reviewed changes before applying the fixed entries. Do not create another runner.
@@ -45,7 +45,11 @@ their own ORM service resource through the exact extension below.
 | orm-mysql-dialect | src/Orm/Dialects/MySql/ | tests/Orm/Dialects/MySql | contracts, types, language, advanced-types, nested |
 | orm-mariadb-dialect | src/Orm/Dialects/MariaDb/ | tests/Orm/Dialects/MariaDb | contracts, types, language, advanced-types, nested |
 | orm-schema | src/Orm/Schema/ | tests/Orm/Schema | contracts, types |
-| orm-execution | src/Orm/Execution/ | tests/Orm/Execution | contracts, types, language, render, schema |
+| orm-execution | src/Orm/Execution/Korda.Orm.Execution.csproj and shared project-level inputs only; includes execution-core, batch, multiresult, rawsql | no duplicate aggregate test command | those four includes; actual pure managed ProjectReferences |
+| orm-execution-core | Common files directly under src/Orm/Execution/, plus Execution/Compiled/ and Execution/Metadata/; exclude the exact aggregate project by its more-specific file owner | tests/Orm/Execution | contracts, types, language, render, schema |
+| orm-batch | src/Orm/Execution/Batch/ | tests/Orm/Batch | execution-core, types, render; no multiresult/rawsql/aggregate reverse edge |
+| orm-multiresult | src/Orm/Execution/MultipleResults/ | tests/Orm/MultipleResults | execution-core, batch; generated mapping API inputs |
+| orm-rawsql | src/Orm/Execution/Raw/ | tests/Orm/RawSql | execution-core, multiresult, types; generated binder inputs are build/check dependencies only |
 | orm-generator | src/Orm/Generation/ | tests/Orm/Generation | contracts/schema declarations as linked input; execution factory API; build-only dependency |
 | orm-postgres-driver | src/Orm/Providers/PostgreSql/ | tests/Orm/Providers/PostgreSql | execution, schema, advanced-types, postgres-dialect |
 | orm-sqlite-driver | src/Orm/Providers/Sqlite/ | tests/Orm/Providers/Sqlite | execution, schema, advanced-types, sqlite-dialect |
@@ -83,7 +87,19 @@ and package acceptance; it does not automatically run independent sibling test
 suites just because they share a shipped DLL. Register shared project-level inputs
 on the aggregate. Tests changing only a fixture select its owning check.
 
-Compiler and Rendering aggregates follow the same rule. The LanguageExpansion
+Compiler, Rendering and Execution aggregates follow the same rule. Execution
+ships one assembly and its aggregate includes four nonoverlapping leaves. Register
+the project as an exact-file owner and the common Execution files as exact-file
+inputs plus the two core directories; do not let a recursive execution-core root
+also own Batch, MultipleResults or Raw. No leaf depends on orm-execution, whose
+includes already point to those leaves. MultiResult depends on Batch; Batch never
+depends back on MultiResult. The partial BatchPlan result implementation lives in
+MultipleResults/BatchPlan.Results.cs and is owned by orm-multiresult. Shared
+Execution API edits reach real provider/generated consumers, while a Batch-only
+test edit does not fan out unrelated Raw/core unit tests merely because all are in
+one DLL. The aggregate's project edit reaches all four included checks.
+
+The LanguageExpansion
 task has separate language and renderer module leaves because a Language aggregate
 must not depend back on Rendering. The compiler's shared Model and source-linked
 Protocol each have one owner. A host process dependency belongs in selection
@@ -119,7 +135,7 @@ Action resources, without a second dispatcher or a wrapper that silently runs bo
 | orm-sqlite-dialect | `["python3","tests/Orm/Dialects/Sqlite/verify.py"]` |
 | orm-mysql-dialect | `["python3","tests/Orm/Dialects/MySql/verify.py"]` |
 | orm-mariadb-dialect | `["python3","tests/Orm/Dialects/MariaDb/verify.py"]` |
-| orm-execution | `["python3","tests/Orm/Execution/check.py","--mode","native"]` |
+| orm-execution-core | `["python3","tests/Orm/Execution/check.py","--mode","native"]` |
 | orm-postgres-driver | `["python3","tests/Orm/Providers/PostgreSql/check.py","--mode","native","--connection-env","KORDA_TEST_POSTGRES"]` |
 | orm-sqlite-driver | `["python3","tests/Orm/Providers/Sqlite/check.py","--mode","native"]` |
 | orm-mysql-driver, MySQL Action; orm-mysql-driver-tests | `["python3","tests/Orm/Providers/MySql/check.py","--profile","mysql-8.4","--mode","native","--connection-env","KORDA_TEST_MYSQL"]` |
@@ -142,6 +158,63 @@ Action resources, without a second dispatcher or a wrapper that silently runs bo
 | orm-integration-mysql | `["python3","tests/Orm/Integration/check.py","--profile","mysql","--mode","native","--cases","all","--connection-env","KORDA_TEST_MYSQL"]` |
 | orm-integration-mariadb | `["python3","tests/Orm/Integration/check.py","--profile","mariadb","--mode","native","--cases","all","--connection-env","KORDA_TEST_MARIADB"]` |
 | orm-performance, changed-harness correctness smoke only | `["python3","benchmarks/Orm/run.py","--profile","sqlite","--mode","smoke","--native","true","--workloads","W01","--output","artifacts/orm-perf-smoke"]` |
+
+### Exact Batch, MultipleResults and Raw actions
+
+Use the same recipes()/Action mechanism as existing provider lanes. These are
+future product entrypoints owned by the three packets, not commands for the
+current documentation repositories. A common source edit selects its local checks
+and real registered downstream native consumers; each selected Action executes
+once. Common Batch/MultiResult acceptance uses the no-provider native contract/
+fault Action with deterministic services; it must not secretly require the Korda
+SQLite driver, which itself accepts those leaves. An optional direct upstream
+SQLite control in that check is not a Korda-driver acceptance claim. The two Raw
+compile/contract actions have no server/native resource because they only compile
+and inspect diagnostics; a separate native Action must publish **and execute**.
+Packaged actions remain the owning exact-package consumer's responsibility and
+long Raw performance runs remain explicit, not automatic ordinary-PR Actions.
+
+| Action ID | Exact command array | Resources |
+| --- | --- | --- |
+| orm.batch.contracts.native | `["python3","tests/Orm/Batch/check.py","--mode","native"]` | dotnet, native |
+| orm.batch.sqlite.native | `["python3","tests/Orm/Batch/check.py","--mode","native","--provider","sqlite"]` | dotnet, native |
+| orm.batch.postgres.native | `["python3","tests/Orm/Batch/check.py","--mode","native","--provider","postgres"]` | dotnet, native, pg-tools, orm-postgres-server |
+| orm.batch.mysql.native | `["python3","tests/Orm/Batch/check.py","--mode","native","--provider","mysql"]` | dotnet, native, orm-mysql-server |
+| orm.batch.mariadb.native | `["python3","tests/Orm/Batch/check.py","--mode","native","--provider","mariadb"]` | dotnet, native, orm-mariadb-server |
+| orm.multiresult.contracts.native | `["python3","tests/Orm/MultipleResults/check.py","--mode","native"]` | dotnet, native |
+| orm.multiresult.sqlite.native | `["python3","tests/Orm/MultipleResults/check.py","--mode","native","--provider","sqlite"]` | dotnet, native |
+| orm.multiresult.postgres.native | `["python3","tests/Orm/MultipleResults/check.py","--mode","native","--provider","postgres"]` | dotnet, native, pg-tools, orm-postgres-server |
+| orm.multiresult.mysql.native | `["python3","tests/Orm/MultipleResults/check.py","--mode","native","--provider","mysql"]` | dotnet, native, orm-mysql-server |
+| orm.multiresult.mariadb.native | `["python3","tests/Orm/MultipleResults/check.py","--mode","native","--provider","mariadb"]` | dotnet, native, orm-mariadb-server |
+| orm.rawsql.contracts | `["bash","tests/Orm/RawSql/check.sh","--mode","contracts"]` | dotnet |
+| orm.rawsql.generator | `["bash","tests/Orm/RawSql/check.sh","--mode","generator"]` | dotnet |
+| orm.rawsql.sqlite.native | `["bash","tests/Orm/RawSql/check.sh","--mode","native","--provider","sqlite"]` | dotnet, native |
+| orm.rawsql.postgres.native | `["bash","tests/Orm/RawSql/check.sh","--mode","native","--provider","postgresql"]` | dotnet, native, pg-tools, orm-postgres-server |
+| orm.rawsql.mysql.native | `["bash","tests/Orm/RawSql/check.sh","--mode","native","--provider","mysql"]` | dotnet, native, orm-mysql-server |
+| orm.rawsql.mariadb.native | `["bash","tests/Orm/RawSql/check.sh","--mode","native","--provider","mariadb"]` | dotnet, native, orm-mariadb-server |
+
+The public provider argument spelling is packet-specific: Raw uses postgresql;
+Batch/MultipleResults use postgres. Do not normalize the argv to a nonexistent
+option. These Actions borrow the corresponding KORDA_TEST_* variable prepared by
+the existing service context; SQLite owns only its disposable file/database.
+
+Common test sources stay with their leaf. Register more-specific test-only modules
+`orm-{batch,multiresult,rawsql}-native-{sqlite,postgres,mysql,mariadb}` for
+`tests/Orm/{Batch,MultipleResults,RawSql}/Native/{Sqlite,Postgres,MySql,MariaDb}/`.
+Each has only its one family Action and selected driver/dialect edge. MySql and
+MariaDb are separate directories even though their driver assembly is shared.
+These test-only modules also depend on their actual execution leaf, so a source
+change reaches the relevant completed-provider/integration consumers without a
+leaf→provider edge. The Batch and MultiResult source modules' own checks list
+only their contracts.native Action; common test-only changes select that check.
+Raw's own checks list contracts, generator and sqlite.native because its accepted
+graph explicitly includes the SQLite driver. Its other provider modules remain
+downstream composition checks. A family-only test change selects its one Action
+without starting other services. The two Raw host actions
+also consume the generator's Raw emitter input through an explicit semantic
+check dependency; `Generation/Raw/` retains its generator source owner. Do not
+turn that build-time check dependency into an Execution-to-analyzer CLR reference
+or a generator/Execution aggregate includes cycle.
 
 ### Exact expansion and precompile checks
 
@@ -413,9 +486,11 @@ than requiring an incompatible extra positional package key.
 Pack receives NW_PACKAGE/NW_VERSION/NW_FEED/NW_INPUTS,
 produces exactly one matching nupkg and embeds korda/public.json with inputs.
 Consume restores that exact candidate from NW_FEED into an isolated cache. The
-first eight products share the accepted 0.3.0-contract cohort. Precompile's private
-pure implementation and catalogue hashes must match the explicit runtime packages;
-it introduces no hidden provider or runtime package edge. Host-only analyzer/tool
+first eight products share the accepted 0.4.0-contract cohort. Precompile's private
+pure implementation and catalogue hashes must match the runtime packages. Each
+provider now has three **real** ownedDependencies: matching Execution, Generators
+and Precompile. The tool packages introduce no runtime payload, but their build
+assets and package edges must be present in the exact restore closure. Host-only analyzer/tool
 checks are declared; runnable AOT consumers execute the native binary.
 
 Package README/license/description inputs use metadata, while API/signature/source
@@ -442,6 +517,12 @@ provider policy or create another dispatcher.
    reviewed exact published version. Reject ranges, floating/latest, undeclared
    IDs and cycles. Later independent releases pin unchanged accepted dependencies
    explicitly; they do not force unrelated Core publication just to share a number.
+   Provider nuspec entries resolve the three owned edges above to closed exact
+   version ranges `[ACCEPTED_EXACT_VERSION]`. The Generators/Precompile edges have
+   no include/exclude asset filter or PrivateAssets=all publication edge. Tool
+   packages have no application lib/ref/runtime assets. Do not manufacture the
+   tool edges only as consumerDependencies: ordinary provider-only applications
+   require them in a fresh restore and through query-bearing libraries.
 3. module_job.stage_owned_dependencies walks this DAG in topological order. Build
    an unpublished candidate through the existing pack command in its own isolated
    single-output feed, or obtain the declared exact published archive from verified
@@ -476,7 +557,29 @@ consumer-fixtures manifest role; do not introduce another dispatcher or treat
 those roots as nuspec edges. Expand only each fixture root's real owned closure,
 not its own consumerDependencies. The helper writes NW_CONSUMER_FEED and
 NW_CONSUMER_MANIFEST in this invocation's temporary consumer directory. The
-target and its real dependency feeds retain their exact memberships.
+target and its real dependency feeds retain their exact memberships. When a
+Generators/Precompile consumer fixture's real provider closure reaches the tested
+target, resolve it to that already validated exact ID/version/hash/input archive.
+Do not rebuild the target, recurse into its fixture roots, copy it into the
+consumer feed or report a cycle merely because the fixture needs its target.
+Real owned dependency cycles still fail. Conflicting identity/version/hash/input
+or provenance is a hard error before restore, not a reason to choose another
+cache copy. One normalized ID/version appears exactly once in the manifest and
+has one target/dependency/consumer feed discriminator.
+
+The ordinary build consumes each dependency's buildTransitive imports once through
+NuGet's generated imports. Provider props contribute only the fixed
+KordaOrmProviderFamily metadata. They must not manually Import either shared tool
+target, scan the global cache or load provider assemblies to discover profiles.
+After all imports, common Precompile preparation validates family/catalogue/cohort
+hashes and resolves the known private profile catalogue paths. The Generators
+target runs after ResolvePackageAssets and before _GenerateCompileDependencyCache/
+CoreCompile; it removes its equal existing analyzer item and adds the normalized
+own DLL exactly once while preserving unrelated analyzers. Record the actual
+import and host/analyzer invocation counts in the archive consumer. One provider
+reference must enable default Auto and ordinary DTO/Raw binder generation, and
+Off must retain mapper/binder/root generation. Multiple providers reuse the same
+exact targets and must not cause duplicate imports or native runtime Roslyn assets.
 
 The version-1 consumer manifest fields are schema_version, role, target, roots,
 external_roots, contexts and packages, exactly as ORM-PACKAGE defines. The reviewed
@@ -546,12 +649,32 @@ The third-round additions use the same temporary-Git test mechanism:
 | CI-41 All new task prose or Design/Plan evidence edit | Existing document CI only; no product, upstream source download, database, benchmark or research-artifact upload |
 | CI-42 Compiler aggregate/project edit | Included compiler leaves and actual private package consumers selected; a leaf-only edit does not fan out unrelated sibling unit checks |
 | CI-43 Eight-package initial cohort | Exact owned/private closures verified; target feed still contains one requested archive; no extra compiler micro-package or host asset enters app lib/runtime |
-| CI-44 Final sample or compiler corpus fixture changes | Scoped fixed/finite/policy samples and actual corpus consumers run; aggregate documentation acceptance includes all fourteen required cases |
+| CI-44 Final sample or compiler corpus fixture changes | Scoped fixed/finite/policy samples and actual corpus consumers run; aggregate documentation acceptance includes all eighteen required cases |
 | CI-45 Valid Generators/Precompile fixture roots | Extra exact cohort packages stage only into NW_CONSUMER_FEED; consumers run, target feed/nuspec/release closure remain unchanged |
 | CI-46 Duplicate or case-colliding fixture ID; self-root; unlisted root/archive | Fail before restore without altering target or dependency feeds |
 | CI-47 Wrong fixture version/hash/input/provenance or conflict with real dependency | Fail before execution; no global-cache or same-version different-archive substitution |
 | CI-48 Fixture dependency's own test roots point back to the target | Expand only real owned edges; no recursive test-root staging or artificial package cycle |
 | CI-49 Consumer failure/cancel and final cohort-docs staging | Owned temporary inputs cleaned; verified borrowed archives preserved; all eight aggregate inputs checked, no fixture package published |
+
+The fourth-round additions preserve those cases and add the following exact
+ownership/closure/negative checks in the same temporary-Git fixture harness:
+
+| Case | Expected selection or invariant |
+| --- | --- |
+| CI-50 Execution project versus core source | Exact aggregate csproj edit selects the four included leaves and real consumers; a common/Compiled/Metadata API edit selects core plus actual dependent leaves/provider checks; no source is owned twice |
+| CI-51 Batch leaf source versus Batch test | Batch source reaches MultiResult and Raw's actual grid consumer plus affected Execution/provider archives; Batch-only unit test selects the no-provider contracts.native Action, without a hidden KordaSQLiteDriver prerequisite or unrelated core/Raw unit-suite fan-out |
+| CI-52 MultipleResults partial source | BatchPlan.Results.cs belongs to orm-multiresult; it selects typed-grid/native consumers without creating a Batch→MultiResult or leaf→Execution-aggregate edge |
+| CI-53 Raw runtime or Raw emitter source | Raw runtime reaches Raw/grid consumers; Generation/Raw emitter reaches ordinary generator and Raw generator/native acceptance. No runtime analyzer reference, duplicate emitter owner or artificial module cycle |
+| CI-54 Each leaf's family-only native fixture | Exact one Action/argv and actual family service; SQLite starts no server, PostgreSQL requests pg-tools, MySQL and MariaDB remain distinct despite one shared driver |
+| CI-55 Raw contracts/generator-only fixture | Dotnet-only compile/diagnostic checks; no native linker, database startup, package publication or timing campaign |
+| CI-56 Provider-only fresh archive consumer | Execution+Generators+Precompile are real exact owned dependencies; Auto/profile/DTO/Raw generation works with one provider reference; pure Core remains BCL-only and standalone Execution remains usable |
+| CI-57 Transitive imports and Off | Query-bearing library and multi-provider application each import shared targets/analyzer once; no MSB4011, duplicate host or generator version; Off retains static mappings/binders/roots and emits no rewritten SQL |
+| CI-58 Tool fixture reaches its target through provider | Reuse the validated target archive and its real closure by exact identity/version/hash/input; no recursive fixture expansion, target rebuild, duplicate feed member or false cycle |
+| CI-59 Fixture overlap conflict versus real cycle | Changed hash/version/input/provenance for a target overlap fails before restore; a real owned-edge cycle independently fails; neither is silently resolved by global cache |
+| CI-60 Provider props/target/private catalogue edit | Owning exact archive and packaged ordinary-build consumers rerun; malformed family/cohort/catalogue rejects before host result application; no arbitrary cache/profile discovery |
+| CI-61 Tool runtime leakage or filtered dependency edge | Missing transitive build asset, PrivateAssets/exclude policy that drops the required tool, or host/Roslyn DLL in runtime/CopyLocal/native link inputs fails the archive consumer |
+| CI-62 Eighteen-sample documentation set | Per-case edits select exact scopes/resources; aggregate --all validates all eighteen ORM-DOCS cases and exact candidate archives; Markdown-only changes still select zero product checks |
+| CI-63 New leaf rename/delete/registry edge change | Old/new ownership is evaluated once; deleted public/partial files and stale dependency/check IDs fail clearly before services; no fallback recursive core ownership |
 
 Do not add product native/database checks to the current Plan/Design documentation
 workflow. Do not commit raw proof source, copied upstream trees, logs, binaries,+nupkgs or fixture data directories as CI inputs. Maintained future product tests

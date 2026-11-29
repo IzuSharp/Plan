@@ -6,7 +6,7 @@ not authorized by this research plan.
 ## Gate, policy and bounded ownership
 
 Start after accepted ORM-ACCEPTANCE. The accepted candidate's exact source/packages
-and current authorization are required inputs. Apply contracts 0.3.0, ORM-C01–C08,
+and current authorization are required inputs. Apply contracts 0.4.0, ORM-C01–C09,
 the complete accepted jOOQ-derived catalogue and the exact eight-product cohort,
 including the private Precompile tool assets. The policy is already selected:
 new Korda.Orm package IDs coexist with existing Korda.Database provider products;
@@ -56,11 +56,12 @@ remove old package availability.
    to assume the future repository has not changed.
 2. For each selected consumer, fill the concrete manifest and its operation/case
    table before editing. Do not include unrelated old performance/native code.
-3. Add the relevant new provider package plus generator when automatic DTO mapping
-   is used. Each project containing queries selected for precompilation explicitly
-   adds Korda.Orm.Precompile at the accepted exact version with PrivateAssets=all,
-   plus its reviewed KordaOrmProfilesFile and policy. A final-app reference cannot
-   rewrite an already compiled library. Preserve the old package reference until
+3. Add the relevant exact provider product. Its real build dependencies activate
+   automatic DTO/argument generation and Auto precompilation; ordinary consumers
+   need no direct tool reference, profile JSON or DTO attribute. Record any explicit
+   advanced Require/Off/profile choice in the migration manifest. Each query-bearing
+   project receives the applicable transitive assets at its own build; a final-app
+   reference cannot rewrite an already compiled library. Preserve the old package reference until
    that consumer's scenarios pass; aliases/fully qualified namespaces may be used
    during side-by-side tests.
 4. For stable catalog-backed entities use a reviewed version1 offline schema
@@ -69,8 +70,10 @@ remove old package availability.
    a new metadata architecture during migration. Replace query expressions using the fixed
    Field/Query/DML API and add explicit unsupported-semantics decisions from the
    guide. Do not manufacture a lossy translation for an old behavior.
-5. Replace DTO annotations with DbRow/DbConstructor/DbColumn/DbNested as needed and
-   ensure the final application has the generator or explicit static registrations.
+5. Preserve ordinary unannotated DTOs when accessible construction is unambiguous;
+   use optional DbRow/DbCompileRow roots or DbConstructor/DbColumn/DbNested only for
+   their documented explicit choices. Verify final-consumer generated roots or
+   deliberate manual static mapping instead of forcing attributes onto every DTO.
    Compile the generated projection helpers and native consumer, including generic
    facade/cross-assembly registration cases. Keep the ordinary DTO/registrar
    generator enabled when the compiler physically emits schema declarations;

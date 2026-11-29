@@ -11,7 +11,7 @@ runtime and ORM-EXECUTION's LayoutCommandFactory. Follow the graph-pinned Design
 ORM-C01/C03–C06. The SQL profile is `postgres-18`, PostgreSQL [18.0,19.0); the research server was
 18.7. Do not turn its successful subset into a claim that all future codecs passed.
 
-Start after ORM-FOUNDATION. Acceptance requires ORM-EXECUTION, ORM-SCHEMA,
+Start after ORM-FOUNDATION. Acceptance requires ORM-EXECUTION, ORM-BATCH, ORM-MULTIRESULT, ORM-SCHEMA,
 ORM-ADVANCED-TYPES and ORM-POSTGRES-DIALECT. Implement scalar transport and catalog fixtures against shared
 contracts first; advanced acceptance waits for the real neutral values. Other
 providers are not startup dependencies. This task owns no SQL rendering or query
@@ -144,10 +144,12 @@ Create<T> calls the same helper defensively; it never discovers layout or select
 an unregistered fallback. Capture/freeze still owns mutable-value snapshotting.
 
 The LayoutCommandFactory already iterates every physical occurrence. Create<T>
-checks the command is NpgsqlCommand, exact SQL identity/nullability/facets and a
+checks the target is the admitted Npgsql command/batch-command family, exact SQL identity/nullability/facets and a
 statically compiled matching codec. It returns a parameter without adding it.
-Use `ParameterName = ""`, Direction=Input, explicit NpgsqlDbType, validated
-Precision/Scale, then TypedValue. Leave input text/binary Size=0 (unlimited); never
+Use `ParameterName = occurrence.Name`, Direction=Input, explicit NpgsqlDbType, validated
+Precision/Scale, then TypedValue. Fluent PostgreSQL occurrences already carry an
+empty Name; Raw named occurrences carry their canonical name, while Raw positional
+occurrences carry empty Name. Never force a Raw name to empty or rewrite SQL. Leave input text/binary Size=0 (unlimited); never
 copy a SQL character-length facet into the driver's truncating UTF-16 Size. Each textual `$n` has a separate parameter;
 repeated logical slots never reuse a physical name. No SQL-token scan is involved.
 
@@ -480,3 +482,119 @@ Also prove an earlier Bind failure prevents the later session-expression effect
 and codec-factory call, and a valid empty list creates no placeholder parameter.
 These are new product acceptance cases, not additions to the research Native210
 results. Reuse the shared Execution/Verify fixtures instead of cloning validators.
+
+
+## Fourth-round shared execution adapter and dependency boundary
+
+C09 **0.4.0** adds exact ProviderServices members from ORM-EXECUTION: Parameters,
+GetExecutionCapabilities, GetDefaultCommandTimeout, CreateBatchParameter,
+ValidateOutput<T>, ReadOutput<T> and BindRawReader<T>. Implement those declarations
+and the target-aware IProviderWriteCodec<T>/ParameterEncoder overloads. Construct
+`new LayoutCommandFactory(encoder, this)` after the immutable encoder/catalog are
+initialized. PreparedParameterWriter's target overload uses the same existing
+closed codec; its DbCommand overload forwards. No temporary-command parameter
+transfer, second registry, SQL rewriting or runtime generic creation is allowed.
+
+This task starts at Foundation and accepts real ORM-EXECUTION, ORM-BATCH and
+ORM-MULTIRESULT along with its existing Types/Schema/dialect dependencies. It does
+not accept ORM-RAWSQL: doing so would create a cycle with Raw's SQLite acceptance.
+Driver tests use the shared typed target/argument/BindRaw contracts directly.
+The complete Raw facade plus generator and these real providers joins in Raw or
+ORM-INTEGRATION lanes. Provider-specific Batch/Grid fixtures live in this driver's
+existing test tree and the test-only `tests/Orm/Batch/Native/Postgres/` and
+`tests/Orm/MultipleResults/Native/Postgres/` owners defined by ORM-CI. A family action
+requires only that selected service; common/native-default actions use SQLite.
+
+BindRawReader<T> is invoked once per requested known member after reader-name
+matching. Validate the driver's actual field/storage representation, nullability
+and explicit conversion, then return a closed typed delegate. The caller supplied
+no Fluent ResultColumn, so do not fabricate one or apply a guessed SQL identity.
+Use the known member T and reader metadata to select among explicitly registered
+closed codec rules; reject unknown/ambiguous conversions. Per-row Read performs
+no registry lookup. Raw named/positional parameter naming follows ORM-RAWSQL's
+fixed binder contract while sharing type/value validation and target construction.
+Fluent still uses its rendered physical occurrence layout unchanged.
+
+
+### PostgreSQL Batch, result, procedure and timeout policy
+
+| Shared capability | PostgreSQL/Npgsql 11.0.0 behavior |
+| --- | --- |
+| NativeBatch | true for the admitted NpgsqlConnection; each NpgsqlBatchCommand owns its parameter collection |
+| MultipleResults | true for native batch and supported text; rowset ordinals are not generic command boundaries |
+| StoredProcedures | true; explicit CommandType.StoredProcedure means CALL in this pin, not function SELECT |
+| Output/InputOutput | supported through explicit typed slots and tested known scalar codecs; Npgsql maps returned columns into output-direction parameters |
+| PerCommandRecordsAffected | available from NpgsqlBatchCommand with sentinel/unknown interpretation; do not invent a count for an uncompleted command |
+| Default timeout | public NpgsqlConnection.CommandTimeout; assign the effective batch timeout explicitly |
+
+The original Dapper.AOT native batch path omits the outer transaction/timeout and
+its async path does not open a closed connection. The C09 native coordinator fixes
+those outer obligations without forking ordinary execution: open/restore under
+one lease, assign NpgsqlBatch.Connection/Transaction/Timeout, bind separate typed
+ParameterTargets, and use the public provider Execute APIs. CanCreateParameter is
+true for NpgsqlBatchCommand; the required fallback hook still validates the closed
+batch-command type and returns a fresh NpgsqlParameter if invoked. A typed codec
+may construct a closed NpgsqlParameter<TStore> directly; no parameter is detached
+from a throwaway command.
+
+Preserve default EnableErrorBarriers=false. With no explicit transaction Npgsql
+normally runs the batch inside one implicit server transaction; a middle failure
+rolls that group back. Thus C09 None means no explicit adapter transaction, not a
+promise of autocommit per statement. Existing borrows the exact caller transaction;
+Atomic rejects an existing one and owns begin/commit/rollback. Never infer a safe
+retry or successful rollback from a cancellation/network/commit error. Do not
+promise batchSize partitioning or a specific network round-trip count.
+
+Stored procedure parameter naming and returned output-column association follow
+the pinned provider. A PostgreSQL function uses explicit SELECT. Do not treat
+ADO.NET ReturnValue as a portable function return, automatically enable dynamic
+mapping or query routine metadata from Korda. Capture typed OUT/INOUT after full
+reader completion and before command disposal; publish only through the common
+pending-output protocol. Nullable output and required NULL must be distinct.
+
+Pinned primary sources:
+[NpgsqlBatch](https://github.com/npgsql/npgsql/blob/4d174200ed48e3e3ab16419dbf84dd655da59de6/src/Npgsql/NpgsqlBatch.cs),
+[NpgsqlBatchCommand](https://github.com/npgsql/npgsql/blob/4d174200ed48e3e3ab16419dbf84dd655da59de6/src/Npgsql/NpgsqlBatchCommand.cs),
+[NpgsqlCommand](https://github.com/npgsql/npgsql/blob/4d174200ed48e3e3ab16419dbf84dd655da59de6/src/Npgsql/NpgsqlCommand.cs).
+
+Add Native tests for different commands reusing the same parameter names, mixed
+predeclared mutation/Raw nonquery entries, DTO/scalar/empty rowsets, strict versus
+Raw mapping, explicit transaction assignment/rollback, default implicit rollback
+on a middle failure, timeout/cancel and subsequent reuse, procedure INOUT, output
+completion versus early disposal, and all NativeRequired/Sequential routing
+rules. Run the selected source-adapted ResultReader, not only an upstream inherited
+candidate. Existing profile/codec/catalog cases remain required.
+
+Parameter-name rules: Text admits named and positional bags with OrdinalIgnoreCase
+equivalence; explicit procedures in the common C09 subset require named bags.
+Return these through GetParameterNameRules, not a driver switch in Raw.
+
+
+### Raw scalar and dynamic cell metadata binding
+
+Implement the new exact `BindRawDynamicReader(DbDataReader reader, int ordinal)`
+returning `Func<DbDataReader,int,DynamicCell>`. Validate an NpgsqlDataReader and map
+its actual built-in type identity to one statically known canonical existing
+closed codec, then wrap its typed read with DynamicCells.Create. Use nullable
+closed descriptors for Raw dynamic columns, regardless of the first value. No
+lookup occurs per row and no arbitrary generic type is created.
+
+The initial canonical map uses smallint/short?, integer/int?, bigint/long?,
+boolean/bool?, real/float?, double precision/double?, numeric/decimal? with the
+existing exact checked range policy, text/varchar/character/string?, bytea/byte[]?,
+uuid/Guid?, date/DateOnly?, time/TimeOnly?, timestamp/DateTime? and
+timestamptz/DateTimeOffset? under the existing zero-offset/range rules. Explicit
+native json/jsonb can select the existing nullable neutral JsonText/JsonbText
+codecs; ordinary text cannot. Missing registered closed codecs or unknown domain,
+enum, array/range/composite identities fail MAP-002 for this initial Raw dynamic
+classifier and require an explicit supported declaration/conversion. Do not ask
+Npgsql to enable dynamic JSON/unmapped types to fill a gap.
+
+The common Raw factory builds its stable ResultShape from the first returned typed
+cells and checks complete descriptors thereafter. NULL carries the selected
+nullable descriptor rather than changing the shape. Scalar Query<T>/Grid Read<T>
+requires exactly one column and ordinal0's actual alias, with the Core scalar
+null policy; ExecuteScalar keeps its separate first-column semantics. Add real
+provider acceptance cases for primitive nullable cells, unknown metadata,
+first-NULL with known type, duplicate aliases, scalar one/two-column distinction,
+and unchanged strict Fluent mapping. This does not add research assertions.

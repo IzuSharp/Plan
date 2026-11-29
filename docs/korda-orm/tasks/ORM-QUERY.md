@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.4.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -278,3 +278,23 @@ replaced Where whose obsolete capture still throws in original source order;
 QRY-29 finite local if/switch rebindings versus intentional runtime escape; and
 QRY-30 declared row9–22/N projections. Final SQL/profile execution joins through
 ORM-PRECOMPILE-COVERAGE and VERIFY, not by a second query implementation here.
+
+
+## Fourth-round Limit/Offset replay seam
+
+Own Language/Query/CompiledSqlReplay.cs, namespace Korda.Orm.Compilation. Implement
+public static Query<TRow> Limit<TRow>(Query<TRow> query,
+in CapturedParameter<int> count) and the identical Offset signature. These public
+infrastructure methods permit generated consumer source to reconstruct a legal
+profile miss without calling an internal builder or re-evaluating int capture.
+Reuse the frozen cell, produce the ordinary limit/offset semantic node and value
+sidecar, and retain defensive pure validation. The emitter still executes the
+original nonnegative guard at its original source boundary; replay must not move
+that failure after a later session expression or perform another snapshot.
+
+Add QRY-31 separate-assembly public accessibility; QRY-32 capture once followed by
+Limit/Offset replay and unchanged source query; QRY-33 zero/negative/default-token
+outcomes and original guard-before-session ordering. Use the existing native pure
+query entry, then supply these cases to the real compiled profile-miss Verify
+lane. Missing ReplayRecipeId leaves the whole site original and internal coverage
+failed; it is not permission to invent a general replay interpreter.

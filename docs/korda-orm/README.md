@@ -1,6 +1,6 @@
 # Korda.Orm implementation specification and task plan
 
-Status: **36 planned candidates; product implementation not authorized**. Research
+Status: **39 planned candidates; product implementation not authorized**. Research
 has selected a supported mature-runtime route and ordinary Fluent SQL precompilation.
 These packets fix implementation
 choices in enough detail to execute against one reviewed contract; they are not
@@ -8,8 +8,8 @@ production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
 Its reviewed immutable Design input is
-[`bf900cc93f6d0270244190376e97420f30a42ccb`](https://github.com/IzuSharp/Korda-Design/tree/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm),
-with **ORM-C01–ORM-C08 version 0.3.0**. Cross-file contract and packet review is
+[`524bf3d71568ee2aa37a8a8baa502193bec498d5`](https://github.com/IzuSharp/Korda-Design/tree/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm),
+with **ORM-C01–ORM-C09 version 0.4.0**. Cross-file contract and packet review is
 complete for this delivery. Branch links are navigation, not an immutable
 implementation input. Any later contract change must update the graph pin and
 affected packets together before starting or accepting its consumers.
@@ -28,10 +28,14 @@ normal incremental generation of RowFactory subclasses, and mature .NET drivers.
 The selected build-time frontend analyzes ordinary strongly typed Fluent calls,
 uses the same SQL semantics/renderer, and replaces approved whole query regions
 in intermediate source copies with typed captures and static executable plans.
-The optional eighth package, Korda.Orm.Precompile, integrates this into ordinary
-local build/publish. Applications retain the normal public Fluent API.
-The plan does not delegate a new reader loop, connection pool, scheduler, retry
-engine or ORM architecture decision to an implementer. Original explicit-bag
+The independent eighth package, Korda.Orm.Precompile, is imported automatically
+through a provider product together with normal mapping generation. Ordinary
+provider consumers need no direct tool references, profile JSON, DTO annotation,
+mode property or Interceptor configuration. Auto misses and Off retain the static
+runtime execution path under Native AOT. Applications retain the normal Fluent API.
+C09 adds natural Raw SQL, provider batching and a narrowly source-adapted typed
+multiple-result reader. The plan does not delegate a replacement single-result
+executor, pool, scheduler, retry engine or architecture choice to an implementer. Original explicit-bag
 Dapper.AOT and the earlier physical Dapper-wrapper generation remain demonstrated
 alternatives; they
 do not create two competing default implementations.
@@ -49,7 +53,10 @@ Read the pinned Design files in this order:
 4. `mature-execution.md`, `generation-integration.md` and the applicable source
    mapping: actual upstream mechanisms to reuse, exact source adaptations and
    generator/driver ownership.
-5. The assigned task packet, its graph edges, the neighboring interface-owning
+5. `raw-sql.md`, `execution-batch-results.md` and `fourth-round-validation.md`:
+   automatic closed parameter/result generation, common command ownership,
+   provider differences and actual new native evidence.
+6. The assigned task packet, its graph edges, the neighboring interface-owning
    packets and `validation.md`: concrete work and the evidence needed to accept it.
 
 Each packet fixes owned paths, API signatures, representations, ordered algorithms,
@@ -90,6 +97,7 @@ After Foundation, the following owners can work concurrently:
 | Pure SQL | [RENDER](tasks/ORM-RENDER.md), [POSTGRES](tasks/ORM-POSTGRES-DIALECT.md), [SQLITE](tasks/ORM-SQLITE-DIALECT.md), [MYSQL](tasks/ORM-MYSQL-DIALECT.md), [MARIADB](tasks/ORM-MARIADB-DIALECT.md) | Rendering depends on a Contracts strategy seam; dialect factories attach rules; dialects accept actual advanced/nested lowerings |
 | Schema and generation | [SCHEMA](tasks/ORM-SCHEMA.md), [GENERATOR](tasks/ORM-GENERATOR.md), [SCHEMA-TOOL](tasks/ORM-SCHEMA-TOOL.md) | Offline portable schema and emitters; static factories/consumer roots; explicit provider-owned acquisition |
 | Execution and transport | [EXECUTION](tasks/ORM-EXECUTION.md), [POSTGRES](tasks/ORM-POSTGRES-DRIVER.md), [SQLITE](tasks/ORM-SQLITE-DRIVER.md), [MYSQL](tasks/ORM-MYSQL-DRIVER.md) | Mature runtime adaptation, exact admission/cleanup, strict codecs and provider catalog readers |
+| Additional execution operations | [RAWSQL](tasks/ORM-RAWSQL.md), [BATCH](tasks/ORM-BATCH.md), [MULTIRESULT](tasks/ORM-MULTIRESULT.md) | Independent Raw/Batch/MultipleResults leaves in one Execution assembly; one immutable command entry, codec catalogue and mapping registry |
 | Advanced language/results | [ADVANCED-TYPES](tasks/ORM-ADVANCED-TYPES.md), [NESTED](tasks/ORM-NESTED.md), optional [PARSER](tasks/ORM-PARSER.md) | Pure representations, deterministic lowering and bounded typed decoding; parser excluded from initial mandatory package scope |
 | Engineering and composition | [ORACLE](tasks/ORM-ORACLE.md), [CI](tasks/ORM-CI.md), [PACKAGE](tasks/ORM-PACKAGE.md), [DOCS](tasks/ORM-DOCS.md), [INTEGRATION](tasks/ORM-INTEGRATION.md), [PERFORMANCE](tasks/ORM-PERFORMANCE.md) | Harnesses start early; acceptance waits for their actual modules, exact archives and database inputs |
 
@@ -100,7 +108,10 @@ Expressions, Dml, Relational and Extended directories; facade partial files stay
 one assembly. Language Expansion owns Rendering/Expansion; Render owns the common
 files named in its graph entry. Compiler owners have separate Catalog,
 Analysis/Metadata/Lowering, Emission/Rewrite and Hosting/Inputs/IO directories.
-Packaging owns composition; leaf owners own their source/API baselines.
+Execution has one aggregate project with shared core, Raw, Batch and MultipleResults
+leaves. Batch owns nonquery orchestration and reader acquisition; MultipleResults
+owns the partial BatchPlan result methods and depends on Batch for acceptance,
+not the reverse. Packaging owns composition; leaf owners own source/API baselines.
 Use one task/repository worktree per owner and return shared changes to that owner.
 
 No test double creates an alternative shipping interface. Rendering has no hard

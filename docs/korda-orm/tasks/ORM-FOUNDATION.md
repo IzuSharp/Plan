@@ -2,7 +2,7 @@
 
 Status: `planned_candidate`; product implementation remains unauthorized.
 
-Use the immutable Design commit in `../implementation-graph.json`, contracts v0.3.0,
+Use the immutable Design commit in `../implementation-graph.json`, contracts v0.4.0,
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
@@ -15,7 +15,7 @@ products. This task implements the specified data contracts and project seams.
 It does not select an execution backend, invent public API names, or defer those
 choices to the other task owners.
 
-Normative inputs: implementation-spec §§1–9; contracts ORM-C01–C08;
+Normative inputs: implementation-spec §§1–9; contracts ORM-C01–C09;
 `mature-execution.md` public Runtime protocol; `generation-integration.md` schema,
 mapper and analyzer-host contracts; the six execution/provider task signatures.
 
@@ -118,7 +118,8 @@ ownership handoff. It does not authorize beginning another task, merging or publ
 
 ## Third-round shared compiler and coverage declarations
 
-ORM-C01–ORM-C08 version0.3.0, compile-time-design and precompile-coverage extend
+The retained third-round ORM-C01–ORM-C08 additions (originally version0.3.0),
+compile-time-design and precompile-coverage extend
 this task's exact surface. Add Contracts/Compilation/ClrTypeIdentity.cs,
 PlatformAssemblyIdentityCatalog.cs, CapturedParameter.cs, ParameterCapture.cs,
 SqlPrecompileAttribute.cs and CompiledSchemaAttribute.cs. The last declaration is
@@ -189,3 +190,65 @@ five-positional-argument occurrence constructor compatibility plus Constraint
 initialization, and FND-23 list-shape/opaque-token/delegate public surface consumers
 plus pure missing/type/count/negative-constraint data cases using explicit snapshot
 delegates. No renderer, provider or compiler implementation is needed for those cases.
+
+
+## Fourth-round shared surface and public replay bridges
+
+The current combined contract is ORM-C01–C09 version 0.4.0. Retain the complete
+third-round SQL catalogue and rules_version=0.3.0. Compile the new common Execution
+surface from implementation-spec section12 and ORM-EXECUTION, Raw signatures from
+raw-sql section3, and Batch/ResultReader signatures from execution-batch-results.
+Keep ExecutionCommand construction internal, ParameterTarget a readonly single
+command/batch-command union, IExecutionArguments internal, and output staging
+separate from publication. Include RegisterGenerated and the three-argument
+CompiledRowAttribute, CompiledRawBindingsAttribute and static raw binding roots.
+The reference-declaration fixture proves exact public accessibility; Execution,
+Raw, Batch and MultipleResults owners implement their actual algorithms later.
+Do not put ADO.NET/Dapper declarations into pure Contracts or count stub methods
+as completed execution behavior.
+
+Freeze these public generated-infrastructure declarations in the Language
+assembly, namespace Korda.Orm.Compilation (not in the internal semantic builder):
+
+```csharp
+public static class CompiledSqlValues
+{
+    public static Field<T> FromCaptured<T>(in CapturedParameter<T> value);
+    public static Condition In<T>(Field<T> value,
+        ImmutableArray<CapturedParameter<T>> elements);
+    public static Condition NotIn<T>(Field<T> value,
+        ImmutableArray<CapturedParameter<T>> elements);
+}
+public static class CompiledSqlReplay
+{
+    public static Query<TRow> Limit<TRow>(Query<TRow> query,
+        in CapturedParameter<int> count);
+    public static Query<TRow> Offset<TRow>(Query<TRow> query,
+        in CapturedParameter<int> count);
+}
+```
+
+Contracts supplies the internal frozen-cell reuse primitive without Capture;
+Expressions owns CompiledSqlValues in its directory, Query owns CompiledSqlReplay
+in its directory. Foundation freezes signatures and typed-cell invariants only;
+actual AST reconstruction belongs to those owners. Application-generated source
+has no friendship and cannot call internal SqlSemanticBuilder. Replay recipes name
+the exact accessible overload and preserve original validation/capture barriers.
+A missing recipe keeps the whole site on original source and internal coverage
+failed. Do not introduce a public arbitrary AST constructor or replay interpreter.
+
+Extend the maintained Foundation suite:
+
+| ID | Required check | Expected outcome |
+| --- | --- | --- |
+| FND-24 | Independent public consumer compiles every new C09 signature, marker and five replay bridges | No consumer friendship/internal calls; no accidental extra generic constraint or nullable-only overload |
+| FND-25 | Caller-mutated scalar/list, repeated opaque token reads, real empty versus absent list and normalized occurrence ID | One original snapshot/enumeration; no recapture or false lookup; retained logical list shape |
+| FND-26 | Negative constrained occurrence followed by a throwing session-expression sentinel | Pure validation fails before the later sentinel or any codec preparation; unconstrained same-typed occurrence remains legal |
+| FND-27 | Required NULL, nullable bypass, missing/throwing snapshot policy and default/wrong-carrier token | Exact diagnostics and original cause; no provider dependency |
+| FND-28 | New project/module/package dependency map | Execution aggregate/core/three leaves are acyclic; only private tool assets cross provider build edges; pure Core stays independent |
+| FND-29 | Manual versus generated mapping registration signatures and producer/raw binding markers | One mapping plan/identity protocol; anonymous binding registrar can be rooted without typeof(anonymous) in an attribute |
+
+The fourth-round disposable pure probe passed 36 representative assertions;
+it does not pre-accept these final signature or downstream implementation gates.
+Keep Foundation start/acceptance independent of unfinished databases/compiler
+behavior, while downstream tasks require their real peers before acceptance.

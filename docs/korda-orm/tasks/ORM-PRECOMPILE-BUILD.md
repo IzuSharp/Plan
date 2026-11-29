@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and gates
 
-Implement the graph-pinned Design **0.3** build contract, ORM-C08 in
+Implement the graph-pinned Design **0.4** build contract, ORM-C08 in
 `compile-time-design.md` section 7, with ORM-C07 compiler plans,
 `compile-time-sources.md`, `generation-integration.md` and the existing package
 and CI ownership rules. This task makes a normal local `dotnet build` or
@@ -19,7 +19,8 @@ uses the real compiler, schema emitter and generator. `ORM-PACKAGE` is not an
 acceptance prerequisite: this task supplies build assets for that task to pack,
 avoiding a package/build dependency cycle.
 
-The eighth public package is `Korda.Orm.Precompile`. Its props/targets and private
+The eighth public package is `Korda.Orm.Precompile`; provider products automatically
+install its matching build assets, so consumers need no direct reference. Its props/targets and private
 `net11.0` host are build assets; it has no application `lib/` assembly. The seven
 existing products remain. The lightweight task assembly does not load Roslyn,
 SQL renderers, EF, providers or application assemblies into MSBuild. The host
@@ -84,19 +85,19 @@ whose analyzer-private linked model would introduce a second CLR model identity.
 ## Public settings and private process interface
 
 Consume the exact public settings in ORM-C08. `KordaOrmPrecompileMode` is `Auto`,
-`Require` or `Off`, default `Auto` when this package is referenced. Profile and
+`Require` or `Off`, default `Auto` through the normal provider product. Profile and
 bounded-variant settings are the same contract inputs used by the frontend; do
 not introduce a different build-only policy or duplicate default values.
 
 `KordaOrmProfilesFile` and the exact version-1 JSON/configuration semantics are
-fixed in Design section 6, including the default `korda-orm.profiles.json`, optional
-verified-schema inference, per-scope ProfileNames and the four-family settings
-rules. Do not define another JSON envelope here. The task captures the configured
+fixed in Design section 6 as advanced inputs. Ordinary candidate discovery uses
+verified schema/Session facts and private provider catalogues without a user file.
+Explicit per-scope ProfileNames and four-family settings keep strict validation. Do not define another JSON envelope here. The task captures the configured
 or default path, existence and content hash as an explicit compiler input. The
 host reader rejects unknown/duplicate fields and invalid constant data with
 ORMPC006; Frontend attaches the pure dialect rules and resolves active sites.
-No-candidate builds follow the documented exemption instead of requiring a
-database configuration. Profile-only changes invalidate both host output and the
+No-candidate builds and legitimate profile-unknown sites require no database
+configuration; the latter retain their AOT source in Auto. Profile-only changes invalidate both host output and the
 actual Csc/native artifact through the state stamp.
 
 The private host invocation is a selected .NET host plus the packaged compiler DLL
@@ -412,8 +413,8 @@ host and compiler.
 | PCB-42 | Explicit/default/missing profiles file with source-only and referenced schema inputs | Exact Design selection/inference/error policy and input path/hash recording; no provider discovery or business factory execution |
 | PCB-43 | Edit only profile settings, selected names or version interval | Reanalysis uses the new pure rules/profile set and state stamp invalidates Csc/native output even if SQL text happens to match |
 | PCB-44 | Malformed UTF-8/JSON, duplicate/unknown fields/names, or invalid complete settings | ORMPC006 before any successful output handoff; no silent defaults or partial profile set |
-| PCB-45 | Schema ServerVersion uses approved two/three-component numeric token and optional separated suffix, or an unsupported series/spelling | Canonical whole-family interval/placeholder inference matches runtime default profile identity; no next-patch guess; invalid inference ORMPC006 |
-| PCB-46 | Empty defaultProfiles with every site explicitly selected, then one site loses its selection | First build valid; latter fails ORMPC006; no first-profile fallback |
+| PCB-45 | Schema ServerVersion uses approved two/three-component numeric token and optional separated suffix, or an unsupported series/spelling | Canonical whole-family interval/placeholder inference matches runtime default profile identity; no next-patch guess; unavailable inference ORMPC027, corrupt authoritative metadata ORMPC006/007 |
+| PCB-46 | Empty defaultProfiles with every site explicitly selected, then one site loses its selection | First build valid; latter is Auto profile-unknown/Require error; no first-profile guess |
 | PCB-47 | Exact private CLI flags, every exit/Outcome pair and malformed/mismatched responses | Only declared combinations accepted; source rejection retains original codes; stale hash ORMPC018 and protocol/process contradictions ORMPC019 |
 | PCB-48 | Cooperative stdin cancellation, unresponsive child and exit-0 cancellation race | Five-second grace then owned-tree termination; no eligible partial/current output or unrelated process cancellation |
 
@@ -466,3 +467,44 @@ than disabling diagnostics. Acceptance requires all mandatory lifecycle fixtures
 the actual native consumer, a complete runtime dependency check and the paired
 frontend/emitter/generator/schema integration. Record the real implementation
 commit; do not publish packages, merge or modify another product direction.
+
+## Fourth-round automatic product-package wiring
+
+Add `Inputs/ProviderProfileCatalogReader.cs` to this owner. Read only registered
+package-owned declarative profile assets supplied as explicit input items; hash
+their content/cohort and pass the normalized neutral models to Frontend. Do not
+load driver DLLs, scan a NuGet cache or invoke profile factories. Existing explicit
+JSON parsing remains available and malformed explicit configuration still fails.
+
+Common props/targets use an import guard and normalized-path/cohort deduplication.
+Each provider publishes exact Generators/Precompile dependencies and a small
+buildTransitive props item declaring its family, cohort and catalogue hash.
+NuGet imports each tool's targets through the dependency closure; provider assets
+must not manually Import the same targets. After all imports are present, the
+common preparation target resolves those declared families to the Precompile
+package's private catalogues and verifies their cohort/hash. The Generators target
+adds its matching mapping analyzer explicitly once. Ordinary
+NuGet analyzer assets do not by themselves prove correct transitive inclusion.
+The mapper remains active in Off/design-time builds. Pure SQL-core consumers do
+not acquire the database compiler/driver closure as a side effect. Package owns
+final nupkg assembly; this task owns the build hooks and synthetic package fixtures.
+
+Resolve dotnet from DOTNET_HOST_PATH and the selected SDK's established host
+fallback. Do not assume an MSBuild property named DotNetHostPath exists or ask the
+user to configure one. Use ArgumentList in the production task. Local probe Exec
+commands are not the production process-launch contract.
+
+Record every miss reason and candidate/replay identity in existing manifests.
+Mode/profile/catalogue/consumer-reference changes invalidate the same state stamp,
+including Auto→Off→Auto in one obj/bin directory. A corrupted host result or
+rewritten C# error fails even under Auto; clearing an output and building original
+source after that failure is forbidden. Restoring the original input is allowed
+only for a normal analysis miss established before committing generated output.
+
+Add PCB-49..55: one provider-only direct package reference; project-reference
+transitive consumer; two provider packages with one host/analyzer; no profile file;
+Off still generates DTO/Raw binders; missing host/cohort mismatch; and DOTNET_HOST_PATH
+resolution with no custom consumer property. Run ordinary build and actual native
+publish/run for the first/second/fifth cases using the existing verifier, without
+manual precompile commands or Interceptor features. The final package task repeats
+these against exact production nupkgs; it is not a start dependency.

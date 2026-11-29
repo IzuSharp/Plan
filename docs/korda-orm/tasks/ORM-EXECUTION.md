@@ -5,11 +5,12 @@ Status: `planned_candidate`; product implementation is not authorized by this pl
 ## Fixed decision, inputs and dependencies
 
 Implement the graph-pinned Design `implementation-spec.md` section 7 and contracts
-ORM-C01/C03/C04/C06/C07/C08 version 0.3.0, using Dapper.AOT **1.1.0** runtime unchanged.
+ORM-C01/C03/C04/C06/C07/C08/C09 version 0.4.0, using Dapper.AOT **1.1.0** runtime unchanged.
 Read `mature-execution.md`, `generation-integration.md` and
 `compile-time-design.md` section 5. Do not implement a Korda
-command execution loop, row iteration loop, worker pool, connection pool, retry
-policy or reflection mapper. Original DynamicParameters interception is a proved
+ordinary single-command execution loop, ordinary single-result row loop, worker
+pool, connection pool, retry policy or reflection mapper. The bounded Batch and
+MultipleResults leaves own the reviewed C09 adapter exception described below. Original DynamicParameters interception is a proved
 control/optional compatibility route; the default consumes typed layout cells.
 
 Start after ORM-FOUNDATION supplies the declarations and deterministic fakes below.
@@ -43,7 +44,13 @@ contract owner before editing consumers.
 | `Mapping.cs` | Generic static registration slot, immutable CompiledMapping and RowMember contracts |
 | `Metadata/ISchemaCatalogReader.cs`, `Metadata/SchemaReadOptions.cs` | The schema acquisition interface agreed with ORM-SCHEMA; reference the neutral Schema types without allowing discovery inside the generator |
 
-Own corresponding `tests/Orm/Execution/**`. The foundation/CI owner maintains root
+Own common files immediately under `src/Orm/Execution/`, its `Compiled/` and
+`Metadata/` subdirectories, and corresponding `tests/Orm/Execution/` cases. Do not
+claim `Execution/Batch/`, `Execution/MultipleResults/` or `Execution/Raw/`, or their
+separate `tests/Orm/Batch/`, `tests/Orm/MultipleResults/` and `tests/Orm/RawSql/` roots.
+Those independently accepted leaves compile into the same Execution assembly.
+Register this task as `orm-execution-core`; `orm-execution` is the aggregate.
+Do not use recursive core routing that captures those leaf paths. The foundation/CI owner maintains root
 projects and registration files. Do not edit providers, generator emitters,
 renderers or historical native engines. The metadata interface adds a real SchemaModel
 project dependency; the shared module registry must record it before acceptance.
@@ -83,14 +90,21 @@ public abstract class ProviderServices
         SqlTypeDescriptor sourceType, string? conversionId = null);
     public abstract Func<DbDataReader, int, DynamicCell> BindDynamicReader(
         SqlTypeDescriptor sourceType, string? conversionId = null);
+    public abstract Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(
+        DbDataReader reader, int ordinal);
     public abstract void ValidateReaderColumn(DbDataReader reader, int ordinal,
         ResultColumn expected, RowMember member);
 }
 
 public abstract class ParameterEncoder
 {
-    public abstract DbParameter Create<T>(DbCommand command, SqlType<T> type,
+    public DbParameter Create<T>(DbCommand command, SqlType<T> type,
+        T value, ParameterOccurrence occurrence)
+        => Create(ParameterTarget.For(command), type, value, occurrence);
+    public abstract DbParameter Create<T>(in ParameterTarget target, SqlType<T> type,
         T value, ParameterOccurrence occurrence);
+    public abstract DbParameter CreateOutput<T>(in ParameterTarget target, SqlType<T> type,
+        ParameterDirection direction, T input, ParameterOccurrence occurrence);
 }
 
 public interface IProviderWriteCodec<T>
@@ -98,6 +112,9 @@ public interface IProviderWriteCodec<T>
     void ValidateType(SqlTypeDescriptor type);
     void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence);
     DbParameter Create(DbCommand command, SqlType<T> type, T value,
+        ParameterOccurrence occurrence)
+        => Create(ParameterTarget.For(command), type, value, occurrence);
+    DbParameter Create(in ParameterTarget target, SqlType<T> type, T value,
         ParameterOccurrence occurrence);
 }
 
@@ -128,7 +145,7 @@ public sealed class ProviderCodecCatalogBuilder
 
 public sealed class LayoutCommandFactory : Dapper.CommandFactory<BoundArguments>
 {
-    public LayoutCommandFactory(ParameterEncoder encoder);
+    public LayoutCommandFactory(ParameterEncoder encoder, ProviderServices services);
     public override DbCommand GetCommand(DbConnection connection, string sql,
         CommandType commandType, BoundArguments args);
     public override void AddParameters(in Dapper.UnifiedCommand command,
@@ -145,11 +162,13 @@ public abstract class CompiledMapping<T>
     public ImmutableArray<RowMember> Members { get; }
     public abstract Dapper.RowFactory<T> Bind(
         ResultShape shape, ProviderServices services);
+    public abstract Dapper.RowFactory<T> BindRaw(ProviderServices services);
 }
 
 public static class Mapping<T>
 {
     public static void Register(CompiledMapping<T> mapping);
+    public static void RegisterGenerated(CompiledMapping<T> mapping, string mappingIdentity);
     public static CompiledMapping<T> Get();
 }
 ```
@@ -262,8 +281,16 @@ Accept. Missing/type/index failures retain BIND-001/002/003. This method neither
 creates a command nor boxes the stored T into a required object protocol.
 
 CompiledMapping stores immutable member metadata, not a live reader or session.
-Register uses Interlocked.CompareExchange against null; a duplicate or missing
-registration is KORM-MAP-001. Bind compares the DTO's logical degree/member names
+Manual Register uses Interlocked.CompareExchange against null and remains strict;
+a duplicate manual or missing registration is KORM-MAP-001. Generated registration
+uses one atomic immutable registration record containing mapping and identity.
+RegisterGenerated with the same nonempty canonical identity is idempotent across
+assemblies/concurrent callers; a different identity, or collision with an explicit
+manual registration, fails KORM-MAP-001. Do not compare registrar class names.
+`CompiledRowAttribute(Type rowType, Type registrarType, string mappingIdentity)`
+carries the exact generator-owned canonical fingerprint. Manual Register does not
+become idempotent. The full identity algorithm is in ORM-GENERATOR and Design
+generation-integration. Bind compares the DTO's logical degree/member names
 against ResultShape.Members, not the physical Columns length. Match exact aliases,
 CLR/nullability and explicit conversion metadata, calling ValidateResult on scalar
 leaves. Acquire each known member T's closed BindReader<T> delegate once and store
@@ -447,7 +474,7 @@ with the following exact adaptation:
 
 1. Reject a non-Text command type before CreateCommand. The public infrastructure
    constructor is `LayoutCommandFactory(ParameterEncoder
-   encoder)`. Store only that immutable encoder; do not keep a live command, visitor
+   encoder, ProviderServices services)`. Store those immutable references; do not keep a live command, visitor
    or per-command mutable state on the factory singleton.
 2. GetCommand creates `connection.CreateCommand()` into a local variable. Inside
    try, assign SQL and CommandType.Text, then call `Bind(DbCommand, BoundArguments)`.
@@ -460,9 +487,11 @@ with the following exact adaptation:
    command, retain a second cleanup exception in `primary.Data["KordaCleanupException"]`,
    and rethrow the primary with its original stack. A failing Dispose must not
    replace the binding failure. Do not include parameter values in diagnostic data.
-5. AddParameters(in UnifiedCommand, args) delegates to the same Bind with
-   `command.Command!`; reject an unavailable command/batch case explicitly. The
-   UnifiedCommand constructor is internal and must not be called externally.
+5. AddParameters(in UnifiedCommand, args) selects its public Command or
+   BatchCommand and forwards through the C09 ParameterTarget overload. Neither
+   case dereferences Command! blindly. The ordinary Runtime call keeps its
+   original path; the explicit native coordinator invokes the same target binder
+   directly. UnifiedCommand constructors remain internal and are never called.
 6. No command caching in this baseline: CanPrepare=false and TryRecycle=false.
    UpdateParameters clears the collection and calls Bind; do not promise an
    in-place update optimization that has not been measured and accepted.
@@ -611,7 +640,9 @@ match its placeholder/statement semantics. The declared-sql-v2 fingerprint domai
 includes exact SQL bytes, profile, layout, ListParameters, each occurrence's
 Constraint and result metadata. A no-Fluent/no-generator consumer can Bind such a
 template and pass a deliberate handwritten CompiledMapping to ToList/ToListAsync/
-StreamAsync. Do not add a competing raw SQL binder or bypass the session lease.
+StreamAsync. The fourth-round Raw leaf adds the separate caller-text facade and static
+argument-capture front end, then joins this same typed codec/session/factory seam.
+It does not fabricate a Fluent AST or bypass the session lease.
 
 ### Nonquery mutations
 
@@ -707,7 +738,7 @@ python3 tests/Orm/Execution/check.py --mode native
 python3 eng/ci/impact.py origin/main --output artifacts/plan.json
 ```
 
-Register module `orm-execution` with its actual source/test roots and project/link
+Register module `orm-execution-core` with its nonoverlapping source/test roots and project/link
 inputs. Source changes select generator/provider/integration/package consumers;
 its own fake tests start no database. Packet changes in Plan select document-link
 checks only. Product compilation never moves into document CI.
@@ -735,8 +766,10 @@ PreparedParameterWriter.Validate calls public ParameterCapture.Validate(in token
 occurrence) before its closed codec's ValidateValue. That helper delegates to the
 same pure constraint validator used by ordinary Bind. It never captures again.
 Add creates one parameter per fixed occurrence without resnapshotting. The factory
-base reuses the local GetCommand cleanup, forwards UnifiedCommand.Command without
-calling its internal constructor, and keeps CanPrepare/TryRecycle false.
+base reuses the local GetCommand cleanup, selects public UnifiedCommand.Command
+or BatchCommand through ParameterTarget without calling its internal constructor,
+and keeps CanPrepare/TryRecycle false. PreparedParameterWriter.Add retains its
+DbCommand overload as a forwarder to the new in-ParameterTarget overload.
 
 OrmSession owns the exact weak-key compiled-plan metadata cache in the Design.
 Keys identify the actual immutable profile/layout plan and services/catalog, never
@@ -821,3 +854,588 @@ before admission, connection command creation or parameter writes. Missing or
 changed transport is KORM-EXEC-001. Add positive runtime/compiled frame-parameter
 fixtures and negative missing/changed-setting fixtures with command-create count
 zero. A caller cannot enable Prepare while retaining the same accepted profile.
+
+
+## Fourth-round C09 shared infrastructure — exact owner
+
+This section is the authoritative complete shared seam for Batch, MultipleResults
+and Raw. They are directories in the same `Korda.Orm.Execution` assembly, with
+independent CI modules and tests; do not create new public product packages or
+circular project references. Core accepts Types/Rendering/Schema; Batch accepts
+Core/Types/Rendering; MultipleResults accepts Core/Batch; Raw accepts Core and
+MultipleResults for its grid conveniences. Each new leaf can start with Foundation
+contracts/fakes. BatchPlan is `public sealed partial class BatchPlan`: Batch owns
+its nonquery engine and unmapped reader acquisition; MultipleResults owns
+`MultipleResults/BatchPlan.Results.cs`. `ExecutionCommand.QueryMultiple` is an
+extension in `MultipleResults/ExecutionResultExtensions.cs`. Core never calls a
+leaf during ordinary Query/Execute. Raw argument classes implement the internal
+closed interface below; Batch has no dependency on RawParameterBindings.
+
+### Common entry, target and provider capability declarations
+
+```csharp
+public readonly struct ParameterTarget
+{
+    public static ParameterTarget For(DbCommand command);
+    public static ParameterTarget For(DbBatchCommand command, ProviderServices services);
+    public DbParameterCollection Parameters { get; }
+    public DbParameter CreateParameter();
+}
+
+public sealed record ParameterNameRules(bool Named, bool Positional, StringComparer Comparer);
+
+public sealed record ProviderExecutionCapabilities(
+    bool NativeBatch, bool MultipleResults, bool StoredProcedures,
+    bool OutputParameters, bool InputOutputParameters,
+    bool PerCommandRecordsAffected);
+
+// Add to ProviderServices, retaining all existing members:
+public abstract ParameterEncoder Parameters { get; }
+public abstract ParameterNameRules GetParameterNameRules(CommandType commandType);
+public abstract ProviderExecutionCapabilities GetExecutionCapabilities(DbConnection connection);
+public abstract int GetDefaultCommandTimeout(DbConnection connection);
+public abstract DbParameter CreateBatchParameter(DbBatchCommand command);
+public abstract void ValidateOutput<T>(SqlType<T> type, ParameterDirection direction);
+public abstract T ReadOutput<T>(DbParameter parameter, SqlType<T> type);
+public abstract Func<DbDataReader, int, T> BindRawReader<T>(
+    DbDataReader reader, int ordinal, RowMember member);
+public abstract Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(
+    DbDataReader reader, int ordinal);
+
+public sealed class ExecutionCommand
+{
+    internal ExecutionCommand(string sql, SqlProfile profile, CommandType commandType,
+        CommandOptions options, IExecutionArguments arguments, ExecutionResultContract result);
+    public string Sql { get; }
+    public SqlProfile Profile { get; }
+    public CommandType CommandType { get; }
+    public CommandOptions Options { get; }
+    public ResultShape? DeclaredResult { get; }
+    internal IExecutionArguments Arguments { get; }
+    internal ExecutionResultContract Result { get; }
+    internal bool TryClaim();
+    internal void MarkCompleted();
+    internal void MarkFailed();
+}
+
+public static class ExecutionCommandExtensions
+{
+    public static ExecutionCommand AsCommand(this BoundMutation command,
+        CommandOptions? options = null);
+    public static ExecutionCommand AsCommand<T>(this BoundCommand<T> command,
+        CommandOptions? options = null, CompiledMapping<T>? mapping = null);
+    public static int Execute(this ExecutionCommand command, OrmSession session);
+    public static Task<int> ExecuteAsync(this ExecutionCommand command,
+        OrmSession session, CancellationToken cancellationToken = default);
+}
+```
+
+ParameterTarget stores exactly one command reference; its batch form additionally
+stores the immutable ProviderServices reference. Default/null/invalid targets fail
+before accessing a provider. CreateParameter is fixed: DbCommand.CreateParameter
+for a command; DbBatchCommand.CreateParameter when CanCreateParameter is true;
+otherwise call services.CreateBatchParameter on that batch command. That hook
+performs a closed provider type check and returns a fresh unattached parameter
+from the provider's public constructor. Npgsql returns NpgsqlParameter, MySQL
+returns MySqlParameter; SQLite rejects batch construction. An unsupported custom
+provider fails preflight, not a guessed temporary command. No attached parameter
+is moved, and all parameters are added once by the caller.
+
+The LayoutCommandFactory constructor is now exactly (ParameterEncoder encoder,
+ProviderServices services); each provider constructs it with its encoder and this.
+The compiled factory likewise has a protected ProviderServices constructor. Both
+can select ParameterTarget.For(batchCommand, services) without a hidden lookup.
+
+GetExecutionCapabilities validates the concrete connection and reflects both the
+reviewed driver capabilities and connection.CanCreateBatch. NativeBatch is not a
+one-round-trip or wire-protocol claim. GetDefaultCommandTimeout returns the
+connection's configured nonnegative command default without creating a command;
+MySQL reads the public connection-string builder setting with the driver's range
+clamp, PostgreSQL its configured CommandTimeout, SQLite its DefaultTimeout.
+GetParameterNameRules supplies provider-owned style/equivalence metadata without
+referencing Raw types: Text uses (true,true,OrdinalIgnoreCase) for PostgreSQL/MySQL
+and (true,false,Ordinal) for SQLite. The common StoredProcedure subset requires
+named parameters on PostgreSQL/MySQL, and SQLite rejects it. Raw checks canonical
+duplicate names using that comparer and rejects mixed/gapped/unsupported styles
+before command creation. The shared codec assigns ParameterName=occurrence.Name;
+Fluent PostgreSQL occurrences already have empty Name, other rendered occurrences
+have pN, and Raw supplies canonical prefix-free names or empty positional names.
+There is no SQL scan, post-add parameter renaming or driver switch in Raw.
+Commands/procedures and all directions are validated before acquisition/creation.
+ReturnValue remains unsupported in the common C09 surface.
+
+ExecutionCommand freezes only metadata and already captured typed inputs. It has
+no connection/session owner, no public constructor, no global cache and no runtime
+member inspection. Raw Command uses the calling session only to snapshot profile
+and effective command options; a compatible later session may execute the entry.
+AsCommand has no session argument because the bound template already owns its
+profile. It validates options and pure arguments, preserves an optional explicit
+mapping, and allocates the entry before the final nonthrowing CAS
+that transfers the bound invocation's consumption state. CAS failure throws
+EXEC-006; failures before it leave the original usable. After success, both the
+original and any competing aliases cannot execute it. The new entry starts Fresh.
+
+Claim/complete/fail state is shared reference state, not copied by a record. An
+entry's ordinary Execute uses the same C04 preflight/admission/cleanup order and
+original typed Dapper.AOT nonquery call. It does not invoke Batch or allocate a
+one-item plan. Ordinary Fluent/Raw single calls need not allocate ExecutionCommand.
+
+### Typed binding and output codec additions
+
+```csharp
+// ParameterEncoder: preserve the old overload as this concrete forwarder.
+public DbParameter Create<T>(DbCommand command, SqlType<T> type, T value,
+    ParameterOccurrence occurrence)
+    => Create(ParameterTarget.For(command), type, value, occurrence);
+public abstract DbParameter Create<T>(in ParameterTarget target, SqlType<T> type,
+    T value, ParameterOccurrence occurrence);
+public abstract DbParameter CreateOutput<T>(in ParameterTarget target, SqlType<T> type,
+    ParameterDirection direction, T input, ParameterOccurrence occurrence);
+
+// IProviderWriteCodec<T>: old DbCommand overload forwards identically.
+DbParameter Create(in ParameterTarget target, SqlType<T> type, T value,
+    ParameterOccurrence occurrence);
+
+// Optional closed interface on that SAME registered write-codec object.
+public interface IProviderOutputCodec<T>
+{
+    void ValidateDirection(SqlType<T> type, ParameterDirection direction);
+    DbParameter CreateOutput(in ParameterTarget target, SqlType<T> type,
+        ParameterDirection direction, T input, ParameterOccurrence occurrence);
+    T ReadOutput(DbParameter parameter, SqlType<T> type);
+}
+
+// PreparedParameterWriter<T>, in addition to its existing DbCommand Add:
+public void Add(in ParameterTarget target, in CapturedParameter<T> value,
+    ParameterOccurrence occurrence);
+```
+
+Do not add another registry. The existing GetWrite<T> lookup returns the registered
+closed codec; output validation/creation/decoding additionally requires it to
+implement IProviderOutputCodec<T>. Only Output and InputOutput are accepted by
+that interface. For InputOutput validate/copy the already frozen input exactly as
+an ordinary input; for Output ignore the input argument and initialize the
+parameter with its declared type plus DBNull. Required NULL is evaluated on
+returned output decoding, not by pretending an output-only slot has an input.
+Direction and unsupported provider/type failures occur in preflight. Decoding
+uses closed provider type checks/conversion delegates, never Convert.ChangeType,
+reflection, dynamic generics or mutation of an anonymous argument object.
+
+### Internal argument and completion protocol
+
+```csharp
+internal readonly record struct SingleExecutionContext(
+    DbConnection Connection, DbTransaction? Transaction, string Sql,
+    CommandType CommandType, int TimeoutSeconds, ProviderServices Services,
+    PendingOutputValues Outputs);
+
+internal interface IExecutionArguments
+{
+    ImmutableArray<IOutputSlot> OutputSlots { get; }
+    void Preflight(ProviderServices services, CommandType commandType);
+    void Bind(in ParameterTarget target, ProviderServices services);
+    void CaptureOutputs(in ParameterTarget target, ProviderServices services,
+        PendingOutputValues pending);
+    DbCommand CreateCommand(in SingleExecutionContext context);
+    int ExecuteOriginal(in SingleExecutionContext context);
+    Task<int> ExecuteOriginalAsync(SingleExecutionContext context,
+        CancellationToken cancellationToken);
+}
+
+public sealed class OutputValue<T>
+{
+    public OutputValue();
+    public bool IsAvailable { get; }
+    public T Value { get; }
+    public bool TryGetValue(out T value);
+}
+
+internal interface IOutputSlot
+{
+    bool TryClaim();
+    void FailClaimed();
+}
+
+internal sealed class PendingOutputValues
+{
+    internal void AddClaim(IOutputSlot slot);
+    internal void Stage<T>(OutputValue<T> slot, T value);
+    internal void Publish();
+    internal void Discard();
+}
+```
+
+Use one immutable closed implementation per input family: runtime BoundArguments,
+compiled TArgs and Raw's frozen typed cells. Preflight performs complete pure/type/
+provider validation with no command/parameter creation or getter/snapshot repeat.
+Bind writes the already validated ordered cells to either target. CaptureOutputs
+uses that same immutable layout's exact ordinals and closed output codecs while
+the provider parameters are alive, then calls pending.Stage<T>. All three methods
+are statically implemented; there is no object-array fallback or MakeGenericType.
+
+CreateCommand calls the appropriate public typed CommandFactory.GetCommand with
+its closed arguments, assigns the validated connection/transaction/timeout inside
+a local cleanup guard, and returns ownership only when initialization succeeds.
+The direct reader adapter uses that method. Native Batch calls Bind directly on
+each provider BatchCommand. ExecuteOriginal/Async dispatch to the original
+DapperAotExtensions.Command<TArgs>(...).Execute/ExecuteAsync with a statically
+closed adapter. The arguments interface is internal: generated application code
+continues to use the existing public compiled factories and Raw binding registrar.
+
+For outputs on original single/sequential execution, use an invocation-local
+CommandFactory<TArgs> decorator. It forwards GetCommand/Add/Update and, in
+PostProcess, forwards the original callback then CaptureOutputs using the public
+UnifiedCommand target. The original runtime calls PostProcess before disposing
+its command. The decorator stages values only: it never publishes them and never
+stores state on a global factory. Set CanPrepare/TryRecycle=false and preserve
+RequirePostProcess=true for an output-bearing decorator. No-output calls may use
+the original factory directly. A disposal failure makes the outer operation fail
+and discard staged outputs. This does not repair arbitrary original-runtime
+exception precedence; the stronger primary+all-cleanup guarantee applies to the
+new direct reader/native batch lease whose resources the adapter owns.
+
+OutputValue<T> internally implements IOutputSlot and transitions Fresh→Claimed→
+Published or Failed. A failed/claimed/published slot cannot be reset or claimed
+again. Detect duplicate slot reference identity across entries during deterministic
+preflight. After plan/entry claim, claim that entry's slots in their frozen order
+and record each successful claim with AddClaim. On a race, the claimed entry and
+already claimed slots remain consumed, unclaimed suffix stays fresh, no command
+is sent, and only this operation's owned claims are marked Failed. Never mark a
+slot owned by a competing invocation as failed.
+
+Stage stores closed typed value/slot pairs privately. Decode and validate every
+output before publication. Publish is an internal nonthrowing assignment loop
+that runs only after successful full execution, exact grid-arity validation,
+reader/command cleanup and owned transaction commit/cleanup/connection restoration.
+No application callback runs during Publish; Volatile publication makes the value
+visible before IsAvailable becomes true. A consumer must not infer cross-slot
+atomic visibility from concurrent polling. Discard clears staged values and marks
+this operation's claims failed. Value before successful publication throws
+KORM-EXEC-OUTPUT; TryGetValue returns false/default. Early grid disposal, cancellation,
+shape error, missing/extra results, provider failure, cleanup failure or uncertain
+commit always discard. Input/output source values were captured before admission.
+
+### Core verification additions and boundary corrections
+
+Add deterministic core cases for target union/default/closed fallback creation,
+input versus output NULL handling, duplicate/cross-session output slot claims,
+AsCommand allocation/validation/CAS boundaries, generated-registration idempotence
+and conflict, original PostProcess staging before disposal, disposal failure after
+staging, and unavailable output values before/after early disposal. Keep old
+strict Bind tests alongside BindRaw's static-plan reader-name tests in the Raw
+packet. Add First/FirstOrDefault/Single/SingleOrDefault sync/async facades using the
+original Dapper.AOT methods, including empty/many/required-NULL distinctions and
+the identical C04 lease/claim order. Raw ExecuteScalar uses its explicit declared
+scalar policy; do not equate no row, database NULL and failed conversion.
+
+Existing C04 EX01–EX40 cases and performance budgets remain required. The initial
+fourth-round research Native slice is evidence for selected mechanisms, not a
+claim that this full interface or every added task is implemented. Batch/Grid
+fault and database acceptance belongs to their independent packets. Do not add
+recursive core ownership, new packages, dynamic parameter discovery, whole-runtime
+forks or changes to the Korda product during this documentation task.
+
+
+### Unmapped reader acquisition lease
+
+```csharp
+internal interface IExecutionReaderLease : IDisposable, IAsyncDisposable
+{
+    DbDataReader? Reader { get; }
+    void FinishCurrent();
+    ValueTask FinishCurrentAsync();
+    bool OpenNextCommand();
+    ValueTask<bool> OpenNextCommandAsync(CancellationToken cancellationToken);
+    void Complete();
+    ValueTask CompleteAsync(CancellationToken cancellationToken);
+    void Abort(Exception? primary);
+    ValueTask AbortAsync(Exception? primary);
+}
+```
+
+Reader is null only for an empty/no-current-command lease. The interface is shared
+core infrastructure and contains no ResultReader/BatchPlan type. Batch supplies
+its native/sequential implementation; MultipleResults supplies the single-command
+implementation using ExecutionCommand.Arguments.CreateCommand. ResultReader owns
+all rowset navigation. It calls FinishCurrent exactly once after the provider
+reader reports no more results; this stages outputs and releases reader/command
+resources while retaining session/transaction ownership. OpenNextCommand is legal
+only after FinishCurrent and returns false when no command remains. Native and
+single-command sources always return false. Sequential Batch dispatches its next
+already claimed/prevalidated entry and retains the same lease/transaction.
+
+Complete is legal only after all sources exhaust; it commits an owned transaction,
+finishes cleanup and publishes staged outputs. Abort with a primary exception
+preserves that object and attempts every remaining cleanup, attaching secondary
+failures; with no primary it throws the first cleanup failure after trying all.
+Dispose is idempotent Abort(null), never implicit Complete. Finalization releases
+the session/connection resources at most once. No provider-reader proxy is needed,
+so the rejected WrappedDbDataReader net11 annotation issue is not inherited.
+
+
+### Result contract discriminant and preserved explicit mapping
+
+```csharp
+internal enum ExecutionResultKind { UnknownRaw, NonQuery, DeclaredSingle }
+
+internal sealed class ExecutionResultContract
+{
+    internal static ExecutionResultContract UnknownRaw { get; }
+    internal static ExecutionResultContract NonQuery { get; }
+    internal static ExecutionResultContract Single<T>(ResultShape shape,
+        CompiledMapping<T>? mapping = null);
+    internal ExecutionResultKind Kind { get; }
+    internal DeclaredExecutionResult? Declared { get; }
+}
+
+internal abstract class DeclaredExecutionResult
+{
+    internal abstract ResultShape Shape { get; }
+    internal abstract Type ResultClrType { get; }
+}
+internal interface IDeclaredExecutionResult<T>
+{
+    Dapper.RowFactory<T> Bind(ProviderServices services);
+}
+internal sealed class DeclaredExecutionResult<T> : DeclaredExecutionResult,
+    IDeclaredExecutionResult<T>
+{
+    internal DeclaredExecutionResult(ResultShape shape, CompiledMapping<T>? mapping);
+    internal override ResultShape Shape { get; }
+    internal override Type ResultClrType { get; }
+    public Dapper.RowFactory<T> Bind(ProviderServices services);
+}
+```
+
+UnknownRaw means unknown zero/many rowsets. NonQuery asserts exactly zero rowsets.
+DeclaredSingle asserts one typed rowset and carries its shape plus optional
+explicit mapping. Only Single<T> creates the latter; its closed carrier uses the
+supplied mapping or Mapping<T>.Get and strict Bind. There is no new registry.
+ExecutionCommand.DeclaredResult is the nullable projection of Result.Declared.Shape,
+not the source of truth for result-kind classification. BindMutation/Ddl/compiled
+nonquery entries use NonQuery; Raw text/procedure use UnknownRaw; bound/compiled
+queries use Single<T>. A user-declared SQL template is a caller semantic assertion,
+not parser proof. A contradiction is a result-contract error.
+
+AsCommand<T>(bound, options, mapping) retains the explicit mapping. CompiledQuery's
+constructor-supplied mapping survives its AsCommand path. A Read<T> uses the closed
+IDeclaredExecutionResult<T> check; a different requested T fails rather than being
+remapped permissively. ResultClrType is diagnostic/preflight metadata only, never
+a reflection factory key. A sequence containing UnknownRaw and DeclaredSingle
+fails mixed-grid preflight. Known-zero entries do not themselves cause ambiguity;
+UnknownRaw plus NonQuery can use Raw result binding, and all NonQuery requires
+zero rowsets. Public nullable DeclaredResult alone cannot make these decisions.
+
+The untyped QueryMultiple facade does not know a future Read<T>'s DTO. All available
+entry/profile/input/output/result-kind checks occur before dispatch; its later
+requested-T mapping/registration check happens in Read<T> before reading a row,
+with a provider reader already acquired. Such a failure aborts the operation and
+publishes no outputs; do not promise it sent no SQL. Typed two-/three-result helpers
+know every T in advance and bind their requested factories before dispatch. Known
+DeclaredSingle mappings are also available for deterministic preflight.
+
+### Compiled factory and entry additions (one C07/C09 bridge)
+
+```csharp
+// Replace the old DbCommand-only generated Add body, do not duplicate it.
+public abstract class CompiledArgumentFactory<TArgs> : Dapper.CommandFactory<TArgs>
+    where TArgs : struct
+{
+    protected CompiledArgumentFactory(ProviderServices services);
+    public abstract void Validate(in TArgs args);
+    protected abstract void Add(in ParameterTarget target, in TArgs args);
+    internal void BindTarget(in ParameterTarget target, in TArgs args);
+    // Existing sealed GetCommand/AddParameters/UpdateParameters/CanPrepare/TryRecycle remain.
+}
+// Add to CompiledQuery<TArgs,TResult> and CompiledCommand<TArgs>:
+public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null);
+```
+
+The base stores the immutable ProviderServices. GetCommand creates a command and
+calls Add with ParameterTarget.For(command) under the existing local cleanup
+guard; AddParameters/UpdateParameters use public UnifiedCommand.Command or
+BatchCommand and the appropriate target factory. BindTarget forwards to that same
+generated Add body. Each generated factory constructor calls base(services).
+PreparedParameterWriter's old DbCommand Add forwards to its target Add. No
+consumer friendship, runtime generic construction or duplicate write protocol is
+introduced. The generator emits only the target-aware Add body.
+
+AsCommand validates options and invokes the existing pure CompiledArgumentValidator
+before copying the already captured struct into a fresh closed entry adapter. It
+never snapshots again, prepares a provider factory or acquires a session. The
+reusable compiled plan and its explicit mapping are retained by reference; request
+values occur only in the invocation entry. Provider preparation happens at entry
+execution against its actual compatible session/services. Each call creates one
+fresh single-use entry. Source lowering may use it only where the original bound
+region is proved single-use; escaped/aliased original bounds retain EXEC-006.
+
+CompiledQuery adds First, FirstOrDefault, Single and SingleOrDefault with
+`(OrmSession session, in TArgs args)`, and corresponding Task<T>/Task<T?> Async
+methods with `(OrmSession session, TArgs args, CancellationToken cancellationToken
+= default)`. Use TResult for those exact return types. The original QueryFirst/
+QuerySingle Runtime methods, generated RowFactory, pure-validator order and C04
+ownership rules remain unchanged. The complete public declarations are repeated
+in compile-time-design section 5.2 and tested by the API fixture; this packet and
+that section must agree before implementation begins.
+
+
+### Exact Fluent cardinality extension signatures
+
+Add the following members to QueryExecutionExtensions. Query/ReturningMutation
+terminals use their already captured values and the session's CommandOptions.
+There is no new terminal ParameterValues or CommandOptions overload: explicitly
+bind a rendered template when supplying an external ParameterValues collection.
+BoundCommand's explicit mapping overload is the deliberate override; no default
+registration is mutated. Synchronous preflight/admission and Async completion
+boundaries remain identical to ToList/ToListAsync.
+
+```csharp
+public static T First<T>(this Query<T> query, OrmSession session);
+public static Task<T> FirstAsync<T>(this Query<T> query,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? FirstOrDefault<T>(this Query<T> query, OrmSession session);
+public static Task<T?> FirstOrDefaultAsync<T>(this Query<T> query,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T Single<T>(this Query<T> query, OrmSession session);
+public static Task<T> SingleAsync<T>(this Query<T> query,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? SingleOrDefault<T>(this Query<T> query, OrmSession session);
+public static Task<T?> SingleOrDefaultAsync<T>(this Query<T> query,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T First<T>(this ReturningMutation<T> mutation, OrmSession session);
+public static Task<T> FirstAsync<T>(this ReturningMutation<T> mutation,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? FirstOrDefault<T>(this ReturningMutation<T> mutation, OrmSession session);
+public static Task<T?> FirstOrDefaultAsync<T>(this ReturningMutation<T> mutation,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T Single<T>(this ReturningMutation<T> mutation, OrmSession session);
+public static Task<T> SingleAsync<T>(this ReturningMutation<T> mutation,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? SingleOrDefault<T>(this ReturningMutation<T> mutation, OrmSession session);
+public static Task<T?> SingleOrDefaultAsync<T>(this ReturningMutation<T> mutation,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T First<T>(this BoundCommand<T> command, OrmSession session);
+public static Task<T> FirstAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? FirstOrDefault<T>(this BoundCommand<T> command, OrmSession session);
+public static Task<T?> FirstOrDefaultAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T Single<T>(this BoundCommand<T> command, OrmSession session);
+public static Task<T> SingleAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T? SingleOrDefault<T>(this BoundCommand<T> command, OrmSession session);
+public static Task<T?> SingleOrDefaultAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CancellationToken cancellationToken = default);
+public static T First<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping);
+public static Task<T> FirstAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping,
+    CancellationToken cancellationToken = default);
+public static T? FirstOrDefault<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping);
+public static Task<T?> FirstOrDefaultAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping,
+    CancellationToken cancellationToken = default);
+public static T Single<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping);
+public static Task<T> SingleAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping,
+    CancellationToken cancellationToken = default);
+public static T? SingleOrDefault<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping);
+public static Task<T?> SingleOrDefaultAsync<T>(this BoundCommand<T> command,
+    OrmSession session, CompiledMapping<T> mapping,
+    CancellationToken cancellationToken = default);
+```
+
+Required one-row variants use original QueryFirst/QuerySingle; OrDefault uses the
+matching Runtime variant. Tokenize/typed required-NULL checks remain those of the
+same RowFactory. Empty nonnullable value T returns default(T) only for OrDefault;
+Single rejects a second row; First permits one. All source-generated cardinality
+calls retain earlier pure binding and once-only captured business expressions.
+
+
+### Raw scalar and DynamicRecord mapping — complete special cases
+
+ScalarCompiledMapping<T>.Members remains Empty; its BindRaw override must not run
+the ordinary DTO alias/member-matching algorithm. With no first row, preserve the
+mature no-Tokenize empty-result behavior. On a rowful result, require exactly one
+physical column and use ordinal0 with its actual reader alias, not a synthetic
+Value alias. Construct the closed scalar RowMember and call BindRawReader<T>
+once. Nonnullable/nullable value T retains its closed generic null policy. Raw
+string/byte[] scalars have no declared SQL nullability and use nullable reference
+semantics; a caller requiring strict SQL NonNull uses an explicit declared shape
+or explicit mapping. Extra columns fail MAP-002 for Query<T>/Grid Read<T> scalar
+mapping. Raw ExecuteScalar is a separate first-column terminal and may ignore
+extra columns/rows under its already specified policy.
+
+Raw DynamicRecord uses the exact ProviderServices.BindRawDynamicReader signature
+above. It returns a closed typed cell reader selected from the existing immutable
+codec catalog using the actual provider reader metadata. There is no parallel
+registry, runtime generic construction, delegate.Target inspection, object-cell
+fallback, GetSchema discovery command or extra schema query.
+
+DynamicRecordCompiledMapping.BindRaw uses this fixed algorithm:
+
+1. Tokenize records each actual alias in order; require nonempty aliases unique
+   under OrdinalIgnoreCase for Raw. It calls BindRawDynamicReader(reader, ordinal)
+   once per physical column and stores the resulting delegates in invocation-local
+   state. It does not decode values just to discover a shape.
+2. The first Read invokes those delegates once to obtain owned DynamicCell values.
+   Construct one ResultShape.Flat from each cell.Type plus its retained alias and
+   ordinal, then cache that immutable shape in the factory's invocation-local
+   state. Shape construction uses those explicit descriptors, never reflection.
+3. Each subsequent Read invokes the same delegates and checks complete descriptor
+   equality against that shape. A type/nullability/facet/conversion mismatch is
+   MAP-002; do not mutate the cached shape or silently choose a new column carrier.
+   Return an owned immutable cell array with the same shape. No request state is
+   shared across grids, sessions or globally cached factories.
+4. Without declared schema nullability, Raw dynamic descriptors are nullable:
+   value families use the statically known nullable T closure and reference
+   families their nullable descriptor. Both NULL and non-NULL values therefore
+   have the same descriptor. Numeric precision/length facets are never inferred
+   from one observed value. A NULL lacking enough metadata to select a supported
+   closed descriptor is MAP-002 and requires an explicit declaration; it is not
+   silently an object or Text cell.
+5. PostgreSQL/MySQL use their stable wire type/identity/signedness metadata and
+   the leaf's fixed canonical closed codec rules. SQLite additionally validates
+   actual non-NULL storage on every row; a later change is MAP-002, not implicit
+   numeric/text conversion. Its first NULL may use a known unambiguous declared
+   storage descriptor; an untyped NULL expression with none fails MAP-002. The
+   SQLite pin reports BLOB/byte[] for an undeclared NULL, so its Raw dynamic NULL
+   fallback admits only proven INTEGER/REAL/TEXT declarations; an ambiguous first
+   NULL including BLOB metadata requires Declare. An empty result still never
+   tokenizes and cannot certify a runtime shape.
+
+The initial Raw dynamic classifier admits only provider metadata for which the
+provider packet defines an unambiguous canonical existing scalar codec. Do not
+infer Boolean from arbitrary integers, UUID/date/decimal/JSON from ordinary text,
+or domain/enum/array/range/composite intent from an arbitrary type name. Those
+values require a supported explicit DTO/conversion/declaration unless the leaf
+explicitly supplies a fixed supported raw metadata classification. This is a
+closed provider policy, not a claim that the database lacks those types.
+
+Closed Row<T1,...,TN> Raw mapping keeps the existing Value1...ValueN member aliases
+and static member/null policies; it is not an implicit ordinal-only mapper for
+arbitrarily named columns. All these paths preserve strict Fluent Bind unchanged.
+
+Add core/driver protocol acceptance cases: scalar alias freedom with one column;
+scalar extra-column rejection versus ExecuteScalar's separate policy; required
+versus nullable value/reference NULL; DynamicRecord first-row flat-shape creation
+from typed cells without a second decode; stable descriptors across NULL/non-NULL;
+nonempty/unique Raw aliases; no delegate-target reflection; unknown storage and
+untyped first NULL rejection; SQLite later storage change rejection; and continued
+strict declared Bind behavior. Use deterministic fake readers/closed codec fakes
+at core acceptance, and the actual native provider fixtures downstream. These
+are required implementation tests, not additional assertions in research125.
+
+
+Raw ExecuteScalar<T>/Async implements its strict first-cell policy using the
+original `Command<TArgs>.QueryFirstOrDefault`/`QueryFirstOrDefaultAsync` plus a
+small static first-cell RowFactory<T>. On a rowful result that factory requires
+FieldCount>=1, binds ordinal0 once with the actual alias and the common scalar
+nullable policy, and ignores other columns. No row returns default(T); required
+SQL NULL still fails. Do not call original generic ExecuteScalar<T> and assume
+it has this policy: the pinned CommandUtils.As<T> conversion includes
+Convert.ChangeType. This first-cell adapter adds neither a new execution loop nor
+an extra query; ordinary Runtime still owns execution/materialization iteration.

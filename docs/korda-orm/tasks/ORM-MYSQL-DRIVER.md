@@ -14,7 +14,7 @@ servers were MySQL 8.4.11 and MariaDB 11.8.10.
 Read the graph-pinned implementation-spec, mature-execution, generation-integration
 and contracts ORM-C01/C03–C06, plus the two pure dialect packets and
 ORM-ADVANCED-TYPES/ORM-NESTED. Start after ORM-FOUNDATION; acceptance requires
-ORM-EXECUTION, ORM-SCHEMA, ORM-ADVANCED-TYPES, ORM-MYSQL-DIALECT and
+ORM-EXECUTION, ORM-BATCH, ORM-MULTIRESULT, ORM-SCHEMA, ORM-ADVANCED-TYPES, ORM-MYSQL-DIALECT and
 ORM-MARIADB-DIALECT. Scalar work can
 start from shared fixtures without waiting for another provider.
 
@@ -164,10 +164,10 @@ requirements, with diagnostics containing type/facet context rather than values.
 Create<T> calls the same helper defensively; it never discovers layout or selects
 an unregistered fallback. Capture/freeze still owns mutable-value snapshotting.
 
-Create<T> requires MySqlCommand. Resolve a statically registered codec by SQL type
+Create<T> requires the admitted MySQL command or batch-command target. Resolve a statically registered codec by SQL type
 identity/nullability and any explicit conversion ID. Run source validation,
 ToStore, store validation, then create MySqlParameter. Assign ParameterName
-`p0` onward, MySqlDbType before Value, Direction=Input and validated precision/
+from occurrence.Name (rendered pN, canonical Raw name or empty Raw position), MySqlDbType before Value, Direction=Input and validated precision/
 scale. Leave input text/binary Size at its default0; validate length without using
 parameter Size as a truncation mechanism. A
 nullable SQL value uses DBNull.Value with that same explicit type. The caller adds
@@ -513,3 +513,133 @@ before admission, connection command creation or parameter writes. Missing or
 changed transport is KORM-EXEC-001. Add positive runtime/compiled frame-parameter
 fixtures and negative missing/changed-setting fixtures with command-create count
 zero. A caller cannot enable Prepare while retaining the same accepted profile.
+
+
+## Fourth-round shared execution adapter and dependency boundary
+
+C09 **0.4.0** adds exact ProviderServices members from ORM-EXECUTION: Parameters,
+GetExecutionCapabilities, GetDefaultCommandTimeout, CreateBatchParameter,
+ValidateOutput<T>, ReadOutput<T> and BindRawReader<T>. Implement those declarations
+and the target-aware IProviderWriteCodec<T>/ParameterEncoder overloads. Construct
+`new LayoutCommandFactory(encoder, this)` after the immutable encoder/catalog are
+initialized. PreparedParameterWriter's target overload uses the same existing
+closed codec; its DbCommand overload forwards. No temporary-command parameter
+transfer, second registry, SQL rewriting or runtime generic creation is allowed.
+
+This task starts at Foundation and accepts real ORM-EXECUTION, ORM-BATCH and
+ORM-MULTIRESULT along with its existing Types/Schema/dialect dependencies. It does
+not accept ORM-RAWSQL: doing so would create a cycle with Raw's SQLite acceptance.
+Driver tests use the shared typed target/argument/BindRaw contracts directly.
+The complete Raw facade plus generator and these real providers joins in Raw or
+ORM-INTEGRATION lanes. Provider-specific Batch/Grid fixtures live in this driver's
+existing test tree and the test-only `tests/Orm/Batch/Native/MySql/` / `Native/MariaDb/` and
+`tests/Orm/MultipleResults/Native/MySql/` / `Native/MariaDb/` owners defined by ORM-CI. A family action
+requires only that selected service; common/native-default actions use SQLite.
+
+BindRawReader<T> is invoked once per requested known member after reader-name
+matching. Validate the driver's actual field/storage representation, nullability
+and explicit conversion, then return a closed typed delegate. The caller supplied
+no Fluent ResultColumn, so do not fabricate one or apply a guessed SQL identity.
+Use the known member T and reader metadata to select among explicitly registered
+closed codec rules; reject unknown/ambiguous conversions. Per-row Read performs
+no registry lookup. Raw named/positional parameter naming follows ORM-RAWSQL's
+fixed binder contract while sharing type/value validation and target construction.
+Fluent still uses its rendered physical occurrence layout unchanged.
+
+
+### MySQL/MariaDB Batch, procedure and affected-count boundaries
+
+Return execution capabilities NativeBatch=true for the admitted connection,
+MultipleResults=true, StoredProcedures=true, OutputParameters=true,
+InputOutputParameters=true and PerCommandRecordsAffected=false. MySqlBatchCommand
+RecordsAffected is a constant zero in this pin; expose per-entry null/unknown,
+never a false exact zero. Preserve the actual overall ExecuteNonQuery result and
+known sequential-prefix counts. A failed autocommitted native batch can leave
+prefix effects; no explicit/implicit transaction equivalence is promised.
+
+GetDefaultCommandTimeout reads MySqlConnectionStringBuilder.DefaultCommandTimeout
+from the admitted configured connection and applies the provider's int.MaxValue/
+1000 clamp. A MySqlBatch Timeout property initializer of zero is not this default.
+Assign the effective timeout and exact caller/owned transaction explicitly.
+Original Dapper.AOT native batch omits its outer MySqlTransaction and fails when
+one is active; the reviewed C09 native coordinator corrects this outer binding.
+The provider batch command CanCreateParameter is true; the required closed fallback
+hook returns a fresh MySqlParameter after checking the batch-command type.
+
+Keep CanPrepare=false and the fixed `command_transport=mysqlconnector.text`
+profile rule. The pinned MySqlBatch source is experimental and its ordinary
+unprepared path uses the provider's ConcatenatedCommandPayloadCreator. Reuse that
+mature escaped parameter serialization through public DbBatch; Korda never joins
+SQL text or inlines values itself. This is provider batching, not a promise of a
+binary server batching protocol, one wire exchange or equal behavior on every
+future connector release. Pin and re-review this capability on upgrade.
+
+The batch command's internal AllowUserVariables setting is false in this pin.
+A Raw direct-command connection option does not automatically carry that escape
+into a batch. Do not reinterpret a missing @name as a user variable or introduce
+SQL scanning to emulate it. Unsupported/missing-parameter provider errors remain
+observable; caller text requiring that transport-specific escape uses the direct
+command path. StoredProcedure is explicit, and ReturnValue is not silently
+mapped to a portable procedure output.
+
+MySqlConnector may query/cache procedure metadata and may perform extra protocol
+work to retrieve OUT/INOUT values. Korda adds no routine-discovery query, but does
+not promise zero metadata queries or a fixed round-trip count for the provider.
+Ordinary argument objects remain Input-only; explicit typed slots carry output
+directions. Read their typed values after all procedure results, before command
+disposal, and publish only after common completion/cleanup/commit succeeds.
+Partial grid disposal may let the driver internally populate parameters but must
+not publish Korda output destinations. DDL/procedure implicit commit behavior is
+outside a universal Atomic guarantee; preserve Unknown outcome where required.
+
+Use these pinned primary sources:
+[MySqlBatch](https://github.com/mysql-net/MySqlConnector/blob/95875a195369f0dd804f63ded2f95da3fed59ec2/src/MySqlConnector/MySqlBatch.cs),
+[MySqlBatchCommand](https://github.com/mysql-net/MySqlConnector/blob/95875a195369f0dd804f63ded2f95da3fed59ec2/src/MySqlConnector/MySqlBatchCommand.cs),
+[ConcatenatedCommandPayloadCreator](https://github.com/mysql-net/MySqlConnector/blob/95875a195369f0dd804f63ded2f95da3fed59ec2/src/MySqlConnector/Core/ConcatenatedCommandPayloadCreator.cs),
+[MySqlCommand](https://github.com/mysql-net/MySqlConnector/blob/95875a195369f0dd804f63ded2f95da3fed59ec2/src/MySqlConnector/MySqlCommand.cs).
+
+Add separate MySQL 8.4 and MariaDB 11.8 Native cases for native batch repeated-name
+isolation, different DTO/scalar rowsets, typed-template plus Raw nonquery entry,
+explicit transaction rollback, unavailable per-entry count, procedure OUT/INOUT
+with two rowsets and successful/early-disposal publication rules, timeout/cancel
+and connection reuse. Use the existing MY07/MY08 nontrivial SELECT fixture for
+cancellation: standalone SLEEP can return success after cancellation and is not a
+reliable exception oracle. Successful completion racing cancellation remains a
+success, not proof of nonexecution. Full Raw facade acceptance lives in its own
+integration lane, avoiding a dependency cycle with this driver.
+
+Parameter-name rules: Text admits named and positional bags with OrdinalIgnoreCase
+equivalence, matching MySqlParameterCollection. Common procedures require named
+bags. Set ParameterName=occurrence.Name (rendered pN, Raw canonical name, or empty
+Raw position), and retain the provider user-variable boundary described above.
+
+
+### Raw scalar and dynamic cell wire-metadata binding
+
+Implement `BindRawDynamicReader(DbDataReader reader, int ordinal)` returning
+`Func<DbDataReader,int,DynamicCell>`. Validate MySqlDataReader and use actual native
+type/signedness metadata to choose a canonical existing closed codec once, then
+return typed DynamicCells.Create results with nullable descriptors. Read uses the
+same exact decimal parsing, charset, temporal range and SQL NULL policies as the
+registered codec, with no runtime generic construction or extra schema query.
+
+The initial map admits the existing exact signed SMALLINT/short?, INT/int? and
+BIGINT/long? representations, BIGINT UNSIGNED/ulong?, FLOAT/float?, DOUBLE/double?,
+DECIMAL/decimal?, text/string?, binary/owned byte[]?, DATE/DateOnly?, TIME/TimeOnly?,
+DATETIME/DateTime? and TIMESTAMP/DateTimeOffset? under the verified UTC/range policy.
+A registered exact codec and its actual metadata validation remain mandatory.
+Other integer widths/signedness without an exact supported canonical codec fail
+MAP-002 and require an explicit supported declaration; do not guess a widening or
+narrowing route. TINYINT(1) alone is not Boolean intent. CHAR(36) stays text,
+BINARY(16) stays bytes. MySQL native JSON may select its known nullable JsonText
+codec; MariaDB text metadata stays text because its JSON alias intent is not
+established by that reader metadata alone. Unknown/ambiguous identities fail.
+
+Core obtains the stable flat shape from the first typed cells and checks complete
+descriptors thereafter; NULL never changes the chosen nullable descriptor.
+Scalar Query<T>/Grid Read<T> requires exactly one column using its actual alias;
+ExecuteScalar separately ignores extra columns. Add native family tests for
+signed/unsigned/nullable cells, exact decimal overflow, MySQL JSON versus Maria
+text metadata, unknown/unregistered type rejection, unique aliases and scalar
+one/two-column behavior. These are downstream acceptance tests, not new research
+assertions or a dependency from Core/Batch/MultipleResults onto this driver.

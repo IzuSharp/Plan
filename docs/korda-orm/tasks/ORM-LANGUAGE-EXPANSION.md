@@ -115,7 +115,7 @@ render loop. Track applied rule IDs for template diagnostics while preserving
 scope, conversion, shape and occurrence identities throughout.
 
 For MariaDB frame parameters, the MySqlConnectorText requirement is static under
-contract 0.3's CanPrepare=false/fresh-command policy. Carry that requirement into
+contract 0.4's retained CanPrepare=false/fresh-command policy. Carry that requirement into
 the frozen profile's required command_transport="mysqlconnector.text" setting;
 the existing profile hash/preflight is its contract identity, with no extra public
 plan field. Do not infer it by executing a probe or consulting Execution from

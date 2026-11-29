@@ -1,45 +1,138 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **fourth-round targeted research in progress on the existing paired PRs**.
-The prior third-round substantive local and GitHub checks remain historical.
-The selected ordinary Fluent precompiler reuses one SQL semantic
-pipeline and the retained mature execution runtime. The source-wide catalogue,
-contracts 0.3 and 36 detailed task packets are formal implementation inputs;
-product implementation, merge, package publication, cutover and deletion remain
-unauthorized. This is the single maintained result and continuation record for
-Korda-Orm-01. Earlier results below retain their separate measured scope.
+Status: **fourth-round research and contract integration complete; final paired delivery checks in progress**.
+The current proposed contract is **ORM-C01–C09 version0.4.0** with **39 planned
+candidates** and eight public products. Full reviewed jOOQ SQL scope and the shared
+compile/runtime semantic pipeline remain intact. Product implementation, merge,
+publication, migration and deletion remain unauthorized. This is the single
+maintained Linux result/continuation record; historical results below keep their
+original scope and are not relabelled as fourth-round runs.
 
-## Fourth-round opening and next work
+## Fourth-round result and exact evidence
 
-The latest remote heads were verified as Design
+The existing Design #23 and Plan #39 remain the only PRs, on
+`task/Korda-Orm-01-linux`. Starting heads were Design
 `bf900cc93f6d0270244190376e97420f30a42ccb` and Plan
-`0a37352f481552bb07fc4a9458322877c231c5a6`; both existing PRs are open and unmerged.
-The [maintained plan](plan.md#fourth-round-scope-ownership-and-acceptance) now fixes
-three independent research owners: transparent compilation/profile/mapping,
-Batch/multiple results/provider execution, and natural Raw SQL/static binding.
-The coordinator owns shared declarations, graph, validation and delivery.
+`0a37352f481552bb07fc4a9458322877c231c5a6`. Korda main was rechecked read-only at
+`36bd5ba169b628ba4d61dd9fe260eaef5ff15599`. The opening Plan checkpoint
+`fdf5ff163cc86bb08d630d9572d8963c32a22307` passed
+[CI46235308110](https://github.com/IzuSharp/Plan/actions/runs/46235308110).
 
-The current workspace retained earlier document Git objects, but no reusable
-third-round ORM prototype or SDK was found. Separate task-named worktrees restore
-the exact remote heads. Official .NET 11.0.100 is available for rebuilding the
-necessary local probes; prior native results below are not silently promoted into
-new evidence. All three current repository AGENTS instructions have been read;
-Korda remains read-only, and normal diff/type/dependency document CI is retained.
+The final formal Design input is
+[`524bf3d71568ee2aa37a8a8baa502193bec498d5`](https://github.com/IzuSharp/Korda-Design/tree/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm).
+Its [fourth-round validation](https://github.com/IzuSharp/Korda-Design/blob/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm/fourth-round-validation.md),
+[compiler sources](https://github.com/IzuSharp/Korda-Design/blob/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm/compile-time-sources.md),
+[Raw SQL](https://github.com/IzuSharp/Korda-Design/blob/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm/raw-sql.md)
+and [batch/multiple results](https://github.com/IzuSharp/Korda-Design/blob/524bf3d71568ee2aa37a8a8baa502193bec498d5/docs/korda-orm/execution-batch-results.md)
+contain exact source pins, reproduction recipes, failures, observations and limits.
+The graph's immutable pin is the implementation authority; branch links are navigation.
 
-The immediate work is to inspect fixed mature source mechanisms and test safe
-optimization misses, profile dispatch, ordinary consumer generation, Batch/Grid
-ownership and Raw typed binding. Existing Auto/profile/explicit DTO policies are
-under review, not yet replaced by an untested claim. Important decisions, concise
-results, exact sources and reproducible conditions will be maintained here.
-No new branch/PR, product implementation, merge, release or old-code removal is
-authorized. The historical third-round completion section applies to that round.
+| Newly executed research | Actual result | Limit |
+| --- | --- | --- |
+| Provider-only Auto/Off host + normal SG | 24 native assertions, same obj/bin Auto→Off→Auto; 12 functional compiled sites plus one cost site and three original-source paths | Repeated runs of one suite, not 72 distinct assertions or full SQL/compiler/package acceptance |
+| Public frozen replay bridges | 21 native assertions from an unrelated consumer; two internal-access negative CS0122 cases | Five exact signatures and bounded small-model behavior, not complete catalogue replay |
+| Frozen token/list/pure validation | 36 native assertions, one snapshot, zero codec preparation | Representative new contract behavior; no claim of all shared algorithms implemented |
+| Natural Raw SQL | 44 SQLite +14 PostgreSQL native assertions; expected generator failures for erased/implicit-list shapes | Ordinary generator, 11 parameter bindings/eight result factories; final entire public facade and all provider combinations still require product gates |
+| Final batch/grid adapter | One native run passed125: guard1 +SQLite20 +shared fault/grid40 +PostgreSQL20 +MariaDB22 +MySQL22 | Uses the final selected adapter and frozen template-shaped/Raw entries; not an implemented full Fluent/BatchPlan product |
+| Complete new API declaration seam | Independent split assemblies/public consumer, final 15 declaration inputs compiled with zero warnings/errors; seven access/constraint negatives failed with their expected diagnostics | Declaration/accessibility evidence only; old Korda types are explicit reference-only declarations, not a working product |
+
+Native runs used official .NET SDK11.0.100 / runtime11.0.0 / C#15 on Linux x64,
+with GCC14 and pinned original Dapper.AOT1.1.0. Live servers were PostgreSQL18.7,
+SQLite3.53.4, MySQL8.4.11 and MariaDB11.8.10, using Npgsql11, Microsoft.Data.Sqlite11
+and MySqlConnector3. Exact source/archive identities are in Design. These runs do
+not establish Windows/macOS/mobile support. SDK/source/database recovery did not
+recreate or rerun the historical third-round 210-assertion corpus.
+
+## Fourth-round fixed decisions
+
+- Provider products have real exact Execution/Generators/Precompile NuGet
+  dependencies; buildTransitive assets activate Auto and one normal analyzer.
+  Ordinary application source requires no direct tool reference, DTO attribute,
+  profile file, mode property or Interceptor setup. Tool assets never become
+  application runtime DLLs; pure Core stays independently usable.
+- Auto misses preserve legal statically mapped AOT runtime execution. Internal
+  catalogue acceptance remains strict for missing required bindings. Invalid SQL,
+  ambiguous bindings, corrupt outputs or changed C# semantics are errors. A valid
+  profile miss uses proved public frozen replay before dispatch, never recapture
+  or catch-and-retry after a failed database operation.
+- One Mapping<T> plan serves strict declared Fluent and actual-column Raw binding.
+  Unannotated accessible external/local DTOs are discovered automatically. Producer
+  markers/final-consumer roots and canonical fingerprints make equivalent generated
+  registrations idempotent and conflicting registrations fail.
+- Natural Raw SQL uses static anonymous/named capture, typed immutable bags and
+  provider-owned placeholder semantics. Unknown runtime member shapes do not get
+  reflection fallback. Scalar and DynamicRecord have explicit actual-column
+  policies; no fabricated static ResultShape or regex SQL/list rewriting is used.
+- One frozen ExecutionCommand, ParameterTarget, result-kind/typed-mapping carrier,
+  argument protocol and output completion serve Raw/Fluent/compiled/Batch/Grid.
+  Bound AsCommand transfers ownership; a proved compiled single-use region makes
+  a fresh entry. The generated parameter factory writes either command target.
+- Native DbBatch and sequential fallback report actual transport. None/Existing/
+  Atomic retain exact ownership; partial count/unknown commit outcomes stay
+  unknown. Unknown-arity Raw mixed with declared rowsets is rejected before send.
+  Typed tuple helpers enforce exact result count; untyped Read<T> binds its future
+  type only when requested. Successful Complete differs from early Dispose.
+- The original Dapper.AOT single-result path remains unchanged. The grid is a
+  narrow attributed source adaptation with independent resource ownership and
+  primary-error preservation. The original wrapped-reader route actually failed
+  strict net11 Native publishing with IL2093; no warning suppression/fork hid it.
+- First/Single/default/scalar/nonquery/stream/procedure/typed OUT/INOUT are fixed
+  additions or retained common surfaces. SQL multi-row INSERT and supported typed
+  RETURNING remain in the full language plan. Provider-specific key extraction,
+  key follow-up SELECT and COPY/BulkCopy/LOAD DATA are explicitly future modular
+  extensions; mature provider support is not mislabelled database absence.
+
+## Fourth-round independent review and readiness
+
+Three actual independent owners handled transparent compilation, execution
+extensions and Raw SQL with disjoint formal paths. The coordinator integrated
+shared contracts, graph and final gates. Cross-review found and corrected concrete
+issues before delivery: public replay access and named arguments; generated
+factory target compatibility; explicit mapping preservation; unknown versus zero
+rowset contracts; future Read<T> timing; raw binder/registrar canonical identities;
+Roslyn anonymous symbols with empty Name/MetadataName; scalar/DynamicRecord binding;
+provider parameter-name ownership; Procedure's Raw facade direction; independent
+normal-generator partial registration; and hidden provider/leaf acceptance cycles.
+
+The graph has 39 unique nodes; start, acceptance and union graphs are acyclic.
+Three new tasks own Batch, MultipleResults and Raw. The single Execution assembly
+has core/leaf CI ownership; the normal generator compiles independently of Raw's
+optional partial hook. Provider/Raw/Verify gates require their actual peers without
+turning final integration into a serial start queue. Eighteen documented executable
+samples, exact package consumers, scoped service resources and full native
+integration/acceptance cases are assigned. Every node remains planned_candidate
+and implementation_authorized=false.
+
+Short compiled/control native campaigns both allocated1,528 B/op (+0), but elapsed
+ratios1.569/0.984 were unstable. Raw automatic/hand-captured paths allocated1,848/
+1,824 B/op (+24) with reversed timing ranks. No performance acceptance or stable
+ranking is claimed. Batch/Grid timing was not measured. Retain the complete
+<=1.15×/+256 B fixed/finite gates; full actual public wrappers/packages remain
+future measured acceptance. No SQL coverage denominator or old gate was weakened.
+
+## Fourth-round delivery verification
+
+Final Design commit `524bf3d71568ee2aa37a8a8baa502193bec498d5` passed
+[Documentation CI46239339062](https://github.com/IzuSharp/Korda-Design/actions/runs/46239339062).
+The run's head_sha equals that exact PR head. Its ordinary local whole-PR command
+selected zero content checks and passed; the existing document classification is
+unchanged. Local and published trees were compared and are identical.
+
+The final scope/link/fence/whitespace audit passed for 20 Design Markdown files
+and 35 Plan files (34 Markdown plus the existing graph). Independent final review
+found no blocking contract, DAG, ownership, evidence or performance-gate issue.
+Plan now pins that full Design SHA. Its substantive publication and exact-head
+remote checks are the remaining delivery step.
+Only formal Markdown and the existing implementation graph are changed. No product
+source, document-CI logic, raw prototype, generated source, script, database,
+benchmark data, log, binary or archive is part of this round's Git changes.
 
 ## Scope and formal entries
 
 - [Research and specification plan](plan.md).
 - Existing review PRs: [Korda-Design #23](https://github.com/IzuSharp/Korda-Design/pull/23) and [Plan #39](https://github.com/IzuSharp/Plan/pull/39); both remain open and unmerged.
-- [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 36 detailed task packets.
-- [Third-round immutable Design](https://github.com/IzuSharp/Korda-Design/tree/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm), with ORM-C01–C08 version 0.3.0; the implementation graph pins this full revision.
+- [Implementation entry](../../../../docs/korda-orm/README.md), [independent graph](../../../../docs/korda-orm/implementation-graph.json) and 39 detailed task packets.
+- [Third-round immutable Design](https://github.com/IzuSharp/Korda-Design/tree/bf900cc93f6d0270244190376e97420f30a42ccb/docs/korda-orm), with historical ORM-C01–C08 version0.3.0; superseded as the graph input by the fourth-round pin above.
 - [Second-round published Design](https://github.com/IzuSharp/Korda-Design/tree/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm), with contracts ORM-C01–C06 version0.2.0 and implementation-spec.md; retained as the prior-round input, superseded by the new graph pin.
 - [Execution selection and alternatives](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/execution-aot.md), [mature-runtime analysis](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/mature-execution.md) and [bounded validation](https://github.com/IzuSharp/Korda-Design/blob/8962dceda119d66eba00425a0500bcfcdb93553b/docs/korda-orm/validation.md).
 
@@ -50,7 +143,7 @@ branch, PR, workflow or setting was changed. All raw experiments, checkouts,
 generated source, logs, archives, binaries and benchmark outputs remain outside
 the document repositories and were not uploaded elsewhere.
 
-## Third-round decision and exact deliverables
+## Retained third-round decision and exact deliverables
 
 The further 2026-11-28 instruction requires ordinary strongly typed Fluent SQL to
 compile into static SQL, typed parameter layout and execution wiring before the
@@ -436,7 +529,7 @@ and a bounded Dapper dynamic SQL/known DTO native check. These were not rerun me
 to increase counts. The first own-binder/projector architectural default is
 superseded by the current mature-runtime decision.
 
-## Completion and future product boundary
+## Retained third-round completion and future product boundary
 
 The shared-surface corrections, independent consistency review, final Design
 publication/pin, substantive-head local/GitHub document checks and existing PR

@@ -16,7 +16,7 @@ candidate feature manifest. Read current product/user authorization separately.
 Own `docs/orm/acceptance/candidate.md`, `features.json` and `findings.md` in the
 product repository once authorized. Read all source/tests/packages but send fixes
 to their owning tasks. No release, cutover, deletion or merge follows automatically.
-Use graph-pinned Design contracts 0.3.0, ORM-C01–ORM-C08, implementation-spec,
+Use graph-pinned Design contracts 0.4.0, ORM-C01–ORM-C09, implementation-spec,
 compile-time design/sources/validation, complete precompile coverage, provenance
 and the final source/package commits. Do not accept against mutable branch names alone.
 
@@ -26,7 +26,7 @@ candidate.md records Candidate source commit, Design commit, Plan commit, SDK/ru
 platform/architecture, exact eight package IDs/versions/input fingerprints, upstream
 pins, database versions/settings, mandatory feature matrix, evidence summary,
 performance budgets/results, independent findings, remaining exclusions and decision.
-Record the exact 0.3.0-contract cohort, compiler/protocol/catalogue hashes, selected
+Record the exact 0.4.0-contract cohort, compiler/protocol/catalogue hashes, selected
 profile-file hashes, build modes and reviewed source opt-outs. Do not describe a
 build-time tool as an application runtime package.
 
@@ -108,13 +108,13 @@ The output is a recommendation for a separate authorized action, not permission.
 | ACCEPT-PACK | Eight exact nupkg consumers, private analyzer/task/host dependencies | Exact cohort/semantic closure, ordinary build/publish and native/host behavior; no tool payload in app runtime |
 | ACCEPT-CI | Provider leaf, shared contract and Markdown-only diffs | Only genuine impact/resources selected |
 | ACCEPT-PERF | Fixed public-path benchmark protocol | Valid repeats meet frozen budgets; no unsupported parity/zero-GC claim |
-| ACCEPT-PC-CATALOG | Full pinned source/signature/renderer/profile inventory | Every mandatory operation has actual implementation, compiler binding and required cases; missing known binding fails ORMPC002, including Auto |
+| ACCEPT-PC-CATALOG | Full pinned source/signature/renderer/profile inventory | Every mandatory operation has actual implementation, compiler binding and required cases; missing known binding leaves internal coverage failed; ordinary Auto reports ORMPC002 and retains source, while Require fails |
 | ACCEPT-PC-EVAL | Named/default/converted/checked arguments, nested capture, multi-input CaptureGroup, exception/cancel and schema initialization | Original once-only ordered observations, typed tokens and exact failure timing; unknown C# context has its truthful dynamic diagnostic |
 | ACCEPT-PC-ZERO | Native fixed/finite endpoints with DSL/AST/render/layout work forbidden; explicit runtime positive control | Compiled sites perform none of that per-query work; control fails the fault sentinel; cold static schema work is reported separately |
-| ACCEPT-PC-BUILD | Packaged local build/publish; fresh/no-op/edit/rename/profile-only change and warm Require→Off→Require | Correct Compile identities/state stamp and actual native behavior; original files unchanged; no stale successful binary |
+| ACCEPT-PC-BUILD | Packaged local build/publish; fresh/no-op/edit/rename/profile-only change and warm Auto→Off→Auto plus explicit Require | Correct Compile identities/state stamp and actual native behavior; original files unchanged; no stale successful binary |
 | ACCEPT-PC-SCHEMA | Source and referenced ref/implementation schema metadata, real versus DesignTime config | Exact attribute/chunk/hash/member validation, one physical schema owner and normal mapper/registrar generation |
 | ACCEPT-PC-OWNERSHIP | Distinct concurrent roots, same-root contention, retained generations and exclusive Clean | Separate outputs succeed; conflict is ORMPC018; lease covers Publish; cleanup preserves unrelated files and the persistent lock |
-| ACCEPT-PC-PROFILE | Build profile subset and wrong runtime session; MySQL/Maria transport distinction | ORMPC006/009/022 at their specified build boundaries; KORM-EXEC-001 before runtime command creation; no hidden rerender or invalid Prepare policy |
+| ACCEPT-PC-PROFILE | Automatic candidates, optional explicit subset and actual runtime session; MySQL/Maria transport distinction | Invalid explicit profiles/required unsupported operations fail; legal candidate miss uses proved frozen replay before dispatch, exact hit has zero AST work; explicit template mismatch still fails EXEC-001; no retry or invalid Prepare policy |
 | ACCEPT-PC-LIFETIME | Existing transaction/stream/strict-mapper/failure/cancel cases through compiled endpoints | Same public OrmSession behavior and cleanup guarantees as runtime Fluent; no direct-factory shortcut |
 
 The reviewer also inspects translation provenance against actual inherited files,
@@ -140,3 +140,43 @@ MariaDB exercise actual in-flight cancellation and one-second execution timeout.
 SQLite exercises pre-cancel and its declared busy-timeout behavior; it does not
 claim an interrupt of an already-running sqlite3_step. Unsupported cancellation
 capability is an explicit recorded outcome, not a fake Task.Run timeout test.
+
+
+## Fourth-round independent acceptance cases
+
+Use the final graph-pinned 0.4 Design, actual shared API declarations and exact
+candidate archives. Require all three new tasks in Integration/Package acceptance;
+a small independent probe can justify a design choice but cannot satisfy a
+missing final public implementation. Keep the full jOOQ/source catalogue and all
+existing ACCEPT cases; no new convenience path narrows the SQL requirement.
+
+| ID | Independently rerun | Required finding |
+| --- | --- | --- |
+| ACCEPT-AUTO-SETUP | Clean provider-only project, no DTO attributes/profile JSON/mode/tool/Interceptor configuration | Mapping and Auto tools activate exactly once; ordinary build/publish and native execution work; pure Core still has no tools/drivers |
+| ACCEPT-AUTO-MISS | Missing known binding, genuine dynamic source, absent candidate, valid runtime profile miss and Off | Legal runtime path remains AOT-capable with truthful manifest; internal missing-binding gate stays red; no AST work on compiled hits and no repeated value/session effects |
+| ACCEPT-AUTO-ERROR | Duplicate binding, corrupt generated C#, changed enclosing C# semantics and invalid actual profile | Auto fails at the correct boundary; no silent original-source rollback or catch-and-retry after dispatch |
+| ACCEPT-REGISTRATION | Local/external record/init/struct/closed generic DTO, two assemblies emit same mapping, conflicting fingerprint, anonymous parameter library | Identical generated registrations idempotent, conflict diagnosed; producer/consumer roots survive trimming; no runtime member/type discovery |
+| ACCEPT-REPLAY | Public independent consumer for all five frozen bridges and representative full emitted replay | No friendship/internal calls, no second snapshot, empty list shape retained and original guard/throw/session ordering preserved |
+| ACCEPT-RAW | All INT-RAW01–07 plus exact Raw negative diagnostics | Natural typed captures and actual-column mapping; provider placeholder/array semantics; no Regex parser, reflection bag or weakened Fluent shape checks |
+| ACCEPT-BATCH | All INT-BAT01–06 through real four-profile consumers | True DbBatch versus sequential is reported, options/transactions/counts accurate, whole-plan preflight and claim race state precise |
+| ACCEPT-GRID | All INT-GRID01–08, including the final chosen source adapter and simultaneous read/navigation/disposal faults | Correct order/arity/typed rows/primary error/owned lease; actual async navigation; no rejected wrapped-reader path hidden by warnings suppression |
+| ACCEPT-OUTPUT | OUT/INOUT, early disposal, late error, commit uncertainty, duplicate/racing slot reuse | Staged values publish only after successful completion/cleanup/owned commit; borrowed transaction untouched and failed destinations unavailable |
+| ACCEPT-TERMINALS | First/Single/default/scalar/returned-row policies from INT-CONV01–05 | Zero/one/many, required NULL, conversion and supported RETURNING/procedure paths stay distinct |
+| ACCEPT-BUILD-CLOSURE | Direct and transitive providers, multiple providers, tool fixture closure returning to its target archive | Exact real dependency DAG, target archive reuse by identity/version/hash, one import/analyzer, no runtime tool assets or hidden unrelated driver |
+| ACCEPT-LEAF-CI | Raw/Batch/Grid-only source and fixture diffs plus shared Execution project/core diff | Scoped leaf and genuine consumer checks, no sibling unit-test fan-out or all-database startup from a pure unit case |
+| ACCEPT-NEW-COST | P10/P11/P12 matched public operations and unchanged P7/P8/P9 gates | Complete controls, allocation attribution/retention bounds and distributions reported; unstable timing explicitly unresolved, no weakened <=1.15×/+256 B compiled gate |
+
+Cross-check the eighteen executable documentation samples against these exact
+public operations and the package manifest. Ordinary prose alone cannot satisfy
+an example; a known unsupported profile uses its exact negative outcome instead
+of a skip. Verify current upstream provenance for the small grid adaptation,
+provider batch limits, static parameter/mapping generation and the .NET11 IL2093
+boundary. The original Dapper.AOT runtime stays pinned and unchanged for its
+selected single-result paths.
+
+A release recommendation requires all mandatory product behavior and prior
+performance gates to pass. Separate report-only new transport/cost observations
+from failed or unexecuted mandatory gates; measurement-unresolved is not a pass.
+The current research delivery has no product implementation to accept. Stop at
+the reviewed recommendation and existing authorization boundary: no publication,
+merge, migration, old-code retirement or edits to Korda follow automatically.

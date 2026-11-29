@@ -14,7 +14,8 @@ execution engine, fork its row loop or require its interceptor generator to see
 Korda generator output.
 
 The result is ordinary `Query<T>.ToListAsync(session, token)`/`StreamAsync` use
-with known Entity/DTO/record results. Users add `[DbRow]` to a declared DTO or use
+with known Entity/DTO/record results. Ordinary closed result usage discovers DTOs automatically; users may optionally
+add `[DbRow]` for proactive generation or use
 an already-generated row. They do not write Dapper calls, factories, reflection
 configuration or a mapping method for each ordinary DTO.
 
@@ -29,14 +30,14 @@ Own these files and their tests under the existing graph scope:
 | File/module | Required contents |
 | --- | --- |
 | `src/Orm/Generation/Korda.Orm.Generators.csproj` | netstandard2.0 analyzer target; C# 15 build; Roslyn Common/CSharp 4.14.0 private build references; no runtime project output reference in applications |
-| `RowGenerator.cs` | `IIncrementalGenerator.Initialize`; independent attributed-DTO and AdditionalFiles pipelines |
+| `RowGenerator.cs` | `IIncrementalGenerator.Initialize`; independent usage/explicit-DTO and AdditionalFiles pipelines |
 | `Model/RowPlan.cs`, `Model/MemberPlan.cs`, `Model/ConstructorPlan.cs` | Structurally equatable output models; fully qualified names, exact aliases, types/nullability, conversion IDs and constructor order |
 | `Analysis/RowPlanBuilder.cs` | Symbol-to-model projection, constructor selection and accessibility checks |
 | `Analysis/TerminalMappingAnalyzer.cs` | Exact known terminal recognition and ORMGEN006/010 diagnostics; no method-name-only matching |
 | `Emission/RowFactoryWriter.cs` | Direct Dapper `RowFactory<T>` source; strict tokenization and typed reads |
 | `Emission/RegistrationWriter.cs` | Public per-row registrars, compiled markers and sorted EnsureRegistered calls |
 | `Emission/SchemaDeclarationWriter.cs` | Tables/fields/keys/optional DTOs from the validated neutral snapshot |
-| `Diagnostics/OrmGeneratorDiagnostics.cs` | Exact ORMGEN001–010 descriptors from Design, stable locations and safe messages |
+| `Diagnostics/OrmGeneratorDiagnostics.cs` | Exact ORMGEN001–012 descriptors from Design, stable locations and safe messages; Raw defines ORMGEN012's parameter-shape detection |
 | `Input/` linked Schema format sources | Reuse the Schema owner's parser/validator/model; register the linked-source dependency |
 | `tests/Orm/Generation/` | Real generator-driver tests, compilation fixtures, native consumers and `check.sh` |
 
@@ -65,7 +66,7 @@ physical generation emit CompiledRow/registrar output from that plan. This preve
 physical generated DTOs from being mapped twice by the attributed-row pipeline.
 If physical generated types and an enabled AdditionalFile claim the same schema
 or CLR output identity, report ORMGEN009. `KordaOrmGeneration=None` disables only
-that AdditionalFile, leaving attributed DTOs and registrar rooting active.
+that AdditionalFile, leaving usage/explicit DTOs and registrar rooting active.
 
 Execution owns `DbRowAttribute`, `DbConstructorAttribute`, `CompiledMapping<T>`,
 `Mapping<T>`, shared parameter-layout binding and terminal signatures. Request a
@@ -73,6 +74,48 @@ contract amendment if they disagree; do not emit an alternative local version.
 The generator owns no driver catalog queries, execution cleanup loop, root
 project registry or package producer. The CI owner integrates the proposed
 `orm-generator` registration.
+
+`src/Orm/Generation/Raw/**` is an explicit subdirectory ownership exception:
+ORM-RAWSQL implements its resolved-symbol parameter discovery, capture model,
+anonymous-shape emission and parameter registrar/marker algorithms. ORM-GENERATOR
+owns the common incremental driver, its call into that pipeline, normal DTO/row
+mapping, shared diagnostic registration and referenced-root integration. There
+is one Korda.Orm.Generators analyzer project and one `orm-generator` source module;
+the Raw directory does not create a second analyzer or a duplicate source-module
+owner. Raw's check action depends on the generator check in one direction. The
+generator check uses reviewed C04/C09 Raw stubs and does not depend on the Raw
+runtime check; product acceptance later composes the actual modules.
+
+The one compile-time integration seam is fixed. `RowGenerator` is the existing
+`public sealed partial` generator class in namespace `Korda.Orm.Generation`.
+Its normal Initialize method calls `InitializeRaw(context)` after registering
+its own ordinary mapping/schema pipelines. The normal-owner declaration is:
+
+```csharp
+static partial void InitializeRaw(
+    IncrementalGeneratorInitializationContext context);
+```
+
+It has no accessibility modifier, no return value/out parameter and no public
+registration API. The Raw owner supplies `Raw/RowGenerator.Raw.cs` in that same
+partial class with exactly this implementation:
+
+```csharp
+static partial void InitializeRaw(
+    IncrementalGeneratorInitializationContext context)
+    => Raw.RawBindingPipeline.Initialize(context);
+```
+
+`RawBindingPipeline.Initialize(IncrementalGeneratorInitializationContext)` is an
+internal static method in namespace `Korda.Orm.Generation.Raw`, owned by Raw.
+Without the Raw implementation source, C# erases the optional partial call;
+ordinary mapping/schema compilation and acceptance remain independent. There is
+no reflection, runtime callback registry, driver interface or dependency on a
+completed Raw module. The generator gate includes an isolated normal-source
+compilation without `Raw/**`. Raw acceptance and final package acceptance must
+include the real partial implementation, execute Raw generation and verify its
+registrar output; an omitted hook cannot pass those gates. Graph acceptance is
+Raw → Generator, never Generator → Raw.
 
 ## Fixed annotation and closed-row registration contracts
 
@@ -105,14 +148,15 @@ public sealed class DbCompileRowAttribute : Attribute
 [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
 public sealed class CompiledRowAttribute : Attribute
 {
-    public CompiledRowAttribute(Type rowType, Type registrarType)
-        => (RowType, RegistrarType) = (rowType, registrarType);
+    public CompiledRowAttribute(Type rowType, Type registrarType, string mappingIdentity)
+        => (RowType, RegistrarType, MappingIdentity) = (rowType, registrarType, mappingIdentity);
     public Type RowType { get; }
     public Type RegistrarType { get; }
+    public string MappingIdentity { get; }
 }
 ```
 
-`DbCompileRow` is an explicit source input for a closed built-in Row arity;
+`DbCompileRow` is an explicit source input for any supported closed DTO/Row type;
 `CompiledRow` is generated evidence for a compiled mapper. The runtime does not
 scan either attribute. Public instance properties are mapped unless ignored;
 static/indexed properties are not columns. Fields participate only with
@@ -122,16 +166,15 @@ fail ORMGEN003. An overriding property replaces its base declaration; a hidden
 apply. Order inherited members base-to-derived and then by ordinal CLR member
 name within each declaring type; constructor parameter order is separate.
 
-Emit an assembly `CompiledRow(typeof(T), typeof(Registrar))` marker for every
+Emit an assembly `CompiledRow(typeof(T), typeof(Registrar), mappingIdentity)` marker for every
 valid generated DTO and closed Row mapping. DTO registrars are public static
 infrastructure classes named `Korda.Orm.Generated.RowRegistrar_<hash>`; hash is the
 full lowercase SHA-256 of the row's fully qualified CLR metadata name. Each
-has an explicit static constructor containing the sole Mapping<T>.Register call,
+has an explicit static constructor containing the sole Mapping<T>.RegisterGenerated call with its identity,
 and a public parameterless void EnsureRegistered method marked NoInlining.
 The declaring module initializer invokes that registrar. The final consumer also
 runs the generator: at compile time it reads pre-existing CompiledRow attributes from its source
-assembly and referenced assembly symbols, validates the public registrar method, deduplicates identical
-registrar identities, and emits direct EnsureRegistered calls in its own module
+assembly and referenced assembly symbols, validates the public registrar method, deduplicates content-equal mapping identities and rejects conflicting rules, and emits direct EnsureRegistered calls in its own module
 initializer. Local generated rows feed registration descriptors directly without
 asking Roslyn to rediscover another source-output stage. A closed Row marker
 points to its corresponding RowMappings<T1,...,TN> type.
@@ -142,10 +185,10 @@ whose helper was optimized away can be absent although the same managed fixture
 passes. Do not infer registration retention merely from a referenced DLL or an
 output marker. Do not use RunModuleConstructor as a Native AOT repair. A consumer
 without the generator must deliberately invoke the public registrar/RowMappings
-entry point or pass an explicit static mapping. Normal annotated DTO use installs
-the generator in both the DTO compilation and final application; it requires no
-handwritten registration. The analyzer accepts source-local DbRow declarations
-whose row plan succeeded, referenced-assembly CompiledRow markers, the fixed
+entry point or pass an explicit static mapping. Normal provider-package use supplies the generator automatically. Public external
+DTOs without a producer marker can be mapped in the consuming compilation.
+No handwritten registration is required. The analyzer accepts usage-discovered or
+explicit closed row plans, referenced-assembly CompiledRow markers, the fixed
 Execution scalar set, and explicit mapping overloads. A referenced DbRow marker
 alone does not prove its assembly ran the generator. A deliberately handwritten
 mapping remains usable through the explicit terminal overload.
@@ -164,7 +207,7 @@ metadata identity before emitting registrations.
 Execution supplies `public static class RowMappings<T1,...,TN>` for each arity,
 with `public static void EnsureRegistered()`. Its explicit static constructor
 creates the one matching `RowCompiledMapping<T1,...,TN>` and calls
-`Mapping<Row<T1,...,TN>>.Register` once. Each generated module initializer calls
+`Mapping<Row<T1,...,TN>>.RegisterGenerated` once with the closed row identity. Each generated module initializer calls
 `RowMappings<closed arguments>.EnsureRegistered()`. Multiple assemblies may make
 that call safely; generic static initialization performs the registration once.
 Do not weaken ordinary DTO duplicate-registration errors. Without the generator,
@@ -222,7 +265,9 @@ typed element snapshot; default array-clone/IsValueType heuristics are forbidden
    generator assembly out of application runtime dependency closure.
 2. Build the attributed row pipeline with `ForAttributeWithMetadataName` for
    `Korda.Orm.Execution.DbRowAttribute`. Select source declarations only; a
-   consumer of another assembly's DTO does not emit a second default mapper.
+   consumer prefers a referenced valid CompiledRow mapper, otherwise it may emit
+   one for an accessible public external DTO. Merge exact semantic usage discovery
+   and DbCompileRow hints into the same neutral RowPlan pipeline.
 3. Project all symbol information into equatable data immediately. Use a sequence
    comparer for immutable arrays; default `ImmutableArray<T>` reference equality
    is not sufficient. Do not retain a Compilation/Symbol/SyntaxNode in an output
@@ -270,7 +315,7 @@ typed element snapshot; default array-clone/IsValueType heuristics are forbidden
    IDs differ.
 8. Collect only registration descriptors and emit one module initializer in
    ordinal CLR-name order. Call each generated registrar EnsureRegistered; its explicit static constructor
-   registers once in `Mapping<T>`. Add the compile-time referenced-registrar roots
+   registers through `Mapping<T>.RegisterGenerated` with its canonical identity. Add the compile-time referenced-registrar roots
    described above; no runtime `Type` dictionary or assembly scan. Compiled mapping descriptors are singletons; bound row factories are immutable
    per-projection/provider values and per-reader token state is local. No global
    shape cache or singleton mutation is introduced.
@@ -458,7 +503,7 @@ generator/schema tool to manufacture a compile-time guarantee.
 | `NestedJsonReadConversion` | A collection's Int32 scalar cell retains cast.int32.checked in NestedJsonMember.ConversionId and decodes 456 through the fixed checked decoder. Wrapping that collection in another nested row preserves the ID; an unknown custom JSON wire conversion fails KORM-NESTED-006 before CreateCommand. |
 | `NestedPhysicalTransport` | The generated plan binds the presence leaf as long and the collection payload as ReadOnlyMemory<byte> with nested.payload.utf8. No scalar codec is requested for NestedRow<T>/ImmutableArray<T>; payload SQL NULL fails KORM-MAP-003, and presence 0 skips every child getter. |
 | `PhysicalAndIncrementalSameSchema` | ORMGEN009; no duplicate C# types/factories emitted |
-| `MissingMappingTerminal`, `RuntimeTypeTerminal` | ORMGEN006 and ORMGEN010; no vanilla Dapper fallback |
+| `UnconstructibleMappingTerminal`, `RuntimeTypeTerminal` | ORMGEN006 and ORMGEN010; valid discoverable DTOs now auto-generate, no reflection fallback |
 | `SchemaNoExecution` | Pure table/field/DTO generation compiles with core only; requesting mappings fails ORMGEN008 |
 | `ReorderedProjection`, `UnexpectedActualOrder`, `DuplicateActualColumn`, `MissingActualColumn` | A reordered declared projection gets a corresponding bound plan; any actual ordinal/alias mismatch against that plan fails before first materialization |
 | `WrongShapeEmptyResult` | Declared preflight errors still fail; an otherwise valid descriptor with an empty actual reader does not claim runtime schema-drift detection |
@@ -544,3 +589,57 @@ cross-assembly schema chunks/hash/symbol mapping; GEN-26 stale/ambiguous/spoofed
 same-name metadata diagnostics; GEN-27 source-defined type identity; GEN-28 row22/N
 and compiled final-consumer mapping roots. These are required normal build/package
 consumer cases, not a request for a second runtime mapper.
+
+## Fourth-round usage discovery and generated mapping identity
+
+Add `Discovery/ResultUsageDiscovery.cs`, `Discovery/GenericRowDemandGraph.cs`,
+`Discovery/ReferencedMappingResolver.cs` and `Model/MappingIdentity.cs` within this
+task's existing generator tree. Execution owns RegisterGenerated and the shared
+attributes; do not create generator-private versions of those public contracts.
+
+1. Use a cheap invocation/type-syntax filter followed by exact IOperation/symbol
+   matching for Fluent Project/results, compiled terminals, Raw results, Batch
+   result declarations and Multi read types. Extract closed generic result symbols.
+   Merge them with source DbRow and assembly DbCompileRow inputs.
+2. Inspect referenced CompiledRow markers through Roslyn only. Validate closed CLR
+   type, public registrar/method, cohort and mapping identity. Prefer an equivalent
+   producer mapper; if absent, permit public external DTO construction using the
+   same accessibility/constructor/init/required-member algorithm as local DTOs.
+3. For source-local generic helpers, record only row-type demands from recognized
+   operations. Propagate substitutions through semantically resolved direct calls
+   with a visited worklist; stop at a fixed point. An opaque referenced helper or
+   a still-open type requires an explicit closed hint or mapper. Do not perform
+   reflection, arbitrary call-graph execution or optimistic generic construction.
+4. Project symbols to equatable RowPlan data before caching. Compute the precise
+   length-prefixed UTF-8 SHA-256 descriptor identity specified in Design generation-
+   integration.md, omitting consumer/path/time identities. Emit one mapper/root
+   per equivalent descriptor. Conflicting rules for the same T are diagnostics.
+5. Emit RegisterGenerated(mapping, identity). Execution atomically accepts an equal
+   existing generated entry without replacement; different identities or strict
+   handwritten registrations conflict. Keep Register strict and explicit mapper
+   terminal overloads available.
+6. Emit both strict Fluent Bind and Raw BindRaw using the same immutable CLR member
+   plan and Dapper RowFactory base. Raw's actual-reader alias matching and provider
+   binder seam are defined by ORM-RAWSQL; no second reflection mapper is permitted.
+7. Raw anonymous parameter shapes use the original converted-from IOperation type
+   and static generated binder/exemplar mechanism owned by ORM-RAWSQL. This pipeline
+   remains active when SQL precompilation is Off and can also serve Batch/Multi.
+
+Add native positive cases for unannotated local and external class/record/struct,
+init/required construction, closed generic DTO, local generic helper substitution,
+producer-owned registration, two independent equivalent consumers and Raw/Multi
+return types. Negative cases cover inaccessible construction, ambiguity, missing
+open/opaque demand, conflicting fingerprints and wrong registrar signatures.
+Exercise concurrent equivalent initialization and verify one immutable winning
+entry; ordinary duplicate strict Register must still fail.
+
+Run these through the existing `bash tests/Orm/Generation/check.sh` command and native
+consumer fixtures, with Auto and Off. No new start dependency is imposed on Raw
+or Multi: develop against C04/C09 fixtures, then use actual modules at the final
+integration acceptance dependency. This task stops after its owned generator and
+roots pass; it does not implement the compiler host, provider or product migration.
+
+Also consume the Raw-owned CompiledRawBindings registrar/inventory markers. Emit
+direct final-consumer EnsureRegistered calls for those parameter registrars; never
+name an external anonymous type or scan runtime attributes. The parameter shape
+registry remains distinct from the generic DTO Mapping<T> slot.

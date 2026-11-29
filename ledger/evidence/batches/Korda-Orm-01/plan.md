@@ -1,11 +1,12 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **fourth-round targeted research opened; existing paired PRs retained**.
+Status: **fourth-round research and contract integration complete; final paired delivery checks in progress**.
 The third-round research and substantive paired document checks remain historical
 evidence. The earlier two rounds retain their bounded
-source/native evidence and mature execution choice. This round fixes ordinary
-Fluent SQL precompilation across the full reviewed jOOQ SQL surface, with detailed
-contracts and task packets that leave no competing architecture to choose.
+source/native evidence and mature execution choice. The retained third round fixes ordinary Fluent SQL precompilation across the full
+reviewed jOOQ SQL surface. The fourth round closes automatic AOT usage, natural
+Raw SQL and mature Batch/Grid execution through detailed contracts and task
+packets, preserving that entire language scope.
 Research, formal Design/Plan changes and ordinary document CI are authorized;
 product implementation, merge, publication, cutover and deletion remain unauthorized.
 
@@ -53,6 +54,47 @@ its exact failure, feasible alternative and remaining gate without a success cla
 Existing performance budgets are unchanged. Raw code, scripts, generated files,
 services, logs and samples stay outside both repositories and are never uploaded.
 
+## Fourth-round completed milestones and current delivery
+
+1. **Complete:** verified the existing PR/branch heads and read-only Korda revision;
+   published the opening Plan checkpoint `fdf5ff163cc86bb08d630d9572d8963c32a22307`.
+   Its [Documentation CI46235308110](https://github.com/IzuSharp/Plan/actions/runs/46235308110)
+   passed. No replacement PR/branch was created.
+2. **Complete:** three actual parallel owners inspected fixed upstream source,
+   rebuilt the isolated official SDK/database fixtures and compared feasible
+   adapters. The original single-result Dapper.AOT runtime and full jOOQ SQL
+   denominator remain selected.
+3. **Complete:** ran native transparent Auto/Off (24 assertions), independent
+   public replay bridges (21), frozen-value/pure guards (36), natural Raw
+   SQLite/PostgreSQL (44/14), and the final four-provider batch/grid suite (125).
+   These are bounded independent mechanisms, not a summed product-coverage score.
+4. **Complete:** froze 0.4 C01–C09, automatic exact tool dependency/import policy,
+   unannotated/producer/consumer mapping, Raw argument fingerprints, frozen
+   dispatch/replay, typed command/result/output ownership and provider differences.
+   Added ORM-BATCH, ORM-MULTIRESULT and ORM-RAWSQL, producing 39 planned candidates.
+5. **Complete:** independently reviewed cross-owner APIs, declarations, source
+   inheritance, task ownership, start/acceptance DAGs and evidence boundaries.
+   Fixed real factory/DbBatch, typed mapping/result-kind, future-Read timing,
+   anonymous-symbol identity, scalar/DynamicRecord and hidden dependency gaps.
+   Separate public signature/negative compilation checks supplement the native
+   probes; neither substitutes for actual final product implementations.
+6. **In progress:** publish the final reviewed Design, pin its full immutable SHA
+   in Plan, run normal local and exact-head GitHub document checks, update the same
+   PR descriptions and record observed results in the maintained handoff.
+
+Ordinary provider consumers need no direct tool reference, DTO annotation,
+profile JSON, mode property or Interceptor configuration. Auto may retain a legal
+statically mapped runtime path; missing mandatory optimization bindings remain
+internal coverage failures. Invalid program/generated output and execution errors
+never cause a hidden rerun. Explicit templates retain exact-profile semantics.
+
+No timing success is inferred from the short campaigns. Compiled/control allocation
+was equal in the bounded sample, while elapsed ratios varied 1.569/0.984; Raw added
+24 B versus its matched hand-captured control with unstable time ranking. The
+existing <=1.15×/+256 B compiled/finite gates remain unchanged. Batch/Grid timing
+was not measured. Full language/combined API/package/platform/performance gates
+remain precisely assigned implementation work, with authorization still false.
+
 ## Objective and fixed result
 
 Design a Native AOT-first C# SQL framework by translating reviewed jOOQ language,
@@ -61,7 +103,9 @@ execution wherever practical. The supported selected route is unmodified
 Dapper.AOT 1.1.0 Runtime, a small typed-layout CommandFactory adapter, statically
 generated RowFactory subclasses and mature .NET providers. Normal incremental
 generation writes those subclasses directly. The execution choice is now fixed;
-implementers do not choose an alternative engine or design a new reader loop.
+implementers do not choose an alternative engine. C09 permits only the precisely
+source-attributed typed multiple-result loop and DbBatch orchestration, while the
+ordinary single-result Runtime remains unchanged.
 
 Original Dapper.AOT with controlled explicit DynamicParameters, stable prebuild
 generation and C# Native AOT calling Graal/JDBC were demonstrated separately.
@@ -83,9 +127,9 @@ C++, Rust and Server task graphs provide context and do not govern the ORM DAG.
 The [single Linux handoff](handoff-linux.md) records actual revisions, results,
 reviews, CI and future product gates. The
 [implementation entry](../../../../docs/korda-orm/README.md) and
-[36-node graph](../../../../docs/korda-orm/implementation-graph.json) are the
+[39-node graph](../../../../docs/korda-orm/implementation-graph.json) are the
 implementation navigation and scheduling authority. The graph pins the immutable
-Design input, including ORM-C01–C08 version0.3.0, compile-time-design.md and the full
+Design input, including ORM-C01–C09 version0.4.0, compile-time-design.md and the full
 precompile-coverage.md catalogue.
 
 Design contains architecture, exact common declarations and node layout, immutable

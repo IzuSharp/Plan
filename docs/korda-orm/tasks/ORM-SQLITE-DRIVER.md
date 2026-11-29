@@ -11,7 +11,7 @@ not the EF Core ORM. The pure profile is `sqlite-3.45`, engine interval [3.45,4.
 Read the graph-pinned Design implementation-spec, mature-execution and generation-
 integration documents, ORM-C01/C03–C06, ORM-ADVANCED-TYPES and ORM-NESTED.
 
-Start after ORM-FOUNDATION; acceptance requires ORM-EXECUTION, ORM-SCHEMA,
+Start after ORM-FOUNDATION; acceptance requires ORM-EXECUTION, ORM-BATCH, ORM-MULTIRESULT, ORM-SCHEMA,
 ORM-ADVANCED-TYPES and ORM-SQLITE-DIALECT. Work independently of network providers. The
 research engine was SQLite 3.53.4; the final module must validate the actual loaded
 library instead of assuming the NuGet package version is the SQLite engine version.
@@ -148,7 +148,7 @@ requirements, with diagnostics containing type/facet context rather than values.
 Create<T> calls the same helper defensively; it never discovers layout or selects
 an unregistered fallback. Capture/freeze still owns mutable-value snapshotting.
 
-The encoder checks SqliteCommand, the declared SQL identity/nullability and exact
+The encoder checks the admitted SqliteCommand target, the declared SQL identity/nullability and exact
 facets, then creates SqliteParameter with ParameterName=occurrence.Name (`p0`,
 `p1`, ...), Direction=Input and explicit SqliteType. Value is the converted storage
 value or DBNull.Value. Boxing at this ADO.NET Value boundary is allowed and
@@ -421,3 +421,125 @@ Also prove an earlier Bind failure prevents the later session-expression effect
 and codec-factory call, and a valid empty list creates no placeholder parameter.
 These are new product acceptance cases, not additions to the research Native210
 results. Reuse the shared Execution/Verify fixtures instead of cloning validators.
+
+
+## Fourth-round shared execution adapter and dependency boundary
+
+C09 **0.4.0** adds exact ProviderServices members from ORM-EXECUTION: Parameters,
+GetExecutionCapabilities, GetDefaultCommandTimeout, CreateBatchParameter,
+ValidateOutput<T>, ReadOutput<T> and BindRawReader<T>. Implement those declarations
+and the target-aware IProviderWriteCodec<T>/ParameterEncoder overloads. Construct
+`new LayoutCommandFactory(encoder, this)` after the immutable encoder/catalog are
+initialized. PreparedParameterWriter's target overload uses the same existing
+closed codec; its DbCommand overload forwards. No temporary-command parameter
+transfer, second registry, SQL rewriting or runtime generic creation is allowed.
+
+This task starts at Foundation and accepts real ORM-EXECUTION, ORM-BATCH and
+ORM-MULTIRESULT along with its existing Types/Schema/dialect dependencies. It does
+not accept ORM-RAWSQL: doing so would create a cycle with Raw's SQLite acceptance.
+Driver tests use the shared typed target/argument/BindRaw contracts directly.
+The complete Raw facade plus generator and these real providers joins in Raw or
+ORM-INTEGRATION lanes. Provider-specific Batch/Grid fixtures live in this driver's
+existing test tree and the test-only `tests/Orm/Batch/Native/Sqlite/` and
+`tests/Orm/MultipleResults/Native/Sqlite/` owners defined by ORM-CI. A family action
+requires only that selected service; common/native-default actions use SQLite.
+
+BindRawReader<T> is invoked once per requested known member after reader-name
+matching. Validate the driver's actual field/storage representation, nullability
+and explicit conversion, then return a closed typed delegate. The caller supplied
+no Fluent ResultColumn, so do not fabricate one or apply a guessed SQL identity.
+Use the known member T and reader metadata to select among explicitly registered
+closed codec rules; reject unknown/ambiguous conversions. Per-row Read performs
+no registry lookup. Raw named/positional parameter naming follows ORM-RAWSQL's
+fixed binder contract while sharing type/value validation and target construction.
+Fluent still uses its rendered physical occurrence layout unchanged.
+
+
+### SQLite Batch, multiple results and honest asynchronous capability
+
+Return execution capabilities NativeBatch=false, MultipleResults=true,
+StoredProcedures=false, OutputParameters=false, InputOutputParameters=false,
+PerCommandRecordsAffected=false. The last property refers to native batch counts;
+Sequential execution still observes each original Execute return value. Read
+SqliteConnection.DefaultTimeout for the effective configured command timeout.
+CreateBatchParameter always throws the preflight capability diagnostic: SQLite
+has no DbBatchCommand target. Output/InputOutput/ReturnValue and StoredProcedure
+fail before command creation; ordinary parameters remain Direction.Input.
+
+Auto selects Sequential and records that fact; NativeRequired rejects before
+sending anything. Repeated statements can use the original Dapper.AOT sequential
+runtime with batchSize=0. Keep the existing transaction/lease semantics, including
+Atomic rollback on early grid disposal. The task must not concatenate independent
+parameterized commands or advertise a transport-round-trip improvement.
+
+A single SQLite command may contain multiple statements; NextResult exposes its
+column-bearing rowsets. SQLite is async-shaped: the underlying work is synchronous,
+Cancel is a no-op and InFlightCancellation stays false. Pre-cancellation is still
+checked. DefaultTimeout governs its lock/busy behavior, not a general asynchronous
+SQL-interruption deadline. Do not advertise Task.Run as true provider async I/O.
+
+The pinned SqliteDataReader.Dispose drains remaining statements and catches errors
+while doing so. Therefore an early grid Dispose can execute a trailing INSERT and
+can fail to report a trailing SQL error. Preserve that observed driver behavior;
+only explicit read/Skip/Complete navigation observes those failures reliably.
+Early Dispose never publishes output success or proves that later statements had
+no effect. An owned explicit transaction supplies rollback protection for admitted
+transactional statements, not for arbitrary raw transaction-control text.
+
+Primary source:
+[SqliteCommand](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/Microsoft.Data.Sqlite.Core/SqliteCommand.cs),
+[SqliteDataReader](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/Microsoft.Data.Sqlite.Core/SqliteDataReader.cs),
+[SqliteParameter](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/Microsoft.Data.Sqlite.Core/SqliteParameter.cs).
+
+Add actual Native fixtures for Sequential mixed typed/nonquery entries and counts,
+NativeRequired zero-command failure, DTO/scalar/empty/text-multiple results,
+partial row-stream continuation, unknown/declared boundaries, trailing INSERT
+observed after early disposal, trailing error observed during NextResult,
+pre-cancel and connection restoration. Deterministic fault fixtures cover cleanup
+failures that the real provider suppresses. Keep all existing scalar/storage and
+profile hardening tests; C09 does not relax those policies.
+
+Parameter-name rules: Text admits named bags only and uses StringComparer.Ordinal,
+matching the pinned SqliteParameterCollection IndexOf string comparison. Set
+ParameterName from occurrence.Name (Fluent pN or Raw canonical name); unnamed
+positional bags and StoredProcedure fail before command creation.
+
+
+### Raw scalar and dynamic cell storage binding
+
+Implement `BindRawDynamicReader(DbDataReader reader, int ordinal)` returning
+`Func<DbDataReader,int,DynamicCell>`, using only SqliteDataReader metadata/storage
+APIs and existing closed codecs. Canonical Raw dynamic storage is INTEGER→long?,
+REAL→double?, TEXT→nullable string and BLOB→nullable owned byte[]. A text value is
+not implicitly a date, UUID, decimal or JSON, and an integer is not implicitly a
+Boolean. Those logical representations require a declared type or explicit mapper.
+
+Bind against the first actual non-NULL row storage; the returned closed nullable
+codec must check actual non-NULL storage on every subsequent row. NULL is accepted
+by that same nullable closure; a later INTEGER/REAL/TEXT/BLOB class change fails
+MAP-002 rather than being coerced or silently changing the result shape. When
+the first row is NULL, only an unambiguous known declared storage identity can
+choose the closure. The minimal accepted declared names for this NULL fallback
+are INTEGER, REAL and TEXT (OrdinalIgnoreCase). The pinned SqliteDataRecord
+GetDataTypeName returns BLOB even for an undeclared NULL expression, and GetFieldType
+then returns byte[]; those values do not prove a declared binary type. Therefore
+a first NULL with BLOB or any other ambiguous/unknown metadata conservatively
+fails MAP-002 and requires Declare, including a real BLOB column whose declaration
+cannot be distinguished through this seam. A non-NULL BLOB may establish the
+nullable byte[] closure, after which later NULL is valid. An ambiguous
+NUMERIC/affinity-only declaration likewise requires Declare.
+Do not derive future types by scanning later rows or treating NULL as Text/object.
+
+Core builds the first DynamicRecord flat shape from returned cell descriptors,
+caches it and requires descriptor equality on later rows. It never decodes the
+first value twice. Scalar Query<T>/Grid Read<T> uses the separate one-column,
+ordinal0 actual-alias rule and Core null policy; ExecuteScalar alone ignores extra
+columns. Add downstream actual SQLite cases for each storage class, same-type
+NULL transitions, a first untyped NULL failure, INTEGER→TEXT variation failure,
+unknown/duplicate aliases, and scalar one/two-column distinctions. Core acceptance
+uses typed fake readers without depending on this provider's completion.
+
+The NULL fallback distinction is source-derived from
+[SqliteDataRecord.GetDataTypeName/GetFieldType](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/Microsoft.Data.Sqlite.Core/SqliteDataRecord.cs).
+Add a negative first-row `SELECT NULL AS value` fixture so provider metadata's
+BLOB fallback can never pass as an inferred binary DynamicRecord column.
