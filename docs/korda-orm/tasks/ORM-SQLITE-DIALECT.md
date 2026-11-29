@@ -159,8 +159,10 @@ this predicate to HAVING or the conflict update. Source UNION/ORDER/LIMIT remain
 inside its correct source query.
 
 Support a nonempty explicit column target with optional index predicate, plus a
-single final targetless DO NOTHING or DO UPDATE only when the application requested
-AnyUniqueKey. Do not translate a named PostgreSQL constraint into a guessed SQLite
+single final targetless DO NOTHING when the application requested AnyUniqueKey.
+For DO UPDATE, require the explicit column target specified by ORM-DML. Reject
+AnyUniqueKey plus DoUpdate before emitting SQL, even on SQLite versions that can
+execute a targetless update. A named PostgreSQL constraint cannot supply a SQLite
 column list. Excluded references emit `"excluded"."column"`; conflict-update
 predicates stay after SET. Validate target/assignment ownership and duplicates.
 
