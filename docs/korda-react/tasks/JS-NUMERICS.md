@@ -1,0 +1,106 @@
+# JS-NUMERICS — preserve fixed-width and IEEE arithmetic
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependencies
+
+Implement JS-C01/03/05 version 0.1.0 from Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+`runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
+`language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
+Number/BigInt are selected representations with explicit C# arithmetic rules.
+Decimal is owned by JS-DECIMAL.
+
+Start after JS-FOUNDATION with typed IR fixtures and .NET numeric oracles.
+Acceptance dependencies: JS-IR and JS-VALIDATION. The final source-compiled matrix
+also depends on frontend/backend integration at JS-LANGUAGE-COVERAGE; pure helper
+tests must remain labeled as helper tests.
+
+## Owned files and sources
+
+| Owned path | Work |
+| --- | --- |
+| `src/JavaScript/Korda.JavaScript.Lowering/Numerics/` | Promotion/conversion/operator lowering and safe specialization |
+| `packages/javascript/runtime/numerics/` | Integer/IEEE/Half/Int128/BigInteger helper families |
+| `tests/JavaScript/Numerics/` | Numeric .NET oracle and lowering/property tests |
+| `tests/JavaScript/Conformance/Fixtures/numerics/` | Source, bit-preserving expectations, negative cases and helper reachability |
+
+Roslyn source `1324e1d34a0490454837a22370e75bbaeecffb87`,
+CodeGenOperators.cs and checked/conversion lowering; Runtime source
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, numeric CoreLib types and
+System.Runtime numeric/GenericMath tests; DN-S expressions/conversions at
+`c81a425cd353e5d904d2dc3fb1c1865bb0d77176`. Kotlin KS-15 is representation
+reference only: its division policy is not C# semantics. Preserve MIT notices
+for actual ports and record the exact selected upstream test methods.
+
+## Ordered implementation
+
+1. Retain semantic kind/width/signedness and checked mode on every operator and
+   conversion. Apply C# numeric promotions before selecting representation.
+   Bind user-defined and checked operators through their exact MethodRef.
+2. For Int32/UInt32, specialize unchecked add/subtract and low-word multiplication
+   using exact Number range reasoning and Math.imul. Narrow at the required
+   boundary. Checked add/multiply validate the mathematical result before wrapping.
+3. For 64/128-bit integers use BigInt with signed/unsigned normalization after
+   unchecked operations; checked paths test the declared range. nint/nuint are
+   profile-fixed 64-bit values, independent from JS object memory.
+4. Implement division/remainder zero checks, truncate-toward-zero and the profile's
+   signed MinValue/-1 overflow rule. Mask shift counts per source type; normalize
+   Int32 unsigned-shift results back to the signed domain.
+5. Round Single at required operation/store boundaries with fround; implement
+   Half rounding/subnormals and exact bit conversions. Preserve negative zero
+   and infinity; distinguish arithmetic NaN from comparer equality. Carry
+   `RawFloat(width,bits)` or typed storage through bit-observable flows, including
+   BitConverter/MemoryMarshal, constants and copied fields. Plain Number is an
+   optimization only when the raw-bit observation is absent. Exact .NET NaN
+   constants cannot all become the positive native NaN token. Specify per-operation
+   quieting/payload policy using the .NET oracle; don't assume every engine's
+   DataView/Number round trip preserves arbitrary payloads.
+6. Implement the full conversion table: integral widths, enum, floating/integral,
+   decimal boundary hooks, nullable lifting, native integers and generic math.
+   Freeze runtime-dependent out-of-range cases against the selected .NET oracle.
+7. Keep parse/format APIs in the BCL symbol manifest while sharing primitive
+   arithmetic helpers. BigInteger byte/sign API and fixed Int128 behavior are
+   separate from native unbounded BigInt operations.
+8. Publish helper dependency/effect facts. Constant folding uses the same exact
+   semantic routines and must report compile-time overflow rather than silently
+   using JS Number constants.
+
+## Acceptance
+
+| Input | Expected result |
+| --- | --- |
+| unchecked Int32 Max + 1 | Int32 Min |
+| checked Int32 Max + 1 | OverflowException |
+| unchecked `46341 * 46341` | Correct low 32-bit value, not rounded Number-to-int after an inexact general product |
+| Int32/Int64 Min divided or remainder by -1 | OverflowException for this profile in both operations |
+| integral divide by zero | DivideByZeroException; floating divide by zero follows IEEE |
+| `-1 >>> 0` as Int32 | -1, despite the unsigned intermediate JS result |
+| Int64 9007199254740993 + 1 | 9007199254740994 exactly |
+| `16777216f + 1f` | Binary32 16777216; no unintended double result |
+| negative zero, subnormal, infinity, NaN | Bit/special-value oracle matches selected APIs; NaN comparer tests are separate |
+| Double.NaN / Single.NaN through BitConverter | Profile constants preserve `fff8000000000000` / `ffc00000`; exact-bit lane is separate from value-only NaN equivalence |
+| Signaling/quiet NaN stored, copied, converted and exposed through MemoryMarshal | Declared operation-specific quieting/payload policy, not an arbitrary shared NaN pattern |
+| checked/unchecked float-to-int boundaries and custom checked operators | .NET oracle result/error and selected operator; no generic JS coercion |
+
+Extend the actual SV-02/03 seeded 6,225 cases to all widths, operations and
+conversions, including right shifts, bitwise operations and unary negation.
+Use boundary cross-products, deterministic randomized values and bit encodings;
+exceptions and side effects are first-class expected results. Future commands:
+`dotnet test tests/JavaScript/Numerics/Numerics.Tests.csproj -c Release
+--disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs --suite
+numerics --configuration Release --require-generated`.
+
+Performance gates: no allocation/helper import for the proven ordinary Int32
+Add/Mul fast path. BigInt fixed-width operations use bounded-width values rather
+than unbounded growth between stores. Warmed Add/Mul medians must remain within
+1.20x of identical correctly warmed native controls on the reference host, with
+the measured distributions and tiering controls recorded; this is a proposed
+gate, not a universal speed promise. No numeric-only artifact may retain Decimal,
+Task, reflection or collections. Correctness must pass before timing counts.
+
+## Result and review
+
+Record all conversion matrix results, actual generated provenance and exact
+upstream test adaptations. Research already found/fixed the remainder-overflow
+counterexample; keep it as a permanent regression. Graph/registry/project files
+are coordinator/foundation-owned, and production work remains pending.

@@ -1,0 +1,60 @@
+# JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
+
+Status: `planned_candidate`; product implementation is **not authorized**.
+
+Design: [IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react), contracts JS-C01, JS-C02, JS-C03, JS-C04, JS-C05, JS-C06, JS-C07, JS-C08, JS-C09, JS-C10, JS-C11, JS-C12, JS-C13, JS-C14, JS-C15 version 0.1.0.
+Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
+
+## Goal and frozen inputs
+
+Integrate the actual public source-to-application paths and own shared project/dependency/test registrations after Foundation. A mock-based module pass cannot accept the combined product.
+
+Use every graph-pinned contract and source inventory, not a fresh architecture choice. Primary controls are actual .NET SDK/runtime 11.0.100/11.0.0, Roslyn source `1324e1d34a0490454837a22370e75bbaeecffb87`, React `61aa00df822d0eb76d0362eb8b6fdd3527693efe`, TS6 `050880ce59e30b356b686bd3144efe24f875ebc8` plus actual TS7 package, and ASP.NET `1def4cdc07dc10fc267136060e3ef5c1a96d4a99`. Keep source and package provenance separate where research found a gap.
+
+## Dependencies and file ownership
+
+Start: JS-FOUNDATION. Final acceptance: JS-LANGUAGE-COVERAGE, JS-REACT-ECOSYSTEM, JS-SHARED, JS-CLIENT, JS-SERVER, JS-DEBUG, JS-VITE, JS-PACKAGES .
+Integration fixtures and registration can start from frozen contracts while module workers proceed. Final acceptance waits for every listed real module and the language inventory gate. The task must not become a dependency of its upstream modules; route fixes back to their owner and update contracts jointly.
+
+| Files | Responsibility |
+| --- | --- |
+| `Fixtures/integration/` | Versioned scenario inputs/oracles and public compiler lineage |
+| `Integration/{Library,SharedInvoice,ReactForm,NodeTool,Ssr}/` | Full normal projects and direct JS/.NET controls |
+| Shared solution, package pins and suite registry listed in scope | Single-writer final composition; domain workers submit registration requests |
+| `Integration/Failures/` | Cross-boundary negative paths and clean/incremental/package cases |
+
+## Concrete implementation
+
+1. Freeze exact accepted module revisions, contract/ABI hashes and package lockfiles. Reject a test double where a scenario requires an actual module.
+2. Build a React-free generic/numeric library, export it to JS/TS and consume it from a second independently compiled C# module.
+3. Build shared invoice rules/contracts and generated clients using the explicit Contracts -> pre-generation -> final consumer/STJ stages. Execute managed and Native AOT servers.
+4. Build a typed React form/list with generic Props, state/context/memo/lazy/ref/portal, real Radix Dialog and TanStack Query. Compare with a semantically equivalent direct React application.
+5. Build Node filesystem/events/streams and SSR/hydration profiles; validate ambient separation, cancellation and resource cleanup.
+6. Exercise local build/dev/refresh/original-source debugging/production bundling/fresh package consumers and output exposure policy.
+7. Run cross-boundary exceptions, including native host catch/finally around a reentrant C# callback, and Task/Promise transitions. Do not accept a local EH model as this integration result.
+8. Record attributable diagnostics and regressions; repair in owned modules, then rerun only affected suites plus the final integration matrix.
+
+## Diagnostics and negative behavior
+
+Missing component, stale ABI, wrong host/type environment, direct component invocation, silent optional/union fallback, generator phase cycle, leaked internal exception carrier, precision loss or protected output fails integration. A dependency marked unresolved cannot be treated as ready because a small sample happens not to touch it.
+
+## Validation and expected results
+
+Execute every C13 integration scenario with both normal and optimized builds. Confirm same-source arithmetic/shared logic, real generated Props, strict positive/negative TS consumers, transitive server-only rejection, native server cancellation/streaming and real browser interactions. Include mixed C#/JS try/catch/finally/callback trace and string identity cases. Clean/incremental/package builds must produce equivalent observations.
+
+Future product acceptance command (not a command executed by this document PR):
+
+```bash
+node tests/JavaScript/Conformance/run.mjs --suite integration --configuration Release --require-generated
+```
+
+Run correctness/resource and attribution smoke only; JS-PERFORMANCE owns finite timing campaigns. Inspect generated import/helper/object structure so no mandatory CLR, Wasm runtime, compiler/checker or alternate React renderer is silently introduced. An explicitly rooted dynamic-code interpreter is separately attributed; ordinary compiled methods must not route through it. Required semantic wrappers are reported, not erased to fake a zero-cost result.
+
+## Delivery and coordination
+
+Deliver the combined fixtures, shared registrations and concise real-module integration report in the future product workflow. This does not merge, publish or deploy the product. Performance and final coverage/release acceptance remain separate gates.
+
+Keep fixtures/source under owned product paths only after separate implementation
+authorization. No public publish, deployment, main push or merge is implied by this
+packet. Foundation's seeded declarations transfer to this owner at acceptance;
+use the actual frozen types for doubles, never create a parallel contract model.

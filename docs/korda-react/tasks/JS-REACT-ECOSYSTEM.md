@@ -1,0 +1,118 @@
+# JS-REACT-ECOSYSTEM — React DOM, server rendering and real npm packages
+
+Status: `planned_candidate`; implementation authorization: `not_authorized`.
+Boundary ownership: JS-FOUNDATION seeds the frozen records/interfaces once in
+their final directories, without behavioral implementations, then transfers those
+files to this module owner. Consume those real shared types; do not create a
+second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
+require coordinated contract review, not concurrent edits by multiple owners.
+Design revision: `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; JS-C08/C09 v0.1.0,
+`docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
+
+## Dependencies and ownership
+
+Start dependency: JS-FOUNDATION. Acceptance dependencies: JS-REACT, JS-DOM and
+JS-NODE. Frozen contracts/generated declarations permit parallel package work;
+real renderer/third-party acceptance must use those actual implementations and
+their binding-generator/interop dependencies. JS-INTEGRATION joins the complete
+toolchain and application/full-stack paths.
+
+Own `src/JavaScript/Korda.JavaScript.ReactDom/`,
+`src/JavaScript/Korda.JavaScript.ReactServer/`,
+`packages/javascript/bindings/{radix-dialog,tanstack-query}/`,
+`tests/JavaScript/ReactEcosystem/`, and
+`tests/JavaScript/Conformance/Fixtures/react-ecosystem/`. Core React, native DOM,
+native Node and the shared runner have different owners. Coordinate lock/package
+publication with JS-PACKAGES and dev integration with JS-VITE.
+
+## Exact source inputs
+
+- React/React DOM 19.3.1, MIT, `61aa00df822d0eb76d0362eb8b6fdd3527693efe`:
+  `packages/react-dom/src/client/ReactDOMRoot.js`, root lifecycle;
+  `packages/react-dom/src/server/` and Fizz entry points, server rendering;
+  actual JSX runtime and ref behavior in ReactJSXElement.js.
+- Kotlin Wrappers 2026.11.5, Apache-2.0,
+  `8b01510fcad3e6dc985fdc759f5f52e3a9ca3f40`: kotlin-react-dom declarations,
+  `kotlin-react-dom/karakum/build.gradle.kts` and the `generatorlegacybuild`
+  React DOM generator path; maintain corrections with provenance, not regex types.
+- Actual npm `@radix-ui/react-dialog@1.3.1`, MIT, input integrity
+  `sha512-+0E4qvVTwjAWra9sEhJ+9BTsvHE00zkUuNw1VGh7S+Gc13dfYk+S1PVQdchWDj+XYHhAai7Z7IpzXVDCGsDplg==`;
+  `dist/index.d.mts`, DialogProps/onOpenChange bivariance, inherited Trigger Props,
+  Content/Portal/Title/Description/Close and runtime implementations.
+- Actual npm `@tanstack/query-core@5.108.4`, MIT, integrity
+  `sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==`;
+  `build/modern/hydration-DArUEfp7.d.ts`, QueryObserverOptions/Result/FunctionContext;
+  QueryClient/QueryObserver/retryer runtime source. Six result alternatives are
+  actual types, not a fabricated generic example.
+
+Preserve package artifact/source provenance separately; do not invent commit
+correspondence where only package integrity is verified. Upgrade inputs only with
+an explicit coverage diff and rerun.
+
+## Implementation
+
+1. Generate React DOM client and server bindings from the exact declaration set;
+   keep server-only Node/web-stream entries in their correct target partitions.
+   Implement roots, hydration, unmount, portals, resource/root options, events,
+   styles, ARIA/data attributes and typed DOM refs through real React.
+2. Maintain all stable React 19.3 APIs in the coverage inventory, including newer
+   hooks, Activity, ViewTransition and Fragment refs. Distinguish declaration,
+   compiler/native-call, runtime and browser-capability evidence per API.
+3. Produce independent Radix and TanStack binding packages from the actual
+   extractor/normalizer/generator. Their manifests pin npm peers/conditions and
+   host requirements. Library fixes are narrow versioned extensions with tests.
+4. Radix Props retain inherited DOM attrs, exact callbacks/ref targets, asChild/
+   composition behavior and portals. Expose only the canonical Element/Props
+   authoring form. Do not add a second Fluent wrapper for third-party components.
+5. TanStack generic option/result/fetch/selector/cancellation relations remain
+   strong types. Preserve query key tuple, unique-symbol skip alternatives and
+   discriminated result data/error. Closed projections must preserve their actual
+   relationship; never use object to avoid generic/conditional complexity.
+6. Bind SSR/streaming/hydration and cancellation/error paths without reimplementing
+   React renderer internals. Framework RSC/private build protocols require their
+   own explicit versioned adapter and evidence; client parity doesn't accept them.
+7. Integrate Hooks/refs/event lifecycles with the native runtime. Verify focus and
+   portal behavior in actual browsers; jsdom is an additional fast lane, not a
+   substitute for layout/focus/capability validation.
+
+## Required acceptance
+
+| Fixture | Expected behavior |
+| --- | --- |
+| C# generated component versus direct React reference | Identical DOM initially/after clicks, same callback and effect/ref cleanup results |
+| SSR escaped title A&B and child 42, then hydration | Exact `<section><h1>A&amp;B</h1><span>42</span></section>` for the defined fixture; zero recoverable mismatch |
+| SSR/web or Node stream success, error, early abort | Correct stream lifecycle and typed error/cancel handling; no retained work after abort |
+| Controlled Radix Dialog | Absent→open→absent, callbacks `[true,false]`, portal content, accessible title/description, focus returns to Trigger after close processing |
+| Invalid open/callback/button literal/ref | Source compiler/binding negative; no silent cast or extra runtime wrapper |
+| TanStack typed query 42, cached repeat, select and cancel | One fetch, cached 42, selected `#42`, actual AbortSignal and TanStack cancellation |
+| Wrong query result/select type and missing tuple key | Compile/binding rejection; preserved source relation in diagnostic |
+| Generic result variants including overlapping discriminants | Accurate narrowing; no false exhaustive match based only on status |
+| Memo/lazy/Suspense/error boundary/ref replacement | Native identity, suspension/error and cleanup behavior |
+| Server-only import in browser plus unavailable browser feature | Target diagnostic for the former; explicit runtime capability distinction for the latter |
+
+Use exact compiler provenance for generated fixtures. The existing research
+run's effects 2/2 and refs 4/4 are expected for its defined two-root/ref-identity
+fixture, not universal React counts. New fixtures state their own expected counts.
+
+## Commands, costs and review
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/ReactEcosystem/Korda.JavaScript.ReactEcosystem.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite react-ecosystem --configuration Release --require-generated
+```
+
+Run development and production React separately, browser interactions through
+the shared test host, and Node SSR through the correct package entry. Await
+observable dialog/focus/effect conditions; no fixed long sleep hides a failure.
+Unmount roots, clear QueryClient, abort streams and close test hosts.
+
+Compatible generated packages add no independent UI renderer, builder runtime or
+per-Props reflection. Measure emitted binding/helper bytes, wrapper/allocation
+sites, native React baseline, cold import and warmed render/update/unmount costs.
+The unused third-party package must disappear from a tree-shaken application;
+dependency metadata and explicit side effects must make that test honest.
+
+Return the exact generated packages, source/lock identities, full stable API
+inventory, positive/negative/runtime/browser results and clear remaining framework
+integration work. A successful Counter or one Dialog is finite evidence, not
+acceptance of Kotlin Wrappers/npm product parity.

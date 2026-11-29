@@ -1,7 +1,8 @@
 # Korda-React-01 research and delivery plan
 
-Status: research in progress; no research acceptance or product execution claim.
-Revision: 0.2. Date: 2026-11-29.
+Status: research, design and implementation planning complete; final repository
+delivery in progress. No production implementation or product acceptance claim.
+Revision: 1.0. Date: 2026-11-29.
 
 ## Mandate and authority
 
@@ -185,7 +186,18 @@ open with attempted alternatives, impact and a precise continuation action.
 | --- | --- | --- |
 | Repository baseline and constraints | Complete | Current main SHAs and contributor/CI audit; isolated worktrees and direction |
 | Initial plan/handoff publication | Complete | Plan aa4d66d2772b05f4427df31c57b88adf9e16852a, pushed before parallel research |
-| Parallel source research and experiments | In progress; first evidence published | Design ae365749d4d12439fe87a61fdb6dafbde49a8cfe contains seven source/validation records; four actual concurrent owners |
-| Formal contracts and target profile | In progress | Source-backed route selected provisionally; detailed contracts and independent language inventory being written |
-| Detailed parallel implementation packets | In progress | Disjoint module ownership assigned; foundation/mocks separate start dependencies from acceptance dependencies |
-| Independent review and delivery | Not started | Two PRs, applicable CI and final handoff |
+| Parallel source research and experiments | Complete for this research scope | Four actual concurrent owners; four maintained source/validation sets distinguish generated paths, manual models, source inspection and limits |
+| Formal contracts and target profile | Complete and published | Reviewed Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad; JS-C01–15, 193 C# history entries +24 supplements, 33 BCL families, 60 Kotlin parity rows |
+| Detailed parallel implementation packets | Complete | 48 packets and acyclic graph; separate start/acceptance gates, exclusive domain ownership and exact Design pin |
+| Independent technical review | Complete | Cross-owner review, affected reruns and final rereads; 20 recorded finding groups closed, including DTO construction/reader/EH and exact managed codec mapping |
+| Repository CI and final PR delivery | In progress | Design committed-diff check selects zero; Plan final checks, publication and two unmerged PRs are recorded in the maintained handoff |
+
+The final codec review added a bounded 46-observation .NET source-generated
+serializer oracle, 42 generated-plan comparisons, four rejected shortcut controls,
+four EH comparisons and the ordered-reader source/experiment decision. It did not
+relabel hand-modeled constructor bodies as source-compiled product output.
+
+The graph has 48 nodes, 47 start edges, 204 acceptance edges and 245 distinct
+combined edges, with a longest prerequisite path of 16 nodes/15 edges. Every
+node reaches final acceptance. These are structural scheduling facts, not effort
+estimates. The final handoff is the authority for actual PRs and CI delivery state.

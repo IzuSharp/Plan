@@ -1,0 +1,95 @@
+# JS-IO-HOST — map managed I/O and host services explicitly
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependencies
+
+Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
+`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, contracts 0.1.0. JS-C09 owns native browser/Node bindings;
+this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
+Code First generation and transport interfaces, not these BCL implementations.
+
+Start after JS-FOUNDATION with frozen host-stream/clock/cancel/crypto interfaces.
+Acceptance requires JS-TEXT, JS-NUMERICS, JS-LOCATIONS, JS-ASYNC, JS-ITERATORS,
+JS-TIME-GLOBALIZATION and JS-VALIDATION. Real browser/Node adapters are exercised
+in this task and JS-BCL; unsupported host operations get exact capability errors.
+
+## Ownership and source basis
+
+| Owned path | Work |
+| --- | --- |
+| `packages/javascript/runtime/io/` | Stream/readers/writers/buffering and file facade adapters |
+| `packages/javascript/runtime/http/` | HttpClient/handler/request/content/header/response behavior |
+| `packages/javascript/runtime/host-services/` | Guid, Random/crypto, resources/environment/process/socket capability adapters and diagnostics |
+| `src/JavaScript/Korda.JavaScript.Library/Host/` | Member-to-host capability maps and dependency closure |
+| `tests/JavaScript/IoHost/`, `tests/JavaScript/Conformance/Fixtures/io-host/` | Native host + .NET facade tests, not just mocks |
+
+Use Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: CoreLib IO
+Stream/MemoryStream/reader/writer, Guid/Random variants; System.Net.Http
+HttpClient.SendAsync/CheckRequestBeforeSend/PrepareCancellationTokenSource/
+ShouldBufferResponse and HttpContent implementations; corresponding Runtime
+tests. DS-30 verifies synchronous request validation outside async Core. Browser
+Fetch/Streams/Web Crypto and Node official APIs are the host authority; library
+binding metadata does not change their CORS/header/process restrictions.
+
+## Ordered implementation
+
+1. Build Stream adapters around an owned byte-source/sink protocol with position,
+   seek/read/write/flush/dispose capabilities. Preserve partial reads, zero-byte
+   versus EOF, buffering and cancellation. MemoryStream is portable storage;
+   nonseekable host streams reject seek precisely.
+2. Layer readers/writers on JS-TEXT encoders/decoders with incremental state,
+   leave-open and disposal order. Async stream adapters preserve backpressure and
+   early DisposeAsync; don't read an entire response to simulate every operation.
+3. Implement HttpClient's synchronous pre-send validation, async transport,
+   cancellation/timeout ownership, completion options and optional buffering.
+   Dispose response/content/transport resources on each failure path. Header/URI/
+   credential behavior reflects the declared browser or Node transport.
+4. Implement Guid field/byte/format semantics, including mixed-endian ToByteArray
+   versus network-order representations. Guid.NewGuid and cryptographic RNG use
+   real host cryptography; seeded Random uses the selected .NET algorithm/version,
+   not Math.random. HashCode's process-local behavior is not a stable wire hash.
+5. Map supported crypto algorithms/key formats to native crypto with tested
+   padding/hash/import/export/error semantics; portable managed algorithms are
+   separate fallbacks where needed. An unavailable algorithm is a symbol/host
+   capability diagnostic, never a silent weaker algorithm.
+6. Implement embedded resources/localization manifests and explicit host
+   Environment/filesystem/process/socket access. Browser process creation or
+   arbitrary DLL/PInvoke has no ordinary Web API; require an available declared
+   adapter or report the exact requested operation.
+7. Expose diagnostic/Stopwatch/stack-trace adapters honestly. WeakReference and
+   finalization use host facilities only where their contract matches; a host
+   lacking forced-GC access cannot fabricate GC.Collect completion or CLR heap
+   counters. IDisposable remains deterministic. Record each such member boundary
+   in the BCL manifest with source/platform proof and alternative adapter.
+
+## Acceptance and resource gates
+
+| Fixture | Required result |
+| --- | --- |
+| Stream yields short chunks, read zero bytes, end-of-stream and seek attempt | Correct count/state; nonseekable error; no dropped/repeated bytes |
+| Reader splits UTF-8 character over chunks, cancellation then dispose | Correct decode state, token/error and one cleanup; no hanging reader |
+| Invalid HttpRequestMessage passed to SendAsync | Synchronous argument/state error where .NET checks synchronously |
+| HeadersRead versus ContentRead; canceled large response | Correct buffering/streaming and resource release; host cancellation mapped |
+| Browser forbidden header/CORS failure versus Node request | Honest host-specific result/diagnostic; no fake universal HttpClient promise |
+| Guid `00112233-4455-6677-8899-aabbccddeeff`.ToByteArray | `33221100554477668899AABBCCDDEEFF` under the default overload |
+| Seeded Random and cryptographic RNG | Deterministic selected seeded sequence; crypto uses actual host entropy |
+| Resource missing/culture fallback and file capability absent | Deterministic result/error and no undeclared network/file access |
+| Forced-GC/native-process call on unsupported browser profile | Exact member/capability explanation; no successful no-op stub |
+
+Future commands: `dotnet test tests/JavaScript/IoHost/IoHost.Tests.csproj -c Release
+--disable-build-servers` and `node tests/JavaScript/Conformance/run.mjs --suite
+io-host --configuration Release --require-generated`, including a local test HTTP
+server and actual browser/Node runs. No external service credentials are required.
+
+Resource gates: streaming memory bounded by declared buffer/high-water marks,
+correct backpressure, zero leaked listeners/timers/streams after cancellation and
+early disposal. Crypto keys/resource handles have explicit ownership. Browser
+bundles contain no Node-only imports. Record throughput/peak retained bytes and
+review >15% same-semantics regressions; network latency is not compiler overhead.
+
+## Result and review
+
+Record exact symbol/host coverage, actual native-host tests, portable source ports
+and proof for any host restriction. Do not call stub declarations implemented I/O.
+The coordinator owns shared project files, graph and manifest schema.

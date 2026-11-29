@@ -1,0 +1,124 @@
+# JS-JS-AST — verified semantic operations to typed JavaScript syntax
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Frozen outcome and dependencies
+
+Implement JS-C03/04 v0.1.0 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+`docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
+and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
+exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
+runtime semantics from a source token.
+
+Start dependency: **JS-FOUNDATION**. Acceptance dependencies: **JS-IR,
+JS-LOWERING, JS-EMITTER**. Foundation seeds the frozen shapes and hands off
+their final-owner files. Domain semantic tasks can provide versioned fixtures
+while being implemented; actual combined source execution is accepted through
+JS-LANGUAGE-COVERAGE/JS-INTEGRATION. The emitter can finish independently first.
+
+## Owned files and source provenance
+
+Own `src/JavaScript/Korda.JavaScript.Backend/` subdirectories:
+
+| Directory/file | Responsibility |
+|---|---|
+| `Ast/JsNode.cs`, `JsStatements.cs`, `JsExpressions.cs`, `DeclarationNodes.cs`, `AstVerifier.cs` | Typed syntax graph and exhaustive validation |
+| `Lowering/JsReadyOperationVisitor.cs`, `RuntimeCallLowerer.cs`, `ExternalCallLowerer.cs` | Already semantic-lowered operations to syntax |
+| `Structuring/ControlFlowPlanner.cs`, `RegionEmitter.cs`, `DispatcherEmitter.cs` | Structured control planning and legal local dispatch emission |
+| `Names/BindingAllocator.cs`, `NameTable.cs` | Deterministic scope-safe internal/public names |
+| `Declarations/PublicAbiSyntaxWriter.cs` | Frozen PublicAbiModel to declaration syntax, with no semantic widening |
+| `Origins/OriginProjector.cs`, `AstWireWriter.cs` | Original C# locations and exact emitter wire format |
+| `tests/JavaScript/Backend/`, `tests/JavaScript/Conformance/Fixtures/js-ast/` | Input IR, expected semantic behavior, emitted syntax and diagnostics |
+
+Kotlin 2.4.21 source pin
+`9180ce6a7a7d3627f88b424717583f28ddca052d`, Apache-2.0:
+`compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrElementToJsExpressionTransformer.kt`
+and `IrModuleToJsTransformer.kt`, especially source attachment, typed constant
+conversion, export-model collection and fragment generation. Adapt this staged
+visitor architecture. Do not port Kotlin numeric/type semantics. Printer-specific
+precedence/escaping remains in the mature Babel adapter (BS-01–04).
+
+## Ordered implementation and fixed algorithms
+
+1. Gate the visitor on JS-ready capabilities. Reject unresolved symbols, unknown
+   representation, unfinished Copy/Box/Task/filter/Leave protocols or unbound
+   external imports. A later printer cannot repair these omissions.
+2. Build lexical scopes and freeze names from canonical binding IDs. Reserve JS
+   keywords and compiler names; use stable digest suffixes with collision
+   extension. Keep public ABI names separately fixed. Never use a nondeterministic
+   global temporary counter shared by parallel workers.
+3. Convert exact constants to semantic wire literals, operations to operator enums,
+   resolved calls to their exact callee/slot/helper and member accesses to their
+   declared native or managed shape. Use computed string keys when necessary.
+   Preserve left-to-right evaluation and existing argument temporaries.
+4. Emit ordinary sequences/branches/loops as ordinary JS. The shared
+   ControlFlowPlanner can run before EH lowering: derive CFG from RegionTree,
+   compute dominators/backedges/SCCs and record region modes `Structured` or
+   `LocalDispatcher` plus each Leave's exited-region path. Store the analyzed
+   body hash with that plan so an edit cannot reuse stale routes.
+5. JS-EXCEPTIONS consumes the plan before P04 conversion and owns native-finally
+   versus explicit-unwind cleanup semantics. P05 may introduce state-machine
+   control and invalidate/recompute plans. Final AST emission uses the resulting
+   already-lowered transfer protocol. It must not invent cleanup or move a filter
+   into an outer JS catch because it discovered a goto late.
+6. For a remaining same-protected-region irreducible component, assign block states
+   in deterministic preorder and emit a local while/switch dispatcher. Legal
+   outgoing transitions use the pre-lowered exit protocol. No transition may
+   enter a protected region without its entry path. Structured methods must not
+   acquire a dispatcher merely because the implementation has one fallback.
+7. Lower generic interop intrinsics through registered JS-C06 plans. Element
+   creation preserves ordered field/spread/children/key operations and source
+   temporaries. Key's third-argument placement cannot reorder effects. Existing
+   Props uses the declared snapshot; fresh Props omits only the proven redundant
+   copy. Do not recognize React by an unqualified method name.
+8. Project SourceOrigin into line/column/name data using cached line-start tables.
+   Columns are UTF-16 units; synthesized nodes use parent/unmapped policy. Keep
+   inline chains in debug metadata without inventing original source positions.
+9. Convert PublicAbiModel types/members mechanically to declaration nodes.
+   Required/optional/nullable/readonly and callback/ref/opaque policies are
+   already semantic decisions. An unresolved node raises KJSBE0008; never emit
+   `any` as an unrecorded fallback.
+10. Verify the AST and serialize exact wire nodes to the real emitter. Parse and
+    execute its output in the owned tests. AST snapshots can help review but do
+    not replace runtime or TypeScript consumer oracles.
+
+## Specific acceptance fixtures
+
+| IR input | Required output/observation |
+|---|---|
+| Unchecked Int32 add/multiply already lowered by its provider | `(a+b)\|0` / Math.imul-equivalent native operations; no Decimal/Task/reflection import |
+| Same-spelled overloaded methods from different types/assemblies | Distinct internal names/calls; fixed public names from ABI |
+| Named arguments with b-then-a temporaries | Runtime trace b,a and formal a,b call order |
+| Shared captured cell in two closures | Both see the same mutable storage; emitter does not copy the cell |
+| Natural loop and labeled break/continue | Ordinary structured loop; no fallback switch state machine |
+| Three-block irreducible region with legal exits | Deterministic dispatcher, same result/trace as independent .NET fixture |
+| Leave through finally without prepared cleanup plan | KJSBE0001 with origin and JS-EXCEPTIONS owner, no output |
+| Filter plan supplied by actual exception lowering | No filter evaluation moved after finally; selected activation/token operations retained |
+| Props writes Key→A→Spread→Children with counters | Exactly one evaluation each in original order; separate key parameter; snapshot rules respected |
+| Same source content under a different worktree root | Same code, normalized maps and symbol names |
+| Identifier keywords, Unicode, duplicate readable bases | Valid parser result and collision-free binding references |
+| PublicAbi optional String versus required String-or-undefined | Different emitted declaration forms; strict TS negatives demonstrate distinction |
+
+## Commands, performance and result
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Backend/Korda.JavaScript.Backend.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite js-ast --configuration Release --require-generated
+```
+
+The suite records whether each input is frozen IR or actually frontend-generated.
+It always uses the actual AST writer and emitter. Full C# claims require the
+source-generated lane; a manually provided JS-ready operation does not prove its
+numeric/async lowerer exists.
+
+Visitor work is proportional to retained nodes plus scope lookup/structuring
+work. Cache line-start tables per source, never scan the complete file for every
+node. Ordinary scalar fixtures produce no extra application helper or allocation
+due solely to AST translation. Report wire bytes and AST allocation/print cost
+separately; fail unexplained >15% same-fixture time/allocation regressions after
+the reviewed baseline. A 100k-node test must complete with finite recursive-type
+references and no recursive call-stack overflow in the walker.
+
+Return the exhaustive node mapping, control-plan fixtures, source-origin vectors,
+actual output/consumer results and product commit. Coordinate schema changes
+through JS-C03/04 owners; do not fork emitter wire shapes privately.

@@ -1,0 +1,125 @@
+# JS-LOWERING — deterministic pass pipeline and analysis lifecycle
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependencies
+
+Implement the common JS-C03 v0.1.0 pass framework and P00–P10 schedule from
+Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `docs/korda-react/compiler-ir.md` and
+`compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
+IR, printer or C# semantic policy.
+
+Start after **JS-FOUNDATION** with seeded final-owner contracts and frozen
+semantic modules. Acceptance depends on **JS-IR**. Foundation hands off seeded
+files and stops editing them. Actual numeric/value/EH/async/binding pass bodies
+have their own task owners; this task must not create competing implementations.
+Ordinary structured/goto JS control emission belongs to JS-JS-AST.
+
+## Exclusive files and exact sources
+
+Own `src/JavaScript/Korda.JavaScript.Lowering/Pipeline/`:
+`PassRegistry.cs`, `PassScheduler.cs`, `PassDescriptor.cs`, `PipelineRunner.cs`,
+`AnalysisCache.cs`, `PassContext.cs`, `CapabilitySet.cs`, `PassDiagnostics.cs`,
+`DefaultPipeline.cs`, plus `tests/JavaScript/Lowering/Pipeline/` and
+`tests/JavaScript/Conformance/Fixtures/lowering-pipeline/`.
+
+Kotlin `v2.4.21`, full SHA
+`9180ce6a7a7d3627f88b424717583f28ddca052d`, Apache-2.0, supplies:
+
+- `compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/JsLoweringPhases.kt`:
+  validation/inlining/export/storage/suspension/type/cleanup ordering.
+- Sibling `compilerWithIC.kt`, `JsIrCompilerWithIC.compile`, `lowerPreservingTags`:
+  cached compilation retains stable declaration identities through transforms.
+- Sibling `optimizations.kt`, `optimizeProgramByIr`: reachability precedes
+  dedicated optimization passes and JS AST postprocessing.
+
+Use this as an explicit-phase architecture reference; C# EH/await/copy rules are
+specified by JS-C03/05 and their domain packets, not copied from Kotlin.
+
+## Algorithm and interface
+
+The frozen interface is:
+
+```csharp
+PassResult Run(BoundModule module, PassContext context, CancellationToken token);
+PassDescriptor(Id, ImplementationVersion, Requires, Provides, Removes, Invalidates);
+PassResult(Module, Diagnostics, DependencyUpdates, ProofRecords, Metrics);
+```
+
+1. Registry entries use unique stable PassIds and owning contract/task versions.
+   Reject duplicate providers that claim incompatible representations. A domain
+   owner registers a pass descriptor/factory through this registry; the common
+   runner contains no React/npm/database special case.
+2. Construct an ordered graph from the frozen P00–P10 stage constraints plus
+   explicit requires/provides edges. Topologically sort with stage ordinal and
+   PassId as deterministic tie-breakers. Diagnose unsatisfied requirements,
+   removed capabilities still needed later, or a cycle with its minimal chain.
+3. Verify the module at P00 and pre-emission in all modes. Development/tests
+   verify after each semantic stage. Intermediate-verifier policy is a versioned
+   option, never an opportunity to skip the final check.
+4. Preserve public ABI extraction before destructive representation/DCE work;
+   order storage/capture before filter environments, EH preparation before
+   suspension conversion, and final representations before JS AST generation.
+   Domain-declared early constant folds must use typed semantic helpers.
+5. AnalysisCache keys are immutable body identity + analysis kind + implementation
+   version/config. Tree edits invalidate CFG/dominance/liveness/alias summaries
+   declared by the pass. An analysis entry can be reused only when its semantic
+   hash and dependencies still match.
+6. Work on independent methods in parallel only when the descriptor declares
+   method-local behavior. Whole-module passes run on frozen prior output. Merge
+   results by canonical declaration order; diagnostics/proofs/metrics retain
+   deterministic ordering. No global mutable Roslyn compilation is accessible.
+7. A pass stages its result and dependency updates together. Cancellation or
+   failure discards both. A successful pass cannot change a body's semantics
+   without changing its structural hash or proof/dependency state.
+8. Optional optimization passes require proven preconditions. Record original
+   method hash, proof kind and observed dependencies. An optimization can be
+   disabled without changing semantic output behavior. Do not interpret unknown
+   imported calls as pure.
+9. Emit per-stage metrics and a machine-readable schedule/capability dump through
+   the product diagnostic channel. Keep metrics out of semantic hashes and
+   ordinary application bundles.
+
+The runner calls a pass exactly once per selected dirty unit. It must not use
+fixed-point rerunning of every pass as an undocumented substitute for scheduling.
+A pass that legitimately uses an internal fixed point documents it locally and
+returns its dependencies/proof; the outer pipeline still has a bounded schedule.
+
+## Required pipeline fixtures
+
+| Input | Expected outcome |
+|---|---|
+| Minimal fake frontend→copy→EH→async→numeric→JS passes with explicit capabilities | Exact P00–P10 order; unchanged fixture returns byte-equivalent module |
+| Register a new pass without its required capability | KJSIR0006 names pass and missing capability; no execution begins |
+| Cyclic dependency among three passes | Deterministic cycle path, no hang |
+| Pass removes managed-ref facts before a requiring pass | Rejected schedule, rather than a late guessed ref conversion |
+| Stage leaves Await or TryFilter node after its declared elimination point | KJSIR0005 with original source location and owning pass |
+| Rewrite a body while retaining stale CFG | Cache invalidated; recomputed CFG describes new successors |
+| Different thread counts / randomized completion order | Identical output sections, diagnostics and dependency summaries |
+| Cancellation after body result but before commit | Neither output nor dependency update published |
+| Optional no-op optimizer on/off | Same observable fixture results; no runtime/library imports introduced |
+| Nested Props intrinsic and ordinary method with same source name | Only registered qualified intrinsic recognized; no name-based React rewrite |
+
+Schedule fixtures are infrastructure tests, not a claim of implemented C# async
+or exceptions. Their domain tasks provide genuine semantic cases; integration
+verifies the actual registered set instead of a parallel mock pipeline.
+
+## Commands and resource gates
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Lowering/Pipeline/Korda.JavaScript.Lowering.Pipeline.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite lowering-pipeline --configuration Release --require-generated
+```
+
+Use 1k/10k-method immutable fixtures and instrument executed pass/unit counts.
+An unaffected method must not be reprocessed due only to another worker's
+completion. Registry scheduling is bounded by pass/dependency graph size; no
+per-method recomputation of the whole schedule. No-op runner overhead is measured
+separately from domain passes, with one schedule per module/config. Record the
+initial same-host baseline and fail unexplained >15% overhead/allocation
+regressions. Verify cancellation and deterministic merges under at least 1, 2
+and 4 workers where the host supports them.
+
+Acceptance returns the frozen schedule, capability transition fixtures and
+analysis invalidation tests. It does not mark every registered pass semantically
+accepted. JS-INTEGRATION and JS-LANGUAGE-COVERAGE own that combined gate.

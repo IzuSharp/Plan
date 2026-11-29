@@ -1,0 +1,180 @@
+# Korda JavaScript implementation execution protocol
+
+Direction: Korda-React-01. Status: planned candidates; **implementation is not
+authorized** by this research. This protocol supplements every JS task packet.
+The graph is the authority for task identities/dependencies; the pinned Design
+is the authority for technical decisions.
+
+Design baseline:
+[IzuSharp/Korda-Design at 35a2f96fd5d0f567671989b9daf4d0eb426846ad](https://github.com/IzuSharp/Korda-Design/tree/35a2f96fd5d0f567671989b9daf4d0eb426846ad/docs/korda-react),
+JS-C01–JS-C15 version 0.1.0. Do not substitute moving main or infer a product pass
+from these documents.
+
+## 1. Before any future product execution
+
+Obtain explicit implementation authority and read the actual current product
+AGENTS/build rules. Create an isolated task worktree from the authorized product
+baseline. The present study has modified only Korda-Design and Plan; it has not
+prepared product commits or granted future workers permission to do so.
+
+Read the packet, each named contract, its exact upstream source symbols and the
+bounded evidence relevant to that module. Architecture choices are fixed here;
+implementation work should not restart a broad route-selection study. A genuine
+new semantic contradiction is reported with a minimal counterexample and a
+contract amendment, not silently worked around or excluded.
+
+Dependency acceptance must refer to exact implementation revisions and compatible
+schema/runtime ABI. A passing test using a test double is not acceptance of the
+real dependency's behavior.
+
+## 2. Start and acceptance are different edges
+
+A start dependency supplies stable types/protocols needed to write and test the
+module. An acceptance dependency supplies real behavior needed to accept its
+complete delivery. Both edge sets form one acyclic graph.
+
+Most modules start after JS-FOUNDATION because it supplies frozen real types,
+seeded project seams and fixtures. They can develop concurrently against
+interface-conforming doubles. A compiler frontend does not need a completed React
+binding, and an AST printer does not need a completed C# compiler.
+
+This does not remove real integration dependencies. Task/Promise conversions
+require actual async semantics; native wrappers require actual numeric/string/
+identity/exception representations; Code First codecs require actual wire/runtime
+models; app integration requires actual modules. Each packet names those gates.
+JS-INTEGRATION and JS-PERFORMANCE can prepare their harnesses early, but cannot
+claim final acceptance before their real upstreams pass.
+
+An independent module gate may validate a frozen IR or graph fixture. It reports
+that earlier boundary explicitly. Only a case with actual compiler lineage can
+be counted as a C#-source-to-JS pass under --require-generated.
+
+## 3. File ownership and foundation handoff
+
+JS-FOUNDATION seeds public declaration files in their final module directories,
+without semantic algorithms. It records the file, owner, contract version and
+hash, then transfers the file to that domain when Foundation is accepted.
+The broad foundation setup scope therefore does not create concurrent writers.
+
+After handoff:
+
+- A domain owner edits only its packet's production/test directories.
+- JS-IR owns its model, verifier, visitors and serialization.
+- JS-LOWERING owns scheduling/analysis framework, while numeric, value, exception,
+  async, pattern and other pass owners edit separate subdirectories.
+- JS-C06/C07 owns native/binding metadata; React consumes those seams without a
+  React dependency in the compiler core.
+- BCL implementation shards own their own runtime algorithms; JS-BCL owns the
+  compatibility manifest/resolver and coverage gate.
+- JS-BUILD owns SDK targets/service, JS-INCREMENTAL owns semantic cache decisions,
+  and JS-VITE owns the bundler/dev adapter.
+- JS-INTEGRATION is the sole writer for final solution/dependency/suite registration
+  and shared npm lockfiles after the foundation setup.
+- JS-VALIDATION owns runner/protocol machinery; fixture authors cannot weaken
+  the comparator or provenance checks to make their suite pass.
+
+A packet's parent directory does not confer authority to overwrite another
+explicitly assigned subtree. Submit a precise registration/contract-change request
+to the shared owner. If a new file genuinely crosses owners, resolve ownership
+before parallel edits; do not rely on later merge conflict cleanup.
+
+File tables may use the following explicit path abbreviations. The graph's
+write_scopes always supplies the full repository-relative ownership boundary.
+An abbreviation must resolve to exactly one owned module; it does not grant a
+second root or permission outside those scopes.
+
+| Abbreviation in a packet | Repository-relative base |
+| --- | --- |
+| Korda.<module>/... | src/JavaScript/Korda.<module>/... |
+| Compiler/... in JS-WIRE-MODEL | src/JavaScript/Korda.Contracts.Compiler/... |
+| Extraction/... or Validation/... in JS-WIRE-MODEL | src/JavaScript/Korda.Contracts.Compiler/Extraction/... or src/JavaScript/Korda.Contracts.Compiler/Validation/... |
+| CodeGeneration/... in JS-WIRE-CODECS | src/JavaScript/Korda.Contracts.Codecs/CodeGeneration/... |
+| Build/..., Cli/..., Sdk/... | src/JavaScript/Korda.JavaScript.Build/..., src/JavaScript/Korda.JavaScript.Cli/..., src/JavaScript/Korda.JavaScript.Sdk/... respectively |
+| Portability/..., Debugging/... | src/JavaScript/Korda.JavaScript.Portability/..., src/JavaScript/Korda.JavaScript.Debugging/... respectively |
+| Fixtures/<suite>/... | tests/JavaScript/Conformance/Fixtures/<suite>/... |
+| Harness/..., Schemas/..., Suites/... | tests/JavaScript/Conformance/Harness/..., tests/JavaScript/Conformance/Schemas/..., tests/JavaScript/Conformance/Suites/... respectively |
+| Integration/... | tests/JavaScript/Integration/... |
+| vite/src/... | packages/javascript/vite/src/... |
+| Controls/..., Generated/..., Compiler/..., Runtime/..., React/..., FullStack/... in JS-PERFORMANCE | benchmarks/JavaScript/ followed by that directory |
+| Bare Directory.Build.props or Directory.Packages.props in JS-FOUNDATION | src/JavaScript/ followed by that filename, unless an explicit tests path is given |
+
+## 4. Stable test and artifact interface
+
+The central future command is:
+
+```bash
+node tests/JavaScript/Conformance/run.mjs \
+  --suite <registered-suite> --configuration Release --require-generated
+```
+
+C13 defines case/report schemas, tool identities, exact numeric/identity/trace
+observations and pass/fail/skipped_with_reason/environment_blocked states.
+Foundation's initial contract unit tests can run before the runner exists;
+the combined accepted harness subsequently executes the foundation suite too.
+No cyclic Foundation -> Validation acceptance dependency is introduced.
+
+Each fixture declares its starting layer: C# source, typed IR, binding graph,
+native call plan, wire model or public built application. Expected errors identify
+diagnostic category and source, not merely any nonzero exit. A crashing tool is
+not the expected rejection of an unsupported source construct.
+
+The domain suite contains positive, negative, boundary and lifecycle cases plus
+differential/integration cases where meaningful. Runtime/helper unit tests alone
+cannot accept that helper's compiler lowering. Upstream fixtures keep exact
+source/test identities and attribution.
+
+Product artifacts are staged and published atomically by manifest. Tests record
+their provenance and hashes. Raw output, dependency caches, profiles, generated
+bindings, binaries and temporary prototypes never belong in Design or Plan.
+This document CI must not run product suites or upload their artifacts.
+
+## 5. Performance and semantic responsibility
+
+C13 budgets are candidate implementation gates, not proven product results.
+Measure semantically equivalent controls: checked arithmetic, identity, copying,
+exact wire values, cancellation and disposal remain inside both compared paths.
+A native JS primitive cannot replace an observable C# reference just to reduce
+allocations.
+
+Transparent erased representations have no avoidable wrapper when that erasure
+is lossless. An observable boxing/nominal/identity requirement may need a wrapper
+and is measured honestly. Ordinary compiled code executes directly as JS; an
+explicit dynamic-code capability may link its separate portable-IL interpreter.
+There is no mandatory interpreter on every ordinary call.
+
+Do not broaden tests indefinitely. Run the packet's meaningful gates, resolve
+concrete failures, and stop optional campaigns once the stated evidence is
+sufficient. JS-PERFORMANCE owns finite campaigns; module owners provide
+attributable controls and fixes.
+
+## 6. Review and change procedure
+
+Before acceptance, an independent reviewer checks:
+
+1. The implementation matches the pinned source semantics and contract.
+2. The module's public path was actually exercised and evidence labels are honest.
+3. Failure paths, source order, type identity and resource cleanup are preserved.
+4. Upstream ports carry exact source/license/test provenance.
+5. Owned files and dependency boundaries remain intact.
+6. Required real dependencies and affected suites have passed.
+
+A fix changes its owner files and affected fixtures; interface changes also
+update all affected consumers and schemas/cache keys. Record the reason and
+whether the same Design pin remains sufficient or a formal revision is required.
+Do not retain mutually contradictory definitions in separate task packets.
+
+Final product acceptance is JS-ACCEPTANCE, not an individual module's successful
+sample. Publication, deployment and merging require the user's later authority.
+
+## 7. Current document CI boundary
+
+Plan registers the new graph through the existing IndependentGraph mechanism.
+React graph/packets have their own schema/link checks. Ordinary direction prose
+selects zero checks. A shared independent schema change reaches all registered
+independent consumers; CI infrastructure changes run self-tests plus current
+content checks. Historical graph identities and accepted states remain unchanged.
+
+CI checks the Design SHA format but does not fetch the external repository.
+The coordinator verifies the actual published commit and every packet pin.
+The final handoff records commands, selected checks, independent review, PRs and
+the distinction between research acceptance and future product execution.

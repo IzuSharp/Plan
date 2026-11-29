@@ -1,0 +1,126 @@
+# JS-MODULE-LINK — semantic module resolution, ABI and format planning
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependencies
+
+Implement JS-C04 v0.1.0 section 5 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+`docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
+The canonical internal output is ESM with separate semantic artifacts and
+declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
+transforms, not a new compiler architecture decision.
+
+Start dependency: **JS-FOUNDATION** using seeded records and exact frozen module,
+descriptor and external-binding fixtures. Acceptance dependencies: **JS-IR,
+JS-DECLARATIONS, JS-INTEROP**. Foundation transfers owner files after its seed
+gate. No dependency on full frontend, optimizer, build host or Babel is needed
+to implement graph resolution; integration closes their combined path.
+
+## Exclusive files and source anchors
+
+Own `src/JavaScript/Korda.JavaScript.Linker/`:
+`Artifacts/ManifestReader.cs`, `ManifestWriter.cs`, `SymbolIndex.cs`,
+`Resolution/ModuleResolver.cs`, `ReferenceBinder.cs`, `AbiCompatibility.cs`,
+`Graph/ModuleGraph.cs`, `StrongComponents.cs`, `InitializationPlanner.cs`,
+`Dispatch/DispatchRequirements.cs`, `Runtime/HelperImportPlanner.cs`,
+`Output/ModulePartitioner.cs`, `ExportNamePlanner.cs`, `FormatPlan.cs`,
+`Linker.cs`, `LinkDiagnostics.cs`; plus `tests/JavaScript/Linker/` and
+`tests/JavaScript/Conformance/Fixtures/module-link/`.
+
+Kotlin 2.4.21 / `9180ce6a7a7d3627f88b424717583f28ddca052d`, Apache-2.0:
+
+- `compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsIrLoweringPipelinePhase.kt`:
+  JsIrLinker symbol binding, unbound-symbol check and module ordering.
+- `compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt`:
+  export collection, fragments and whole/module/file granularity.
+- `libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrLink.kt`:
+  separate KLIB inputs/linking from source compilation.
+
+Reuse the graph/link-stage techniques. Korda's artifact/symbol/runtime ABI and
+CLR initialization semantics are independent implementation, defined by C03/05.
+The direct-dependency Babel format source pins are in JS-EMITTER, not copied here.
+
+## Inputs, outputs and algorithm
+
+`Link(ModuleManifests, RootPolicy, RuntimeAbi, PackageResolution) -> LinkResult`.
+Result contains ResolvedModuleGraph, SymbolBindings, DispatchRequirements,
+InitializationPlan, PublicAbi, RuntimeRequirements, OutputModulePlan and
+Diagnostics. It does not yet remove declarations or run a bundler.
+
+1. Validate manifest content hashes and schema/compiler/runtime ABI/profile
+   compatibility. Assembly identity, public ABI and actual implementation
+   availability are distinct. A reference-only assembly cannot claim a runtime
+   implementation merely because Roslyn bound against it.
+2. Index canonical keys before resolving references. Match definition + type/
+   method arguments + ref/calling-convention/slot shape. Never match by simple
+   name. Collect all unresolved/incompatible references with source and provider
+   identities; do not let DCE hide an invalid symbol binding.
+3. Build module SCCs with Tarjan. Freeze identities for all declarations in each
+   component before materializing references. Topologically order SCCs and
+   acyclic class base relationships; descriptors can hold deferred references
+   for metadata cycles. Check that a retained initializer cannot read an eager
+   ESM binding through its temporal dead zone.
+4. Import actual JS-DECLARATIONS descriptor/dispatch requirements and preserve
+   constructed generic static-state identities. Represent EnsureTypeInitialized
+   separately from module import order. Retain initialization effects/failure
+   paths as explicit DCE dependencies.
+5. Freeze PublicAbiModel and JS/TS export names from actual JS-INTEROP output.
+   Public methods/callbacks/returned native-visible objects create root policies.
+   Diagnose duplicate exported names/default exports according to granularity.
+6. Collect symbolic runtime helper requirements; map them through the versioned
+   helper manifest and deduplicate imports per file. No unconditional BCL import.
+   A missing helper implementation is KJSBE0005 with the requesting operation.
+7. Plan native imports from resolved package descriptors: named/default/namespace/
+   side-effect, condition set, version and global mapping. The compiler does not
+   resolve npm by text guessing. Produce explicit per-specifier importInterop
+   data for optional module transforms.
+8. Partition retained-ready declaration groups using stable module/file IDs.
+   Development stability is preferred; production bundler chunking is downstream.
+   Dynamic-import entrypoints stay separate lazy roots. Do not merge them into
+   an eager application initializer just to simplify linking.
+9. Plan ESM or requested format outputs. UMD/plain require explicit globals;
+   dynamic imports require a declared compatible loader/bundler strategy.
+   Dual ESM/CJS packages select a canonical implementation instance or diagnose
+   identity duplication; mutable managed state is never copied into a facade
+   snapshot while claiming live semantics.
+10. Emit deterministic resolved summaries/manifest data. Actual file publication
+    occurs atomically with emitter/build results; linker failure publishes none.
+
+## Acceptance fixtures
+
+| Module graph | Exact expected behavior |
+|---|---|
+| Two assemblies both define `Example.Counter` | Distinct types/static state and exact referring symbol bindings |
+| Generic interface + explicit implementation + static-abstract requirement | Correct constructed slot/dictionary requirement; no overload-name collapse |
+| A→B→A metadata cycle with acyclic class inheritance | Finite SCC, deferred metadata references and no eager TDZ dependency |
+| Cctor recursion/failure descriptor | Initialization state machine retained as C05 operation, not replaced by import order |
+| Missing method, changed ref kind, wrong generic arity, incompatible runtime ABI | KJSBE0004/0005 with both identities and origin, no successful plan |
+| Library exports a callback-bearing object with no internal caller | Public reachable-member policy retained for DCE |
+| Arithmetic-only module | Only required numeric helpers/imports; no Decimal/Task/reflect dependency |
+| Side-effect-only npm import | Preserved explicit import even if no value is bound |
+| File-level named API versus default import metadata | Different output plans; mismatch not silently coerced |
+| Two independent default exports in whole-program mode | Deterministic collision diagnostic or explicit caller-selected granularity, never runtime surprise |
+| Missing UMD global, CJS loader-incompatible lazy entry | KJSBE0006 with exact missing metadata/capability |
+| Dual entry with two independently instantiated runtimes | KJSBE0007 until canonical-instance facade is supplied |
+
+Use actual descriptor and PublicAbi producers for this task's acceptance, as
+listed in dependencies. Frontend/printed runtime execution belongs to combined
+integration; graph fixtures must preserve their provenance labels.
+
+## Future commands and costs
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Linker/Korda.JavaScript.Linker.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite module-link --configuration Release --require-generated
+```
+
+Graph indexing/SCC work is O(nodes+edges), excluding canonical sorting and
+explicit dispatch-set work. Test 10/100/1000-module graphs with shared dependencies,
+cycles and missing references. Instrument each manifest read once per content
+hash and each edge once per graph pass. Unchanged public ABI produces unchanged
+declaration hashes/names. Record baseline timing/memory and reject unexplained
+>15% same-fixture regressions; avoid per-reference complete assembly scans.
+
+Return resolved-graph/hash vectors, semantic initialization/import policies and
+actual validation results. JS-DCE consumes this graph; JS-PACKAGES/JS-BUILD own
+distribution/orchestration without changing its meaning.

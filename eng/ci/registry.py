@@ -39,6 +39,8 @@ class IndependentGraph:
 INDEPENDENT_GRAPHS = (
     IndependentGraph("orm", "docs/korda-orm/implementation-graph.json",
                      "Korda-Orm-01", "ORM-", "docs/korda-orm/tasks"),
+    IndependentGraph("react", "docs/korda-react/implementation-graph.json",
+                     "Korda-React-01", "JS-", "docs/korda-react/tasks"),
 )
 
 

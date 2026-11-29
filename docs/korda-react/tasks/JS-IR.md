@@ -1,0 +1,150 @@
+# JS-IR — typed semantic model, verification and artifacts
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed contract and dependency boundary
+
+Implement JS-C03 v0.1.0 from Korda-Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad`,
+`docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
+and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
+`kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
+BoundTree, Kotlin IR or Babel AST serialization.
+
+Start dependency: **JS-FOUNDATION**. Acceptance dependency: **JS-FOUNDATION**.
+Foundation seeds the frozen records/interfaces/project registration in their
+final owner directories, then transfers ownership. This task implements them;
+Foundation must not edit those files concurrently afterward. Use frozen IR
+fixtures to accept this module without waiting for the frontend or declarations
+implementation. JS-INTEGRATION later tests real producers/consumers together.
+
+## Exclusive product ownership
+
+| Path | Required implementation |
+|---|---|
+| `src/JavaScript/Korda.JavaScript.IR/Model/` | Module/type/member/expression/region/location/generic/origin records and IDs |
+| `src/JavaScript/Korda.JavaScript.IR/Visitors/` | Exhaustive immutable walker/rewriter with generated-node classification |
+| `src/JavaScript/Korda.JavaScript.IR/Verification/` | Typed, scope, region, lifetime and stage-capability verification |
+| `src/JavaScript/Korda.JavaScript.IR/Serialization/` | Canonical JSON sections, manifest, tagged literals and round-trip reader |
+| `src/JavaScript/Korda.JavaScript.IR/Identity/` | Intern tables, canonical key freeze/remap and deterministic hashes |
+| `src/JavaScript/Korda.JavaScript.IR/Analysis/` | Derived CFG, region paths, basic dominance/SCC support and invalidation handles |
+| `tests/JavaScript/IR/`, `tests/JavaScript/Conformance/Fixtures/ir/` | Structural fixtures, malformed artifacts, round-trip and deterministic graph tests |
+
+Do not create a second assembly with a private copy of `BoundModule`. Shared solution/project
+registration remains with Foundation/integration. Other tasks own semantic
+lowering, symbol extraction, runtime helpers and JS printing.
+
+## Exact mature-source anchors
+
+Kotlin `v2.4.21`, `9180ce6a7a7d3627f88b424717583f28ddca052d`, Apache-2.0:
+
+- `compiler/ir/ir.tree/gen/org/jetbrains/kotlin/ir/declarations/IrModuleFragment.kt`,
+  `IrModuleFragment`: module ownership and visitor traversal.
+- `compiler/ir/ir.tree/gen/org/jetbrains/kotlin/ir/expressions/IrExpression.kt`,
+  `IrExpression.type`: semantic typing remains attached to expressions.
+- `compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/declarations/IrFunction.kt`,
+  `IrFunction.parameters/body`: symbol-owned functions and explicit parameters.
+- `compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/JsLoweringPhases.kt`:
+  verifier boundaries and stage ordering.
+
+Adapt architecture and tests, not Kotlin semantic types. C# categories follow
+Roslyn public semantic facts and .NET rules recorded in Design. Any selected
+utility/fixture port retains its exact source/license and modification record.
+
+## Data model and algorithms
+
+1. Implement the exact JS-C03 `BoundModule`, canonical `SymbolKey`, module-local
+   uint IDs, `MethodReference`, `ArgumentBinding`, `ExpressionInfo` and
+   `SourceOrigin` shapes. No property may have a Roslyn/Babel/TS provider type.
+   Cross-module references contain module identity + canonical symbol + explicit
+   generic arguments. Content/profile/ABI revisions are separate from managed
+   identity; a private-body edit cannot create a new type. Runtime helper IDs
+   and external descriptors are data.
+2. Add semantic type forms for primitives, constructed managed/external types,
+   parameters, arrays/ranks, Nullable, tuples, managed references, pointers and
+   function pointers. Preserve TypedReference(location,type) and typed managed
+   vararg packs from the public-projection adapter. Ref/lifetime/checked/effects
+   cannot be encoded as optional comments that a visitor can lose. Retain
+   string-literal interning and distinct managed string construction operations.
+3. Add locations and explicit Copy/Box/Unbox/EnsureTypeInitialized operations;
+   arena/layout operations use typed payloads. `Location` is evaluated storage,
+   not a getter name. Compound operations can retain receiver/index temporaries.
+4. Store executable bodies as authoritative RegionTrees. Derive CFG blocks and
+   normal/exception/leave edges by traversing the tree. Record lexical EH and
+   lifetime path per block. Compute SCCs with Tarjan and dominators with an
+   iterative predecessor intersection algorithm; keep those analyses outside
+   the serialized semantic truth. An edited body invalidates the affected view.
+   Preserve typed ForeignCallBarrier/ForeignEntry payloads in the generic
+   interop seam so exception search cannot cross a native reentrancy segment.
+5. Freeze canonical identities: sort symbol/type keys, assign local IDs, remap all
+   references and validate uniqueness. Preserve parameter/overload/source-write/
+   initializer orders. Parallel traversal order must not alter output.
+6. Encode literals exactly. Int64/BigInteger/Decimal never use JSON Number;
+   floats use bit patterns, strings use explicit UTF-16 units, enum values retain
+   underlying type. Source paths are project-relative with separate source hashes.
+7. Serialize a versioned manifest and content-addressed sections using generated
+   System.Text.Json metadata. Reader validates schema/profile/runtime ABI and
+   all references before exposing a module. No unrestricted runtime polymorphic
+   deserialization or provider-object dump.
+8. Compute separate semantic, public-ABI, metadata and origin hashes. A line-only
+   edit changes origin hash; a ref-kind change changes ABI; reordered semantic
+   initializer writes change body hash. Hashes exclude absolute workspace paths.
+9. Implement exhaustive visitors. A new node kind must fail the inventory test
+   until walker, rewriter, verifier and serializer classify it. A rewriter
+   reconstructs immutable parents and preserves origins/effects unless it records
+   a deliberate replacement proof.
+
+The verifier implements `Verify(Module, CapabilitySet) -> ImmutableArray<Diagnostic>`.
+It detects dangling IDs, wrong arity/type/category, invalid writable locations,
+ref lifetime escapes, malformed region edges, and nodes forbidden after a stage.
+Use KJSIR0001–0008 and source/related origins from JS-C03. Diagnostics must be
+deterministically ordered and must not require executing user code.
+
+## Fixed positive and negative fixtures
+
+| Fixture | Expected result |
+|---|---|
+| Same 200 methods, 1,000 symbols, 10,000 nodes supplied in ten worker completion orders | Byte-identical canonical sections and identical IDs/hashes |
+| Named arguments b then a, with formal order a then b | Both source and parameter orders survive serialization |
+| Mutable struct copy with reference-valued field; ref aliases and readonly receiver | Distinct value/location/ref nodes; CopyValue and mutability retained |
+| Recursive generic type and two assemblies with the same simple name | Finite graph references, distinct canonical identities |
+| Same full assembly identity with a private-body revision | Stable symbol/type IDs; distinct revision hash; conflicting simultaneous artifacts diagnosed |
+| TypedReference and managed vararg fixture | Exact location/type sequence retained; no conversion into untyped dynamic values |
+| Try/filter/finally with legal Leave | CFG records filter region and required exit path; no ordinary edge bypasses cleanup |
+| Native call barrier with reentrant export entry | Distinct nested barrier/activation scopes survive visitor and serialization; no provider-specific callback object |
+| Goto into a protected region constructed directly in IR | KJSIR0004 with both labels/regions, no successful artifact |
+| Dangling symbol, wrong generic arity, type/category mismatch | Corresponding KJSIR diagnostics; reader/verifier does not silently repair |
+| NaN, negative zero, Int64 max, decimal scaled zero, unpaired surrogate | Exact round-trip payload bits/units |
+| Origin-only edit and body-only edit | Only the appropriate independent hashes change |
+| Truncated section, wrong content hash, incompatible schema | Rejected artifact, normal structured diagnostic and no partially exposed module |
+
+## Commands and cost gates
+
+Future implementation commands:
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/IR/Korda.JavaScript.IR.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite ir --configuration Release --require-generated
+```
+
+The conformance suite is a structural-IR lane until real frontend integration;
+its fixture provenance must never label handwritten IR as source compilation.
+The task's independent acceptance uses its real serializer/verifier/analysis
+implementation. The common runner can be added once JS-VALIDATION is available.
+
+On fixed 10k/100k/1m-node graphs, report visit count, canonicalization comparisons,
+serialized bytes, wall time and peak memory. Walker/verifier must visit each node
+and reference a bounded number of times; no per-node complete-module scan.
+Canonical sorting may be O(N log N); recursive types must terminate by visited-ID
+tracking. Keep one source copy and one canonical module, not a whole clone per
+visitor. Establish a reviewed baseline, then fail unexplained >15% time or
+allocation regressions on the same fixture/runtime. Cancellation must not publish
+an incomplete manifest.
+
+## Acceptance result
+
+Return the schema/hash test vectors, classified node inventory, exact product
+commit and actual commands. Freeze the schema at 0.1.0 only when every consumer
+has the same contract. Contract changes require owner review and versioning;
+downstream tasks cannot privately add unversioned node variants. This packet is
+covered by Plan's registered React task-packet rule; the coordinator owns graph,
+CI and final Design pin.

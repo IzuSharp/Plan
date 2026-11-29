@@ -1,0 +1,1676 @@
+{
+  "schema_version": "1.0.0",
+  "direction": "Korda-React-01",
+  "task_prefix": "JS-",
+  "implementation_authorized": false,
+  "design": {
+    "repository": "IzuSharp/Korda-Design",
+    "commit": "35a2f96fd5d0f567671989b9daf4d0eb426846ad",
+    "contracts": [
+      "JS-C01",
+      "JS-C02",
+      "JS-C03",
+      "JS-C04",
+      "JS-C05",
+      "JS-C06",
+      "JS-C07",
+      "JS-C08",
+      "JS-C09",
+      "JS-C10",
+      "JS-C11",
+      "JS-C12",
+      "JS-C13",
+      "JS-C14",
+      "JS-C15"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "JS-FOUNDATION",
+      "title": "Freeze interfaces, project seams and exclusive ownership",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Compiler contract and workspace coordinator",
+      "start_dependencies": [],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "JS-C01",
+        "JS-C02",
+        "JS-C03",
+        "JS-C04",
+        "JS-C06",
+        "JS-C07",
+        "JS-C10",
+        "JS-C12",
+        "JS-C13",
+        "JS-C14",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-FOUNDATION.md",
+      "write_scopes": [
+        "src/JavaScript/",
+        "tests/JavaScript/Directory.Build.props",
+        "packages/javascript/package.json",
+        "packages/javascript/package-lock.json"
+      ],
+      "validation": [
+        "dotnet build src/JavaScript/Korda.JavaScript.slnx -c Release\nnode tests/JavaScript/Conformance/run.mjs --suite foundation --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-BINDING-IR",
+      "title": "Canonical binding graph and semantic validation",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "owner_role": "binding-model-engineer",
+      "contracts": [
+        "JS-C07"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.BindingModel/**",
+        "tests/JavaScript/Bindings/Model/**",
+        "tests/JavaScript/Conformance/Fixtures/binding-ir/**"
+      ],
+      "validation": [
+        "Canonical graph bytes across permutations/checkouts; recursion and scoped reference validation",
+        "Exact optional read/write/presence and any/unknown/unresolved distinctions",
+        "node tests/JavaScript/Conformance/run.mjs --suite binding-ir --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-BINDING-IR.md"
+    },
+    {
+      "id": "JS-EMITTER",
+      "title": "Mature JS and declaration printer with source maps",
+      "owner_role": "emitter_adapter",
+      "contracts": [
+        "JS-C04",
+        "JS-C03",
+        "JS-C06",
+        "JS-C12",
+        "JS-C13",
+        "JS-C15"
+      ],
+      "write_scopes": [
+        "packages/javascript/emitter/",
+        "src/JavaScript/Korda.JavaScript.Emitter/",
+        "tests/JavaScript/Emitter/",
+        "tests/JavaScript/Conformance/Fixtures/emitter/"
+      ],
+      "validation": [
+        "framed protocol and literal preservation",
+        "Babel fixture equivalence and TS6/TS7 consumers",
+        "ESM/CJS/AMD/UMD maps and cancellation",
+        "node tests/JavaScript/Conformance/run.mjs --suite emitter --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-EMITTER.md"
+    },
+    {
+      "id": "JS-IR",
+      "title": "Typed semantic IR, verification and artifacts",
+      "owner_role": "semantic_ir",
+      "contracts": [
+        "JS-C03",
+        "JS-C01",
+        "JS-C02",
+        "JS-C04",
+        "JS-C05",
+        "JS-C06",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.IR/",
+        "tests/JavaScript/IR/",
+        "tests/JavaScript/Conformance/Fixtures/ir/"
+      ],
+      "validation": [
+        "IR roundtrip/type-region verification",
+        "deterministic canonical IDs and hashes",
+        "exact literal and invalid artifact cases",
+        "node tests/JavaScript/Conformance/run.mjs --suite ir --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-IR.md"
+    },
+    {
+      "id": "JS-TS-EXTRACT",
+      "title": "Actual TypeScript Checker extraction service",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "owner_role": "typescript-extractor-engineer",
+      "contracts": [
+        "JS-C07"
+      ],
+      "write_scopes": [
+        "packages/javascript/typescript-extractor/**",
+        "tests/JavaScript/Bindings/Extraction/**",
+        "tests/JavaScript/Conformance/Fixtures/ts-extract/**"
+      ],
+      "validation": [
+        "Pinned Radix/TanStack/Node semantic graph positives and TS2322/2375/2591 negatives",
+        "Actual TS6 public API and private TS7 adapter protocol equivalence; resource cleanup",
+        "node tests/JavaScript/Conformance/run.mjs --suite ts-extract --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-TS-EXTRACT.md"
+    },
+    {
+      "id": "JS-VALIDATION",
+      "title": "Implement attributable differential and module test harnesses",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Conformance infrastructure owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "contracts": [
+        "JS-C01",
+        "JS-C13",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-VALIDATION.md",
+      "write_scopes": [
+        "tests/JavaScript/Conformance/run.mjs",
+        "tests/JavaScript/Conformance/Harness/",
+        "tests/JavaScript/Conformance/Schemas/",
+        "tests/JavaScript/Oracle/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite harness --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-BINDING-GENERATOR",
+      "title": "Strong C# facades and independent binding packages",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BINDING-IR",
+        "JS-TS-EXTRACT"
+      ],
+      "owner_role": "binding-generator-engineer",
+      "contracts": [
+        "JS-C07",
+        "JS-C08"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.BindingGenerator/**",
+        "tests/JavaScript/Bindings/Generation/**",
+        "tests/JavaScript/Conformance/Fixtures/binding-generator/**"
+      ],
+      "validation": [
+        "Actual extraction and normalization to C# generation; positive/negative real-package consumers",
+        "Typed generics/unions/mapped/optional projections and deterministic versioned manifests",
+        "node tests/JavaScript/Conformance/run.mjs --suite binding-generator --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-BINDING-GENERATOR.md"
+    },
+    {
+      "id": "JS-DECIMAL",
+      "title": "Exact Decimal representation and arithmetic",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "decimal_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Decimal/**",
+        "packages/javascript/runtime/decimal/**",
+        "tests/JavaScript/Decimal/**",
+        "tests/JavaScript/Conformance/Fixtures/decimal/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite decimal --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-DECIMAL.md"
+    },
+    {
+      "id": "JS-FRONTEND",
+      "title": "Roslyn semantic frontend and operation coverage",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "frontend_engineer",
+      "contracts": [
+        "JS-C01",
+        "JS-C02",
+        "JS-C03",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Binding/**",
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Operations/**",
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Diagnostics/**",
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Frontend.cs",
+        "tests/JavaScript/Frontend/**",
+        "tests/JavaScript/Conformance/Fixtures/frontend/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite frontend --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-FRONTEND.md"
+    },
+    {
+      "id": "JS-LOWERING",
+      "title": "Pass scheduling, capabilities and analysis lifecycle",
+      "owner_role": "lowering_pipeline",
+      "contracts": [
+        "JS-C03",
+        "JS-C01",
+        "JS-C02",
+        "JS-C04",
+        "JS-C05",
+        "JS-C06",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Pipeline/",
+        "tests/JavaScript/Lowering/Pipeline/",
+        "tests/JavaScript/Conformance/Fixtures/lowering-pipeline/"
+      ],
+      "validation": [
+        "pass prerequisites/cycles/stage capabilities",
+        "analysis invalidation and cancellation",
+        "deterministic parallel schedule",
+        "node tests/JavaScript/Conformance/run.mjs --suite lowering-pipeline --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-LOWERING.md"
+    },
+    {
+      "id": "JS-NUMERICS",
+      "title": "Fixed-width integers and bit-aware IEEE semantics",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "numerics_engineer",
+      "contracts": [
+        "JS-C01",
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Numerics/**",
+        "packages/javascript/runtime/numerics/**",
+        "tests/JavaScript/Numerics/**",
+        "tests/JavaScript/Conformance/Fixtures/numerics/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite numerics --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-NUMERICS.md"
+    },
+    {
+      "id": "JS-DECLARATIONS",
+      "title": "Managed declaration synthesis, generics and dispatch",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "declarations_engineer",
+      "contracts": [
+        "JS-C02",
+        "JS-C03",
+        "JS-C05",
+        "JS-C08"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Synthesis/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Declarations/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Generics/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Closures/**",
+        "packages/javascript/runtime/types/**",
+        "packages/javascript/runtime/delegates/**",
+        "tests/JavaScript/Declarations/**",
+        "tests/JavaScript/Conformance/Fixtures/declarations/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite declarations --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-DECLARATIONS.md"
+    },
+    {
+      "id": "JS-JS-AST",
+      "title": "Verified semantic operations to typed JavaScript AST",
+      "owner_role": "javascript_backend",
+      "contracts": [
+        "JS-C03",
+        "JS-C04",
+        "JS-C05",
+        "JS-C06",
+        "JS-C08",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Backend/",
+        "tests/JavaScript/Backend/",
+        "tests/JavaScript/Conformance/Fixtures/js-ast/"
+      ],
+      "validation": [
+        "actual emitter parse/runtime consumers",
+        "control plans/goto/EH boundaries",
+        "scope naming/Props evaluation/origin fidelity",
+        "node tests/JavaScript/Conformance/run.mjs --suite js-ast --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-LOWERING",
+        "JS-EMITTER"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-JS-AST.md"
+    },
+    {
+      "id": "JS-PATTERNS",
+      "title": "Typed decision DAG and deconstruction lowering",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "patterns_engineer",
+      "contracts": [
+        "JS-C02",
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Frontend.Roslyn/Patterns/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Patterns/**",
+        "tests/JavaScript/Patterns/**",
+        "tests/JavaScript/Conformance/Fixtures/patterns/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite patterns --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-PATTERNS.md"
+    },
+    {
+      "id": "JS-WIRE-MODEL",
+      "title": "Extract a canonical Code First contract before consumer compilation",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Code First semantic model owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND"
+      ],
+      "contracts": [
+        "JS-C10",
+        "JS-C12",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-WIRE-MODEL.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.Contracts/",
+        "src/JavaScript/Korda.Contracts.Compiler/Model/",
+        "src/JavaScript/Korda.Contracts.Compiler/Extraction/",
+        "src/JavaScript/Korda.Contracts.Compiler/Validation/",
+        "tests/JavaScript/Conformance/Fixtures/wire-model/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite wire-model --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-EXCEPTIONS",
+      "title": "Two-pass handler search and cleanup across boundaries",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-JS-AST",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "exceptions_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C05",
+        "JS-C06"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Exceptions/**",
+        "packages/javascript/runtime/exceptions/**",
+        "tests/JavaScript/Exceptions/**",
+        "tests/JavaScript/Conformance/Fixtures/exceptions/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite exceptions --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-EXCEPTIONS.md"
+    },
+    {
+      "id": "JS-LOCATIONS",
+      "title": "Value copies, boxes, refs, spans and managed arenas",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-DECLARATIONS",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "locations_engineer",
+      "contracts": [
+        "JS-C01",
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Values/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Locations/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Memory/**",
+        "packages/javascript/runtime/values/**",
+        "packages/javascript/runtime/locations/**",
+        "packages/javascript/runtime/memory/**",
+        "tests/JavaScript/Locations/**",
+        "tests/JavaScript/Conformance/Fixtures/locations/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite locations --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-LOCATIONS.md"
+    },
+    {
+      "id": "JS-ASYNC",
+      "title": "Await protocols, Task/ValueTask and cancellation",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-EXCEPTIONS",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "async_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Async/**",
+        "packages/javascript/runtime/tasks/**",
+        "packages/javascript/runtime/cancellation/**",
+        "packages/javascript/runtime/execution-context/**",
+        "tests/JavaScript/Async/**",
+        "tests/JavaScript/Conformance/Fixtures/async/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite async --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-ASYNC.md"
+    },
+    {
+      "id": "JS-MATH",
+      "title": "Mathematical BCL and vector/complex values",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-LOCATIONS",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "math_engineer",
+      "contracts": [
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "packages/javascript/runtime/math/**",
+        "packages/javascript/runtime/numerics-values/**",
+        "src/JavaScript/Korda.JavaScript.Library/Math/**",
+        "tests/JavaScript/Math/**",
+        "tests/JavaScript/Conformance/Fixtures/math/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite math --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-MATH.md"
+    },
+    {
+      "id": "JS-PORTABLE-IL",
+      "title": "Portable emitted-code verification and execution",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-NUMERICS",
+        "JS-EXCEPTIONS",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "portable_il_engineer",
+      "contracts": [
+        "JS-C02",
+        "JS-C03",
+        "JS-C04",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Frontend.IL/**",
+        "src/JavaScript/Korda.JavaScript.Runtime.Contracts/PortableIL/**",
+        "packages/javascript/runtime/portable-il/**",
+        "src/JavaScript/Korda.JavaScript.Library/PortableIL/**",
+        "tests/JavaScript/PortableIL/**",
+        "tests/JavaScript/Conformance/Fixtures/portable-il/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite portable-il --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-PORTABLE-IL.md"
+    },
+    {
+      "id": "JS-TIME-GLOBALIZATION",
+      "title": "Exact dates, clocks and versioned culture data",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-NUMERICS",
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "time_globalization_engineer",
+      "contracts": [
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "packages/javascript/runtime/time/**",
+        "packages/javascript/runtime/globalization/**",
+        "src/JavaScript/Korda.JavaScript.Library/Globalization/**",
+        "tests/JavaScript/TimeGlobalization/**",
+        "tests/JavaScript/Conformance/Fixtures/time-globalization/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite time-globalization --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-TIME-GLOBALIZATION.md"
+    },
+    {
+      "id": "JS-DYNAMIC",
+      "title": "Reflection, C# dynamic binder and expression execution",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-NUMERICS",
+        "JS-EXCEPTIONS",
+        "JS-PORTABLE-IL",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "dynamic_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C04",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Dynamic/**",
+        "src/JavaScript/Korda.JavaScript.Analysis/Metadata/**",
+        "packages/javascript/runtime/reflection/**",
+        "packages/javascript/runtime/dynamic/**",
+        "packages/javascript/runtime/expressions/**",
+        "tests/JavaScript/Dynamic/**",
+        "tests/JavaScript/Conformance/Fixtures/dynamic/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite dynamic --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-DYNAMIC.md"
+    },
+    {
+      "id": "JS-ITERATORS",
+      "title": "Synchronous and async enumeration with cleanup",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-EXCEPTIONS",
+        "JS-ASYNC",
+        "JS-IR",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "iterators_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Iterators/**",
+        "packages/javascript/runtime/iterators/**",
+        "tests/JavaScript/Iterators/**",
+        "tests/JavaScript/Conformance/Fixtures/iterators/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite iterators --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-ITERATORS.md"
+    },
+    {
+      "id": "JS-TEXT",
+      "title": "Managed string identity, encoding and formatting",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-LOCATIONS",
+        "JS-TIME-GLOBALIZATION",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "text_engineer",
+      "contracts": [
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "packages/javascript/runtime/text/**",
+        "packages/javascript/runtime/encoding/**",
+        "packages/javascript/runtime/formatting/**",
+        "src/JavaScript/Korda.JavaScript.Lowering/Text/**",
+        "tests/JavaScript/Text/**",
+        "tests/JavaScript/Conformance/Fixtures/text/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite text --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-TEXT.md"
+    },
+    {
+      "id": "JS-COLLECTIONS",
+      "title": "Managed collections, comparers and deferred LINQ",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-ITERATORS",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "collections_engineer",
+      "contracts": [
+        "JS-C03",
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Lowering/Collections/**",
+        "packages/javascript/runtime/collections/**",
+        "packages/javascript/runtime/linq/**",
+        "tests/JavaScript/Collections/**",
+        "tests/JavaScript/Conformance/Fixtures/collections/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite collections --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-COLLECTIONS.md"
+    },
+    {
+      "id": "JS-INTEROP",
+      "title": "Native calls, conversions and public export ABI",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FOUNDATION",
+        "JS-ASYNC",
+        "JS-NUMERICS",
+        "JS-DECLARATIONS",
+        "JS-EXCEPTIONS",
+        "JS-TEXT",
+        "JS-JS-AST"
+      ],
+      "owner_role": "interop-engineer",
+      "contracts": [
+        "JS-C06"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Interop/**",
+        "packages/javascript/interop-runtime/**",
+        "tests/JavaScript/Interop/**",
+        "tests/JavaScript/Conformance/Fixtures/interop/**"
+      ],
+      "validation": [
+        "Real JS native call/presence/receiver/callback identity tests",
+        "Real async/numeric/declaration module adapters versus .NET; strict TS6/TS7 export consumers",
+        "Generated foreign callback/EH/Promise boundary and managed string identity/intern tests with actual runtime modules",
+        "node tests/JavaScript/Conformance/run.mjs --suite interop --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-INTEROP.md"
+    },
+    {
+      "id": "JS-IO-HOST",
+      "title": "Portable streams and explicit BCL host adapters",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-TEXT",
+        "JS-NUMERICS",
+        "JS-LOCATIONS",
+        "JS-ASYNC",
+        "JS-ITERATORS",
+        "JS-TIME-GLOBALIZATION",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "io_host_engineer",
+      "contracts": [
+        "JS-C05",
+        "JS-C09"
+      ],
+      "write_scopes": [
+        "packages/javascript/runtime/io/**",
+        "packages/javascript/runtime/http/**",
+        "packages/javascript/runtime/host-services/**",
+        "src/JavaScript/Korda.JavaScript.Library/Host/**",
+        "tests/JavaScript/IoHost/**",
+        "tests/JavaScript/Conformance/Fixtures/io-host/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite io-host --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-IO-HOST.md"
+    },
+    {
+      "id": "JS-REGEX",
+      "title": "Portable managed regex parser and executors",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-TEXT",
+        "JS-TIME-GLOBALIZATION",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "regex_engineer",
+      "contracts": [
+        "JS-C05"
+      ],
+      "write_scopes": [
+        "packages/javascript/runtime/regex/**",
+        "src/JavaScript/Korda.JavaScript.Library/Regex/**",
+        "tests/JavaScript/Regex/**",
+        "tests/JavaScript/Conformance/Fixtures/regex/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite regex --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-REGEX.md"
+    },
+    {
+      "id": "JS-DOM",
+      "title": "Typed browser, DOM and worker bindings",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BINDING-GENERATOR",
+        "JS-INTEROP",
+        "JS-ITERATORS"
+      ],
+      "owner_role": "browser-bindings-engineer",
+      "contracts": [
+        "JS-C09"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Browser/**",
+        "packages/javascript/browser-bindings/**",
+        "tests/JavaScript/Browser/**",
+        "tests/JavaScript/Conformance/Fixtures/dom/**"
+      ],
+      "validation": [
+        "Generated DOM/event/ref/worker types and real native browser calls",
+        "Transitive Node/Window profile rejection; listener/stream cleanup and identity",
+        "node tests/JavaScript/Conformance/run.mjs --suite dom --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-DOM.md"
+    },
+    {
+      "id": "JS-MODULE-LINK",
+      "title": "Semantic module resolution, ABI and format planning",
+      "owner_role": "module_linker",
+      "contracts": [
+        "JS-C04",
+        "JS-C01",
+        "JS-C03",
+        "JS-C05",
+        "JS-C06",
+        "JS-C12",
+        "JS-C14",
+        "JS-C15"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Linker/",
+        "tests/JavaScript/Linker/",
+        "tests/JavaScript/Conformance/Fixtures/module-link/"
+      ],
+      "validation": [
+        "exact symbol and ABI resolution",
+        "SCC/initialization/dispatch/import planning",
+        "unresolved/incompatible/mixed-entry diagnostics",
+        "node tests/JavaScript/Conformance/run.mjs --suite module-link --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-IR",
+        "JS-DECLARATIONS",
+        "JS-INTEROP"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-MODULE-LINK.md"
+    },
+    {
+      "id": "JS-NODE",
+      "title": "Typed Node host and extension boundary",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BINDING-GENERATOR",
+        "JS-INTEROP",
+        "JS-ITERATORS"
+      ],
+      "owner_role": "node-bindings-engineer",
+      "contracts": [
+        "JS-C09"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Node/**",
+        "packages/javascript/node-bindings/**",
+        "tests/JavaScript/Node/**",
+        "tests/JavaScript/Conformance/Fixtures/node/**"
+      ],
+      "validation": [
+        "Actual generated Node filesystem/abort/events/Buffer/stream behavior",
+        "Conditional exports and browser leakage negatives; native extension deployment boundary",
+        "node tests/JavaScript/Conformance/run.mjs --suite node --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-NODE.md"
+    },
+    {
+      "id": "JS-REACT",
+      "title": "One typed Props surface and React intrinsic lowering",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-INTEROP",
+        "JS-BINDING-GENERATOR",
+        "JS-ITERATORS"
+      ],
+      "owner_role": "react-core-engineer",
+      "contracts": [
+        "JS-C08"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.React/**",
+        "packages/javascript/react-bindings/**",
+        "tests/JavaScript/React/**",
+        "tests/JavaScript/Conformance/Fixtures/react/**"
+      ],
+      "validation": [
+        "Actual typed opaque Component handle, required/init/collections/optional callback positives and negatives",
+        "Real Roslyn/IR-to-JSX ordered key/presence/snapshot/hook/ref tests",
+        "node tests/JavaScript/Conformance/run.mjs --suite react --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-REACT.md"
+    },
+    {
+      "id": "JS-BCL",
+      "title": "Symbol-level library manifest, resolution and coverage aggregate",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-ASYNC",
+        "JS-ITERATORS",
+        "JS-COLLECTIONS",
+        "JS-TEXT",
+        "JS-MATH",
+        "JS-REGEX",
+        "JS-TIME-GLOBALIZATION",
+        "JS-IO-HOST",
+        "JS-DYNAMIC",
+        "JS-PORTABLE-IL",
+        "JS-MODULE-LINK",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "bcl_engineer",
+      "contracts": [
+        "JS-C01",
+        "JS-C04",
+        "JS-C05",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Library/Inventory/**",
+        "src/JavaScript/Korda.JavaScript.Library/Manifests/**",
+        "src/JavaScript/Korda.JavaScript.Library/Resolution/**",
+        "src/JavaScript/Korda.JavaScript.Library/Compatibility/**",
+        "tests/JavaScript/Bcl/**",
+        "tests/JavaScript/Conformance/Fixtures/bcl/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite bcl --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-BCL.md"
+    },
+    {
+      "id": "JS-DCE",
+      "title": "Semantic reachability and safe local optimization",
+      "owner_role": "optimizer",
+      "contracts": [
+        "JS-C04",
+        "JS-C03",
+        "JS-C05",
+        "JS-C06",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Optimizer/Reachability/",
+        "src/JavaScript/Korda.JavaScript.Optimizer/Local/",
+        "tests/JavaScript/Optimizer/",
+        "tests/JavaScript/Conformance/Fixtures/optimizer/"
+      ],
+      "validation": [
+        "independent reachable-set oracle",
+        "dispatch/callback/reflection/type-init roots",
+        "effects retained and unused helper families absent",
+        "node tests/JavaScript/Conformance/run.mjs --suite optimizer --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-MODULE-LINK"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-DCE.md"
+    },
+    {
+      "id": "JS-INCREMENTAL",
+      "title": "Content-addressed caches and semantic invalidation",
+      "owner_role": "incremental_compiler",
+      "contracts": [
+        "JS-C04",
+        "JS-C12",
+        "JS-C02",
+        "JS-C03",
+        "JS-C05",
+        "JS-C06",
+        "JS-C13",
+        "JS-C14"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Incremental/",
+        "tests/JavaScript/Incremental/",
+        "tests/JavaScript/Conformance/Fixtures/incremental/"
+      ],
+      "validation": [
+        "clean/incremental equivalence change sequences",
+        "no-op zero lower/AST/print requests",
+        "atomic cache publication, stale build and corrupt cache cases",
+        "node tests/JavaScript/Conformance/run.mjs --suite incremental --configuration Release --require-generated"
+      ],
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-MODULE-LINK",
+        "JS-LOWERING",
+        "JS-JS-AST",
+        "JS-EMITTER"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-INCREMENTAL.md"
+    },
+    {
+      "id": "JS-REACT-ECOSYSTEM",
+      "title": "React DOM, server rendering and real npm packages",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-REACT",
+        "JS-DOM",
+        "JS-NODE"
+      ],
+      "owner_role": "react-ecosystem-engineer",
+      "contracts": [
+        "JS-C08",
+        "JS-C09"
+      ],
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.ReactDom/**",
+        "src/JavaScript/Korda.JavaScript.ReactServer/**",
+        "packages/javascript/bindings/radix-dialog/**",
+        "packages/javascript/bindings/tanstack-query/**",
+        "tests/JavaScript/ReactEcosystem/**",
+        "tests/JavaScript/Conformance/Fixtures/react-ecosystem/**"
+      ],
+      "validation": [
+        "Real generated C# versus native React DOM; SSR/hydration/stream/cancel lanes",
+        "Actual typed Radix/TanStack packages, callbacks/ref/focus/caching/cancellation, current stable API coverage",
+        "node tests/JavaScript/Conformance/run.mjs --suite react-ecosystem --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-REACT-ECOSYSTEM.md"
+    },
+    {
+      "id": "JS-SHARED",
+      "title": "Compile shared business rules and enforce platform/source closure",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Portable-source and output-exposure owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-MODULE-LINK",
+        "JS-JS-AST",
+        "JS-NUMERICS",
+        "JS-VALIDATION"
+      ],
+      "contracts": [
+        "JS-C01",
+        "JS-C03",
+        "JS-C04",
+        "JS-C11",
+        "JS-C13"
+      ],
+      "packet": "docs/korda-react/tasks/JS-SHARED.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Portability/",
+        "tests/JavaScript/Conformance/Fixtures/shared/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite shared --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-WIRE-CODECS",
+      "title": "Generate exact typed JSON and binary wire codecs",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Wire representation and codec owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-WIRE-MODEL",
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-TEXT",
+        "JS-TIME-GLOBALIZATION",
+        "JS-COLLECTIONS",
+        "JS-EMITTER",
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-EXCEPTIONS",
+        "JS-JS-AST",
+        "JS-MODULE-LINK"
+      ],
+      "contracts": [
+        "JS-C03",
+        "JS-C04",
+        "JS-C05",
+        "JS-C10",
+        "JS-C13",
+        "JS-C14"
+      ],
+      "packet": "docs/korda-react/tasks/JS-WIRE-CODECS.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.Contracts.Codecs/",
+        "packages/javascript/codecs/",
+        "tests/JavaScript/Conformance/Fixtures/wire-codecs/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite wire-codecs --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-BUILD",
+      "title": "Integrate reproducible MSBuild and local compiler service stages",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Build SDK and service owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-LOWERING",
+        "JS-INCREMENTAL",
+        "JS-JS-AST",
+        "JS-NUMERICS",
+        "JS-SHARED",
+        "JS-BINDING-GENERATOR",
+        "JS-WIRE-MODEL",
+        "JS-DCE"
+      ],
+      "contracts": [
+        "JS-C02",
+        "JS-C04",
+        "JS-C10",
+        "JS-C11",
+        "JS-C12",
+        "JS-C14"
+      ],
+      "packet": "docs/korda-react/tasks/JS-BUILD.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Build/",
+        "src/JavaScript/Korda.JavaScript.Cli/",
+        "src/JavaScript/Korda.JavaScript.Sdk/",
+        "tests/JavaScript/Conformance/Fixtures/build/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite build --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-CLIENT",
+      "title": "Generate typed service clients and explicit HTTP transport lifecycles",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Generated client and transport owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-WIRE-CODECS",
+        "JS-INTEROP",
+        "JS-ASYNC",
+        "JS-ITERATORS"
+      ],
+      "contracts": [
+        "JS-C05",
+        "JS-C06",
+        "JS-C10",
+        "JS-C13"
+      ],
+      "packet": "docs/korda-react/tasks/JS-CLIENT.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.Client/",
+        "src/JavaScript/Korda.Client.Generator/",
+        "packages/javascript/client/",
+        "tests/JavaScript/Conformance/Fixtures/client/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite client --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-SERVER",
+      "title": "Generate optional ASP.NET and Native AOT contract adapters",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Optional .NET server integration owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-WIRE-MODEL",
+        "JS-WIRE-CODECS"
+      ],
+      "contracts": [
+        "JS-C10",
+        "JS-C12",
+        "JS-C13",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-SERVER.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.AspNetCore/",
+        "src/JavaScript/Korda.AspNetCore.Generator/",
+        "tests/JavaScript/Conformance/Fixtures/server/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite server --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-LANGUAGE-COVERAGE",
+      "title": "Complete stable language and managed library generated acceptance",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-FRONTEND",
+        "JS-DECLARATIONS",
+        "JS-LOCATIONS",
+        "JS-NUMERICS",
+        "JS-DECIMAL",
+        "JS-PATTERNS",
+        "JS-EXCEPTIONS",
+        "JS-ASYNC",
+        "JS-ITERATORS",
+        "JS-COLLECTIONS",
+        "JS-DYNAMIC",
+        "JS-PORTABLE-IL",
+        "JS-BCL",
+        "JS-BUILD",
+        "JS-IR",
+        "JS-LOWERING",
+        "JS-MODULE-LINK",
+        "JS-DCE",
+        "JS-JS-AST",
+        "JS-EMITTER",
+        "JS-VALIDATION"
+      ],
+      "owner_role": "language_coverage_engineer",
+      "contracts": [
+        "JS-C01",
+        "JS-C02",
+        "JS-C03",
+        "JS-C04",
+        "JS-C05",
+        "JS-C13"
+      ],
+      "write_scopes": [
+        "tests/JavaScript/LanguageCoverage/**",
+        "tests/JavaScript/Conformance/Inventory/**",
+        "tests/JavaScript/Conformance/Fixtures/language/**"
+      ],
+      "validation": [
+        "Frozen real contract/component fixtures; positive and negative .NET semantic oracles",
+        "Generated claims require actual compiler/component provenance; model lanes remain distinct",
+        "node tests/JavaScript/Conformance/run.mjs --suite language --configuration Release --require-generated"
+      ],
+      "status": "planned_candidate",
+      "track": "primary",
+      "packet": "docs/korda-react/tasks/JS-LANGUAGE-COVERAGE.md"
+    },
+    {
+      "id": "JS-PACKAGES",
+      "title": "Package independent NuGet/npm layers and verify fresh consumers",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Package and compatibility owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BCL",
+        "JS-INTEROP",
+        "JS-BINDING-GENERATOR",
+        "JS-REACT",
+        "JS-BUILD",
+        "JS-CLIENT",
+        "JS-SERVER",
+        "JS-REACT-ECOSYSTEM"
+      ],
+      "contracts": [
+        "JS-C04",
+        "JS-C06",
+        "JS-C07",
+        "JS-C08",
+        "JS-C10",
+        "JS-C12",
+        "JS-C14",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-PACKAGES.md",
+      "write_scopes": [
+        "eng/javascript/packaging/",
+        "src/JavaScript/Packaging/",
+        "tests/JavaScript/Conformance/Fixtures/packages/",
+        "docs/JavaScript/packages/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite packages --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-VITE",
+      "title": "Integrate emitted modules, source maps and actual React Fast Refresh",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Vite development and app build owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BUILD",
+        "JS-REACT",
+        "JS-EMITTER"
+      ],
+      "contracts": [
+        "JS-C04",
+        "JS-C08",
+        "JS-C12",
+        "JS-C13"
+      ],
+      "packet": "docs/korda-react/tasks/JS-VITE.md",
+      "write_scopes": [
+        "packages/javascript/vite/",
+        "templates/javascript-app/",
+        "tests/JavaScript/Conformance/Fixtures/vite/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite vite --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-DEBUG",
+      "title": "Preserve C# source origins through maps and real debugger sessions",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Source maps and debugging owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-BUILD",
+        "JS-VITE",
+        "JS-ASYNC"
+      ],
+      "contracts": [
+        "JS-C03",
+        "JS-C04",
+        "JS-C11",
+        "JS-C12",
+        "JS-C13"
+      ],
+      "packet": "docs/korda-react/tasks/JS-DEBUG.md",
+      "write_scopes": [
+        "src/JavaScript/Korda.JavaScript.Debugging/",
+        "packages/javascript/debug/",
+        "tests/JavaScript/Conformance/Fixtures/debug/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite debug --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-INTEGRATION",
+      "title": "Join real compiler, runtime, bindings and Full Stack workflows",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Cross-module integration and shared registration owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-LANGUAGE-COVERAGE",
+        "JS-REACT-ECOSYSTEM",
+        "JS-SHARED",
+        "JS-CLIENT",
+        "JS-SERVER",
+        "JS-DEBUG",
+        "JS-VITE",
+        "JS-PACKAGES"
+      ],
+      "contracts": [
+        "JS-C01",
+        "JS-C02",
+        "JS-C03",
+        "JS-C04",
+        "JS-C05",
+        "JS-C06",
+        "JS-C07",
+        "JS-C08",
+        "JS-C09",
+        "JS-C10",
+        "JS-C11",
+        "JS-C12",
+        "JS-C13",
+        "JS-C14",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-INTEGRATION.md",
+      "write_scopes": [
+        "tests/JavaScript/Conformance/Fixtures/integration/",
+        "tests/JavaScript/Integration/",
+        "src/JavaScript/Korda.JavaScript.slnx",
+        "src/JavaScript/Directory.Packages.props",
+        "tests/JavaScript/Conformance/Suites/registry.json",
+        "packages/javascript/package.json",
+        "packages/javascript/package-lock.json"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite integration --configuration Release --require-generated"
+      ]
+    },
+    {
+      "id": "JS-PERFORMANCE",
+      "title": "Measure attributable compiler, runtime, React and client costs",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Performance measurement and attribution owner",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-INTEGRATION",
+        "JS-VALIDATION"
+      ],
+      "contracts": [
+        "JS-C04",
+        "JS-C05",
+        "JS-C08",
+        "JS-C10",
+        "JS-C12",
+        "JS-C13",
+        "JS-C14"
+      ],
+      "packet": "docs/korda-react/tasks/JS-PERFORMANCE.md",
+      "write_scopes": [
+        "benchmarks/JavaScript/",
+        "tests/JavaScript/Conformance/Fixtures/performance/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite performance --configuration Release --require-generated\nnode benchmarks/JavaScript/run.mjs --campaign all --mode campaign --processes 2 --rounds 9"
+      ]
+    },
+    {
+      "id": "JS-ACCEPTANCE",
+      "title": "Reconcile complete coverage, independent review and product evidence",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "Independent final acceptance coordinator",
+      "start_dependencies": [
+        "JS-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "JS-INTEGRATION",
+        "JS-PERFORMANCE",
+        "JS-LANGUAGE-COVERAGE",
+        "JS-PACKAGES"
+      ],
+      "contracts": [
+        "JS-C01",
+        "JS-C02",
+        "JS-C03",
+        "JS-C04",
+        "JS-C05",
+        "JS-C06",
+        "JS-C07",
+        "JS-C08",
+        "JS-C09",
+        "JS-C10",
+        "JS-C11",
+        "JS-C12",
+        "JS-C13",
+        "JS-C14",
+        "JS-C15"
+      ],
+      "packet": "docs/korda-react/tasks/JS-ACCEPTANCE.md",
+      "write_scopes": [
+        "eng/javascript/acceptance/",
+        "docs/JavaScript/acceptance/",
+        "tests/JavaScript/Conformance/Fixtures/acceptance/"
+      ],
+      "validation": [
+        "node tests/JavaScript/Conformance/run.mjs --suite acceptance --configuration Release --require-generated\npython3 eng/javascript/acceptance/collect.py --require-all --require-independent-review"
+      ]
+    }
+  ]
+}

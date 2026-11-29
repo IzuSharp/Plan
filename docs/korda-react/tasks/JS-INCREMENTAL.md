@@ -1,0 +1,132 @@
+# JS-INCREMENTAL — content-addressed caches and semantic invalidation
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Fixed outcome and dependency boundary
+
+Implement JS-C04 v0.1.0 section 7 and the JS-C12 build seam from Korda-Design
+`35a2f96fd5d0f567671989b9daf4d0eb426846ad`, `docs/korda-react/compiler-backend.md` and
+`compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
+print and downstream bundler cache inputs remain distinct; a timestamp-only
+cache is not the selected design.
+
+Start dependency: **JS-FOUNDATION** using seeded contracts and content fixtures.
+Acceptance dependencies: **JS-MODULE-LINK, JS-LOWERING, JS-JS-AST, JS-EMITTER**.
+Foundation transfers final-owner files after seeding. Do not depend on JS-BUILD:
+the build host consumes this service, and making a reverse dependency would
+create a cycle. Frontend/build integration acceptance is owned downstream.
+
+## Exclusive files and exact upstream sources
+
+Own `src/JavaScript/Korda.JavaScript.Incremental/`:
+`Keys/CacheKey.cs`, `DependencyFingerprint.cs`, `ConfigurationFingerprint.cs`,
+`Graph/DependencyIndex.cs`, `DirtyPropagation.cs`,
+`Storage/ContentStore.cs`, `EntryManifest.cs`, `AtomicPublisher.cs`,
+`Pipeline/IncrementalPlanner.cs`, `FragmentReuse.cs`, `GenerationLease.cs`,
+`CacheDiagnostics.cs`, `IncrementalCompiler.cs`; plus
+`tests/JavaScript/Incremental/` and
+`tests/JavaScript/Conformance/Fixtures/incremental/`.
+
+Kotlin v2.4.21, full SHA `9180ce6a7a7d3627f88b424717583f28ddca052d`,
+Apache-2.0, source root
+`compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/`:
+
+- `ic/README.md`, separate frontend/backend work and cache organization.
+- `ic/CacheUpdater.kt`, dirty files, import/export changes and repeated dependency
+  propagation, including deleted files.
+- `ic/HashCalculatorForIC.kt`, compiler/language/module/granularity/config keys.
+- `compilerWithIC.kt`, tag-preserving lowerings and cached JS fragments.
+
+Adapt the dependency/fixed-point algorithms, not KLIB encoding or Kotlin symbol
+semantics. KV-03 actually changed an inline library body while leaving the app
+KLIB unchanged and observed the new result. That failure mode is a mandatory
+acceptance case here, not an optional performance scenario.
+
+## Types and ordered implementation
+
+`PlanBuild(InputSnapshot, PreviousManifest) -> BuildPlan` identifies reuse,
+recompute and removed-output actions. `Execute(BuildPlan, Services) -> BuildResult`
+uses actual domain services from acceptance dependencies. Services are injected
+through final frozen contracts, not a duplicate mock compiler.
+
+1. Hash source/generated-source, relevant options, reference shapes and target
+   profile for frontend keys. Hash semantic body + pass versions/config + runtime
+   ABI + external binding descriptors + observed dependencies for fragment keys.
+   Hash retained/root set + names + format + emitter versions/options + origins
+   for print keys. Runtime implementation/npm/assets/config feed downstream bundle
+   keys, even if unchanged import text reuses compiler output.
+2. Record typed dependency edges: Signature, Constant, Body, TypeShape, Metadata,
+   ExternalBinding and Origin. Store the observed target hash on each edge.
+   Canonical IDs and content hashes are different: a symbol can keep its identity
+   while its body or ABI changes.
+3. Maintain direct and inverse indices. On a changed input, compare categories,
+   enqueue owners whose observed hashes changed, recompute summaries and continue
+   until no new changes propagate. Remove stale edges when a file/definition is
+   deleted. The fixed point cannot depend on visitation order.
+4. A private non-inlined body change regenerates its own fragment and dependent
+   chunks but does not rebind all callers. An inline/specialization dependency
+   propagates Body changes. A new overload/constraint/closed case can invalidate
+   binding even if an existing method's body is unchanged. A constant/default/
+   attribute value can invalidate a caller without a signature spelling change.
+5. Origin-only edits reuse semantic work and regenerate maps. Metadata/root-policy
+   changes rerun relevant retention/link work. Virtual type-set changes invalidate
+   closed-set/devirtualization proofs. Package/binding optionality or module-kind
+   changes cannot reuse an incompatible ABI descriptor.
+6. Read/write immutable content-addressed blobs with manifest checksums. Write a
+   temporary file, flush/close, verify and atomically rename. Cache publication and
+   output publication are separate transactions. Corruption/version mismatch is
+   a miss; the tool never executes or publishes a partially valid record.
+7. Assign a build-generation lease. Only the newest active lease may publish its
+   output manifest. A canceled older watch build can finish a reusable immutable
+   blob but cannot replace newer visible output. Concurrent processes can share
+   completed blobs with atomic create/rename, not shared mutable IR objects.
+8. Execute actual lowering, AST and emitter services for dirty units; reuse exact
+   compatible fragments otherwise. Merge diagnostics and manifests in stable
+   order. Record why every unit was rebuilt/reused without putting timings into
+   hashes. Cache cleanup excludes blobs under active publication leases.
+9. Provide deterministic clean-build mode that bypasses reuse. The acceptance
+   harness compares clean and incremental behavior/declarations/diagnostics/maps;
+   cache speed is never the correctness oracle.
+
+## Required change-sequence fixtures
+
+| Edit sequence | Required work and result |
+|---|---|
+| Initial build then no changes | Identical outputs; zero semantic lowerings, AST translations and print requests in the warm no-op plan |
+| Private non-inlined callee body changes 41→42 | Changed callee result visible; unchanged callers not needlessly rebound; final output equals clean build |
+| Inline library `x+1`→`x+2`, consumer source unchanged | Body dependency invalidates consumer fragment; result 42→43; no stale inline body |
+| Add overload/change constraint/ref kind | Affected callsites rebind or diagnose; unrelated modules reuse |
+| Compile-time constant/default/attribute changes | Consumers observing that category invalidate despite stable source text |
+| Struct field layout / generic interface / closed union case changes | Copy/dictionary/dispatch/exhaustiveness dependencies invalidate |
+| Comment or line insertion only | Semantic hash/work reused, C# map locations updated |
+| New public export/reflection root | Reachability/public declaration outputs update even if bodies unchanged |
+| Remove a referenced file then restore it | Correct missing-symbol diagnostic, stale inverse edges removed, restored build matches clean |
+| Change npm binding optionality/importKind or emitter/module target | Correct layer invalidation; no stale declarations/import syntax |
+| Corrupt/truncate cache record or change schema/runtime ABI | Safe miss/rebuild; no successful partial record |
+| Cancel build A, start newer B, allow A to finish later | Only B publishes; no stale manifest/code/map mix |
+| Two independent processes publish the same hash | One equivalent completed blob; no corruption or lock leak |
+
+The real source-generated integrated lane additionally changes source-generator
+inputs, NuGet reference versions and MSBuild defines. It belongs to JS-BUILD/
+JS-INTEGRATION, which consume this accepted service. Handcrafted dependency graphs
+are labeled graph fixtures and do not claim frontend dependency extraction.
+
+## Future commands and quantitative gates
+
+```bash
+DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet test tests/JavaScript/Incremental/Korda.JavaScript.Incremental.Tests.csproj -c Release
+node tests/JavaScript/Conformance/run.mjs --suite incremental --configuration Release --require-generated
+```
+
+Measure cold/no-op/private-body/public-ABI/inline/origin-only cases separately on
+10/100/1000-module fixtures. The no-op invocation count is an exact gate: zero
+lower/AST/print executions. Sparse private-body edits visit only recorded affected
+dependency closure plus necessary global graph/root bookkeeping; no per-edge
+rescan of the entire project. Record dirty-set counts, cache bytes, time and peak
+memory. After a reviewed baseline, fail unexplained >15% same-fixture time/memory
+regressions. A large warm speedup does not excuse any clean-equivalence mismatch.
+
+Return all change-sequence equivalence results, dependency-reason examples and
+crash/concurrency outcomes. Preserve cache schema and provider-version rules in
+the public build contract. Temporary timing logs remain local; maintained Plan
+conclusions state exact tested scope.
