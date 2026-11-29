@@ -1,8 +1,7 @@
 # Korda-React-01 maintained handoff
 
-Status: research, design and implementation planning reviewed; final repository
-delivery in progress. Revision 1.0, 2026-11-29. Product implementation remains
-unauthorized.
+Status: research, design, implementation planning and repository delivery complete.
+Revision 1.1, 2026-11-29. Product implementation remains unauthorized.
 
 ## Authoritative scope and continuation boundary
 
@@ -23,8 +22,8 @@ with implementation_authorized false.
 
 | Repository | Starting/current main baseline | Published task revision | Review PR |
 | --- | --- | --- | --- |
-| IzuSharp/Korda-Design | ca66e1150122377a893d44b0c6456cabaa2e4233 | **35a2f96fd5d0f567671989b9daf4d0eb426846ad**: complete reviewed Design | Pending creation |
-| IzuSharp/Plan | ab712769a54d1870a73c07f2b8f356aa4821d545 | ba860989de4e140589b6f3dcbe99d84dd75a278f: prior research checkpoint; final plan publication pending | Pending creation |
+| IzuSharp/Korda-Design | ca66e1150122377a893d44b0c6456cabaa2e4233 | **35a2f96fd5d0f567671989b9daf4d0eb426846ad**: complete reviewed Design | [PR #25](https://github.com/IzuSharp/Korda-Design/pull/25), open and unmerged |
+| IzuSharp/Plan | ab712769a54d1870a73c07f2b8f356aa4821d545 | **c9760f8ca8814df58efb8cf8ccbd3ab32a9a308b**: complete reviewed plan and CI checkpoint; final delivery-record commit is the PR head | [PR #42](https://github.com/IzuSharp/Plan/pull/42), open and unmerged |
 
 Both remote main heads were checked again and remain at the listed baselines.
 The initial Plan/handoff commit aa4d66d2772b05f4427df31c57b88adf9e16852a was
@@ -151,8 +150,8 @@ existing zero-check route. Design CI implementation/workflow did not change.
 Plan adds one IndependentGraph registration and meaningful tests of the second
 direction. The existing schema, checker, router, diff semantics and Actions
 workflow remain in use. Both root and an independent reviewer ran **54 passing
-CI self-tests** before final graph integration. Final complete checks are pending
-the committed final Plan revision:
+CI self-tests** before final graph integration. The final committed Plan tree
+passed the complete checks and actual PR-diff selection/execution:
 
 ```bash
 python3 eng/ci/run.py --all --install-dependencies
@@ -160,14 +159,38 @@ python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD --list
 python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD
 ```
 
-The final branch includes CI infrastructure changes, so its expected selection
+Full mode passed **7 checks, including 54 self-tests, in 33.63 s**. Actual PR-diff
+mode passed **7 checks, including 54 self-tests, in 24.86 s**. The tested local
+commit was 94b88630fba5001fca3d7e2c03c77b9fcd3658a5; the published checkpoint
+c9760f8ca8814df58efb8cf8ccbd3ab32a9a308b has the identical complete tree
+19aa8b143d1222ef22765922e23bd80b38235a92.
+
+Actual selected checks were ci-self-test, graph-schema, task-links,
+orm-graph-schema, orm-task-links, react-graph-schema and react-task-links.
+The final branch includes CI infrastructure changes, so selection correctly
 includes self-tests and all current historical/ORM/React content checks.
 A React-only graph/packet change remains isolated to React consumers; ordinary
 prose selects zero; a shared independent schema reaches its registered consumers.
 Running current historical-content checks does not replay product acceptance.
 
-The complete staged Design was reviewed by file owners and the coordinator;
-all final graph/packet scopes and references were independently checked.
+The [Design Actions run](https://github.com/IzuSharp/Korda-Design/actions/runs/46255903956)
+at the published Design SHA and the
+[Plan checkpoint Actions run](https://github.com/IzuSharp/Plan/actions/runs/46255955988)
+both completed successfully. The final handoff/research-plan-only delivery delta
+uses the existing zero-check prose route:
+
+```bash
+python3 eng/ci/run.py --event pull_request --base c9760f8ca8814df58efb8cf8ccbd3ab32a9a308b --head HEAD
+```
+
+Result: **0 selected checks**. Full-branch PR checks remain visible on the PR;
+this prose-only result does not replace the seven-check checkpoint above.
+
+The complete staged Design and all 57 final Plan paths were reviewed by file
+owners and the coordinator; all graph/packet scopes and references were independently
+checked. The final Plan review corrected shared lock ownership, qualified a
+callback-policy negative case, and added JS-C13 to the frontend graph's contract
+index; all three corrections were reread before publication.
 A focused audit found 129 valid local Design links and 83 valid local Plan links,
 consistent table columns and no unregistered JS task references. Allowed changes
 are 25 Design direction articles plus root navigation, and the Plan direction,
@@ -179,11 +202,13 @@ captures, logs, benchmarks and agent review material remain outside both
 repositories. They are not uploaded as commits or Actions artifacts. No workflow
 was changed to upload documents or research output.
 
-## Remaining delivery steps and future product gates
+## Completed delivery and future product gates
 
-Current delivery steps: publish the committed final Plan, run its applicable
-checks, open two unmerged PRs, update this record with actual PRs/results and
-perform the final branch/history audit. Stop after that delivery.
+The reviewed Design and exact-pinned Plan are published, applicable checks passed,
+both review PRs are open, and this maintained record contains their actual links
+and evidence. Complete branch/history/file audits found only allowed maintained
+text and necessary document CI. Both main branches retain the listed baselines.
+The task stops at this research delivery; no product task is started.
 
 Future product work requires separate authority. It must implement and accept the
 48 packets, including exhaustive stable-language/member coverage, actual compiled

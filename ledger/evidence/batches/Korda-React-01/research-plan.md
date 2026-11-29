@@ -1,8 +1,8 @@
 # Korda-React-01 research and delivery plan
 
-Status: research, design and implementation planning complete; final repository
-delivery in progress. No production implementation or product acceptance claim.
-Revision: 1.0. Date: 2026-11-29.
+Status: research, design, implementation planning and repository delivery complete.
+No production implementation or product acceptance claim.
+Revision: 1.1. Date: 2026-11-29.
 
 ## Mandate and authority
 
@@ -190,7 +190,7 @@ open with attempted alternatives, impact and a precise continuation action.
 | Formal contracts and target profile | Complete and published | Reviewed Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad; JS-C01–15, 193 C# history entries +24 supplements, 33 BCL families, 60 Kotlin parity rows |
 | Detailed parallel implementation packets | Complete | 48 packets and acyclic graph; separate start/acceptance gates, exclusive domain ownership and exact Design pin |
 | Independent technical review | Complete | Cross-owner review, affected reruns and final rereads; 20 recorded finding groups closed, including DTO construction/reader/EH and exact managed codec mapping |
-| Repository CI and final PR delivery | In progress | Design committed-diff check selects zero; Plan final checks, publication and two unmerged PRs are recorded in the maintained handoff |
+| Repository CI and final PR delivery | Complete | [Design PR #25](https://github.com/IzuSharp/Korda-Design/pull/25) and [Plan PR #42](https://github.com/IzuSharp/Plan/pull/42) are open and unmerged; local Design selects zero, Plan full/PR modes pass seven checks and 54 self-tests each, and both checkpoint Actions runs succeeded; exact revisions and final prose delta are in the maintained handoff |
 
 The final codec review added a bounded 46-observation .NET source-generated
 serializer oracle, 42 generated-plan comparisons, four rejected shortcut controls,
