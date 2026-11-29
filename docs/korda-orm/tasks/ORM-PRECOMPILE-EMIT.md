@@ -447,3 +447,7 @@ cardinality endpoints; compiled AsCommand with early pure failure and deferred
 codec preparation; and escaped/reused bound commands preserving ownership.
 Unrelated-assembly generated subclasses must compile using only the protected
 constructor/Add and public writer surface; internal BindTarget stays Execution-owned.
+
+### A02 integer value carriers
+
+Emit canonical structural signed BigInteger and normal frozen value bindings for the A02 integer families. Compare runtime/compiler results and bytes on >96-bit data, sign boundaries, NULL and source-ordered bound values.

@@ -643,3 +643,7 @@ Also consume the Raw-owned CompiledRawBindings registrar/inventory markers. Emit
 direct final-consumer EnsureRegistered calls for those parameter registrars; never
 name an external anonymous type or scan runtime attributes. The parameter shape
 registry remains distinct from the generic DTO Mapping<T> slot.
+
+### A02 integer value carriers
+
+Emit closed A02 integer parameter writers and result readers using declared SQL identity and actual integral wire metadata. Cover widened literal/expression result metadata, typed NULL and range errors for all four profiles.

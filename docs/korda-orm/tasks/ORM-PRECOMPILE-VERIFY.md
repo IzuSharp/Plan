@@ -390,3 +390,7 @@ list shapes, pagination guard ordering and absence of callback reexecution. Dire
 access to internal SqlSemanticBuilder/SqlNode must fail compilation. For a method
 with no complete public replay recipe, Auto preserves the whole original query
 and the mandatory compiler-coverage lane remains failing until that recipe exists.
+
+### A02 integer value carriers
+
+Verify strict rejection and Auto handling against existing policy for invalid or nonconstant BigInteger structural recipes, >96-bit constant/runtime parity and independent normal Value slot replay. Use actual wider MySQL/MariaDB literal result wires in provider integration.

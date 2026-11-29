@@ -1455,3 +1455,5 @@ Verify the distinct zero-rowset result contract of the declared nonreturning com
 ### A02 integer value carriers
 
 Implement checked closed scalar readers and exact provider codecs for the five A02 integer carriers per the Design section A02 integer value carriers. Preserve logical widths while using the defined per-profile physical ranges. Validate bind ranges before acquiring a connection, preserve NULL and fail checked result conversion for fractional or out-of-domain values. Static registration and provider driver proofs belong to their normal owners.
+
+Exercise mixed bound, structural and typed-NULL projections whose physical wire is wider than the declared CLR carrier. Check actual integral wire kind, signedness and range before narrowing or materialization.
