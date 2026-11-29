@@ -401,4 +401,8 @@ Compare Fluent and compiled SQL/JSON aggregate results at both sides of the
 documented MariaDB byte limit. Assert the complete final scalar and distinguish
 zero rows from a present SQL NULL input. Include the ordinary server error
 from a genuine scalar-subquery cardinality violation. Verify that unsupported
-volatile, DISTINCT or ordered forms fail with their declared capability reason.
+volatile, DISTINCT or ordered forms fail with their declared capability reason. Verify metadata width across
+direct, derived, materialized and outer-aggregation uses, including valid JSON
+and the complete final cell. Check the case-insensitive DISTINCT representative
+and ordering against the native result. A one-NULL query yields [null] under
+inclusion and [] under omission; a zero-row constructor always yields [].

@@ -284,4 +284,7 @@ limits 32, 40 and 41. Verify the entire final value, multibyte/escaped values,
 SQL NULL, empty input and independent object-aggregate behavior. For an
 unproved variant reject before render with `KORM-DIALECT-001`. Real MariaDB
 overflow must stop delivery of the ordinary JSON value. Preserve a server
-cardinality error as its ordinary SQLSTATE and driver error number.
+cardinality error as its ordinary SQLSTATE and driver error number. Include the 8,018-byte direct
+object result versus four bytes after materialization at cap 4, repeated outer
+aggregation, duplicate keys, first-key lookup, SQL NULL keys/values and one
+case-insensitive DISTINCT key represented by A versus a.

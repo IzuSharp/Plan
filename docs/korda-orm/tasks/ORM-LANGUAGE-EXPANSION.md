@@ -481,4 +481,7 @@ result contracts. Implement the E13 single-command guard in Design
 availability for default/explicit NULL, omitted NULL, DISTINCT, ordering, filter
 and query-source forms. Return SQL NULL for an empty aggregate and `[]` for an
 empty query constructor. A subquery proved to yield at most one row can use
-`JSON_ARRAY` directly. Compile-time and Fluent construction use the same gate.
+`JSON_ARRAY` directly. Compile-time and Fluent construction use the same gate. Preserve SQL input collation, equality,
+chosen DISTINCT representative and ordering. Track the zero-row versus one-NULL
+case. Admit object aggregation only where result width is proven through every
+physical use; otherwise reject the variant before rendering.
