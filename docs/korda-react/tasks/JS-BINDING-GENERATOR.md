@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0 in
+Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -200,3 +200,36 @@ other roots remain projectable, including the valid rest/tuple forms and exact
 BigInt/Unicode literals. These are additional surface controls, not extra baseline
 runtime cases. The repaired baseline still executes 44 scenarios in each host/
 variant configuration with its refreshed 278-file publication chain.
+
+R3-N10 generates fifteen declarations and thirty C# positive/negative checks for
+direct closed Zustand factories. Assign public root names before recursive
+emission. Callable handles need private constructors; an admitted single closed
+call can expose a typed delegate factory that produces an actual native
+function and retains optional metadata. Overloaded native function handles must
+not accept an empty C# object. Optional reads that include undefined require
+separate setters when the declared write domain excludes it. Reproduce the old
+empty initializer and Undefined object-init counterexamples before validating
+the repaired facade. The 243-file chain and actual Node/Chromium consumers are
+separate from compilation alone; N11 separately exercises the bounded independent
+binding NuGet distribution gate.
+
+## Independently installed binding package evidence
+
+R3-N11 packages the exact N10 generated facade plus its admitted graph/manifest
+payloads into a real local NuGet. Reproduce fresh-cache restore, locked restore
+and the new PackageReference consumer without adding the facade source to that
+consumer's Compile items. Its evaluated buildTransitive item must select the
+installed binding manifest. Match full assembly identity, MVID, exported method
+tokens/attributes, original graph identity and every installed payload hash.
+Actual installed facade and consumer PEs must retain assembly-qualified owners;
+registration may replace package-owned native/helper methods, never consumer
+method bodies. The selected two exact BCL predicates remain explicit dependencies.
+
+The finite experiment passes thirty normal observations and two explicit native
+domain rejections per Node/Chromium variant. Six NuGet payload entries and 52
+freshly installed original npm files match their archives. Keep the 22 parsed
+manifest/item perturbation controls separate from the actual NU1004 restore
+failure, and retain the final 359-distinct-file publication chain. Its coincident
+359 evaluated MSBuild item rows represent only 182 distinct paths. This evidence
+does not accept arbitrary package schema versions, multiple binding packages,
+middleware/generic combinations or full incremental generator distribution.

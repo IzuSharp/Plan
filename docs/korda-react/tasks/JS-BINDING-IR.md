@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0 in
+Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -175,3 +175,19 @@ Four malformed property/BigInt/tuple/rest records receive structural diagnostics
 predicates retain every field; equal export names retain distinct module/export
 identities. Reproduce these semantic repairs independently of stronger ID checks,
 so an incidental hash rejection cannot disguise lost information.
+
+R3-N10 adds actual closed Zustand instantiations: eleven roots, 41 canonical
+types, eighteen signatures, twelve symbols and 194 input records. A deferred
+callable intersection must receive the real Checker's EffectiveShape before C07
+serialization; absence cannot be represented as an empty object. Preserve both
+constituents and the effective callable/property surface. The independent
+consumer's graph/hash admission does not independently prove every upstream
+typing decision. Keep that boundary separate from the observed native value
+violations and the generated C# projection controls.
+
+R3-N11 preserves this already admitted closed C07 transport and its source/graph
+identities inside an independently installed binding NuGet. Package admission
+checks exact payload bytes and the actual managed assembly metadata before PE
+import; it does not rerun the Checker or independently establish every upstream
+typing decision. Keep that distribution validation separate from the remaining
+open/symbolic C07 semantic and identity gates.

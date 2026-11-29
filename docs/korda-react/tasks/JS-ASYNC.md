@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`.
+Implement proposed contracts0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -86,8 +86,8 @@ from the bounded round-two completed/pending probes.
 
 R3-L04 now executes a source-defined generic custom builder selected by a
 method-level attribute. Its emitted Create/Start/get_Task/await/SetResult and
-SetException bodies retain traces 1342, 13724 and 13725 for completed, pending
-and faulted paths. A caller filter and awaited finally extend the fault trace
+SetException bodies produced historical traces 1342, 13724 and 13725 for completed,
+pending and faulted paths. A caller filter and awaited finally extend the fault trace
 to 1372589. This is source execution, not a manually invoked builder model.
 
 Builder.Start must restore the caller's logical context after initial MoveNext.
@@ -100,3 +100,15 @@ flow suppression disposal and synchronous Delay(0). R3-L05 executes ref-like
 values in separate segments on opposite sides of an await. Full scheduler,
 notification/failure and async-void coverage remains required. The precise source
 and algorithm map is Design's language-validation-round3.md.
+
+
+R3-L10 retains a later scheduling counterexample instead of treating the old
+Task.Yield trace as a fixed total order. The unchanged .NET source/PE produced
+13724 in 27 of fifty BuilderPending invocations and 13742 in the other 23, with
+result 9 throughout. A separate TaskCompletionSource-gated fixture completes only
+after obtaining the custom task. Its ten requests execute the real generic
+builder, pending success/failure, filter/awaited cleanup and context operations;
+all pass both JS variants against .NET, with zero frames (53 methods/1,414 nodes).
+The original race source, requests and differential failure remain unchanged.
+Design language-validation-round3.md §18 distinguishes the historical observation
+from this actively synchronized regression and retains wider scheduler gaps.

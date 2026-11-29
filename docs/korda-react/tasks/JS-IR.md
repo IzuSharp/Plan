@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `4fb670135b3d1fc726c54a4fa3174e2458765894`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -182,6 +182,15 @@ normalization. Another eight source methods execute 224 operator inputs against
 controls and six separate successful-build lineage controls are rejected. The
 current declaration assembly is used
 without changing C03 schema 0.2. Printed/compact outputs are formatting variants,
-not optimizer acceptance. The generic-source rejection is preserved; owner-aware
-generic contexts, lifetime proofs, all node families and cross-module canonical
-consumption remain required by this packet.
+not optimizer acceptance. The generic-source rejection remains historical.
+R3-C02 adds 36 actual source-generic inputs, thirteen constraint inputs and five
+independent probe inputs through public C03. It retains actual parameter owners,
+ordered context descriptors, exact MethodImpl joins and open/closed signature
+substitution. Independent unused-argument controls exposed five false acceptances:
+argument-kind gates, nonnullable struct constraints and authoritative PE type/
+constructor facts now reject those original bytes. Thirty-seven generic and 22
+constraint/type-metadata negatives, plus separate frozen review/profile replays,
+reject under the final verifier. All 352 new/regression inputs pass four outputs
+with the documented exception-message exclusion and no residual EH frames.
+All generic combinations, lifetime proofs, other node families, optimizer legality
+and cross-module canonical consumption remain required by this packet.

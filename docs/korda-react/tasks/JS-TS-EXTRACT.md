@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0,
+Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C07 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -177,3 +177,13 @@ independent .NET consumer recomputes every type/signature digest, including
 recursive edges and exact literal payloads. Do not substitute a prefix/length
 check for identity validation. Source perturbation and relocation controls were
 rerun against this corrected profile.
+
+R3-N10 uses real exported const instantiation expressions to close the original
+Zustand createStore over an object state and number, with an empty mutator list.
+Official TS emission and runtime reference comparison must show that the aliases
+are the original import, not authored factory bodies. Preserve that narrow alias
+admission and the actual Checker call signatures. Expand a non-root intersection
+before serializing EffectiveShape; the initial empty-shape counterexample
+accepted an invalid C# initializer while TS2345 and the actual library rejected
+it. Retain the eleven-root/41-type graph and the 194 actual input hashes without
+claiming arbitrary open generic or middleware coverage.

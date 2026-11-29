@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 0.2.0 in Design
+Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C07 0.2.0 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -182,3 +182,15 @@ input; unsupported narrowing is KJSB1214. The actual two-module twelve-export
 fixture preserves five predicates, successfully projects seven ordinary roots,
 and compiles two distinct same-name source facades. Do not reject all valid
 module or predicate transport merely because a particular C# projection is absent.
+
+R3-N10 exposes a concrete optional-object write gap not accepted by the earlier
+tuple checks. CounterPatch's optional read is JsOptional<double>, but its actual
+write domain is double. Generate a separate SetCount(double); do not let an init
+accessor reuse the read domain or exempt CanOmit from asymmetric projection.
+Preserve absent own properties and reject explicit Undefined writes in actual
+C# consumers. Also preserve the effective calls and optional properties of the
+closed StateCreator intersection; emit a typed delegate factory only for the
+proved single-call policy, with no public empty-object constructor. Keep exact
+merge/replace overload and literal domains. The two error-free TS/native number
+declaration violations are explicit runtime-domain rejections, not successful
+value-equivalence scenarios.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`,
+Implement JS-C03/05 version 0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -135,3 +135,16 @@ source-port methods. SV-08 supplies five model traces and NPM-E18 eight foreign
 boundary cases; reproduce the relevant component/generated lanes rather than
 counting those research models as production acceptance.
 Graph, shared contracts and project registration remain coordinator-owned.
+
+
+Round-three R3-L10 repaired a real legal-IL false rejection and the resulting
+nested cleanup pending-transfer failure. The source/target arm rule permits leave
+that stays inside an outer finally; parent pending state is restored after nested
+cleanup and abandoned when a replacement exception escapes. Active catch scopes
+also restore the correct enclosing rethrow value. Twelve generated inputs,
+the unchanged 65-input typed EH/async regression and the BCL owner's original
+63 replacement controls pass both variants with zero frames. Three decoded-arm
+negative mutations remain rejected; they are not extra malformed PE files.
+See Design language-validation-round3.md §18 for the exact bodies, failures and
+remaining arbitrary-EH/filter boundaries. This is bounded research evidence,
+not task acceptance.

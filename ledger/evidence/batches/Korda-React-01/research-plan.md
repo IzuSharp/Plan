@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.3. Date: 2026-11-29.
+Revision: 3.4. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -89,18 +89,21 @@ corpus replaces, rather than adds to, that subset for coverage totals.
 
 ### Next actions
 
-1. Extend actual canonical C03 production/verification/emission, remaining dynamic
-   and async combinations and the explicitly separate enabled type-equivalence
-   profile. The original Single failure controls are repaired, not a next-action
-   item to rediscover. Keep affected regression provenance current.
-2. Continue public BCL facades and source-body closures, especially Regex,
-   stateful encoding, culture and collection boundaries. The 195 newly joined
-   selected rows and large algorithm input corpora do not cover all 11,076 targets.
-3. Join actual separately compiled service/DTO/generated-codec assemblies and
-   close remaining Code First policies; extend real npm automatic projection and
-   React/worker host behavior from the now executed subsets.
-4. Execute integrated Linux build/cache/maps/debug/package seams and update each
-   of the sixty Kotlin rows with its precise new evidence and remaining branch.
+1. Extend actual canonical C03 constraint/profile coverage and remaining dynamic,
+   typed-reference/vararg and async combinations. Preserve the final generic
+   constraint counterexamples and separately executed type-equivalence profile;
+   repaired Single and nested-cleanup failures are not problems to rediscover.
+2. Continue public BCL source-body closures, especially additional encoding
+   profiles, culture and collection/LINQ/date boundaries. The 233 exact called
+   keys joining 231 selected rows do not cover all 11,076 target declarations.
+3. Extend runtime effective JSON metadata modifiers, additional serializer
+   policies and complex generic DTOs from E03's actual four-PE identity boundary.
+   Continue real npm automatic projection and React/worker host behavior from
+   the now installed native-binding package and executed lifecycle subsets.
+4. Continue SDK/watch/cache/debug integration and package-upgrade boundaries.
+   TG09 and N11 now execute general and native-binding installed consumers;
+   warm browser attachment without reload remains a recorded failure. Preserve
+   cold-start and explicit-reload routes and each Kotlin row's exact scope.
 5. Independently review each connected increment, run applicable document CI,
    publish maintained conclusions and reconcile immutable Design/Plan versions.
 
@@ -190,6 +193,57 @@ A newly found nested-cleanup failure and the ongoing local package experiment
 are active research, not completed checkpoint evidence. The fixed 75-task graph,
 product authorization and two original PRs remain unchanged. This increment is
 published for review while the expanded research mandate remains open.
+
+### Fourth checkpoint: generic constraints, native packages and stateful codecs
+
+A real Regex source closure exposed nested cleanup and pending-transfer errors.
+The repaired runtime retains parent pending transfers while an inner target
+remains inside its cleanup, and catches retain their own exception identity.
+Independent review executes eight additional .NET/ordinary/optimized cases;
+controlled async uses a new explicit completion gate while the original Task.Yield
+source and both legal scheduling traces remain preserved.
+
+Public C03 now carries generic owner/ordinal identity, open signatures and closed
+substitution/constraint proofs. Independent review found five invalid unused-type
+instantiations accepted by the first consumer. Final admission checks argument
+kind, nonnullable struct rules and actual PE abstract/byref-like/public-constructor
+facts. Thirty additional controls include those five and three further profile-
+kind false acceptances; all original inputs now reject. The 37 original generic
+controls and earlier 112 rules remain separate. Final 36/65/9/224/5/13-input
+corpora run through official .NET, typed ordinary/optimized and two C03 formatting
+outputs. Selected results/types match; main/operator message-only differences
+remain explicit. Broader constraints and dynamic semantics remain active.
+
+E11 compiles actual Regex replacement parser/rule/callback bodies and executes
+10,548 requests per variant, with 257 independent expectations and exact pinned
+Unicode simple-case data. E12 compiles stateful UTF-8 Encoder/fallback/Rune/String
+bodies and executes 1,126 requests per variant, including custom callbacks,
+invalid arguments and original upstream assertions. Independent review repairs
+then reruns the original cross-Encoder fallback-identity failure. The current
+source/call join is 233 keys over 231 selected rows; counts exclude private and
+outside-profile members and retain slot-only calls separately.
+
+N10 fixes actual callable-intersection, optional-write and native-number-domain
+counterexamples. N11 then packs that unchanged generated facade and binding
+metadata into a local NuGet archive, builds a new PackageReference consumer and
+imports both real PEs. Original Zustand is independently installed from verified
+registry archive bytes. Node and Chromium execute thirty native-equivalent cases
+and two declaration-violation rejections per variant. Six installed NuGet payloads,
+52 native files, real metadata and 22 parsed-admission controls are independently
+checked; parsed controls are not physical package-corruption tests.
+
+TG09 executes real NuGet library/analyzer/buildTransitive installation and compiled
+npm archives, original C# source maps and actual TS6/native-TS7 consumers. A review
+counterexample repaired aliased package artifact paths. Cold debugging passes;
+late attach to warmed code produces zero pauses. Normal-flags reload preserves
+URL breakpoints and restores thirteen mapped pauses, with explicit application-
+state reset. The unresolved warm path is retained rather than hidden by tier flags.
+
+Formal algorithms, exact source mappings, reconstructible cases and task packets
+are updated together. The independent review ledger records original failures,
+repairs, output hashes and comparison domains. This publication still leaves the
+complete round-three gate open; the 75 candidates, dependency graph, Linux scope
+and product authorization boundary are unchanged.
 
 The following round-two sections are preserved historical research and delivery
 records. Their completion statements do not close the expanded round-three gate.

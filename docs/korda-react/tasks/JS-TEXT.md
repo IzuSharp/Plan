@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`, target profile
+Implement JS-C05 round-two candidate version 0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
@@ -138,3 +138,24 @@ including format/overflow precedence and trailing NUL. Culture comparisons and
 arbitrary current-culture parsing require their provider closure; the compiler must
 reject an unbound comparison mode rather than discard it. This is bounded research
 in Design `bcl-validation-round3.md`, not acceptance of every text overload.
+
+BCL-R3-E11 adds five exact String entries reached by real Regex evaluator
+dependencies: ToUpper/ToLower and their invariant variants, plus Format(String,Object)
+with String/null argument. Generated source retains TextInfo's unchanged ASCII
+identity policy, Runtime's invariant simple-codepoint casing and UTF-16 behavior;
+the Unicode 16 maps independently agree with ICU 76 for all codepoints in both
+directions. The format route compiles the original ValueStringBuilder grammar,
+brace/alignment checks and output loop. Its provider is null and general
+ICustomFormatter/IFormattable/ISpanFormattable, numeric/date and other overloads
+remain open. E11 supplies 5,866 generated mapping, 64 casing-boundary and 155
+format-boundary requests within its completed combined publication. These are
+five additional member rows, not closure of the B06 type or culture/formatting
+surface. Read the exact scopes and source adaptations in the round-three Design
+implementation/validation companions.
+
+BCL-R3-E12 adds the exact String.ToCharArray() dependency from original Runtime
+String.cs, with managed UTF-16 copy stores replacing Buffer.Memmove. Eight explicit
+null/empty/freshness/alias/lone-surrogate controls and the original Encoder test
+callers pass in both generated variants. Empty storage sharing and fresh nonempty
+arrays are observed separately from character equality; the range overload is
+not inferred from this no-argument signature.

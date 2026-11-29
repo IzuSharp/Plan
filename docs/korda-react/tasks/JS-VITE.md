@@ -1,6 +1,6 @@
 # JS-VITE — Integrate emitted modules, source maps and actual React Fast Refresh
 
-Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -89,3 +89,25 @@ contract; the Vite plugin must not read uncommitted staging output or independen
 choose the newest directory. These map/bundle results complement the existing
 React refresh evidence; they do not by themselves establish watcher coalescing
 or every React Refresh boundary.
+
+## Round-three installed package map loading
+
+Implement Design toolchain section 9.5 in `vite/src/load.ts`, consuming the
+JS-PACKAGES admitted JS-C04 artifact table. Let Vite resolve normal npm exports;
+only load a resolved path belonging to that accepted table. Return verified code
+and map together. Recheck immutable manifest, declaration/code/map hashes and
+profile/variant uniqueness at build start, load and output. Relative components
+must reject `.`, `..`, empty segments, backslashes, absolute paths and symlinks.
+The independently retained `/./` input previously overwrote one physical lookup
+entry; it now rejects while the original pinned package still has four artifacts.
+
+TG-R3-09's default package path lost all C# origins. Its repaired actual Vite 8.4
+build keeps 29 source entries, eight C# indexes and four unique exact C# texts.
+Use an absolute reserved virtual source namespace during composition if the
+bundler interprets custom URIs as relative; map back only the recorded identities
+and chain other source transforms. Do not infer original text from a basename.
+The final Browser entries were selected by Vite's real conditions. Nine negative
+controls cover missing/changed/stale/duplicate/escaping/origin-invalid artifacts.
+The post-alias-fix bundle and map are byte-identical to the browser-tested output.
+JS-DEBUG separately owns cold attachment and the tested retained-breakpoint reload;
+a composed source map alone does not prove an actual debugger hit.

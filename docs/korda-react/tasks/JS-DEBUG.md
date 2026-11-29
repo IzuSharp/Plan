@@ -1,6 +1,6 @@
 # JS-DEBUG — Preserve C# source origins through maps and real debugger sessions
 
-Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -103,3 +103,26 @@ local that the engine may have removed. Reject mismatched stage/runtime/debug
 identity before starting a fresh session. This validates those storage mappings;
 the full expression evaluator and all optimized-local policies remain distinct
 implementation and acceptance work.
+
+## Round-three installed package and late-attach session policy
+
+TG-R3-09 verifies two source methods by two installed output variants in Chromium:
+four cold checks, 77 mapped pauses and actual argument 4. Keep these source-level
+checks separate from twelve ordinary and twelve optimized runtime comparisons.
+The package API does not expose runtime EH frames, so do not infer a browser
+frame-count assertion from unbundled checks.
+
+Retain the original warm late-attach negative: execute both twelve-input variants,
+enable the debugger, bind verified original positions, then call Run(4). The
+correct value 57 with zero location pauses is still a failure to observe a hit.
+Independently verified recovery keeps 26 BreakpointByUrl registrations and reloads
+under ordinary browser flags; the unchanged bundle receives a new script identity
+and produces thirteen mapped Core-line pauses. Implement debugger-before-navigation
+and an explicit reload/rebind action, preserving source/URL breakpoints while
+invalidating script-ID-specific ranges. Reload visibly resets application state.
+
+Diagnostic tier flags narrow the observation but do not prove an engine defect:
+warm jitless/no-sparkplug controls pause, while no-lazy/no-opt/no-maglev do not.
+Disabling JIT is not the product fix. An accepted/bound breakpoint remains distinct
+from a confirmed mapped pause. Keep late attach without reload open until a
+separate normal-flags repair and regression demonstrate the required behavior.

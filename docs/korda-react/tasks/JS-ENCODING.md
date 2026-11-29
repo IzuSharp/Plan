@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `4fb670135b3d1fc726c54a4fa3174e2458765894`,
+Implement Design round-two **0.2.0 candidate**, publication pin `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B21**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -42,7 +42,7 @@ Source pin: **dotnet/runtime v11.0.0**,
 separate data license. Paths: **CoreLib System/Text/{Encoding,EncodingNLS,UTF8Encoding,UnicodeEncoding,UTF32Encoding,ASCIIEncoding,EncoderNLS,DecoderNLS,EncoderFallback,DecoderFallback}.cs**.
 Source functions: **Encoding.GetBytes/GetString; UTF8Encoding.GetByteCount/GetCharCount/GetPreamble/GetMaxByteCount; DecoderNLS.DrainLeftoverDataForGetChars/Convert; EncoderNLS.Convert; fallback buffer InternalFallback**.
 
-Research status: BCL-R2-E08: one-shot UTF-8, strict fallback index/units, BOM identity and maximum counts; 511 official decode data adaptations plus 49 targeted requests. Stateful/custom fallback and other encodings remain unverified.
+Research status: BCL-R2-E08: one-shot UTF-8, strict fallback index/units, BOM identity and maximum counts; 511 official decode data adaptations plus 49 targeted requests. At that round-two publication, stateful/custom fallback and other encodings were unverified; the E09/E12 continuation below supplies bounded stateful UTF-8 evidence.
 That status is distinct from this future product task's acceptance. A fixed source
 file or a passing fixture does not certify every overload/branch on its containing type.
 
@@ -148,7 +148,7 @@ pass 605 requests with zero residual EH frames. The corpus distinguishes 438
 incremental destination/state sequences, two identity/property sequences, 28
 compiled custom-fallback callback traces, 119 invalid-argument intersections and
 18 invocations of 14 original Runtime test methods. The latter preserve 331
-literal assertions and two separately recorded completion-only Reset cases.
+original-test assertions and two separately recorded completion-only Reset cases.
 
 Thirty-four exact private bindings are statically referenced and actually invoked;
 20 keys join 19 selected declaration rows, with the two Fallback accessors joined
@@ -160,7 +160,30 @@ versioned UTF-8 Rune primitive. These adaptations do not claim SIMD equivalence.
 Use Design `bcl-validation-round3.md` E09 and `bcl-implementation-round3.md` for
 the exact source/signature and assertion boundaries. Preserve negative fallback
 indices, bytesUnknown, retry/no-progress behavior, count-without-consumption,
-pending-buffer assignment rejection and original custom object identity. Encoder,
-UTF-16/UTF-32/ASCII, public span/pointer overloads and arbitrary custom Encoding
+pending-buffer assignment rejection and original custom object identity. E12 below
+adds selected Encoder routes; UTF-16/UTF-32/ASCII, public span/pointer overloads and arbitrary custom Encoding
 closures remain separate implementation obligations. This evidence does not
 change the task's planned-candidate or implementation-authorization state.
+
+BCL-R3-E12 executes the corresponding UTF-8 Encoder array Count/Bytes/Convert,
+Reset and fallback properties through original EncoderNLS/Encoding.Internal,
+UTF8Encoding scalar and fallback-buffer bodies. Both variants pass 1,126 requests:
+379 incremental states, two fallback property sequences, two cross-Encoder
+identity sequences, 48 compiled custom callback
+traces, 119 invalid intersections, 550 public Rune boundaries, eight String-copy
+controls and 18 calls to 15 original Runtime test methods. The latter execute 131
+original assertion calls, recorded as 146 semantic type/value/ParamName checks.
+All records agree field by field; no uncaught error messages are excluded.
+
+Its 43 private-manifest keys and shared String.ToCharArray dependency are directly
+referenced and invoked. Twenty-nine keys join 28 selected rows, with 22 new rows
+after earlier-publication overlap. Source-derived count-only carry preservation,
+negative fallback indices, supplementary fallback rewinding, incomplete flush and
+post-failure state remain acceptance obligations. The initial actual failures
+required a Rune constructor location-write fix, shared Span.Empty entry and exact
+String copy dependency. Two additional original failing identity controls required
+private Encoding strategy storage keyed by the public Encoding object; fresh
+Encoders share default fallback but own distinct buffers. All failures were retained. Public Encoder spans/
+pointers, other encoding profiles, custom Encoding and remaining fallback APIs
+still require separate source and generated evidence. These research results do
+not change planned-candidate status or authorize product implementation.

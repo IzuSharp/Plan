@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `4fb670135b3d1fc726c54a4fa3174e2458765894`,
+Implement Design round-two **0.2.0 candidate**, publication pin `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B06/B18/B21**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -157,3 +157,16 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three public Rune continuation
+
+BCL-R3-E12 binds exact Rune.DecodeFromUtf16(ReadOnlySpan<char>,out Rune,out int)
+and TryEncodeToUtf8(Span<byte>,out int) to their selected original generated bodies.
+Five hundred and fifty boundary requests compare literal UTF-16 status/value/consumed
+results and independently encoded UTF-8 bytes, with destination capacities 0..4 and
+unchanged canaries. The same publication exercises Rune(Int32), ReplacementChar,
+TryCreate(Char/out Rune), TryCreate(Char,Char/out Rune) and exact Char surrogate
+predicates through Encoder dependency closure. The original location-write failure
+in the Rune constructor adapter is retained and fixed. These calls do not admit
+all Rune classification/normalization or other scalar overloads; use Design's E12
+source and exact-member joins for their bounded acceptance evidence.

@@ -1,6 +1,6 @@
 # JS-PACKAGES — Package independent NuGet/npm layers and verify fresh consumers
 
-Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -75,3 +75,33 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Round-three installed archive evidence and exact admission
+
+TG-R3-09 in the pinned Design executes local NuGet Shared/build-assets archives,
+normal PackageReference restore, actual package analyzer/props/targets and static
+import of the installed implementation PE. Keep the reference/implementation/PDB
+join in `eng/javascript/packaging/{verify,manifest,provenance}.py`; verify archive
+payload against actual ReferencePath and analyzer inputs. The nine evaluated
+analyzers comprise one package generator plus eight SDK analyzers. Reconstruct
+locked-version NU1004 and same-version changed-content NU1403 controls using fresh
+isolated caches, then prove the original archive still restores.
+
+The compiled npm package has four profile/variant entries and eleven exact installed
+files. Root and ./ordinary exports choose optimized and ordinary output, with
+separate browser/node conditions and a types entry. Compare installed version and
+all admitted payload bytes with the actual pack receipt and lock integrity before
+runtime/declaration tests. The retained same-name 1.0.0 stale-cache failure means
+an npm success exit is insufficient. Final 1.0.1 is an independently verified
+archive; its version, map URIs and manifest hashes were sealed before packing.
+Keep the structurally valid tarball/fresh-cache EINTEGRITY and unexported deep-import
+controls. Eight TS6/native-TS7 diagnostics cover five source lines, not eight lines.
+
+JS-VITE owns loading installed code+maps; this task owns their complete package
+identity, source exposure and allowed files. Consume JS-C04/JS-C14 declarations,
+not the experiment's private manifest schema. Reject duplicate canonical paths,
+including `/./` aliases that previously collapsed four declared artifacts to
+three. Test the retained original alias input, normal pinned package, and exact
+source-map/content identity after bundling. The actual package's four standalone
+bundles have zero static/dynamic imports; this finite result does not replace
+product dependency/size budgets or the independent native-binding consumer.

@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.3, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.4, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -147,6 +147,14 @@ unmerged when checked before this increment.
 Design's exact published tree matches the reviewed local commit. The committed
 PR diff selects zero existing checks and passes under ordinary-prose routing.
 
+The published Plan revision is
+29659ba8f4ea615b52ae7d8602f6d38828a8f3f5, tree
+2a595d4ae55b918badf2bd45469d2eefb7ef15a4. Its full committed PR diff passed seven
+checks, including 54 self-tests, in 32.69 seconds. Exact-head remote document CI
+passed for [Design](https://github.com/IzuSharp/Korda-Design/actions/runs/46306300710)
+and [Plan](https://github.com/IzuSharp/Plan/actions/runs/46306454998). These validate
+formal structure/routing, not compiler or product semantics.
+
 The Design review ledger records independent counterexamples and their unchanged
 replays, verified source/metadata/call joins and corrected reporting claims. The
 published content contains formal specifications, algorithms, source mappings,
@@ -165,6 +173,43 @@ edges, 438 acceptance edges and 506 combined edges are unchanged. The longest
 path remains twenty nodes and all tasks reach acceptance. Product Korda remains
 read-only. No main push, merge, release or deployment is authorized. Full
 round-three research acceptance remains incomplete.
+
+## Round-three checkpoint four: constrained admission and installed packages
+
+This increment follows Design 4fb670135b3d1fc726c54a4fa3174e2458765894 and Plan
+29659ba8f4ea615b52ae7d8602f6d38828a8f3f5. The graph and normative task packets
+consume reviewed Design f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4, exact content
+tree 8abc92b7c62dbdebf73ac339b4a309f4cf5c378c. The remote tree equals the reviewed
+local content; existing ordinary-prose document routing selected zero checks.
+
+| Domain | Reviewed observation and retained boundary |
+| --- | --- |
+| Nested cleanup | Real replacement source exposed illegal rejection and lost pending/catch state. The repaired linked-transfer/catch ownership rules pass original and controlled corpora plus eight independent source cases; original Task.Yield has two valid schedules. |
+| Generic public C03 | Actual emitted generic owner/constraint/MethodImpl metadata feeds public canonical production. Five independent and three additional profile false acceptances are repaired with unchanged-input replay. All 37 original and thirty additional controls reject; six 36/65/9/224/5/13-input groups pass four generated outputs in their recorded comparison domains. |
+| Regex replacement | E11: 10,548 full-record observations per variant, 257 independent expectations, actual replacement/evaluator bodies and original assertion statements. Unicode simple case agrees over all code points with pinned ICU; complete Regex acceptance is not inferred. |
+| Stateful UTF-8 Encoder | E12: 1,126 full-record observations per variant; 578 explicit expected results; actual fallback/Rune/String and selected upstream bodies. The original fallback-identity failures and missing Span.Empty path are repaired and rerun. Other encoding profiles remain active. |
+| Exact member join | 233 exact called keys map to 231 selected rows across twelve families. Direct/static references, virtual-slot calls, private keys and outside-target keys stay distinct. Full target still contains 11,076 declarations and 1,544 accessors. |
+| Closed native binding | N10 preserves two original C# surface counterexamples and two native declaration violations. N11 independently installs NuGet facade/metadata and original npm runtime, imports real facade/consumer PEs and executes Node/Chromium 32 cases per variant: thirty native-equivalent plus two boundary rejections. |
+| Local package/tool seam | TG09 independently installs managed/analyzer/build assets and eleven-file compiled npm payload; TS6/native TS7, Node/browser conditions and package-qualified C# maps execute. Nine map controls include the independently found dot-alias defect. |
+| Browser debug boundary | Cold start yields 77 mapped pauses. Original late attachment after warm execution still yields zero. Normal-flags reload with retained URL breakpoints restores thirteen pauses and resets application state; no unproven browser root cause is asserted. |
+
+The final C03 consumer is
+4e5b0292a1db10942ab608a4407b363002e0b1e1138749bc478e7d364df0950b.
+N11 final publication is
+df5d28c61797e3d09ed6ef1061dcfa82bade35cc56ebc2676d0d20d0c7a83903;
+TG09 aggregate is ec3a14e2addb1d4e13c79f7abde0e54fb78690ec7d333ea8f833859b07069ffb.
+These identify local evidence, not files to upload or reusable product binaries.
+Precise reconstruction and source/output relations are in the corresponding
+formal Design ledgers and independent review.
+
+Next connected work covers isolated typed-reference/vararg/dynamic branches,
+additional encoding profiles and collection/culture algorithms, broader runtime
+JSON metadata modifiers and generic DTO policies, remaining binding projections
+and SDK/watch/debug integration. The newly completed package and nested-cleanup
+branches replace the corresponding active work at checkpoint three; all historical
+observations retain their original scope and hashes. Complete round-three research
+acceptance remains open. Product Korda stays read-only; all 75 task states and
+implementation_authorized=false remain unchanged.
 
 ## Final round-two reviewed baseline
 

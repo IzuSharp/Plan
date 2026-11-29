@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C06/C07/C09/C13/C15 0.2.0 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -209,3 +209,30 @@ and C# wrong-field negatives bound that result. None of these controls is counte
 as another npm library or added to the baseline 44 runtime scenarios. The reviewed
 baseline was rebuilt and repeated in both Node variants and all four Chromium
 configurations after the repairs.
+
+R3-N10 adds original Zustand 5.1.0 createStore through actual closed import
+instantiation expressions, rather than the N06 application entry. Eleven roots,
+41 C07 types, eighteen signatures and 194 inputs produce fifteen declarations
+and thirty C# surface checks. Each Node variant and each of two Chromium variants
+executes thirty normal observations plus two explicit native declaration-violation
+rejections, with zero retained frames/page errors. Keep reentrant Set iteration,
+duplicate subscriptions, unsubscribe, updater/listener exceptions, initialization,
+initial-state identity, callable metadata, NaN and signed zero in the corpus.
+Five original upstream test call bodies execute five assertions in a separate
+bounded native harness; do not add them to the generated count or claim the full
+Vitest suite. Retain all three before/after boundary counterexamples. Independent
+binding NuGet packaging and a new PackageReference consumer must be validated
+separately from this source consumer and from general library package publication.
+
+R3-N11 supplies that separate finite distribution route: actual local binding
+NuGet pack/fresh restore, an installed buildTransitive manifest, new
+PackageReference consumer and static import of the two real PEs. An independent
+offline npm ci installs the original Zustand 5.1.0 tarball, whose actual integrity
+matches both original/new lock entries and whose 52 files match the installation.
+The generated consumer passes the same thirty normal observations and two domain
+rejections in both Node and Chromium variants, with zero frames/page errors.
+Do not count these repeated scenarios as new library semantics or a new Checker
+inference. Retain exact assembly-qualified helper registrations, the real NU1004
+locked-restore negative, 22 parsed-manifest/item controls and the publication's
+359 distinct input hashes. General schema/multi-package/generic distribution
+remains a separate acceptance gate.

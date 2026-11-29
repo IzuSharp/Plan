@@ -1,6 +1,6 @@
 # JS-SOURCE-MAPS — Original C# origins and composable source maps
 
-Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; use the graph's final pin.
@@ -107,3 +107,22 @@ and exclude ServerOnly.cs. An origin-only two-line edit keeps JS bytes unchanged
 and changes maps. Generated-control frames retain their explicit origin class.
 Use source provenance and installed bundler package identity in fresh admission;
 a prior valid hash chain is historical evidence after its provider changes.
+
+## Round-three package-qualified source identities
+
+TG-R3-09 carries actual PDB source text through local npm packing, installed files
+and a Vite production bundle. Bind source identity to ecosystem/package/version/
+content, module and document hash; the prototype's shorter one-package URI is a
+bounded fixture. Reject unqualified or changed C# source identity before output.
+Use JS-C04/JS-C14 ownership and the Design toolchain 9.5 algorithm; no new public
+package-map schema is needed.
+
+A source URI may appear at multiple map source indexes. The two variants produce
+eight C# indexes for four unique documents. Reverse mapping must visit all matching
+indexes, then narrow by generated range and actual executable locations. A
+first-index-only query silently loses a real variant. Preserve known source URIs
+through an absolute virtual namespace and explicit inverse table where bundler
+path handling otherwise rebases them. Verify source contents against accepted
+PDB documents and generated-control origins separately. The four installed-package
+browser checks/77 pauses are actual observations; late-attach behavior remains a
+JS-DEBUG session policy, not a source-map equality assertion.

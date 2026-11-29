@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`.
+Implement the proposed 0.2.0 contracts from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -111,3 +111,16 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+
+## Round-three exact Empty accessor evidence
+
+Design R3-L11 records the real Encoder dependency failure at
+ReadOnlySpan<T>.Empty and the shared repair for both Span<T> and ReadOnlySpan<T>.
+The exact accessor returns the default descriptor of its declared closed type.
+Six separate source inputs (Int32, String and a source struct for both families)
+exercise length, emptiness, null reference, zero slice, ToArray and invalid index
+through two methods/130 imported nodes. Both generated variants match .NET with
+zero EH frames. The BCL lane retains its original 48 accessor failures and its
+separate 1,124-input rerun; its other binding repairs are not attributed here.
+This does not discharge the packet's general memory/lifetime requirements.

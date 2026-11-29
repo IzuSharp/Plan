@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -110,3 +110,22 @@ directory name do not establish current success.
 These are temporary research implementations and bounded evidence, not existing
 SDK product files. Keep the task planned_candidate and implementation_authorized
 false until separately authorized production implementation.
+
+## Round-three real restored package inputs
+
+TG-R3-09 replaces project-reference shortcuts with two actual local NuGet archives:
+Shared implementation and generator/buildTransitive assets. A normal consumer
+restores a lock and imports actual package paths; each Browser/Node snapshot has
+371 entries, six Compile items and one package generator among nine analyzers.
+Collect those resolved bytes and imported props/targets after MSBuild evaluation.
+Pass the installed PE and matching PDB to the importer. Do not regenerate a source
+stand-in or infer analyzer execution from a successful restore.
+
+The twelve-request fixture per profile observes checked generated code, the linked
+shared source, host condition, negative exception, async continuation, iterator
+and captured delegate. Both generated variants match official .NET. Retain the
+locked NU1004/NU1403 controls and successful restoration of original archives.
+Restore remains a distinct dependency phase; semantic compilation cannot perform
+an implicit network install. JS-PACKAGES owns archive identity and clean consumer
+construction; this task owns actual evaluated inputs and successful generation
+lineage. These results do not establish a complete released SDK or watch loop.
