@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-two implementation-level research and local validation in progress.
-Revision 2.4, 2026-11-29. Round-one delivery below is historical; it does not
+Revision 2.5, 2026-11-29. Round-one delivery below is historical; it does not
 satisfy the expanded second-round mandate. Product implementation remains unauthorized.
 
 ## Current continuation: round two, Linux only
@@ -181,6 +181,37 @@ does not accept every IL/IR form, full module loading or the complete target.
 TypeScript index read/write semantics, broader real npm consumers, Full Stack
 graph/reference/polymorphism and the remaining BCL algorithm work continue before
 final contract, graph and immutable-pin reconciliation.
+
+## Published persistent, frozen and concurrent collection increment
+
+Design **33f0dcc08c657a12e618ca67f7a626cb5faedda6** publishes two maintained
+algorithm/evidence documents. The reviewed local and remote tree is
+`589d69b5047a8829cd5ad8da3e2c29851e49466c`; the Plan base for this update is
+`0faa6c41a6f831316296bc91b9ca26dd436d438d`.
+
+Actual selected Runtime AVL-node/facade/builder bodies preserve frozen publication,
+copy-on-write paths, cached immutable snapshots and managed value/reference
+semantics. Sixty-eight inputs agree with both the original .NET collection and
+the adapted-source assembly in both generated variants. The default frozen-hash
+lane compiles bucket selection, permutation, UInt64 FastMod and comparer-driven
+lookup; sixty inputs agree with the actual internal .NET default strategy. The
+queue lane compiles ticket, snapshot and cleanup bodies; seventy-eight inputs
+agree with original .NET, including Int32 ticket wrap.
+
+A separate shared-storage experiment runs the same generated bounded Int32 queue
+segment in actual Linux Node workers: two producers and two consumers, capacities
+2/8/32 and both variants, six runs of 600 items. Every run satisfies exactly-once
+consumption, valid ticket ownership and per-producer FIFO with zero remaining EH
+frames. This is finite stress evidence, not a universal linearizability proof.
+Arbitrary shared references, dynamic cross-segment allocation and shared Monitor
+retain distinct admission requirements. Private exact atomic leaves are separate
+from the earlier 207-key BCL registry and 28-suite index snapshot.
+
+Complete two-file diffs and frozen hashes were reviewed; source-port and worker
+results retain their distinct original-oracle and generated-code scopes. Ordinary
+Design documentation CI selected zero executable checks. Only formal documents
+were published. Fixed Unicode/provider identity, numerical algorithms, final
+interop/Full Stack contracts and graph reconciliation remain active research.
 
 ## Authoritative scope and continuation boundary
 

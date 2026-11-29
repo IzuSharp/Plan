@@ -3,7 +3,7 @@
 Status: round-two implementation-level research and validation in progress.
 Round-one delivery remains a preserved historical checkpoint, not completion of
 the expanded research mandate. Product implementation remains unauthorized.
-Revision: 2.4. Date: 2026-11-29.
+Revision: 2.5. Date: 2026-11-29.
 
 ## Round two: Linux-only implementation-level research
 
@@ -67,6 +67,15 @@ formatting variant and fifteen rejection cases. Its proof binds both canonical
 module and exact-member catalog; formatting is not optimization evidence. The
 maintained handoff records limits and the reviewed tree. Complete IL/canonical
 coverage, real ecosystem connections and the final graph remain required work.
+
+Design `33f0dcc08c657a12e618ca67f7a626cb5faedda6` establishes the selected
+persistent AVL/builder, default frozen hash and concurrent queue mechanisms using
+actual Runtime source bodies. Independent original .NET oracles and both generated
+variants agree on 68, 60 and 78 inputs respectively. The same generated Int32 queue
+segment also passes six actual Linux Node-worker runs with two producers and two
+consumers. These bounded results do not certify arbitrary shared managed-reference
+storage or every public collection overload. The maintained handoff preserves
+those limits; normalization/provider and remaining numeric research continue.
 
 Executable language coverage must trace real C# source through official .NET
 execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual
