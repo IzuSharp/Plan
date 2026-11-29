@@ -64,6 +64,13 @@ return immutable SqlNode graphs and use the same scope/type validators. Dialect
 owners supply actual versioned capability tables and codec requirements; this
 task does not create competing dialect singletons or provider registries.
 
+E09, E11 and E13 use the exact Korda.Orm.Contracts definitions of
+`Korda.Orm.SqlArray<T>`, `Korda.Orm.JsonText` and `Korda.Orm.JsonbText`
+in public field and aggregate signatures. Compile these calls in a consumer
+and check their defining assembly and portable identity against runtime and
+compiler projections. The original [advanced types packet](ORM-ADVANCED-TYPES.md)
+governs carrier semantics and downstream codec acceptance.
+
 ## Fixed data and public seams
 
 ### Operation catalogue
