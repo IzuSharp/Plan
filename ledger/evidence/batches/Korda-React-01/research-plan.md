@@ -1,7 +1,7 @@
 # Korda-React-01 research and delivery plan
 
 Status: research in progress; no research acceptance or product execution claim.
-Revision: 0.1. Date: 2026-11-29.
+Revision: 0.2. Date: 2026-11-29.
 
 ## Mandate and authority
 
@@ -183,9 +183,9 @@ open with attempted alternatives, impact and a precise continuation action.
 
 | Stage | State | Exit evidence |
 | --- | --- | --- |
-| Repository baseline and constraints | In progress | Current main SHAs and contributor/CI audit |
-| Initial plan/handoff publication | Pending | First pushed Plan commit |
-| Parallel source research and experiments | Not started | Reviewed source and experiment records |
-| Formal contracts and target profile | Not started | Complete referenced Design contracts |
-| Detailed parallel implementation packets | Not started | Independently validated task graph |
+| Repository baseline and constraints | Complete | Current main SHAs and contributor/CI audit; isolated worktrees and direction |
+| Initial plan/handoff publication | Complete | Plan aa4d66d2772b05f4427df31c57b88adf9e16852a, pushed before parallel research |
+| Parallel source research and experiments | In progress; first evidence published | Design ae365749d4d12439fe87a61fdb6dafbde49a8cfe contains seven source/validation records; four actual concurrent owners |
+| Formal contracts and target profile | In progress | Source-backed route selected provisionally; detailed contracts and independent language inventory being written |
+| Detailed parallel implementation packets | In progress | Disjoint module ownership assigned; foundation/mocks separate start dependencies from acceptance dependencies |
 | Independent review and delivery | Not started | Two PRs, applicable CI and final handoff |
