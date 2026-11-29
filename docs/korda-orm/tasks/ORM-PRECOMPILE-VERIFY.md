@@ -394,3 +394,11 @@ and the mandatory compiler-coverage lane remains failing until that recipe exist
 ### A02 integer value carriers
 
 Verify strict rejection and Auto handling against existing policy for invalid or nonconstant BigInteger structural recipes, >96-bit constant/runtime parity and independent normal Value slot replay. Use actual wider MySQL/MariaDB literal result wires in provider integration.
+
+### E13 MariaDB JSON integrity fixtures
+
+Compare Fluent and compiled SQL/JSON aggregate results at both sides of the
+documented MariaDB byte limit. Assert the complete final scalar and distinguish
+zero rows from a present SQL NULL input. Include the ordinary server error
+from a genuine scalar-subquery cardinality violation. Verify that unsupported
+volatile, DISTINCT or ordered forms fail with their declared capability reason.
