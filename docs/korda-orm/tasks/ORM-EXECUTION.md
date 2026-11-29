@@ -1439,3 +1439,7 @@ SQL NULL still fails. Do not call original generic ExecuteScalar<T> and assume
 it has this policy: the pinned CommandUtils.As<T> conversion includes
 Convert.ChangeType. This first-cell adapter adds neither a new execution loop nor
 an extra query; ordinary Runtime still owns execution/materialization iteration.
+
+### Routine metadata and typed statement integration
+
+Apply Design precompile-coverage §4.1 statement admission to SqlStatement Execute/ExecuteAsync, bound/compiled commands and every AsCommand/batch preflight. Use an active caller transaction for native savepoint SQL and retain the driver's original nonquery integer. Exercise driver-owned Begin/Commit/full Rollback, the [1,2] recovery vector, SET LOCAL rollback, nested block admission, and a rejected pipeline without partial consumption. Existing Own/Borrow, lease/CAS, cancellation, cleanup and transaction-association rules continue to apply.
