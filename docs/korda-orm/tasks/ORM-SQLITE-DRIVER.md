@@ -543,3 +543,7 @@ The NULL fallback distinction is source-derived from
 [SqliteDataRecord.GetDataTypeName/GetFieldType](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/Microsoft.Data.Sqlite.Core/SqliteDataRecord.cs).
 Add a negative first-row `SELECT NULL AS value` fixture so provider metadata's
 BLOB fallback can never pass as an inferred binary DynamicRecord column.
+
+### E05 elapsed day-to-second intervals
+
+Verify sqlite.interval-day-second.micros.v1 on baseline SQLite with invariant local-timestamp storage, exact signed microsecond arithmetic, signed integer storage class, checked conversion into TimeSpan, NULL and overflow.

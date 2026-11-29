@@ -286,3 +286,7 @@ These are pure data/helper tests, without a compiler, provider or database depen
 
 For E05, implement the timetz SQL identity, OffsetTime/NullableOffsetTime descriptors, exact precision-0–9 capture and the two-component portable literal specified in Design precompile-coverage §2.1. Verify SQL NULL, midnight, the end-of-day endpoint, signed second offsets and failure on precision loss.
 Require exact carrier and facets at definition, including absent scale/length. Test precision enforcement before and after snapshot, immutable identity and its nullable lift, and the closed OffsetTimeValue encoding against the Design byte goldens.
+
+### E05 elapsed day-to-second intervals
+
+Define DayToSecond and its nullable lift for interval-day-second / TimeSpan, p0–7 with default 6. Test the existing tag-12 literal, exact signed tick quantum before and after snapshot, zero, NULL, min/max and precision loss.

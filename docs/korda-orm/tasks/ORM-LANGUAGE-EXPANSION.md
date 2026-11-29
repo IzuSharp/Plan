@@ -452,3 +452,7 @@ Implement Design precompile-coverage §4.1 R01–R03. Verify typed routine param
 ### E04 vendor binary-string adaptation
 
 Map each of the 33 pinned legacy Java String E04 overloads in Design precompile-coverage Appendix C to the corresponding byte-array or binary-field C# method. Preserve raw and field operand roles, arity, the length result and the separate text digest forms. The individual source rows retain independent coverage status.
+
+### E05 elapsed day-to-second intervals
+
+Implement the eight no-unit timestampDiff/localDateTimeDiff source forms as first minus second with the §2.1 signed day-time interval descriptor. Preserve scalar DatePart count forms separately, ordered source captures, max endpoint precision and NULL propagation.

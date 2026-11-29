@@ -339,3 +339,7 @@ Register the §4.1 R01 metadata constructors and getters, R02 terminal overloads
 ### E04 vendor binary-string adaptation
 
 Require complete method binding for each Appendix C E04 legacy binary-string declaration, including source owner, arity, binary operand order and fixed result identity. Compare ordered static and dynamic binds and byte-for-byte results for the supported profiles.
+
+### E05 elapsed day-to-second intervals
+
+Check all eight no-unit timestamp difference source identities against the §2.1 DayToSecond rules, physical codec prerequisites and the exact static/runtime Native AOT outcome.

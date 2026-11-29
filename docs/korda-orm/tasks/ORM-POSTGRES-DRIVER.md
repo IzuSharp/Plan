@@ -602,3 +602,7 @@ and unchanged strict Fluent mapping. This does not add research assertions.
 ### E05 offset-time integration
 
 Gate timetz input/output on a closed lossless codec per Design precompile-coverage §2.1. In Linux AOT, verify an actual PostgreSQL 18 round trip with nonzero offset seconds, fractional microseconds, SQL NULL and 24:00:00; reject out-of-profile offset or precision before dispatch. Include a returned mutation column.
+
+### E05 elapsed day-to-second intervals
+
+Enable postgresql.interval-day-second.exact.v1 only after actual Native AOT binds/readers preserve signed days and microseconds with month count zero. Cover precision loss, overflow, mixed month rejection, zero and NULL.

@@ -647,3 +647,7 @@ assertions or a dependency from Core/Batch/MultipleResults onto this driver.
 ### E04 vendor binary-string adaptation
 
 Round-trip the E04 Appendix C opaque bytes through actual Native AOT binds and readers for the MySQL 8.4 and MariaDB 11.8 profiles. Cover 00 FF, empty binary, NULL, frozen caller arrays, compression availability, applicable block mode, and server-specific legacy outcomes.
+
+### E05 elapsed day-to-second intervals
+
+Verify mysql.interval-day-second.micros.v1 and mariadb.interval-day-second.micros.v1 with native signed integer microseconds, source/physical ordering, exact read and bind conversions, both signs, NULL, overflow and unsupported precision.
