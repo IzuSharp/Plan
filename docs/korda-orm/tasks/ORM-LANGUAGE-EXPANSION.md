@@ -472,3 +472,7 @@ Implement the X01 declared nonreturning DML, storage, literal and ordered-list r
 ### A02 integer value carriers
 
 Publish the complete eighteen pinned A02 inline/val/value declarations for primitive and boxed signed byte, UByte, UShort, UInteger and BigInteger. Test the exact closed CLR and SQL identities from the Design section A02 integer value carriers before publishing per-signature bindings.
+
+### Q03 PostgreSQL tuple identifiers
+
+Implement the qualified PostgreSQL heap locator and its immutable relation getter/replacement. Resolve lexical aliases and relation scope, validate explicit heap/table evidence and retain the exact result descriptor. Test genuine PostgreSQL 18 ctid, SQLite rowid/_rowid_ with table and shadowing evidence, declared PostgreSQL oid and unsupported profiles. Separate parser/rendering proofs from binary codec admission.

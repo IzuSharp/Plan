@@ -606,3 +606,7 @@ Gate timetz input/output on a closed lossless codec per Design precompile-covera
 ### E05 elapsed day-to-second intervals
 
 Enable postgresql.interval-day-second.exact.v1 only after actual Native AOT binds/readers preserve signed days and microseconds with month count zero. Cover precision loss, overflow, mixed month rejection, zero and NULL.
+
+### Q03 PostgreSQL tuple identifiers
+
+Statically register postgresql.tid.exact.v1 for the exact PostgreSQL base type tid and six-byte network-order unsigned block/offset pair. Require PostgreSQL 18 Native AOT prepared parameter, raw projection, actual heap ctid, NULL outer join, zero/all-bits/mixed byte vectors, and wrong type, wire format or non-null length failures. Verify separately registered closed custom conversion identity. Gate the public profile claim on the physical adapter proof.

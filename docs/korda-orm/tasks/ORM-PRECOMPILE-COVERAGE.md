@@ -359,3 +359,7 @@ Require exact declared role, static profile and text, ordered typed inputs, and 
 ### A02 integer value carriers
 
 Keep all eighteen A02 integer source declarations as distinct full-signature entries. Prove exact typed capture and result carrier, canonical BigInteger literal encoding, and the profile-specific range rejection vectors in the Design section A02 integer value carriers.
+
+### Q03 PostgreSQL tuple identifiers
+
+Cover the constant-component SqlTupleId constructor, tag 17, typed nullable NULL, signed/range mistakes, bound computed value and rejection of dynamic structural components. Compare shape, captures, physical occurrences, literal fingerprint and static reader/codec requirements between strict and native frontends.
