@@ -25,6 +25,7 @@ mapper and analyzer-host contracts; the six execution/provider task signatures.
 | --- | --- |
 | `src/Orm/Contracts/Korda.Orm.Contracts.csproj` | net11.0/C#15, nullable, deterministic, XML, BCL only; no driver/Dapper/Roslyn reference |
 | `src/Orm/Contracts/{Identity,SqlTypeDescriptor,Field,Condition,Query,Projection,ParameterValues,ParameterLayout,ResultShape,Diagnostics}.cs` | Immutable data handles and the exact shared signature surface from Design |
+| `src/Orm/Contracts/{SqlArray,JsonText,JsonbText}.cs` | Shared readonly array/JSON/JSONB carriers in namespace Korda.Orm with the value/ownership rules of [ORM-ADVANCED-TYPES](ORM-ADVANCED-TYPES.md). Test their defining assembly and portable CLR identities, array snapshot isolation, JSON null and invalid input using Contracts alone. |
 | `src/Orm/Contracts/Nodes/` | Shared immutable node records/tags listed by Design; records carry data, not SQL emission or I/O |
 | `src/Orm/Contracts/AssemblyInfo.cs` | Exact named friend assemblies from implementation-spec, including four dialects/AdvancedTypes/Nested/Parser/SchemaModel and provider leaves; no wildcard access |
 | `src/Orm/*/*.csproj` and Dialects/Providers leaf project files | The fixed project/reference map; later implementation owners fill their scoped sources |
