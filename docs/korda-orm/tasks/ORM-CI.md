@@ -478,6 +478,12 @@ the real pinned servers; fake lifecycle tests alone are not database conformance
 
 ## Package entries and resource routing
 
+Foundation establishes the eight aggregate identities and their graph. CI verifies
+package planning, feed validation and command dispatch with real temporary package
+fixtures. The registry owner enables each product's package/pack/consume fields
+with ORM-PACKAGE when its scripts, manifest and required product inputs exist.
+Verify the resulting product route on that activation commit.
+
 Create eight aggregate package entries named orm-package-core, execution, postgres,
 sqlite, mysql, generator, schema-tool and precompile. Use the IDs and include lists in
 ORM-PACKAGE. Pack/consume are the exact no-argument arrays invoking

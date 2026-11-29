@@ -73,6 +73,13 @@ Contracts and its own implementation; integration waits for real peers.
 6. Add the eight public-product project/dependency records specified by ORM-PACKAGE;
    no internal assembly gets a separate tiny NuGet package. Core has no Dapper
    dependency; Execution owns the one shared Dapper.AOT-backed runtime assembly.
+   Record the eight orm-package-* aggregates and their includes/depends in orm.json.
+   FND-28 verifies their exact public IDs and owned dependency graph. Activate
+   executable package registration in the change that delivers its real packer,
+   consumer and required product inputs. The existing runner schedules a package
+   immediately when its public ID is registered. Keep the ordinary Contracts
+   verification enabled as soon as its executable fixtures are present.
+   Commit the NuGet-generated lock beside each new project for locked CI restore.
 7. Register source/test roots and literal ProjectReference dependencies using the
    existing registry format. Use the CI packet's module IDs and command arrays.
    Do not replace the dispatcher or YAML routing.
