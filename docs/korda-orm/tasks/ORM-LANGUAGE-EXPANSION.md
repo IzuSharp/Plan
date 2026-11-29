@@ -294,6 +294,16 @@ jOOQ MergeImpl has no returning API. The SQLite JSON_TABLE row is the fixed
 unsupported boundary in Design 5.3; json_each/json_tree remain separately typed
 table-function operations and do not count as JSON_TABLE parity.
 
+For the separate deprecated `MergeUpsert` signature rows in M04, preserve
+the keyed command intent and both PostgreSQL input forms in Design §5.2.
+Verify an actual conflict arbiter and trigger-modified input for VALUES, the
+ordered key projection and duplicated source cardinality for SELECT, and the
+explicit profile failures before publication. When keys are omitted, cover
+VALUES with a default-populated primary key outside the input list, and SELECT
+with the primary key in leading declared positions and the rejected reordered
+case. Include the source's degree 1–22
+and runtime-degree KEY, VALUES and SELECT APIs in the signature ledger.
+
 Complete D01–D09 by mapping the available public Create/Alter/Drop/Truncate Step
 operations into the exact closed wrapper pairs and transitions in Design 4.1.
 Generate receiver-specific extension overloads, not a Step interface hierarchy.
