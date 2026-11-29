@@ -331,3 +331,7 @@ Source/package catalogues use ContractVersion=0.4.0 and the retained
 RulesVersion=0.3.0. Keep the exact 66 source / 68 packaged payload inventory and
 canonical hash protocol. The new contract revision does not justify reducing,
 renaming or silently reclassifying any existing required SQL operation.
+
+### E04 vendor binary-string adaptation
+
+Require complete method binding for each Appendix C E04 legacy binary-string declaration, including source owner, arity, binary operand order and fixed result identity. Compare ordered static and dynamic binds and byte-for-byte results for the supported profiles.

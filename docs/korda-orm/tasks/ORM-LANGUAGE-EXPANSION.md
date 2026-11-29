@@ -444,3 +444,7 @@ and temporary source copies, prototypes, generated artifacts and logs remain loc
 ### E05 offset-time integration
 
 Cover all four E05 currentOffsetTime/offsetTime declarations using the SqlOffsetTime identity and exact string parsing of Design precompile-coverage §2.1. Keep the server clock expression and frozen input cells distinct. Check the shared runtime/compiler result and explicit unsupported profiles.
+
+### E04 vendor binary-string adaptation
+
+Map each of the 33 pinned legacy Java String E04 overloads in Design precompile-coverage Appendix C to the corresponding byte-array or binary-field C# method. Preserve raw and field operand roles, arity, the length result and the separate text digest forms. The individual source rows retain independent coverage status.
