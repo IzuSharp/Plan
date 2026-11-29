@@ -1,9 +1,9 @@
 # JS-FOUNDATION — Instantiate the frozen contracts and transfer exclusive ownership
 
-Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
 pin is `design.commit` in the implementation graph. Read
 [execution-protocol.md](../execution-protocol.md) before work.
 
@@ -16,7 +16,8 @@ interop or Props design. Unresolved foundational research must be settled in the
 Design round before this candidate task can be activated.
 
 The research declarations already compile together in one provider-free Contracts
-assembly; a separately built producer and consumer execute 86 structural/protocol
+assembly; its round-three 806 public types and separately built producer and
+consumer execute 116 structural/protocol
 checks. Those are bounded contract checks, not acceptance of a production IR
 verifier or compiler. Preserve that distinction when constructing the real seed.
 Pin Linux .NET SDK 11.0.100, C# 15, Roslyn 5.12.0 and every provider/package identity
@@ -89,15 +90,20 @@ requires a completed conformance runner for the initial direct protocol checks.
    JS-IR. Profile IDs do not replace resolved profile content hashes in caches.
 6. Compile with C# 15 and warnings as errors. Inspect public API and assembly
    references for provider-object leakage. Compile independent producer/consumer
-   projects without implementation assemblies and execute the current 86 protocol
-   checks: twenty core, fifty wire, two binding-index and fourteen runtime-origin/
-   execution-owner observations. Preserve
+   projects without implementation assemblies and execute the current 116 protocol
+   checks: twenty core, fifty historical wire, thirty service-activation,
+   two binding-index and fourteen runtime-origin/execution-owner observations. Preserve
    closed generic/service/delegate identities, reader leases/final flags and
    independent index read/write domains and module-qualified activation/throw/
    rethrow origins. Execution PlanOwner separately scopes local EH/type/block IDs
    and closed method arguments; diagnostic origin never substitutes for that owner.
    The original twenty and the later 72-check checkpoint are
    historical subsets; rebuilding the amended declarations is required.
+   Include required WireContractBundle.Services and the C10 wire-0.3 activation
+   matrix. Reject missing/default/null tables, unmatched service identities,
+   incompatible factory signatures/results, premature DTO/reader roles and
+   options-to-operation captures. The declaration assembly candidate is 0.3.0;
+   independent C03/runtime/binding/build schema versions retain their own values.
 7. Record exact hashes, project reference edges and the one-owner transfer table.
    Later changes require affected producer/consumer compilation under the same
    version protocol. Foundation does not become a permanent integration bottleneck.

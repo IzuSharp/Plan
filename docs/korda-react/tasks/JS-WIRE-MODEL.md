@@ -1,9 +1,9 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
 pin is `design.commit` in the implementation graph. Read
 [execution-protocol.md](../execution-protocol.md) before work.
 
@@ -85,6 +85,18 @@ changing a writer predicate, read mode or callback changes the content hash.
 
 The Contracts-generated DTO must appear in actual source-generated .NET metadata;
 the same-driver false/explicit-stage true control remains a required regression.
+
+Round-three FS-R3-E02 requires wire schema 0.3 and the additive service-binding
+table. Use the exact legality matrix in Design public-contracts section 7:
+retained configuration, effective closed-type resolution and per-root operation
+are different activation phases. WireServiceReference stays immutable identity;
+the binding records exact factory, failure and publication policy. Namespace
+registration IDs by owning ContractId and preserve exact closed metadata identity.
+Do not serialize live service objects, closure cells or cached exceptions into
+the artifact. Factory/body dependency closure is hashed and rooted. Several
+selected callbacks can share one typed aggregate service, with one resolution.
+Extend MetadataAgreement/WireValidator with the 30 added independent protocol
+controls; the complete rebuilt declaration corpus is 806 types / 116 checks.
 
 ```bash
 node tests/JavaScript/Conformance/run.mjs --suite wire-model --configuration Release --require-generated

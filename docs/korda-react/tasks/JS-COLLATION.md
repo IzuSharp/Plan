@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependency boundary
 
 Implement Design round-two **0.2.0 candidate**, publication pin
-`5cca599d8d9e5c44b654194c81f0eb63837249f4`, JS-C05/C14/C15 and B18, using the canonical declarations
+`fab0c08380be94091e79ab0c914eb50e0591140b`, JS-C05/C14/C15 and B18, using the canonical declarations
 in `public-contracts.md`. Read `bcl-implementation.md` section 20 and
 `bcl-validation.md` BCL-R2-E18 before implementation. Linux is the build/oracle
 host. The product algorithm runs as ordinary generated JavaScript with versioned
@@ -187,3 +187,13 @@ comparison-only experiment's native CE input boundary. Public CompareInfo/SortKe
 CultureInfo facade mapping, reverse/search offsets and all option/data validation
 remain separate acceptance work. Use Design `bcl-validation-round3.md` E04 and
 `bcl-implementation-round3.md`; no family-wide completion is inferred.
+
+BCL-R3-E05 extends the portable source closure to first/last culture search,
+forward/reverse CE offsets and grapheme boundaries. Both emitted variants pass
+71,645 requests. Independent native ICU/Unicode checks pass all 71,293 semantic
+observations, including every one of the 1,093 Unicode 16 GraphemeBreakTest rows.
+The nine-culture grid includes 39 nonnumeric option profiles and 50 text/pattern
+pairs. Retain the unsigned-CE, backward all-ignorable/surrogate and shared conv.u8
+failed controls, plus exact List interface-slot dependencies. This closes that
+bounded algorithm experiment; public CompareInfo overload validation, provider
+selection/caching and complete search-state facade behavior remain unaccepted.

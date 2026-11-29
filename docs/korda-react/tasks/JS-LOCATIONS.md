@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement JS-C03/05 version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.

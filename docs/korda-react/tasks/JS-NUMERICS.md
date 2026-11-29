@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement JS-C01/03/05 version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -130,3 +130,27 @@ Record all conversion matrix results, actual generated provenance and exact
 upstream test adaptations. Research already found/fixed the remainder-overflow
 counterexample; keep it as a permanent regression. Graph/registry/project files
 are coordinator/foundation-owned, and production work remains pending.
+
+## Round-three BigInteger research continuation
+
+BCL-R3-E06 executes 3,190 real generated inputs per variant with zero differences.
+All 38 privately registered BigInteger keys have static references and observed
+calls, now joined to exact B05 rows. The 228 original Runtime ToByteArray data rows
+produce 396 independent export/import/overflow observations, all passing. Preserve
+byte sign/padding/endian semantics and the pinned 64-bit-limb unsigned-right-shift
+branches; a naive 32-bit unsigned interpretation caused 27 actual failures.
+
+Generated C# GCD/exponentiation loops compose exact BigInt primitive helpers. This
+is a documented algorithm adaptation, not the whole optimized BigIntegerCalculator
+or a performance result. Generic static-interface dispatch, remaining BigInteger
+conversions/text/object methods and Int128/UInt128 remain open. Design
+`bcl-validation-round3.md` E06 and `bcl-implementation-round3.md` give the source,
+dependencies, original official data methods and publication identity. The task
+remains a planned candidate with no product implementation authorization.
+
+E06b additionally passes 1,494 inputs through a real `IBinaryInteger<T>` consumer
+and 19 exact BigInteger static interface slots. Its failed control repaired the
+shared verifier's rejection of legal constrained static-interface calls. Checked
+default-interface forwarding follows the three original Runtime operator bodies;
+it is not a universal checked-arithmetic rule. Other numeric types and generic
+conversion/default-interface combinations still need their own exact evidence.

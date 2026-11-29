@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C08/C09 v0.2.0,
+Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 
@@ -160,3 +160,13 @@ These additions supplement R2-N11/N14's real router/state/form/component consume
 they do not accept more npm packages by association. Continue meaningful package
 lifecycle, cancellation, server stream/error and hydration cases. Worker/Node host
 capabilities and arbitrary shared managed objects require separate evidence.
+
+R3-N06 adds real package lifecycle cases: Zustand selector equality, replacement
+and unsubscribe; React Hook Form invalid/valid/reset transitions and a real third
+validation after unsubscribe; React Router Request-signal cancellation and a late
+obsolete loader result; and Radix Escape/Close/unmount with actual Trigger focus
+restoration. Keep the explicit application adapters visible in the coverage
+record. Fifteen C# surface checks, three Node scenarios per variant, three browser
+scenarios per configuration and 24 paired Dialog observations have distinct
+counts. Independent native controls call the original packages directly. Do not
+count these selected entries as automatic projection of each complete package.

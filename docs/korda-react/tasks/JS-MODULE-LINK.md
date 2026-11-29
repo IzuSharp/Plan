@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -137,3 +137,24 @@ declaration hashes/names. Record baseline timing/memory and reject unexplained
 Return resolved-graph/hash vectors, semantic initialization/import policies and
 actual validation results. JS-DCE consumes this graph; JS-PACKAGES/JS-BUILD own
 distribution/orchestration without changing its meaning.
+
+## Round-three independently compiled assembly evidence
+
+Design toolchain-validation-round3 TG-R3-05 runs ten actual separately compiled
+DLLs through per-PE import, scoped linking, generated JS and the original .NET
+assemblies. Its 45 inputs pass ordinary/optimized Node and Linux Chromium paths.
+Reconstruct its generic codec/interface, shared closed-generic statics, same-name
+twin types, boxed struct/ref alias, cross-module exception/async, module initializer
+and reciprocal metadata-reference cases. The three negative controls remove
+Contracts, remove Codecs and supply a real alternative implementation under the
+same assembly identity; all fail before emission. Identical repeated input can
+deduplicate without adding methods.
+
+The experiment caught display-name/identity mixing, missing Type.Equals, derived
+exception initialization, missing async implicit DCE roots and hardcoded module
+initializer identity. Preserve their exact fixes as shared mechanisms. Product
+identity uses full ModuleIdentity and load scope; the temporary one-scope hash
+prefix is not its schema. This lane emits one linked JS module, so independent
+ESM partitioning/lazy chunks and multiple load scopes still require this packet's
+own acceptance. Neither the 45 cases nor provenance hash admission is an
+incremental-cache implementation.

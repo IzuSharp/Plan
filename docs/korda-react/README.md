@@ -7,13 +7,13 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react),
-contracts JS-C01–JS-C15, candidate version 0.2.0. The graph and every task packet
+Design baseline: [IzuSharp/Korda-Design at fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react),
+contracts JS-C01–JS-C15, candidate version 0.3.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
 
-Round-three research remains active. This pin includes the first independently
-reviewed compiler/BCL/interop/stateful-serializer/generator increments; it does
+Round-three research remains active. This pin includes the first two independently
+reviewed compiler/BCL/interop/service-activation/module increments; it does
 not declare full language, BCL or toolchain research acceptance. The 75 task
 states and implementation authorization flags are unchanged.
 
@@ -79,7 +79,7 @@ parallelism, not a claim that 74 workers ran. Four research owners worked
 concurrently under disjoint ownership.
 
 Foundation instantiates the already determined **16 complete declaration files**
-in one pure `Korda.JavaScript.Contracts` assembly, with the current 86-check bounded
+in one pure `Korda.JavaScript.Contracts` assembly, with the current 116-check bounded
 protocol corpus and independent direct producer/consumer commands. It does not design missing
 interfaces or install success-returning production stubs. Its packet records the
 single final owner of every file. React authoring facades and provider algorithms

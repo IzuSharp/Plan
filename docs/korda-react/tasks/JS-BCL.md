@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -185,3 +185,13 @@ not automatically admit original public facade rows. Design
 `bcl-implementation-round3.md` states concrete remaining numeric, collection/LINQ,
 text/encoding, Regex and time/globalization closure. Keep these failures visible;
 adding plan tasks or counting successful requests cannot close untested members.
+
+The new exact row join covers 92 declarations across B02/B04/B05/B06/B07/B09/B11:
+E01's two public text/parse signatures, E03b's 30 Decimal signatures, E06's 38
+BigInteger signatures and E07's 22 LINQ/dependency rows. Two additional argument-
+exception constructors are dependencies outside the selected types. Every joined
+key is registered, statically referenced and observed in
+both passing variants of its named publication. This is not an arithmetic increase
+over the older 336-row total: overlap and provider revisions require a separately
+reconstructed aggregate. Most selected declarations still need implementation
+and branch assertions; portable renamed collation kernels retain separate credit.

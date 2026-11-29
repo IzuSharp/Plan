@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.1, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.2, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -23,7 +23,7 @@ stateful serializer gaps and partial canonical/feature/member coverage. None is
 closed by its future implementation task. Full task scope and authorization remain
 unchanged; no product work, merge or main push is authorized.
 
-The next connected experiments are raw floating carriers in the shared compiler,
+At restoration, the first connected experiments were raw floating carriers in the shared compiler,
 portable collation and Decimal source algorithms, complex npm/Props behavior, and
 compiled stateful serializer/configuration/closure paths. Language and BCL owners
 audit exact feature/member evidence while extending real tests. Only formally
@@ -65,6 +65,61 @@ reinterpret this checkpoint as one final frozen-core regression. Next work is th
 remaining language/metadata inventory and real IL validation, collation search,
 remaining exact BCL algorithms, independent assembly/codec identity and remaining
 host/tooling gates. Full round-three research acceptance remains incomplete.
+
+## Round-three checkpoint two: activation, source algorithms and module identity
+
+The reviewed Design increment is
+[`fab0c08380be94091e79ab0c914eb50e0591140b`](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react),
+content tree `1a019c6ffae7b09ce5b9f61ad737790810e9a494`. The remote tree matches
+the local reviewed commit. The Plan graph and all 75 task packets now pin that
+exact Design revision. The preceding published Plan head was
+`db182abe43c2ff47ac757d1ed06e8f0e308ef279`; the commit containing this maintained
+section is identified by its ordinary Git history rather than a self-reference.
+
+| Domain | Verified increment and continuing boundary |
+| --- | --- |
+| Historical language matrix | 193 rows: 175 associated with generated execution, sixteen compile/.NET-only, zero model-only, zero wholly unassociated and two non-executable. These are mutually exclusive evidence-association categories, not 175 fully accepted language features. The sixteen exact IDs remain in the matrix. |
+| Supplements | The 24 CB rows remain independent: nineteen generated-associated, three without a local evidence join (CB-01/02/22), and two projection-only (CB-23/24). Those gaps and partial semantic branches stay open. |
+| Static IL / metadata | Nineteen actual malformed PEs rejected before output. Independent official ILVerify reports sixteen diagnostics, two unhandled tool exceptions and one missed growing-stack backedge; the shared gate still rejects all nineteen. Actual PIA embedding executes 22 Linux identity inputs; enabled portable equivalence remains separate. |
+| BCL | Decimal 6,049 inputs; BigInteger 3,190 plus 1,494 static-interface inputs; search 71,645 including initialization and 71,293 independent native/Unicode expectations; LINQ 994 including 22 adapted official methods, callback/disposal traces and null-argument order. These are per-variant inputs with overlapping subcorpora, not feature/member counts. |
+| Exact BCL join | 92 selected public declaration rows have current exact registry/static-reference/observed-call joins: B02=2, B04=30, B05=38, B06=1, B07=2, B09=1 and B11=18. Two extra exception constructors are separate dependencies. Historical 179/362/336 states are not summed with these rows. Public Regex, culture/encoding and wider member closure remain active. |
+| Service activation | E02 has 38 scenarios / 152 original-STJ/generated-.NET/ordinary/optimized comparisons, also executed in Chromium. Compiled factory resolution, cached original exceptions and both reentrant terminal-order controls pass; browser writer ownership is 208/208. Same-agent reentry does not establish worker races. |
+| Contracts | Four additive C10 types and required Bundle.Services produce declaration candidate 0.3.0 / wire schema 0.3. All sixteen units and independent producer/consumer rebuild: 806 public types, 116 checks, zero warnings/errors, framework-only references. Other protocol versions are independent. |
+| Independent modules | Ten separately compiled DLLs, 30 types / 54 methods / 812 instructions, 45 inputs per Node/browser variant, three actual negative joins. Generic identity, twin names/statics, refs/boxing, exceptions/async, cyclic metadata and module initialization pass. Output is one linked JS module; full serializer and independently loaded chunk integration remain open. |
+| Ecosystem | Actual Node/browser workers and explicit ownership; real Zustand/form/router/Dialog lifecycle controls; automatic type-only alias resolution and direct original React Router imports. The compact graph, explicit application adapters and bounded direct-package projection retain their separate scopes. |
+
+Independent review inspected E02's actual factory/cache sources, requested and
+verified the two extra reentry controls, checked every C10 declaration/protocol
+input and its source/binary hashes, and reviewed the real module joins and five
+integration repairs. BCL review independently recomputed native/Unicode and
+BigInteger expectation joins, exact member identities and the 64-bit unsigned
+shift algorithm. Review corrections are recorded in Design review-round3.
+
+The current service and module corpora were rebuilt after the latest shared
+caller/callee generic-context, EH and ESM-provider-lineage fixes; their Node and
+Chromium comparisons pass again. Every recorded result still identifies its own
+source/provider revision; continuing core work is not a final unified freeze.
+
+The previous checkpoint's remote head document CI succeeded:
+[Design](https://github.com/IzuSharp/Korda-Design/actions/runs/46291442952) at
+5cca599d8d9e5c44b654194c81f0eb63837249f4 and
+[Plan](https://github.com/IzuSharp/Plan/actions/runs/46291631293) at
+db182abe43c2ff47ac757d1ed06e8f0e308ef279. The new Design committed PR diff again
+selects zero ordinary-prose checks and passes; its exact-head
+[remote run](https://github.com/IzuSharp/Korda-Design/actions/runs/46295794994) also
+succeeded. The Plan committed full PR diff passed seven existing checks, including
+54 self-tests, in 26.52 seconds. Recording those outcomes changes ordinary handoff
+prose only; that final amendment uses the existing incremental router. Plan remote
+CI remains tied to its eventual published head, not inferred from an older run.
+
+No experiment source, generated output, raw data/log, dependency or binary entered
+the published tree. Both original PRs remain open/unmerged; Korda is read-only.
+The 75 planned statuses, false implementation authorization, 74 start edges,
+438 acceptance edges and 506 combined edges remain unchanged. Next connected
+work is canonical IR and supplemental language closure, remaining public BCL
+facades/algorithms, full service/codec linking, complex dynamic/async behavior,
+React/automatic bindings and complete Linux build/cache/maps/debug/package seams.
+Full research acceptance remains open.
 
 ## Final round-two reviewed baseline
 

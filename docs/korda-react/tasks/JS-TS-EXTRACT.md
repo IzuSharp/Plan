@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 v0.2.0,
+Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -147,3 +147,12 @@ retain the checked read view separately. Do not remove undefined by string
 processing. The executed graph has 65 roots and 131 type nodes with no unresolved
 replacement types. Product acceptance still requires canonical C07 identities,
 protocol serialization, upgrade regressions and open variadic/type-scope coverage.
+
+R3-N07 retains a concrete automatic-extraction regression: type-only re-exports of
+React Router Path and Zustand StoreApi previously became false any without a
+source diagnostic. Resolve the export Alias through the public Checker API
+before choosing declaration type/value lookup, and preserve both identities.
+The repaired four-root/28-node graph has no any or unresolved type. Its open
+StoreApi remains extraction evidence; do not silently claim a general open-generic
+facade. Ten C# checks and direct original-package execution validate the selected
+route projection independently of the graph inspection.

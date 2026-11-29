@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C06/C07/C09/C13/C15 0.2.0 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -160,3 +160,19 @@ failures and all remaining npm/package/host obligations. Admit current source,
 provider, binding and bundle hashes before execution; a shared-provider change
 invalidates earlier admission. No successful finite graph or runtime case accepts
 canonical C07 serialization, independent package distribution or full npm parity.
+
+R3-N05 adds actual BrowserMain/DedicatedWorker and NodeMain/NodeWorker execution,
+explicit DTO copy/buffer transfer/Int32 shared storage, a concrete managed Task
+envelope clone rejection and 24 bounded root/profile decisions. It does not
+establish arbitrary managed heap sharing or ServiceWorker support. R3-N06 adds
+24 Checker roots, 94 nodes, eleven declarations and fifteen C# surface checks;
+three real state/form/router lifecycle scenarios per Node variant and per browser
+configuration; and six paired Dialog checkpoints in each of four configurations.
+Retain the typed application adapters and independent direct-package controls as
+separate inputs. A selected adapted entry is not a complete native-package facade.
+
+R3-N07 adds the false-any type-re-export negative and direct bare-package route
+imports. Count four extracted roots, 28 nodes, two declarations, ten C# consumers
+and eighteen runtime inputs separately. Include the actual import-versus-require
+package-condition counterexample in publication regression tests; a successful
+run does not prove that a CommonJS-only hash closure admitted its ESM provider.

@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.1. Date: 2026-11-29.
+Revision: 3.2. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -89,12 +89,60 @@ corpus replaces, rather than adds to, that subset for coverage totals.
 
 ### Next actions
 
-1. Reproduce the two failed Single controls and audit all existing evidence joins.
-2. Execute the four independent work streams above on recovered real dependencies.
-3. Repair failures, rerun affected connected suites and update exact algorithms and
-   task packets; retain unresolved branches explicitly.
-4. Independently review, run applicable document CI, publish incremental maintained
-   conclusions and reconcile immutable Design/Plan versions.
+1. Extend actual canonical C03 production/verification/emission, remaining dynamic
+   and async combinations and the explicitly separate enabled type-equivalence
+   profile. The original Single failure controls are repaired, not a next-action
+   item to rediscover. Keep affected regression provenance current.
+2. Continue public BCL facades and source-body closures, especially Regex,
+   stateful encoding, culture and collection boundaries. The 92 newly joined
+   selected rows and large algorithm input corpora do not cover all 11,076 targets.
+3. Join actual separately compiled service/DTO/generated-codec assemblies and
+   close remaining Code First policies; extend real npm automatic projection and
+   React/worker host behavior from the now executed subsets.
+4. Execute integrated Linux build/cache/maps/debug/package seams and update each
+   of the sixty Kotlin rows with its precise new evidence and remaining branch.
+5. Independently review each connected increment, run applicable document CI,
+   publish maintained conclusions and reconcile immutable Design/Plan versions.
+
+### Second checkpoint: evidence-driven contract and integration closure
+
+The historical C# matrix now has no completely unassociated row; association
+remains distinct from whole-feature acceptance and compile-time-only facts.
+Nineteen actual malformed PE inputs are rejected before JS publication. The
+independent official verifier's diagnostics, two tool exceptions and one missed
+backedge are recorded explicitly. Actual PIA embedding and 22 Linux identity
+observations establish the current oracle boundary without pretending to execute
+an enabled portable type-equivalence relation.
+
+The BCL extension executes 6,049 Decimal inputs, 3,190 BigInteger inputs and
+1,494 generic-math inputs per JS variant; portable search executes 71,645 requests
+including initialization, with 71,293 independent native/Unicode expectations.
+LINQ executes 994 per variant, including 22 adapted official methods and actual
+callback/disposal traces. The exact selected-member join is 92 rows. Independent
+review separates helper registration, source kernels, original public members,
+official expectations and repeated inputs. Public-facade breadth remains active.
+
+The Full Stack E02 corpus is 152 inputs, covering a compiled lazy factory,
+original cached exceptions and both success/failure reentry orders. This required
+four additive C10 public types and a required service table, with a complete
+activation matrix and wire schema 0.3. All sixteen declarations now compile into
+806 public types; independent producer/consumer builds execute 116 checks with
+zero warnings/errors. Independent review inspected exact source/binary lineage.
+The declaration candidate is 0.3.0, while other protocol schemas retain their
+independent versions. Foundation receives concrete declarations, not a new design
+assignment.
+
+Ten separately compiled DLLs exercise 45 original-.NET/ordinary/optimized inputs
+in Node and Chromium, including generic identity, cyclic metadata and module
+initializers. Three actual negative joins fail before emission. Native worker
+ownership, real router/state/form/Dialog lifecycles and type-only export/bare npm
+import repairs add separate ecosystem evidence. The next work still includes
+full generated serializers across modules and complete local-tooling seams.
+
+This checkpoint preserves all 75 planned candidates, implementation authorization
+false, existing graph edges and original PRs. It is a substantive publication
+increment, not final research acceptance. Exact commit/CI linkage is maintained
+in handoff and the graph's current Design pin.
 
 The following round-two sections are preserved historical research and delivery
 records. Their completion statements do not close the expanded round-three gate.

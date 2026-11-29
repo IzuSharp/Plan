@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`.
+Implement proposed contracts0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -96,3 +96,18 @@ including the actual synthesized record/union/state-machine definitions and
 bodies referenced by exact metadata identity. Execution of those bodies belongs
 to the importer, semantic modules and language-coverage gates. This declaration
 result alone does not accept runtime dispatch or all language features.
+
+
+## Round-three bounded dispatch increment
+
+R3-L05/L07 in Design's language-validation-round3.md imports actual PE MethodImpl
+rows and propagates override aliases from base to derived types. A three-level
+covariant-return program exposed an incorrect intermediate-body selection
+(23 instead of 33); both generated variants pass after the shared dispatch repair.
+Do not reduce covariant override identity to GetBaseDefinition or a name match.
+The separately owned multi-assembly experiment adds exact scoped descriptor
+identity, metadata display names, derived exception construction and explicit
+per-module initializer dependencies. Its executed inputs and scope belong to
+toolchain-validation-round3.md; single-assembly language counts do not absorb
+that corpus. Broader variance/equivalence/layout combinations remain acceptance
+obligations, and these research changes do not authorize product implementation.

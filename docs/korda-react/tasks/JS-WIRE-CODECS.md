@@ -1,9 +1,9 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [5cca599d8d9e5c44b654194c81f0eb63837249f4](https://github.com/IzuSharp/Korda-Design/tree/5cca599d8d9e5c44b654194c81f0eb63837249f4/docs/korda-react), candidate contracts 0.2.0.
+Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-Platform: Linux only. Design revision: 0.2 candidate; the final immutable Design
+Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
 pin is `design.commit` in the implementation graph. Read
 [execution-protocol.md](../execution-protocol.md) before work.
 
@@ -109,6 +109,20 @@ options is not eager resolution of all type contracts, and a mutable external
 registration dictionary must not be consulted again to replace already selected
 delegates. See Design `full-stack-validation-round3.md` and implementation
 section 13 for the exact provider/ownership boundary.
+
+FS-R3-E02 extends that overlapping corpus to 38 scenarios / 152 inputs with
+the same compiled user ResolveSample factory in original STJ and generated code.
+The 152 comparisons pass original-STJ/generated-.NET/ordinary/optimized paths
+and both browser variants, with 208 matched writer disposals. Implement the
+terminal Success(value)/Failure(ExceptionDispatchInfo) entry algorithm in Design
+section 13.1. Run the factory before publication; after success or failure select
+the first terminal entry. Explicitly test cached failure after user repair,
+independent options, bounded reentry, inner-success/outer-failure and
+inner-failure/outer-recovery. A recursion sentinel or per-callback factory rerun
+changes the observed behavior. Preserve dispatch identity, not only exception
+type/message. Root activation retains one success per operation and no failed
+entry across roots. Physical worker races and arbitrary modifier extraction are
+separate acceptance cases; the same-agent evidence does not accept them.
 
 Deliver codec registry/root integration, generated managed facade artifacts,
 .NET context/config writer and exact typed corpus. JS-CLIENT owns transport and

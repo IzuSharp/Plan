@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C09 v0.2.0 in
+Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C09 v0.2.0 in
 `docs/korda-react/interop-bindings.md`; consume JS-C06/C07 without redefining them.
 
 
@@ -128,3 +128,19 @@ to baseline. Record bundle/helper size, actual browser versions and runtime cost
 Return package coverage with per-family source, compile/runtime status, host
 restrictions, exact tests and remaining work. Missing bindings are implementation
 work; absence of browser OS APIs is a host constraint with a Node/server route.
+
+## Third-round actual worker and memory ownership baseline
+
+Design R3-N05 executes the same generated C# in Chromium main and an actual
+module DedicatedWorker for ordinary/optimized output. Reproduce native DTO copy,
+sender ArrayBuffer detachment/returned transfer and explicit SharedArrayBuffer
+Int32 Atomics. The main window has document; the worker has neither document nor
+process. A managed envelope with Task raises DataCloneError on postMessage.
+This counterexample forbids claiming arbitrary managed-object sharing from
+native shared Int32 storage or the separate queue probe.
+
+Use real COOP/COEP headers for the isolated positive lane; the nonisolated control
+retains Worker but has no SharedArrayBuffer. Preserve the distinction between
+ambient declarations, runtime availability and permission. The 24 root/profile
+admission controls (nineteen admitted/five rejected) are bounded static closure
+checks; complete linker/package/dynamic dispatch and ServiceWorker remain gates.

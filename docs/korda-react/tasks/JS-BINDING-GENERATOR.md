@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `5cca599d8d9e5c44b654194c81f0eb63837249f4`; JS-C07 v0.2.0 in
+Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -153,3 +153,19 @@ alone is insufficient. Actual C# consumers execute tuple construction, suffix
 indexing, mutation/identity and rest-copy behavior in both output variants.
 Preserve the original upstream declaration lineage and distinguish the five
 additional boundary cases from the sixty adapted upstream aliases.
+
+R3-N06 additionally reconstructs selected real npm entries through Checker,
+graph normalization, facade generation and actual C# consumer execution. The
+24 roots, 94 nodes and eleven facade declarations yield fifteen positive/negative
+C# checks. Preserve imported ComponentProps/event relations and concrete callback
+and Promise types. The entry's store/form/router adapters are explicit application
+code, while Radix props select actual package members; do not erase that boundary
+or infer automatic whole-package generation from their successful projection.
+
+R3-N07 adds direct original React Router imports with no runtime application entry.
+Bare package specifiers must not become compiled-directory paths. The repaired
+two-declaration facade passes ten C# checks and eighteen inputs per emitted Node
+variant and per four browser configurations. Keep type-only export aliases typed,
+and distinguish package import conditions from CommonJS require conditions when
+admitting the actual provider closure. Canonical C07 serialization and the rest
+of the native package surface remain separate gates.

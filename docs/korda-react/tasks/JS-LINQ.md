@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement Design round-two **0.2.0 candidate**, publication pin `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -140,3 +140,25 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three public-facade research continuation
+
+BCL-R3-E07 maps 18 exact public Enumerable signatures to actual compiled Runtime
+Lookup/Grouping/Join/GroupJoin/Iterator/Count bodies. Both variants pass 994 inputs:
+544 value scenarios, 22 original Runtime methods with 105 positive assertions,
+300 callback/enumeration/disposal traces and 128 simultaneous-null validation masks.
+All 24 private exact bindings are observed; 22 join selected member rows and two
+argument-exception constructors remain explicit outside-inventory dependencies.
+
+Retain the failed controls. Same-type integer inputs missed a caller/callee generic
+signature-context defect found by official bool-key/int-element tests. Generic
+Throws assertions required the closed EH frame context. Enumerating GroupBy result
+iterators to count them incorrectly called or threw from the result selector;
+actual source Count and GroupBy GetCount bodies now preserve that optimization's
+observable behavior. Exact public mapping and official assertions supplement the
+renamed algorithm bodies; no whole Enumerable/collection acceptance is inferred.
+
+Design `bcl-validation-round3.md` E07 and `bcl-implementation-round3.md` record the
+source files, original test groups, dependencies and publication. Ordering, sets,
+remaining reductions/terminal combinations and complete bulk-collection branches
+remain open. Status and product implementation authorization are unchanged.

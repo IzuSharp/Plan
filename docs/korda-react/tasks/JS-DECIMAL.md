@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`,
+Implement JS-C05 version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
 `runtime-semantics.md` Decimal section, B03/B04 in `csharp-target-profile.md`,
 `dotnet-sources.md` DS-15 and `semantic-validation.md` SV-05. Use BigInt-backed
 96-bit coefficient, scale and sign with .NET rounding/overflow policy. Do not
@@ -107,3 +107,10 @@ scale were separately corrected. Generic Math, object overloads, remaining exact
 conversions and text/facade closure remain required. Design
 `bcl-validation-round3.md` BCL-R3-E03 and `bcl-implementation-round3.md` hold the
 bounded evidence. This does not accept the task or the complete Decimal type.
+
+BCL-R3-E03b extends the same caller to 6,049 inputs per variant, with all 30 exact
+keys actually observed and the 452 independent Runtime expectations still passing.
+The added cases cover UInt64 construction, invalid bit arrays/scale, digit/midpoint
+validation and raw IEEE boundaries. Preserve E03 as its original completed batch;
+E03b has its own compiler/provider provenance. The B04 inventory now joins these
+30 declarations explicitly, without promoting the other Decimal rows.

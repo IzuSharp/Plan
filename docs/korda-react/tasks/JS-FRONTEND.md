@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `5cca599d8d9e5c44b654194c81f0eb63837249f4`.
+Implement proposed contracts0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -104,3 +104,17 @@ rebind per operation or execute user constructors/getters during compilation.
 Measure binding/Emit/import separately; reject unreviewed15% same-fixture time or
 allocation regressions. JS-FRONTEND uniquely owns FrontendContracts.cs after the
 Foundation seed; StaticIL/PortableIL consume that same file.
+
+
+## Round-three bounded research increment
+
+Design's language-validation-round3.md R3-CT01 records 50 actual Roslyn driver
+cases: 32 emitted metadata results, 17 binding negatives and one Emit-only
+CS4007 ref-like lifetime failure. Preserve diagnostic phase, symbol/constant
+selection, mapped source span, actual backing-field/attribute metadata,
+reference-only stubs and the InitLocals flag. Successful binding is insufficient
+to accept Emit; successful Emit is insufficient to claim generated runtime
+behavior. R3-L05/L07 separately execute the selected binding-dependent programs
+through the shared source/PE/typed-CFG/static-JS route. The public C03 and final
+product gates remain unchanged. Toolchain TG-R3-01–04 owns the actual incremental
+and classic generator driver observations and their cache/lifecycle limits.
