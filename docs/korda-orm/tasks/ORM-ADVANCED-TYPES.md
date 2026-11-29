@@ -17,8 +17,9 @@ Types and Language; do not reference Npgsql/MySqlConnector/Sqlite, implement a
 reader loop, or enable dynamic provider type discovery. Register shared node tags and immutable record data in Contracts/Nodes/Advanced.cs
 through the contract owner; local source files use the default project glob. Node
 records contain only contract descriptors, primitives and other SqlNodes, never
-an AdvancedTypes runtime codec. Public value/conversion algorithms remain in this
-module, so Contracts has no reverse assembly reference.
+an AdvancedTypes runtime codec. Foundation supplies the shared SqlArray<T>, JsonText and JsonbText values in
+Contracts. This module owns their typed descriptors, JsonCodec<T> and conversions.
+The SQL language, compiler and provider codecs reference the same carrier assembly.
 
 ## Source map and implementation file inventory
 
@@ -39,9 +40,9 @@ Required files and types:
 
 | File | Methods/data to implement |
 | --- | --- |
-| `JsonText.cs` | readonly `JsonText`, `Parse(string)`, `ParseUtf8(ReadOnlySpan<byte>)`, `Utf8`, `ToString`; privately owned validated UTF-8 |
-| `JsonbText.cs` | readonly `JsonbText` wrapping validated JSON bytes with a different SQL identity; no promise of textual equality after server normalization |
-| `SqlArray.cs` | readonly `SqlArray<T>`, `Create(SqlType<T> elementType,IEnumerable<T> values)`, ElementType/Count/indexer; owned ImmutableArray<T> with explicit element snapshotting |
+| Foundation-owned `Contracts/JsonText.cs` | readonly `JsonText`, `Parse(string)`, `ParseUtf8(ReadOnlySpan<byte>)`, `Utf8`, `ToString`; privately owned validated UTF-8 |
+| Foundation-owned `Contracts/JsonbText.cs` | readonly `JsonbText` wrapping validated JSON bytes with a different SQL identity; no promise of textual equality after server normalization |
+| Foundation-owned `Contracts/SqlArray.cs` | readonly `SqlArray<T>`, `Create(SqlType<T> elementType,IEnumerable<T> values)`, ElementType/Count/indexer; owned ImmutableArray<T> with explicit element snapshotting |
 | `SqlRange.cs` | `RangeBound<T>`, `SqlRange<T>.Empty`, `Create(lower,upper,comparer)` and explicit infinite/inclusive flags |
 | `EnumMap.cs` | `EnumMap<TEnum>.Create`, `ToLabel`, `FromLabel` using supplied exact pairs, not Enum.Parse/GetValues |
 | `DomainType.cs` | `DomainType<T>.Create(SqlName,SqlType<T>,validator)` with distinct identity, store type and static validation |
