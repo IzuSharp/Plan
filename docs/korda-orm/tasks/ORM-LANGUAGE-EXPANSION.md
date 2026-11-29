@@ -445,6 +445,10 @@ and temporary source copies, prototypes, generated artifacts and logs remain loc
 
 Cover all four E05 currentOffsetTime/offsetTime declarations using the SqlOffsetTime identity and exact string parsing of Design precompile-coverage §2.1. Keep the server clock expression and frozen input cells distinct. Check the shared runtime/compiler result and explicit unsupported profiles.
 
+### Routine metadata and typed statement integration
+
+Implement Design precompile-coverage §4.1 R01–R03. Verify typed routine parameters, immutable registration-order lists, independent direction/defaulted/unnamed facts, optional return ordinal, and identity through an INOUT parameter in both lists. Freeze ordered block children once and classify all supported typed controls and blocks for session admission. Test the direct SQL export on PostgreSQL 18, SQLite 3.45+, MySQL 8.4 and MariaDB 11.8 with committed row 2, savepoint-reverted row 3 and fully rolled-back row 4.
+
 ### E04 vendor binary-string adaptation
 
 Map each of the 33 pinned legacy Java String E04 overloads in Design precompile-coverage Appendix C to the corresponding byte-array or binary-field C# method. Preserve raw and field operand roles, arity, the length result and the separate text digest forms. The individual source rows retain independent coverage status.

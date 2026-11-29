@@ -237,3 +237,7 @@ must never be used to look up an original Param handle in caller ParameterValues
 ### E05 offset-time integration
 
 Assert the canonical tag-15 little-endian structural literal and fingerprint goldens in Design precompile-coverage §2.1 for midnight UTC, signed second offsets and SQL NULL. A different offset or precision must change the structural fingerprint. Two bound values with the same slot structure and descriptor must share a fingerprint.
+
+### Routine metadata and typed statement integration
+
+Implement SqlStatement Render/RenderAndBind and the FromCompiledCommand overload in Design precompile-coverage §4.1. Verify immutable session-admission metadata and the statement-specific v2 fingerprint payload through render, bind and emitted restoration. Preserve existing non-statement fingerprints. Render/export all supported transaction controls; test caller-transaction, savepoint and driver-only classifications independently of dialect syntax support.
