@@ -241,3 +241,7 @@ Assert the canonical tag-15 little-endian structural literal and fingerprint gol
 ### Routine metadata and typed statement integration
 
 Implement SqlStatement Render/RenderAndBind and the FromCompiledCommand overload in Design precompile-coverage §4.1. Verify immutable session-admission metadata and the statement-specific v2 fingerprint payload through render, bind and emitted restoration. Preserve existing non-statement fingerprints. Render/export all supported transaction controls; test caller-transaction, savepoint and driver-only classifications independently of dialect syntax support.
+
+### E05 elapsed day-to-second intervals
+
+Preserve logical duration, exact physical conversion ID and SQL parameter occurrence order. Verify both subtraction directions, microsecond precision, structural literal fingerprints and parameter-shape stability.
