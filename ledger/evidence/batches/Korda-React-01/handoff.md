@@ -44,6 +44,7 @@ The final packet amendment clarified NumericOrdering=0x20 within Runtime's 0x3f
 mask; native-produced numeric elements are covered without claiming the portable
 numeric iterator complete. Exact-pin insertion changed only the reviewed link
 lines and placeholder values; the underlying 77 reviewed documents remained equal.
+Final formatting cleanup removes only trailing blank lines from four packets.
 
 The runtime contract now separates qualified diagnostic origins from an explicit
 PlanOwner that scopes executable region/type/block IDs and body revisions. Wire
@@ -94,12 +95,19 @@ and reference checks then passed. The complete rerun of
 including 54 self-tests, in 28.11 seconds**. These checks validate document/graph
 structure and routing, not product behavior or implementation performance.
 
-The final committed PR is additionally selected and checked with
-`python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD --list`
-and the same command without `--list`. The maintained PR description records its
-exact tested content revision and result. Publication verifies that the remote
-tree equals the reviewed local committed tree, and checks the final-head Actions
-status. Temporary outputs remain local; no CI artifact upload is introduced.
+Committed PR-diff selection used
+`python3 eng/ci/run.py --event pull_request --base origin/main --head HEAD --list`.
+The same command without `--list` passed **seven checks, including 54 self-tests,
+in 31.25 seconds** on local commit `d45159b46863e8fe7247057c7446827cc227267a`,
+tree `0c17ec686cd677230d6f25c7b6796bc314341576`. The equivalent published checkpoint
+is `b2e659532b5ec7c616e4cadc762e413ed9fe3694`; its complete tree was verified equal.
+The subsequent delivery-record commit adds this observation and removes trailing
+blank lines from JS-JSON-READER, JS-JSON-WRITER, JS-SOURCE-MAPS and
+JS-WIRE-MATERIALIZATION. Graph/schema/dependency/ownership content is unchanged.
+The maintained PR description records the final committed PR rerun and head.
+Publication verifies the final remote tree against its reviewed local commit and
+checks final-head Actions status. Temporary outputs remain local; no CI artifact
+upload is introduced.
 
 Only maintained Design/Plan documents are published. No temporary compiler,
 runtime, source port, generated binding, raw metadata/result, dependency, binary,

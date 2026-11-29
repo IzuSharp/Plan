@@ -102,4 +102,3 @@ escaping or exact numeric semantics when used for performance acceptance.
 Deliver writer algorithms, typed registrations, source/test mapping and maintained
 byte comparisons. JS-WIRE-CODECS selects format policies; JS-CLIENT owns transport
 backpressure. Register through Integration without editing another task's files.
-

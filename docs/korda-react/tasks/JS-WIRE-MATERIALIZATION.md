@@ -138,4 +138,3 @@ Deliver typed plan verifiers, generated managed reader/writer functions and exac
 effect corpus. No parallel exception runtime, general schema interpreter or
 handwritten DTO execution engine is introduced. The public contract owner reviews
 protocol changes; final composition belongs to JS-WIRE-CODECS and Integration.
-
