@@ -51,6 +51,9 @@ public static Assignment Set<T>(Field<T> column, T value);
 
 // DmlOperations extension methods, all immutable
 public static InsertBuilder Values(this InsertBuilder command, params IField[] row);
+public static InsertBuilder Values<T1>(this InsertBuilder command, Field<T1> value1);
+public static InsertBuilder Values<T1,T2>(this InsertBuilder command, Field<T1> value1, Field<T2> value2);
+// Repeat through degree 22 with one unconstrained Ti and Field<Ti> valuei per position.
 public static InsertBuilder FromSelect<T>(this InsertBuilder command, Query<T> source);
 public static InsertBuilder DefaultValues(this InsertBuilder command);
 public static ConflictBuilder OnConflict(this InsertBuilder command, params IField[] columns);
@@ -75,6 +78,12 @@ public static UpdateBuilder With(this UpdateBuilder command, params Cte[] defini
 public static DeleteBuilder With(this DeleteBuilder command, params Cte[] definitions);
 public static ReturningMutation<T> With<T>(this ReturningMutation<T> command, params Cte[] definitions);
 ```
+
+The typed `Values` overloads append one INSERT row and use the existing
+construction, validation and capture-merge order. A negative compile case with
+explicit generic arguments checks the corresponding field carrier. Check target
+column count and SQL descriptor compatibility at construction for every form.
+An erased `IField[]` selects the existing runtime-degree overload.
 
 Insert columns/row arrays are the explicitly runtime-validated degree API; each
 IField retains its typed descriptor. Values appends one row; repeated calls build
@@ -277,7 +286,9 @@ are compiled operations when structure/profile facts are known. DML is not a
 terminal-only optimization exception.
 
 ORM-LANGUAGE-EXPANSION owns additional MERGE and full DDL/control-statement syntax
-under Language/Extended. DdlCommand is a separate handle, sharing the nonrow
+under Language/Extended, including the degree-specialized MERGE NOT MATCHED
+insert-value transitions identified by the source Step catalogue. ORM-DML owns
+the `DmlOperations.Values` INSERT overloads. DdlCommand is a separate handle, sharing the nonrow
 RenderedMutationTemplate/BoundMutation infrastructure for compatibility; new
 compiled nonrow execution is CompiledCommand<TArgs>. DDL preserves the provider's
 nonquery result (including a sentinel), not a fabricated affected-row count.
