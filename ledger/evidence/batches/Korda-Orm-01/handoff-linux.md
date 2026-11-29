@@ -1,12 +1,38 @@
 # Korda-Orm-01 Linux handoff
 
-Status: **third-round research and implementation specification delivered on
-the existing paired PRs; substantive local and GitHub checks passed**. The selected ordinary Fluent precompiler reuses one SQL semantic
+Status: **fourth-round targeted research in progress on the existing paired PRs**.
+The prior third-round substantive local and GitHub checks remain historical.
+The selected ordinary Fluent precompiler reuses one SQL semantic
 pipeline and the retained mature execution runtime. The source-wide catalogue,
 contracts 0.3 and 36 detailed task packets are formal implementation inputs;
 product implementation, merge, package publication, cutover and deletion remain
 unauthorized. This is the single maintained result and continuation record for
 Korda-Orm-01. Earlier results below retain their separate measured scope.
+
+## Fourth-round opening and next work
+
+The latest remote heads were verified as Design
+`bf900cc93f6d0270244190376e97420f30a42ccb` and Plan
+`0a37352f481552bb07fc4a9458322877c231c5a6`; both existing PRs are open and unmerged.
+The [maintained plan](plan.md#fourth-round-scope-ownership-and-acceptance) now fixes
+three independent research owners: transparent compilation/profile/mapping,
+Batch/multiple results/provider execution, and natural Raw SQL/static binding.
+The coordinator owns shared declarations, graph, validation and delivery.
+
+The current workspace retained earlier document Git objects, but no reusable
+third-round ORM prototype or SDK was found. Separate task-named worktrees restore
+the exact remote heads. Official .NET 11.0.100 is available for rebuilding the
+necessary local probes; prior native results below are not silently promoted into
+new evidence. All three current repository AGENTS instructions have been read;
+Korda remains read-only, and normal diff/type/dependency document CI is retained.
+
+The immediate work is to inspect fixed mature source mechanisms and test safe
+optimization misses, profile dispatch, ordinary consumer generation, Batch/Grid
+ownership and Raw typed binding. Existing Auto/profile/explicit DTO policies are
+under review, not yet replaced by an untested claim. Important decisions, concise
+results, exact sources and reproducible conditions will be maintained here.
+No new branch/PR, product implementation, merge, release or old-code removal is
+authorized. The historical third-round completion section applies to that round.
 
 ## Scope and formal entries
 

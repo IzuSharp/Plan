@@ -1,12 +1,57 @@
 # Korda-Orm-01 research and implementation-specification plan
 
-Status: **third-round research and implementation specification delivered;
-substantive paired local and GitHub checks passed**. The earlier two rounds retain their bounded
+Status: **fourth-round targeted research opened; existing paired PRs retained**.
+The third-round research and substantive paired document checks remain historical
+evidence. The earlier two rounds retain their bounded
 source/native evidence and mature execution choice. This round fixes ordinary
 Fluent SQL precompilation across the full reviewed jOOQ SQL surface, with detailed
 contracts and task packets that leave no competing architecture to choose.
 Research, formal Design/Plan changes and ordinary document CI are authorized;
 product implementation, merge, publication, cutover and deletion remain unauthorized.
+
+## Fourth-round scope, ownership and acceptance
+
+The current request reopens only the real product gaps in transparent Native AOT,
+complete execution conveniences and natural Raw SQL. The verified starting heads
+are Design `bf900cc93f6d0270244190376e97420f30a42ccb` and Plan
+`0a37352f481552bb07fc4a9458322877c231c5a6`; PRs #23/#39 are open and unmerged.
+The existing branch name and this single plan/handoff remain authoritative.
+The SQL language denominator, pure C# architecture and unmodified Dapper.AOT 1.1.0
+execution choice remain fixed. No product task becomes authorized.
+
+| Parallel owner | Research and formal responsibility | Required evidence |
+| --- | --- | --- |
+| A: transparent compilation | Auto misses versus errors, trusted profile inference/dispatch, ordinary package build assets, automatic closed DTO discovery and static registration; affected compiler/generator specifications and packets | Real native static/finite/dynamic/unknown-profile paths; one-time C# evaluation and fault order; ordinary build/publish without framework configuration |
+| B: execution extensions | Same-command many arguments, heterogeneous/native Batch, multiple results, cardinality/scalar/procedure/output conveniences; execution/provider specifications and packets | Fixed mature source APIs; real database Batch and result transitions, transaction/failure/cancellation/partial-read ownership, provider limitations |
+| C: Raw SQL | Fixed/dynamic text, anonymous/record/struct/static and dynamic parameter shapes, static DTO mapping from reader metadata, shared execution and injection boundaries | Real native parameterization and typed mapping, zero Fluent AST path, finite/dynamic text and unsupported shapes, Batch/grid integration seams |
+| Coordinator | Environment recovery, shared contracts/version, architecture, source/license integration, task DAG and ownership, performance/evidence boundaries, cross-review and paired PR delivery | Reconciled declarations and specifications, representative native execution, retained performance gates, local selected document checks and exact latest-head GitHub CI |
+
+Research, formal document authorship and future implementation parallelism are
+separate. Each owner first reports shared API changes; the coordinator edits shared
+contracts and the graph. Disjoint task/specification files can be written in
+parallel. Cross-review follows integration, with findings resolved before delivery.
+
+The local earlier documentation repositories are reusable; the third-round ORM
+prototype, upstream checkouts and SDK were not found in the current workspace.
+The required isolated SDK/source/database research environment is therefore rebuilt
+from official pinned inputs. This does not invalidate recorded earlier results or
+claim that those experiments were rerun.
+
+Milestones are: (1) restore and record this scope; (2) fixed-source investigation
+and competing feasible adapters; (3) native executable and real database probes;
+(4) reconcile all affected Design contracts and detailed Plan packets; (5) independent
+cross-review, publish Design, pin its full SHA in Plan and check both current heads.
+Legal optimization misses must retain an AOT runtime route, while invalid programs
+and corrupt compiler/build output must fail. Internal compiler coverage remains a
+mandatory product gate. Installed provider information is evidence, never permission
+to guess a database version or to replay parameter side effects.
+
+Completion requires the three core routes, automatic normal consumer experience,
+honest provider/platform boundaries and implementation-ready contracts. If a real
+obstacle remains after reasonable mature alternatives and actual attempts, record
+its exact failure, feasible alternative and remaining gate without a success claim.
+Existing performance budgets are unchanged. Raw code, scripts, generated files,
+services, logs and samples stay outside both repositories and are never uploaded.
 
 ## Objective and fixed result
 
