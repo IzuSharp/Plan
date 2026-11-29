@@ -643,3 +643,7 @@ signed/unsigned/nullable cells, exact decimal overflow, MySQL JSON versus Maria
 text metadata, unknown/unregistered type rejection, unique aliases and scalar
 one/two-column behavior. These are downstream acceptance tests, not new research
 assertions or a dependency from Core/Batch/MultipleResults onto this driver.
+
+### E04 vendor binary-string adaptation
+
+Round-trip the E04 Appendix C opaque bytes through actual Native AOT binds and readers for the MySQL 8.4 and MariaDB 11.8 profiles. Cover 00 FF, empty binary, NULL, frozen caller arrays, compression availability, applicable block mode, and server-specific legacy outcomes.
