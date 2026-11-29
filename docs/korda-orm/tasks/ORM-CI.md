@@ -29,7 +29,8 @@ their own ORM service resource through the exact extension below.
 
 | Module ID | Source root / special ownership | Test root / command | Extra semantic dependencies |
 | --- | --- | --- | --- |
-| orm-contracts | src/Orm/Contracts/ | tests/Orm/Contracts | none |
+| orm-contracts | src/Orm/Contracts/ | — | none |
+| orm-foundation-tests | test-only | tests/Orm/Contracts/ | Contracts, shared Language semantics, Compiler model and source-linked Precompile protocol, plus the project and restore inputs verified by this suite |
 | orm-types | src/Orm/Types/ | tests/Orm/Types | orm-contracts |
 | orm-language | Language project file and shared src/Orm/Language/Semantics/; includes query/expressions/dml/relational/language-expansion | no duplicate aggregate test command | those five includes |
 | orm-query | src/Orm/Language/Query/ | tests/Orm/Query | contracts, types |
@@ -99,6 +100,19 @@ Execution API edits reach real provider/generated consumers, while a Batch-only
 test edit does not fan out unrelated Raw/core unit tests merely because all are in
 one DLL. The aggregate's project edit reaches all four included checks.
 
+Register the Foundation suite once under `orm-foundation-tests` with resources
+`["dotnet","native"]`. Its test-only edges point to the components it compiles or
+inspects. The semantic inputs include `orm-contracts`, `orm-language`,
+`orm-compiler-model` and `orm-precompile-protocol`. Include the actual compiler,
+build task and schema tool projects it builds and the Parser and Generators
+projects restored for its dependency checks. Use their existing project graph for
+transitive inputs. Direct changes to `tests/Orm/Contracts/` or the ORM registry
+`eng/ci/modules/orm.json` also select this suite. Preserve the existing CI
+self-tests on registry edits. For shared roots, verify the specific changed
+build input or solution project membership against its actual consumers.
+Preserve existing product impact edges. Keep the test module outside package
+inputs and `orm-contracts` a source module with its BCL-only dependency direction.
+
 The LanguageExpansion
 task has separate language and renderer module leaves because a Language aggregate
 must not depend back on Rendering. The compiler's shared Model and source-linked
@@ -124,7 +138,7 @@ Action resources, without a second dispatcher or a wrapper that silently runs bo
 
 | Module or selected Action lane | Exact command array |
 | --- | --- |
-| orm-contracts | `["python3","tests/Orm/Contracts/verify.py"]` |
+| orm-foundation-tests | `["python3","tests/Orm/Contracts/verify.py"]` |
 | orm-types | `["python3","tests/Orm/Types/verify.py"]` |
 | orm-query | `["python3","tests/Orm/Query/verify.py"]` |
 | orm-expressions | `["python3","tests/Orm/Expressions/verify.py"]` |
@@ -628,7 +642,7 @@ versions, rather than only inspecting a successful restore exit code.
 | CI-01 Markdown-only docs/orm edit | Zero product compilation/database/performance checks |
 | CI-02 PostgreSql driver test-only edit | PostgreSQL owning checks; no SQLite/MySQL/Maria service |
 | CI-03 PostgreSql driver source edit | Driver and actual PostgreSQL/schema-tool consumers plus affected package; unrelated provider tests excluded |
-| CI-04 Contracts source edit | All actual managed consumers and affected exact-package checks |
+| CI-04 Contracts source edit | All actual managed consumers and affected exact-package checks. Independently change a Compiler Model file, a Precompile Protocol file, shared SqlSemanticBuilder, and a Foundation fixture. Each selects the Foundation check exactly once. A combined diff also selects it once. The Foundation fixture alone selects no product packages, provider services or legacy product checks. |
 | CI-05 Schema snapshot/emitter input | Generator/schema-tool and generated consumers through explicit edges |
 | CI-06 Generator private dependency/version edit | Host-load, emitted native consumer and analyzer package closure |
 | CI-07 Core package description/license edit | Metadata fingerprint/package checks; no unrelated API baseline rerun |

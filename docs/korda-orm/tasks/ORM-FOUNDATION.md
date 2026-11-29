@@ -82,7 +82,10 @@ Contracts and its own implementation; integration waits for real peers.
    Commit the NuGet-generated lock beside each new project for locked CI restore.
 7. Register source/test roots and literal ProjectReference dependencies using the
    existing registry format. Use the CI packet's module IDs and command arrays.
-   Do not replace the dispatcher or YAML routing.
+   Put the complete Foundation verification command on the test-only
+   `orm-foundation-tests` module. Register its source and project inputs as
+   specified in ORM-CI. The `orm-contracts` module retains ownership of the pure
+   Contracts sources.
 8. Compile the exact public declarations and consumer fixtures, then publish/run
    the actual data-contract consumer natively. The reference-only declaration
    compile is a signature check; it does not satisfy a missing behavioral module.
@@ -172,7 +175,13 @@ FND-16 rejects accidental same-name/different-assembly equality.
 FND-17 validates initialized/default typed capture tokens and one shared snapshot
 algorithm. FND-18 compiles generated public factory consumers against original
 Dapper.AOT without internal access. FND-19 checks full extended node/arity signatures
-and negative generic cases. FND-20 checks Auto/Require/Off attributes and schema
+and negative generic cases. Compile the existing typed `Sql.Select` projection
+for degrees 1–22 (degree 1 produces `Query<T1>`, higher degrees produce
+`Query<Row<T1,...,TN>>`). For each degree also compile a call to the exact
+`DmlOperations.Values<T1,...,TN>` INSERT overload from ORM-DML. Explicit
+generic arguments exercise its positional field types. Include a mismatched
+field carrier as a negative case and a separate `IField[]` consumer for the
+runtime-degree overload. FND-20 checks Auto/Require/Off attributes and schema
 chunk declarations; FND-21 verifies all compiler/runtime/project directions
 remain acyclic and no runtime package acquires Roslyn/EF/build-host assemblies.
 
