@@ -28,7 +28,7 @@ Acceptance machinery and schemas can be prepared after Foundation. Final complet
 2. Keep language, BCL, imports and exports separate; verify every intentionally limited boundary has platform evidence and a concrete diagnostic/adapter route.
 3. Check exact product/design/compiler/runtime/package hashes, generator lineage, upstream attribution and no substituted handwritten output in compiled lanes.
 4. Require independent reviews by people/agents who did not author each major subsystem. Record findings, fixes, affected reruns and explicit unresolved items.
-5. Validate local build/debug/package/deploy artifacts and all claimed OS/browser profiles. Missing environment evidence cannot become universal support.
+5. Validate local build/debug/package/deploy artifacts on Linux and each declared Linux browser/Node profile. Linux is the only current operating-system scope; other OS ports are not pending acceptance gates. Missing environment evidence cannot become universal support.
 6. Reconcile performance budgets and resource cleanup separately from correctness. An unstable benchmark is unresolved even when semantics pass.
 7. Produce a concise acceptance decision with exact scope, remaining product limitations and future work. No language feature is removed merely to make the matrix green.
 

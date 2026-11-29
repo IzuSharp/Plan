@@ -116,7 +116,7 @@ technical prerequisites merely for scheduling convenience.
 ## Acceptance and evidence discipline
 
 The profile covers 193 official historical C# entries plus 24 base/current
-supplements, 33 BCL families and 60 Kotlin parity rows. Four support axes remain
+supplements, 34 BCL families and 60 Kotlin parity rows. Four support axes remain
 separate: internal C#, compatible library members, JS imports, and JS/TS exports.
 The matrices define future coverage; bounded research observations do not mark
 the product rows implemented or verified.

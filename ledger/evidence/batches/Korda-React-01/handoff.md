@@ -114,7 +114,7 @@ This handoff is an index, not a second definition of those contracts.
 ## Coverage and actual bounded evidence
 
 The maintained coverage join contains **193 official C# history entries + 24
-base/current supplements**, **33 BCL families**, and **60 Kotlin parity rows**.
+base/current supplements**, **34 BCL families**, and **60 Kotlin parity rows**.
 Internal C#, compatible library members, JS imports and JS/TS exports remain
 four distinct support axes. These are required scope, not implemented-feature
 counts.

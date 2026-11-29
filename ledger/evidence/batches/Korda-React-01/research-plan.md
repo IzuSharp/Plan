@@ -22,7 +22,10 @@ a specific correction. Do not restart the project or create another direction.
 
 ### Required delta and closure rule
 
-Audit all 193 historical C# rows, 24 supplements, 33 BCL families and 60 Kotlin
+The published first-round profile already contains B01–B34. Earlier summary text
+counted 33; correcting that omission does not add or validate a family.
+
+Audit all 193 historical C# rows, 24 supplements, 34 BCL families and 60 Kotlin
 rows before claiming a coverage improvement. The user's reported first-round
 unverified counts are audit inputs, not yet independently recomputed results.
 Count distinct capability/member cases separately from input permutations.
@@ -273,7 +276,7 @@ open with attempted alternatives, impact and a precise continuation action.
 | Repository baseline and constraints | Complete | Current main SHAs and contributor/CI audit; isolated worktrees and direction |
 | Initial plan/handoff publication | Complete | Plan aa4d66d2772b05f4427df31c57b88adf9e16852a, pushed before parallel research |
 | Parallel source research and experiments | Complete for this research scope | Four actual concurrent owners; four maintained source/validation sets distinguish generated paths, manual models, source inspection and limits |
-| Formal contracts and target profile | Complete and published | Reviewed Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad; JS-C01–15, 193 C# history entries +24 supplements, 33 BCL families, 60 Kotlin parity rows |
+| Formal contracts and target profile | Complete and published | Reviewed Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad; JS-C01–15, 193 C# history entries +24 supplements, 34 BCL families, 60 Kotlin parity rows |
 | Detailed parallel implementation packets | Complete | 48 packets and acyclic graph; separate start/acceptance gates, exclusive domain ownership and exact Design pin |
 | Independent technical review | Complete | Cross-owner review, affected reruns and final rereads; 20 recorded finding groups closed, including DTO construction/reader/EH and exact managed codec mapping |
 | Repository CI and final PR delivery | Complete | [Design PR #25](https://github.com/IzuSharp/Korda-Design/pull/25) and [Plan PR #42](https://github.com/IzuSharp/Plan/pull/42) are open and unmerged; local Design selects zero, Plan full/PR modes pass seven checks and 54 self-tests each, and both checkpoint Actions runs succeeded; exact revisions and final prose delta are in the maintained handoff |
