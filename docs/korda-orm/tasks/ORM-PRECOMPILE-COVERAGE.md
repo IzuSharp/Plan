@@ -347,3 +347,7 @@ Check all eight no-unit timestamp difference source identities against the §2.1
 ### E05 offset-date-time source disposition
 
 Retain the four source identities and independent UTC/original-offset dispositions at both frontends. Check same-instant/different-offset counterexamples. Require per-profile codec and session evidence before promoting any executable capability.
+
+### X01 declared result queries
+
+Map each of the four D05 raw result-query signatures and their X01 wrappers to the shared declared-query factory. Verify a static profile, text, hole types and result shape; witness values and source relations cannot enter the compiled plan.

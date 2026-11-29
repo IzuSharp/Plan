@@ -249,3 +249,7 @@ Preserve logical duration, exact physical conversion ID and SQL parameter occurr
 ### E05 offset-date-time source disposition
 
 Gate the UTC-only offset date-time path on verified profile settings and existing exact UTC transport. Check PostgreSQL transaction-clock semantics and pre-dispatch rejection when the original offset is requested in a storage path that discards it.
+
+### X01 declared result queries
+
+Implement exact-profile whole-query emission and parent-owned parentheses. Verify repeated physical hole order, statement-role failures before output and stored DDL parameter rejection. Create and query the two-row declared view on each of the four baseline engines.

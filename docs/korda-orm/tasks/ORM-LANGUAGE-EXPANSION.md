@@ -460,3 +460,7 @@ Implement the eight no-unit timestampDiff/localDateTimeDiff source forms as firs
 ### E05 offset-date-time source disposition
 
 Record both checked UTC candidates and pending original-offset behavior on the three offsetDateTime overloads and currentOffsetDateTime. Keep Instant normalization distinct. Verify rejection of nonzero offsets, malformed strings, absent default-zone policy, and UTC NULL/precision preservation.
+
+### X01 declared result queries
+
+Implement §6 X01 declared result queries and the four D05 view-body variants. Keep static scalar projection witnesses independent of the neutral query and captures. Verify accepted SELECT/WITH text, nested clause order, output degree and stable lexical failures.
