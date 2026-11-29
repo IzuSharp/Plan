@@ -290,3 +290,7 @@ Require exact carrier and facets at definition, including absent scale/length. T
 ### E05 elapsed day-to-second intervals
 
 Define DayToSecond and its nullable lift for interval-day-second / TimeSpan, p0–7 with default 6. Test the existing tag-12 literal, exact signed tick quantum before and after snapshot, zero, NULL, min/max and precision loss.
+
+### A02 integer value carriers
+
+Add the fixed int8, uint8, uint16, uint32 and decimal-integer identities, exact CLR carriers, their Nullable-prefixed variants and closed identity snapshots specified in the Design precompile-coverage section A02 integer value carriers. Use the existing structural integer tags for small carriers and new canonical tag 16 for BigInteger. Verify source type, SQL facet identity, nullable propagation, sign-extension boundaries and frozen typed values. The exact CLR carrier allowlist in this packet is extended by these five immutable carriers.

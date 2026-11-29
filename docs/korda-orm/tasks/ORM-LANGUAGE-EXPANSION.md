@@ -468,3 +468,7 @@ Implement §6 X01 declared result queries and the four D05 view-body variants. K
 ### X01 declared commands, storage and parts
 
 Implement the X01 declared nonreturning DML, storage, literal and ordered-list roles in Design §6. Preserve the upstream generic query and storage source denominators. Keep unsupported command kinds and unverified options visible in each source row. Distinguish fixed literal-only text from active template markers, including PostgreSQL's JSON question-mark operator. Verify immediate empty children between rendering siblings and collections containing only immediate empty children. Verify nested list order, repeated occurrences, a typed scalar hole with a known descriptor and an unknown text result without one.
+
+### A02 integer value carriers
+
+Publish the complete eighteen pinned A02 inline/val/value declarations for primitive and boxed signed byte, UByte, UShort, UInteger and BigInteger. Test the exact closed CLR and SQL identities from the Design section A02 integer value carriers before publishing per-signature bindings.
