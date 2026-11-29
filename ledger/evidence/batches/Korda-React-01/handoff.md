@@ -1,7 +1,37 @@
 # Korda-React-01 maintained handoff
 
-Status: research, design, implementation planning and repository delivery complete.
-Revision 1.1, 2026-11-29. Product implementation remains unauthorized.
+Status: round-two implementation-level research and local validation in progress.
+Revision 2.0, 2026-11-29. Round-one delivery below is historical; it does not
+satisfy the expanded second-round mandate. Product implementation remains unauthorized.
+
+## Current continuation: round two, Linux only
+
+The user requires substantially broader real generated-code validation, exact BCL
+member/overload scope, concrete source-port algorithms, compile-checked public
+contracts and implementation packets that leave no avoidable basic design work.
+Read the new round-two section in [research-plan.md](research-plan.md) first.
+
+The current platform scope is **Linux only**, with Linux x64 as the available
+execution baseline. Browser, Node, .NET and Native AOT work runs on Linux.
+Other operating-system ports and platform matrices are outside current work,
+not failures or future acceptance prerequisites of this round.
+
+Remote heads were rechecked at continuation: Design
+35a2f96fd5d0f567671989b9daf4d0eb426846ad and Plan
+847d03abb5823ce1b6b1ed30035cd7c85d63deb2. Existing PRs #25/#42 remain open and
+unmerged. Continue from those effective checkpoints without overwriting history.
+
+Current research priorities are the language-evidence baseline audit, one reusable
+experimental compiler/differential path, exact BCL member inventory and ports,
+real complex npm/Props consumers, compiled shared interfaces and Code First
+materialization through actual compiled method bodies. Independent streams may
+proceed concurrently; the coordinator owns this record and the final evidence join.
+
+No new round-two coverage result is claimed at this opening checkpoint. Preserve
+first-round .NET-only, generated-subset and manual-model classifications until
+new actual evidence changes them. The 48-task count may grow where implementation
+ownership and independent algorithms justify subdivision. No medium-scale complete
+React application is added to current acceptance.
 
 ## Authoritative scope and continuation boundary
 
@@ -202,18 +232,19 @@ captures, logs, benchmarks and agent review material remain outside both
 repositories. They are not uploaded as commits or Actions artifacts. No workflow
 was changed to upload documents or research output.
 
-## Completed delivery and future product gates
+## Round-one completed delivery and future product gates
 
 The reviewed Design and exact-pinned Plan are published, applicable checks passed,
 both review PRs are open, and this maintained record contains their actual links
 and evidence. Complete branch/history/file audits found only allowed maintained
 text and necessary document CI. Both main branches retain the listed baselines.
-The task stops at this research delivery; no product task is started.
+This was the round-one stop boundary. The user's new mandate now authorizes the
+round-two research described above; no product task is started.
 
 Future product work requires separate authority. It must implement and accept the
 48 packets, including exhaustive stable-language/member coverage, actual compiled
-DTO/reader/writer cases, all selected import/export branches, full host/OS/browser
-matrix and finite performance campaigns. True host limits remain explicit:
+DTO/reader/writer cases, all selected import/export branches, selected Linux
+host/browser matrix and finite performance campaigns. True host limits remain explicit:
 browser APIs do not supply arbitrary OS/COM/process-address services; portable
 arenas or declared Node/native/server adapters are separate capabilities.
 No language family was dropped merely because its implementation is difficult.

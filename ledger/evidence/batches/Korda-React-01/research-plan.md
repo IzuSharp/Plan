@@ -1,8 +1,94 @@
 # Korda-React-01 research and delivery plan
 
-Status: research, design, implementation planning and repository delivery complete.
-No production implementation or product acceptance claim.
-Revision: 1.1. Date: 2026-11-29.
+Status: round-two implementation-level research and validation in progress.
+Round-one delivery remains a preserved historical checkpoint, not completion of
+the expanded research mandate. Product implementation remains unauthorized.
+Revision: 2.0. Date: 2026-11-29.
+
+## Round two: Linux-only implementation-level research
+
+The user's second-round supplement reopens research depth and evidence coverage.
+The latest explicit platform instruction limits current work to **Linux**.
+Linux x64 is the available execution baseline. Browser, Node, .NET and Native AOT
+experiments run on Linux; Windows, macOS, Android, iOS and other host-port work are
+outside this round and are not outstanding acceptance gates. Host restrictions
+inside Linux/browser/Node remain distinct from language support.
+
+Continue existing PRs Design #25 and Plan #42 on task/Korda-React-01. Remote PR
+heads were checked: Design 35a2f96fd5d0f567671989b9daf4d0eb426846ad and Plan
+847d03abb5823ce1b6b1ed30035cd7c85d63deb2, both open and unmerged. Retain all valid
+first-round evidence, source pins and design decisions unless new evidence requires
+a specific correction. Do not restart the project or create another direction.
+
+### Required delta and closure rule
+
+Audit all 193 historical C# rows, 24 supplements, 33 BCL families and 60 Kotlin
+rows before claiming a coverage improvement. The user's reported first-round
+unverified counts are audit inputs, not yet independently recomputed results.
+Count distinct capability/member cases separately from input permutations.
+
+Executable language coverage must trace real C# source through official .NET
+execution, Roslyn binding, owned IR, lowering, generated JavaScript and actual
+JavaScript execution. Record optimized/unoptimized behavior, side effects,
+identity, exception phases, cancellation and cleanup where applicable. Pure
+compile-time rows instead require appropriate real binding/inference/diagnostic
+tests. A handwritten model or .NET-only run cannot close a generated-code row.
+
+Build a shared experimental compiler and reusable Linux differential runner outside
+both document repositories. Local implementations may be extensive. Keep alternate
+frontend/runtime experiments attributable to their actual path; a route change
+requires evidence and an explicit contract correction. Ordinary static code must
+not acquire a mandatory interpreter or browser CLR/Wasm runtime.
+
+BCL scope must become an exact type/member/overload inventory with source,
+algorithm, dependency, representation, exception, test and implementation-owner
+mapping. Determine actual required scope from compiler and application consumers;
+do not shrink normal language/library requirements to make coverage appear closed.
+Curated normative API/evidence indexes may be maintained documents; raw metadata
+dumps, experiment code and generated bindings remain local research material.
+
+Deepen each implementation packet with exact signatures, nodes/fields, algorithms,
+port edits, inputs, expected IR/JS/observations and negatives. Compile-check the
+shared interface declarations locally. Foundation instantiates already determined
+contracts rather than designing the missing core interfaces. Split tasks when
+independent algorithms/ownership justify it; 48 is not a fixed task-count ceiling.
+
+### Concurrent research and writing ownership
+
+| Stream | Initial ownership | Integration boundary |
+| --- | --- | --- |
+| Language/compiler | Recompute language evidence, expand actual source-to-IR-to-JS coverage, declarations/generics/dispatch/control/value/ref/EH/async/iterator/dynamic routes and high-risk combinations | Publish real experimental compiler inputs/outputs and stable owned IR/runtime seams for other streams; no case-name or oracle-result substitution |
+| BCL and backend reference | Exact reference-assembly member inventory, concrete Runtime ports and upstream tests, collections/LINQ/text/regex/time/math, Kotlin/backend parity gaps | Consume shared compilation seams, distinguish port tests from generated C# tests, reconcile representations with language owner |
+| Interop/npm/Props | Real Checker type projections and C# positive/negative consumers across representative libraries; real React behavior and Linux browser/Node lanes | Keep one BindingGraph and Props API; contribute actual generated bindings and normal compiled consumers to integration |
+| Coordinator/integration | Linux scope, maintained plan/handoff, compiled public-contract assembly, Code First/shared code, toolchain/incremental/source maps, cross-stream integration and publication | Own shared indexes, task graph, CI and immutable cross-repository pins; independent authors reread major changes |
+
+Research and formal writing proceed concurrently with exclusive file ownership.
+Use successive focused waves when an owner completes an independent subsystem;
+do not park all work behind one unfinished compiler component. Final claims still
+require the real connected path, not only interface-compatible doubles.
+
+### Evidence and publication gates
+
+Keep separate evidence states for .NET compilation/execution, semantic extraction,
+IR conversion, lowering, generated JS execution, full differential comparison,
+upstream test execution/adaptation, algorithm port, manual model, unverified,
+falsified, environment-blocked and demonstrated platform limitation. Maintain the
+eight separate coverage axes requested by the user: language, members, imports,
+exports, npm mapping, Props, Full Stack, and tooling/optimization.
+
+For each meaningful closed research increment, update maintained design and packet
+content, review the complete staged diff, run applicable document checks, commit
+and publish to the existing PR branch. Preserve a reconstructible recipe from
+fixed sources, algorithms and test inputs rather than only scratch paths. Never
+upload experimental compiler/runtime/BCL projects, raw tests/logs, generated
+outputs, dependencies, binaries or agent reports to any external destination.
+
+Round two cannot be declared complete while important executable feature families,
+necessary member algorithms or core contracts still require basic research by a
+future implementer. Continue source study, local implementation and differential
+validation for solvable gaps. Record genuine external blocks and alternative
+attempts honestly. No medium-scale application delivery is added in this round.
+All product tasks remain planned_candidate / implementation_authorized false.
 
 ## Mandate and authority
 
