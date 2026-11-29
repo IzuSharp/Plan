@@ -269,3 +269,7 @@ The fourth-round disposable pure probe passed 36 representative assertions;
 it does not pre-accept these final signature or downstream implementation gates.
 Keep Foundation start/acceptance independent of unfinished databases/compiler
 behavior, while downstream tasks require their real peers before acceptance.
+
+### E05 offset-time integration
+
+Contracts defines the immutable SqlOffsetTime carrier and structural literal payload for E05. Test signed offset seconds, nanoseconds of day and the 24-hour endpoint independently of provider code.

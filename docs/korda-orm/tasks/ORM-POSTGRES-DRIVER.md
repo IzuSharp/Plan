@@ -598,3 +598,7 @@ null policy; ExecuteScalar keeps its separate first-column semantics. Add real
 provider acceptance cases for primitive nullable cells, unknown metadata,
 first-NULL with known type, duplicate aliases, scalar one/two-column distinction,
 and unchanged strict Fluent mapping. This does not add research assertions.
+
+### E05 offset-time integration
+
+Gate timetz input/output on a closed lossless codec per Design precompile-coverage §2.1. In Linux AOT, verify an actual PostgreSQL 18 round trip with nonzero offset seconds, fractional microseconds, SQL NULL and 24:00:00; reject out-of-profile offset or precision before dispatch. Include a returned mutation column.

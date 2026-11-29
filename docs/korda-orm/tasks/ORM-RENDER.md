@@ -233,3 +233,7 @@ must never be used to look up an original Param handle in caller ParameterValues
 | RENDER-31 arithmetic offset | n=-2 in n+5 receives no per-child nonnegative guard; the database validates the resulting SQL offset |
 | RENDER-32 variant removes frame | The same negative scalar is legal when its selected final graph has no frame use; no global constraint leaks |
 | RENDER-33 metadata roundtrip | Render/Declare/FromCompiled preserve list shapes/constraints; invalid enum/type fails002; changing either changes the v2 fingerprint |
+
+### E05 offset-time integration
+
+Assert the canonical tag-15 little-endian structural literal and fingerprint goldens in Design precompile-coverage §2.1 for midnight UTC, signed second offsets and SQL NULL. A different offset or precision must change the structural fingerprint. Two bound values with the same slot structure and descriptor must share a fingerprint.

@@ -287,3 +287,7 @@ lookup from precompile-coverage section3.3. The common renderer owns BeforeDiale
 and AfterDialect expansion; this dialect's Lower remains NestedLowering followed
 by its own transform and never references Rendering. Unknown facts or a later pass
 reintroducing an earlier-stage node are errors, not an iterative fallback loop.
+
+### E05 offset-time integration
+
+Require the reviewed E05 timetz codec for CURRENT_TIME or typed offset-time parameter/field operations and preserve native timetz semantics until the final reader conversion. Verify parameter SQL/layout, projection and RETURNING conversion IDs as specified in Design precompile-coverage §2.1.

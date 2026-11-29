@@ -436,3 +436,7 @@ Coverage/Frontend and the exact profile prerequisites to dialect owners. Report
 source-unavailable/absent/unsupported rows honestly; do not describe them as
 successful typed grammar support. The complete family plan remains mandatory,
 and temporary source copies, prototypes, generated artifacts and logs remain local.
+
+### E05 offset-time integration
+
+Cover all four E05 currentOffsetTime/offsetTime declarations using the SqlOffsetTime identity and exact string parsing of Design precompile-coverage §2.1. Keep the server clock expression and frozen input cells distinct. Check the shared runtime/compiler result and explicit unsupported profiles.
