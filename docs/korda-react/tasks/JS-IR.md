@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `4fb670135b3d1fc726c54a4fa3174e2458765894`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -165,3 +165,23 @@ has the same contract. Contract changes require owner review and versioning;
 downstream tasks cannot privately add unversioned node variants. This packet is
 covered by Plan's registered React task-packet rule; the coordinator owns graph,
 CI and final Design pin.
+
+## Round-three bounded research result
+
+Design R3-C01 now integrates actual source -> Emit -> public C03 materialization
+-> independent compiled verifier -> C03-only static JS in one research publication.
+Its main 29 methods/44 types/593 expressions/76 regions execute 65 inputs and
+three controlled async snapshots; a separate five-method ref supplement executes
+nine inputs. Independent review's original three wrong-type samples now reject
+after declaration/receiver/ref-return/type-category checks were repaired. The
+stricter store check also required an explicit Boolean-to-Int32 conditional in
+the producer. A second review's constant-payload/missing-Load failures require
+explicit admitted payload/operator/category matrices and Boolean/Char operand
+normalization. Another eight source methods execute 224 operator inputs against
+.NET in all four variants. 112 boundary negatives, three integrated admission/hash
+controls and six separate successful-build lineage controls are rejected. The
+current declaration assembly is used
+without changing C03 schema 0.2. Printed/compact outputs are formatting variants,
+not optimizer acceptance. The generic-source rejection is preserved; owner-aware
+generic contexts, lifetime proofs, all node families and cross-module canonical
+consumption remain required by this packet.

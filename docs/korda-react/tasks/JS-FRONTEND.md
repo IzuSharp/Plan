@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`.
+Implement proposed contracts0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -118,3 +118,12 @@ behavior. R3-L05/L07 separately execute the selected binding-dependent programs
 through the shared source/PE/typed-CFG/static-JS route. The public C03 and final
 product gates remain unchanged. Toolchain TG-R3-01–04 owns the actual incremental
 and classic generator driver observations and their cache/lifecycle limits.
+
+R3-CB01 separately asserts 23 real compiler inputs, including old-reference
+capability versus language-version checks, exact extern-alias assembly owners,
+name/accessibility failures and literal types. The C# 15 nonvirtual static
+interface relaxation is tested with real netstandard 2.0 metadata and C# 14
+negative controls; default/abstract/virtual/protected runtime requirements are
+not erased. Four emitted libraries then run through PE import/JS with ten
+current-.NET comparisons. This is stronger than a current-reference positive,
+but is not an old-CLR execution claim.

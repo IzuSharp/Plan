@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 0.2.0 in Design
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 0.2.0 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -162,3 +162,23 @@ finite guards into general recursive assignability or invent exclusive tags for
 overlapping alternatives. Open variadic relations continue through closed Checker
 specialization or a verified generic facade, with an exact diagnostic when no
 projection has yet been proved. They are not widened to object/any.
+
+
+R3-N09 also exercises the existing C07 wire records through an independent typed
+consumer before this projection stage. Optional tuple reads are derived from the
+declared element type and Optional kind without widening the write domain. Raw
+native text retains its explicit UTF-16 carrier until the emitter receives exact
+code units. Keep recursive native-handle identity separate from a recursive
+assignability proof. Presence-only object union guards are insufficient: the four
+actual wrong-tag/member-value negatives must remain rejected. Retain thirty C#
+surface checks and the closed-profile diagnostic instead of projecting an open
+generic node into Any/Object. Full scope/symbolic validation remains planned.
+
+Independent N09 review found and repaired silent predicate erasure and duplicate
+cross-module export overwrite. Keep (module, exact export name) in lookup and
+report KJSB2008 when an unqualified request has multiple matches. Pass predicate
+kind, parameter index/name and optional target through the private projector
+input; unsupported narrowing is KJSB1214. The actual two-module twelve-export
+fixture preserves five predicates, successfully projects seven ordinary roots,
+and compiles two distinct same-name source facades. Do not reject all valid
+module or predicate transport merely because a particular C# projection is absent.

@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.2, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.3, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -110,7 +110,9 @@ selects zero ordinary-prose checks and passes; its exact-head
 succeeded. The Plan committed full PR diff passed seven existing checks, including
 54 self-tests, in 26.52 seconds. Recording those outcomes changes ordinary handoff
 prose only; that final amendment uses the existing incremental router. Plan remote
-CI remains tied to its eventual published head, not inferred from an older run.
+CI subsequently passed at the exact published Plan head
+31b4278ccf0571d64c3d7d528bbe831bd5cefa83 in
+[run 46296080549](https://github.com/IzuSharp/Plan/actions/runs/46296080549).
 
 No experiment source, generated output, raw data/log, dependency or binary entered
 the published tree. Both original PRs remain open/unmerged; Korda is read-only.
@@ -120,6 +122,49 @@ work is canonical IR and supplemental language closure, remaining public BCL
 facades/algorithms, full service/codec linking, complex dynamic/async behavior,
 React/automatic bindings and complete Linux build/cache/maps/debug/package seams.
 Full research acceptance remains open.
+
+## Round-three checkpoint three: semantic admission and executable tool seams
+
+The new reviewed Design revision is 4fb670135b3d1fc726c54a4fa3174e2458765894, with its exact
+content tree 54671fe16191b5836e5174a60891953304e40b3b. The graph and every normative task pin will name
+that published revision. The preceding remote heads were Design
+fab0c08380be94091e79ab0c914eb50e0591140b and Plan
+31b4278ccf0571d64c3d7d528bbe831bd5cefa83; both existing PRs remained open and
+unmerged when checked before this increment.
+
+| Domain | Reviewed observation and retained boundary |
+| --- | --- |
+| Language inventory | 193 rows now divide into 181 generated-associated, ten compile-only and two non-executable; the 24 supplements have 22 generated associations and two projection-only. This is evidence association, not whole-feature acceptance. |
+| Public canonical IR | Five independent semantic false acceptances repaired and original inputs rerun unchanged. Main/ref/operation corpora contain 65/9/224 actual inputs; typed ordinary/optimized and two C03 formatting outputs pass. The 112 record mutations, three publication controls and six build-lineage controls remain separate. |
+| Exact BCL algorithms | Public CompareInfo 5,606, stateful UTF-8 Decoder 605 and public Regex matching/capture/split 2,242 requests per variant. Independent raw/source/expectation checks passed within the recorded comparison domains. E08/E10 retain 486/one uncaught localized message differences per variant. |
+| Member join | 196 exact keys map to 195 selected declaration rows across eleven families. Two Regex ToString keys execute through exact virtual slots and remain separate from direct-reference counts; the target remains 206 types/11,076 declarations/1,544 accessors. |
+| Cross-module wire | E03 uses actual separately compiled Services metadata, eight official STJ generated files and four PEs. Two roots/five properties match their real assembly/MVID/token identities; 152 complete observations pass .NET/JS/browser, with six join/selection negatives and 208/208 writer ownership. |
+| MSBuild and debug | Fourteen real build stages, thirteen successful PE generations and one KJSG001 failure; 156 inputs per emitted variant. Node and Chromium each pass 30 source-breakpoint checks/60 pauses across generated source, modules, closures, async and iterators. Vite composition preserves the four exact C# source texts. |
+| Cache and publication | Thirteen imports, fourteen emits, seven optimized links and sixteen map transformations; all cached outputs equal clean output. Real corruption, stale workers, cancellation, two-writer, forced-exit and recovery controls pass. Independent cold/warm and candidate-snapshot defects were repaired before this checkpoint. |
+| React and bindings | N08 adds real imperative/optimistic/Task/stream/hydration controls. N09's 16-root/30-type baseline executes 44 scenarios in each Node variant and each of four browser configurations. Thirty C# checks, 36 wire negatives and eleven identity controls retain separate scopes; a real twelve-export/two-module predicate fixture checks preservation and explicit projection diagnostics. |
+| Kotlin baseline | All sixty existing IDs occur exactly once in a third-round evidence join. Import/export, library/member and toolchain distinctions are retained; no aggregate product acceptance is inferred. |
+
+Design's exact published tree matches the reviewed local commit. The committed
+PR diff selects zero existing checks and passes under ordinary-prose routing.
+
+The Design review ledger records independent counterexamples and their unchanged
+replays, verified source/metadata/call joins and corrected reporting claims. The
+published content contains formal specifications, algorithms, source mappings,
+reconstructible tests and concise conclusions only. Local experiment sources,
+outputs, logs, dependencies, binaries and review working files are excluded.
+
+Current connected work continues on generic public C03 and dynamic/runtime-created
+semantics, a real nested-cleanup interaction exposed by Regex replacement,
+remaining Regex/encoding/collection/LINQ/date algorithms, further serializer
+policies and normal local NuGet/npm package consumption. Preliminary work in those
+lanes is not counted as checkpoint acceptance. Their next steps follow actual
+failures and missing branches, not a reduced product target.
+
+The 75 planned_candidate task states, implementation_authorized=false, 74 start
+edges, 438 acceptance edges and 506 combined edges are unchanged. The longest
+path remains twenty nodes and all tasks reach acceptance. Product Korda remains
+read-only. No main push, merge, release or deployment is authorized. Full
+round-three research acceptance remains incomplete.
 
 ## Final round-two reviewed baseline
 

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `fab0c08380be94091e79ab0c914eb50e0591140b`.
+Implement the proposed 0.2.0 contracts from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -160,3 +160,29 @@ These are bounded CFG execution results; they do not extend C03 coverage until
 the canonical producer, compiled verifier and independent consumer execute the
 same shapes. Invalid stack merges, prefix consumers and all-opcode canonical
 admission remain required gates.
+
+## Round-three admission and canonical increments
+
+Design R3-IL01 patches 19 actual PE bodies/headers/EH tables and sends them through
+the shared binary importer: all are rejected before publication, 17 at typed
+admission and two at checked decode. The unchanged control succeeds. The pinned
+Runtime ILVerify independently reports 16 negative diagnostics, two tool
+exceptions and one missed growing-stack backedge; these outcomes remain
+distinct from the shared gate. Its 31 positive-PE observations include explicit
+unsafe/calli verifier limitations and do not claim universal verification.
+
+R3-C01 then extends the real public canonical path from 18 to 65 source inputs,
+adds 13 boundary negatives to the original 15 and 26 type/receiver/ref consistency
+controls after three real review false acceptances, and integrates C03 artifact/proof
+publishing with the shared compiler. Its 29 methods contain vector locations,
+exact literal bits, conversion/copy and switch/cctor behavior in addition to the
+original EH/async corpus. Nine separate ref-return/reassignment inputs also pass.
+An explicit producer Boolean-to-Int32 conditional replaces a wrongly typed store;
+source/DLL build manifests prevent a failed rebuild from silently running an old
+verifier. A second independent review's wrong constant payload and omitted Load
+are rejected by explicit admitted payload/operator/category rules. Fifty-eight
+new controls bring the canonical boundary corpus to 112; 224 new actual operator
+inputs pass both typed variants and both C03 formatting variants. Actual generic
+ownership remains rejected; the broader
+typed importer is still not an all-opcode canonical implementation. The evidence
+ledger separates the two C03 formatting variants from typed optimization.

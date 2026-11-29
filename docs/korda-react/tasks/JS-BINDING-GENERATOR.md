@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 v0.2.0 in
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -169,3 +169,34 @@ variant and per four browser configurations. Keep type-only export aliases typed
 and distinguish package import conditions from CommonJS require conditions when
 admitting the actual provider closure. Canonical C07 serialization and the rest
 of the native package surface remain separate gates.
+
+
+## Third-round canonical consumer and actual execution
+
+R3-N09 closes a bounded actual C07 wire route. The generator receives only the
+independent contract consumer's admitted projection input, produces eighteen C#
+declarations from sixteen roots, and passes thirty Roslyn surface checks. Its
+actual source consumers execute 44 scenarios per Node variant and per four
+Chromium configurations: eighteen direct original React Router inputs and
+twenty-six tuple/object/index/union/literal/array scenarios. Keep protocol and
+C# compilation counts separate from source execution. The template Parse surface
+in this increment is not a runtime membership acceptance.
+
+Require the canonical-to-consumer-to-facade-to-compiler publication chain,
+including actual provider and contract/consumer binaries. No live-Checker fallback
+is permitted when the admitted wire input is absent or invalid. Reproduce the
+four wrong-discriminant/member-type values that defeated the old presence-only
+object union guard; retain their actual before-publication evidence and reject
+them after the repair. This remains a finite guard profile, not arbitrary
+recursive assignability or automatic whole-package generation.
+
+The N09 independent review adds a separate real Checker two-module fixture:
+twelve exports, twenty-four types and six signatures. Preserve both Shared roots
+by module identity and generate distinct typed facades; cross-module wrong fields
+must fail C# compilation. Five predicate records retain all fields through wire
+admission. Until explicit narrowing can be represented, diagnose their C# requests
+with KJSB1214; never emit an ordinary function by discarding the predicate. Seven
+other roots remain projectable, including the valid rest/tuple forms and exact
+BigInt/Unicode literals. These are additional surface controls, not extra baseline
+runtime cases. The repaired baseline still executes 44 scenarios in each host/
+variant configuration with its refreshed 278-file publication chain.

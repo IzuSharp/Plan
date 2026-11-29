@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C06/C07/C09/C13/C15 0.2.0 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -158,8 +158,9 @@ feature, and a facade compile is not native execution.
 Retain the forced opaque memo stale-state negative, original upstream declaration
 failures and all remaining npm/package/host obligations. Admit current source,
 provider, binding and bundle hashes before execution; a shared-provider change
-invalidates earlier admission. No successful finite graph or runtime case accepts
-canonical C07 serialization, independent package distribution or full npm parity.
+invalidates earlier admission. The earlier compact-graph and runtime cases do not accept canonical C07
+serialization by association; R3-N09 below tests its separate closed wire route.
+Independent package distribution and full npm parity remain separate gates.
 
 R3-N05 adds actual BrowserMain/DedicatedWorker and NodeMain/NodeWorker execution,
 explicit DTO copy/buffer transfer/Int32 shared storage, a concrete managed Task
@@ -176,3 +177,35 @@ imports. Count four extracted roots, 28 nodes, two declarations, ten C# consumer
 and eighteen runtime inputs separately. Include the actual import-versus-require
 package-condition counterexample in publication regression tests; a successful
 run does not prove that a CommonJS-only hash closure admitted its ESM provider.
+
+R3-N08 adds source-executed imperative/optimistic Hooks and native React server
+streams, followed by hydration of the actual server HTML. Record stream API,
+success/failure/abort branch, host, React environment and emitted variant. Compare
+native controls independently, preserve stream/task ownership and validate zero
+recoverable hydration errors, ref/subscription cleanup and managed frame cleanup.
+These observations supplement the framework lane without increasing the count of
+automatically generated npm declarations or claiming the remaining stable APIs.
+
+
+R3-N09 separates actual canonical transport from the earlier compact-graph lane:
+sixteen roots, thirty canonical types, two signatures, nineteen symbols and 245
+inputs; eighteen generated declarations; thirty C# checks; 36 damaged-wire
+rejections; two actual Checker source perturbations and a local relocation. One
+actual TS2304 dependency diagnostic independently blocks canonical publication.
+The executed 44 scenarios per Node variant/per browser configuration comprise
+eighteen direct package inputs and twenty-six targeted native type scenarios.
+The four old union false positives are contained within two runtime scenarios,
+not added to that total. Verify the canonical/consumer/facade/compiler/bundle hash
+chain before accepting the result. Full C07 variants, library coverage and
+independent package distribution remain separately planned.
+
+Retain N09's six independent review inputs byte-for-byte. The four malformed
+record forms receive their structural diagnostics, while predicate retention and
+cross-module export identity remain positive wire behavior. Eleven additional
+identity controls test independent graph digest verification. A separate actual
+Checker program supplies twelve exports/two modules, five predicates and seven
+successful ordinary projections; explicit narrowing/ambiguous-export diagnostics
+and C# wrong-field negatives bound that result. None of these controls is counted
+as another npm library or added to the baseline 44 runtime scenarios. The reviewed
+baseline was rebuilt and repeated in both Node variants and all four Chromium
+configurations after the repairs.

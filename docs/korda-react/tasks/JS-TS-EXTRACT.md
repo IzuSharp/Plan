@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 v0.2.0,
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -156,3 +156,24 @@ The repaired four-root/28-node graph has no any or unresolved type. Its open
 StoreApi remains extraction evidence; do not silently claim a general open-generic
 facade. Ten C# checks and direct original-package execution validate the selected
 route projection independently of the graph inspection.
+
+
+R3-N09 additionally connects the real Checker to the existing C07 BindingGraph
+records and an independent Contracts-only consumer. Record actual provider-file
+hash, parsed effective/additional options and every source/config/library/package
+input. The closed producer rejects actual upstream declaration diagnostics; the
+TS2304 dependency fixture must not publish a canonical graph or become an
+intentional-any success. Source-offset, unrelated-export and checkout-relocation
+controls use fresh Checker processes and preserve the expected identity/content
+distinctions. This is a closed producer profile, with full symbolic variants,
+generic scopes, failed-lookup watchers and service cancellation still pending.
+
+The N09 repair uses a separate actual Checker program for all four predicate
+kinds (five signatures, including targetless assertion) and same-name exports
+from two modules. Preserve module/export identity before any flattened research
+root table, and retain exact predicate fields through canonical serialization.
+The canonical producer now emits the documented closed content identity; its
+independent .NET consumer recomputes every type/signature digest, including
+recursive edges and exact literal payloads. Do not substitute a prefix/length
+check for identity validation. Source perturbation and relocation controls were
+rerun against this corrected profile.

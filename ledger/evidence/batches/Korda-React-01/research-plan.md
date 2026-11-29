@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.2. Date: 2026-11-29.
+Revision: 3.3. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -94,7 +94,7 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    profile. The original Single failure controls are repaired, not a next-action
    item to rediscover. Keep affected regression provenance current.
 2. Continue public BCL facades and source-body closures, especially Regex,
-   stateful encoding, culture and collection boundaries. The 92 newly joined
+   stateful encoding, culture and collection boundaries. The 195 newly joined
    selected rows and large algorithm input corpora do not cover all 11,076 targets.
 3. Join actual separately compiled service/DTO/generated-codec assemblies and
    close remaining Code First policies; extend real npm automatic projection and
@@ -143,6 +143,53 @@ This checkpoint preserves all 75 planned candidates, implementation authorizatio
 false, existing graph edges and original PRs. It is a substantive publication
 increment, not final research acceptance. Exact commit/CI linkage is maintained
 in handoff and the graph's current Design pin.
+
+### Third checkpoint: verifier defects, public facades and local publication
+
+The historical language association is now 181 generated-associated, ten
+compile-time-only and two non-executable rows. The independent 24 supplements
+have 22 generated associations and two projection-only entries. This closes
+inventory blanks while leaving explicit semantic branches active. TypedReference,
+managed varargs, broader dynamic/portable equivalence and complete generic C03
+integration are not silently marked complete.
+
+Independent C03 mutation review exposed five real wrong acceptances. The repaired
+consumer now checks exact declaration/value/category relationships and operation
+matrices; valid producer Boolean/Char conventions were corrected as explicit
+semantic nodes. Actual 65-, nine- and 224-input corpora pass typed ordinary/
+optimized and C03 formatting variants, with 112 malformed-record controls,
+three publication controls and six source-to-tool-build controls kept distinct.
+
+Actual public CompareInfo, stateful UTF-8 Decoder and Regex matching/capture/split
+source closures execute 5,606, 605 and 2,242 requests per variant. Independent
+source/artifact/expected-result and exact-call review reproduces 196 keys over
+195 selected rows. E08/E10's localized message differences are explicit and are
+not included in their selected result/exception-type comparison. Replacement,
+other encoding state, wider collection/LINQ/date algorithms and necessary exact
+member closure continue separately.
+
+E03 now extracts effective STJ metadata from the actual separate Services PE,
+compiles codecs against that identity, and verifies both root and inherited
+property MVID/token contexts. Its 152 complete stateful observations pass through
+four independent assemblies on .NET and JS/Chromium. TG06–08 execute the normal
+MSBuild graph, exact PDB/source capture, real Node/browser breakpoints, measured
+backend reuse and physical-process publication. Actual review counterexamples
+required candidate-to-snapshot binding and separation of cold/warm work statistics
+from deterministic publication identity.
+
+N08 extends actual React Hooks, streams, hydration and lifecycle comparisons.
+N09 moves a real Checker graph through independently compiled public C07
+consumption into generated package callers. Semantic review repaired four invalid
+shape acceptances, lost predicates and collapsed cross-module export identities;
+independent graph identities and dedicated controls now have their own finite
+profile. The unchanged sixty Kotlin rows each have a new explicit evidence join.
+
+Continue the connected compiler/runtime combinations, public BCL source families,
+serializer policy extensions and package/development seams from these results.
+A newly found nested-cleanup failure and the ongoing local package experiment
+are active research, not completed checkpoint evidence. The fixed 75-task graph,
+product authorization and two original PRs remain unchanged. This increment is
+published for review while the expanded research mandate remains open.
 
 The following round-two sections are preserved historical research and delivery
 records. Their completion statements do not close the expanded round-three gate.

@@ -1,6 +1,6 @@
 # JS-DEBUG — Preserve C# source origins through maps and real debugger sessions
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -85,3 +85,21 @@ compilations. Do not claim a complete CLR debugger from a successful parameter v
 Deliver session/scope adapters, ordinary IDE configuration and actual debugger
 fixtures. Source maps, source exposure and semantic lowering remain with their
 owners. JS-INTEGRATION verifies the public local development workflow.
+
+## Round-three actual debugger storage checks
+
+TG-R3-07 executes six configurations per host (three real MSBuild generations,
+ordinary and optimized), each in Node Inspector and Linux Chromium. Each host
+passes 30 source-breakpoint checks and 60 pauses: cross-module private and
+generated methods, async hoisted seed 17, captured cell 2 then 3, and iterator
+local 0 through 4. Exception and resume positions move by exactly two source
+lines after the origin edit, while unchanged modules retain their positions.
+
+Reverse-map line and column to narrow generated ranges, query actual possible
+breakpoints there and confirm their reverse origins. A whole-module query can
+truncate engine results; line-only matching is ambiguous for lambda/yield sites.
+Read the actual typed argument/state-machine/closure storage, not an assumed JS
+local that the engine may have removed. Reject mismatched stage/runtime/debug
+identity before starting a fresh session. This validates those storage mappings;
+the full expression evaluator and all optimized-local policies remain distinct
+implementation and acceptance work.

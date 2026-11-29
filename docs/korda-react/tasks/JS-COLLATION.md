@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependency boundary
 
 Implement Design round-two **0.2.0 candidate**, publication pin
-`fab0c08380be94091e79ab0c914eb50e0591140b`, JS-C05/C14/C15 and B18, using the canonical declarations
+`4fb670135b3d1fc726c54a4fa3174e2458765894`, JS-C05/C14/C15 and B18, using the canonical declarations
 in `public-contracts.md`. Read `bcl-implementation.md` section 20 and
 `bcl-validation.md` BCL-R2-E18 before implementation. Linux is the build/oracle
 host. The product algorithm runs as ordinary generated JavaScript with versioned
@@ -197,3 +197,28 @@ pairs. Retain the unsigned-CE, backward all-ignorable/surrogate and shared conv.
 failed controls, plus exact List interface-slot dependencies. This closes that
 bounded algorithm experiment; public CompareInfo overload validation, provider
 selection/caching and complete search-state facade behavior remain unaccepted.
+
+BCL-R3-E08 now integrates 32 original public CompareInfo keys with the portable
+algorithm closure. Its 5,606 requests per variant comprise 115 data initializations
+and 5,491 semantic observations. The independent audit checks 2,196 literal results
+from 517 original Runtime rows, 218 original invalid-argument assertions, six
+profile names and 1,911 native-custom-break expectations. Thirty-two exact B18
+rows now have registered/static/observed joins under the declared ten-culture,
+57-option-pack profile.
+
+Preserve two distinct search boundary modes. E05 executes default ICU usearch with
+standard Unicode16 grapheme rules. Runtime's public facade supplies its own
+BreakIteratorRuleNew as an external iterator: no CR×LF, a six-script Indic rule
+with nonzero-CCC Extend/ZWJ, and no default-only midcluster match permission. The
+original 12 CRLF public-overload failures pass after this source-backed adaptation.
+All code-point membership in the three additional sets agrees with native ICU76,
+and cross-script Indic/noninitial RI rules retain independent native checks.
+The Runtime ASCII eligibility/table route also preserves the official long input;
+its original Boolean table required a shared one-byte memory fix.
+
+Public validation/profile-cache policy belongs to JS-TIME-GLOBALIZATION, while
+this task owns the selected custom boundary/data/search mechanism. Prefix/suffix,
+key/hash/span/Rune public entries, provider revisions, old-ICU fallback rules and
+complete search-state behavior remain unaccepted. See Design E08 for exact counts,
+source adaptation and failed-control consequences; do not rewrite E05's bounded
+native-default evidence as full public Runtime equivalence.

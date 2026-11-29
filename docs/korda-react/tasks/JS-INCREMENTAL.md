@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`fab0c08380be94091e79ab0c914eb50e0591140b`, `docs/korda-react/compiler-backend.md` and
+`4fb670135b3d1fc726c54a4fa3174e2458765894`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -151,3 +151,29 @@ Return all change-sequence equivalence results, dependency-reason examples and
 crash/concurrency outcomes. Preserve cache schema and provider-version rules in
 the public build contract. Temporary timing logs remain local; maintained Plan
 conclusions state exact tested scope.
+
+## Round-three measured cache implementation
+
+TG-R3-08 executes thirteen validated typed imports of actual independent PE pairs
+and compares all ordinary/optimized JS and maps byte-for-byte with clean output.
+The measured backend performs 14 emits, seven optimized links and 16 map
+transformations, with 12 semantic hits and ten map hits. All cached artifacts
+repeat 156 runtime requests per variant without differences. The origin-only edit
+hits both semantic entries, performs no link/emit and regenerates two maps.
+
+Use Design toolchain section 9.3: implementation keys include all semantic IR,
+source-semantic plans, exact implementation dependencies, roots, profile and
+compiler/runtime identity. Origin and printer keys are separate. The research
+fixture explicitly has no source-semantic plans; its removal of origin/source
+tables, binary-input bookkeeping and sequence points is a tested whitelist, not
+a generic permission to remove future C03 fields. This experiment reimports
+inputs and measures backend reuse; it does not claim a cached frontend or PE
+decoder.
+
+Validate key/schema/payload hash on every immutable entry lookup. Flush temporary
+writes, install by atomic put-if-absent, validate concurrent winners and require
+deterministic equality. Corrupted code and map payloads were separately detected
+and recomputed to clean-equivalent results. Preserve the broader required
+invalidation matrix above; a tested two-project sequence does not accept every
+source-plan, generic, npm, codec or public-C03 cache category. Coordinate output
+publication with JS-BUILD rather than introducing another current-pointer owner.

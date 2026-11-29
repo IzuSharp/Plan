@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`, target profile
+Implement JS-C05 round-two candidate version 0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`, target profile
 B20 and the regex source additions in `dotnet-sources.md`. The default route is
 the portable .NET parser -> typed regex program -> interpreter/runner, with a
 symbolic nonbacktracking engine for that option. Native JS RegExp is a verified
@@ -45,11 +45,25 @@ System.Text.RegularExpressions tests with exact source-method records.
 
 BCL-R2-E10/E11 now demonstrate compiled upstream parser/writer/interpreter and
 capture algorithms, including 2,564 dynamic match/parse requests, with the exact
-source adaptation and exclusions in Design `bcl-validation.md`. They do not accept
-this public facade. Constructor/overload validation, options/cache, replacement/
-split/next-match, symbolic mode, GeneratedRegex closure and production timeout
-remain the explicit joint acceptance obligations below. Selected managed source
-bodies use the common source-compilation route, not a second ordinary-code VM.
+source adaptation and exclusions in Design `bcl-validation.md`. BCL-R3-E10 adds
+the real public invariant-culture construction, metadata, match/capture/collection
+and split integration: 2,242 requests in each generated variant, no differences,
+60 exact keys actually invoked and 58 directly referenced keys. Fifty-one B20 rows
+and one B09 dependency row join the selected inventory; Regex.ToString and
+Capture.ToString are separately observed exact virtual-slot entries. Twelve
+original collection test methods supply 73 literal assertions, and 32 original
+Split data rows supply 81 applicable-overload expectations. The 1,101 reused
+upstream match inputs retain their recorded capture observations as a separate
+evidence category. Design `bcl-validation-round3.md` records the source and failure
+controls, including the shared AsSpan ParamName correction.
+
+This bounded facade leaves replacement/Result, static caches, remaining overloads
+and generic interfaces/copy operations, arbitrary cultures, symbolic mode,
+GeneratedRegex/RegexRunner closure and production timeout open. The Compiled flag
+uses interpreter semantics in this experiment; the research step guard does not
+prove a public timeout. Selected managed source bodies use the common
+source-compilation route, not a second ordinary-code VM. The ordered implementation
+and acceptance gates below remain required for the complete task.
 
 ## Ordered facade implementation
 

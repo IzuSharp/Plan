@@ -1,6 +1,6 @@
 # JS-SOURCE-MAPS — Original C# origins and composable source maps
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; use the graph's final pin.
@@ -90,3 +90,20 @@ from ordinary production output according to the explicit build/exposure policy.
 Deliver origin projection, maintained map-provider adapter and source truth tests.
 JS-DEBUG consumes the resulting maps and typed debug storage; JS-VITE composes
 them. No C# expression evaluator or invented IDE is implied by this task.
+
+## Round-three PE/PDB pairing and composed maps
+
+TG-R3-07 validates thirteen actual PE/PDB generations and rejects wrong-generation,
+wrong-module and truncated PDBs before map output. Match PE CodeView Guid/Stamp/Age
+to the portable PDB identity. Decode embedded-source raw/Deflate format using the
+pinned Roslyn algorithm, verify decompressed length and document hash, and retain
+the actual generated source including valid BOM handling. Join origins by scoped
+method identity plus IL offset; identical metadata tokens across assemblies are
+not the same method.
+
+Map origins onto the emitted AST before the printer. Vite's load hook must return
+code and map together; six actual Vite 8.4 builds preserve all four C# source texts
+and exclude ServerOnly.cs. An origin-only two-line edit keeps JS bytes unchanged
+and changes maps. Generated-control frames retain their explicit origin class.
+Use source provenance and installed bundler package identity in fresh admission;
+a prior valid hash chain is historical evidence after its provider changes.

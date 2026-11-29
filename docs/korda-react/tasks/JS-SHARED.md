@@ -1,6 +1,6 @@
 # JS-SHARED — Compile shared business rules and enforce platform/source closure
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

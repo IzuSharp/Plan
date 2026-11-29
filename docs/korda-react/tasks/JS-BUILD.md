@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -86,3 +86,27 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Round-three evaluated inputs and publication algorithm
+
+TG-R3-06/08 now execute a real two-project MSBuild graph and thirteen successful
+PE generations plus one true KJSG001 failure. Capture evaluated Compile,
+ReferencePath, ReferencePathWithRefAssemblies, Analyzer, AdditionalFiles and
+EditorConfigFiles after explicit targets. Do not treat a -getItem query as a
+build, or query the Csc AnalyzerConfigFiles parameter as an evaluated item.
+Preserve the distinction between reference and implementation assemblies: the
+measured private-body edit rebuilt Shared only but changed linked JS behavior.
+
+Implement Design toolchain section 9.4 as the coordinator algorithm. Generation
+tokens bind frozen snapshots. Under a project lock, reject stale/cancelled work,
+validate the full artifact manifest, install an immutable directory and atomically
+commit the current pointer. Actual separate-process controls cover newer-first
+completion, cancellation, true upstream failure, missing/changed maps, two writers
+of one generation and exit after directory rename but before pointer commit.
+Recovery revalidates the still-desired token before publishing. Readers verify
+the committed manifest and load its modules; old bin files or the largest
+directory name do not establish current success.
+
+These are temporary research implementations and bounded evidence, not existing
+SDK product files. Keep the task planned_candidate and implementation_authorized
+false until separately authorized production implementation.

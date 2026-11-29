@@ -1,6 +1,6 @@
 # JS-VITE — Integrate emitted modules, source maps and actual React Fast Refresh
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -73,3 +73,19 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Round-three actual MSBuild artifact and map integration
+
+TG-R3-07 runs six real Vite 8.4 builds from ordinary/optimized output of three
+MSBuild generations. Supply the owned source map from the load hook, preserve
+source text and compose through bundling. Read the installed package version and
+hash rather than hardcoding a report label. The resulting Chromium sessions pass
+72 runtime requests, 30 source-breakpoint checks and 60 actual pauses with no
+page errors or retained EH frames.
+
+Consume JS-BUILD's committed generation manifest and snapshot token. The measured
+TG-R3-08 stale/cancelled/crash publication controls establish the coordinator
+contract; the Vite plugin must not read uncommitted staging output or independently
+choose the newest directory. These map/bundle results complement the existing
+React refresh evidence; they do not by themselves establish watcher coalescing
+or every React Refresh boundary.

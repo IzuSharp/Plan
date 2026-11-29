@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [fab0c08380be94091e79ab0c914eb50e0591140b](https://github.com/IzuSharp/Korda-Design/tree/fab0c08380be94091e79ab0c914eb50e0591140b/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [4fb670135b3d1fc726c54a4fa3174e2458765894](https://github.com/IzuSharp/Korda-Design/tree/4fb670135b3d1fc726c54a4fa3174e2458765894/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -123,6 +123,20 @@ changes the observed behavior. Preserve dispatch identity, not only exception
 type/message. Root activation retains one success per operation and no failed
 entry across roots. Physical worker races and arbitrary modifier extraction are
 separate acceptance cases; the same-agent evidence does not accept them.
+
+FS-R3-E03 repeats the same 152 inputs across four independently emitted PEs.
+Its official STJ generator references the real Services PE, and effective metadata
+records exact defining assembly/MVID/member tokens before Codecs is generated and
+compiled against that reference. All original-STJ/generated-.NET/Node/Chromium
+observations agree; the inherited GenericBase<Int32> accessor retains its actual
+declaring type. Implement Design section 13.2's metadata-ownership sequence and
+keep expected outcomes out of generation. Coordinate native provider selection
+with JS-MODULE-LINK: ten explicitly admitted Bridge bodies are replaced only after
+typed import, while all 69 user/codec method records remain unchanged. Preserve
+the three actual PE-join and three provider-selection rejection controls described
+in Design `full-stack-validation-round3.md` section 7. This is additional module
+integration evidence, not 152 disjoint new serializer semantics or general C03
+multi-module acceptance.
 
 Deliver codec registry/root integration, generated managed facade artifacts,
 .NET context/config writer and exact typed corpus. JS-CLIENT owns transport and

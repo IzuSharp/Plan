@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement the JS-C01/02/03/04/05/13 version 0.2.0 acceptance corpus from Design
-`fab0c08380be94091e79ab0c914eb50e0591140b`, `language-coverage.md`, `csharp-target-profile.md` and
+`4fb670135b3d1fc726c54a4fa3174e2458765894`, `language-coverage.md`, `csharp-target-profile.md` and
 `semantic-validation.md`. The independently audited baseline contains all
 193 official historical feature entries and 24 base-language/release supplements,
 plus 20 implementation families and B01–B34 library families. These are planning
@@ -163,3 +163,19 @@ static member references are not feature/branch coverage. Canonical acceptance
 must execute real source-derived RegionBody/FilterPlan/location/loop/EH/async
 semantics through a verified independent consumer; a typed CFG JSON dump or record
 roundtrip cannot satisfy it.
+
+## Round-three base-language evidence partition
+
+R3-CB01 adds 24 actual lexical/name/tuple-alias inputs, 23 separate compiler cases
+(ten successful Emits, thirteen binding rejections), and ten executed inputs from
+four libraries actually emitted against netstandard 2.0 references. C# 14/15 and
+runtime capability diagnostics remain distinct; execution uses the current .NET
+oracle, not an installed old CLR. The existing TG-R3-05 extern-alias/runtime
+identity evidence is joined without recounting its inputs.
+
+The current 193 historical rows partition into 181 generated-associated, ten
+compiler/.NET-only and two non-executable; none is model-only or blank. The
+24 supplements have 22 generated-subset associations and two projection-only
+entries (CB-23/24). These are evidence strata and do not discharge full-feature
+acceptance. TypedReference/vararg execution, source-operation adaptation and the
+remaining semantic combinations are still explicit work.

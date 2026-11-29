@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C08 v0.2.0 in
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C08 v0.2.0 in
 `docs/korda-react/react-props.md`; consumes JS-C06/C07 and JS-C03 intrinsic seams.
 
 
@@ -167,3 +167,14 @@ the declared boundary. Keep imperative/optimistic hooks, additional Fragment API
 streaming SSR/abort, ViewTransition, StrictMode and all remaining stable APIs in
 the denominator. These finite cases add no alternate Props authoring model and
 do not accept every signature or scheduler edge.
+
+R3-N08 now executes selected imperative/optimistic and streaming/hydration cases.
+An imperative handle preserves identity for unchanged dependencies, changes after
+state updates and clears on unmount. An actual async C# transition drives pending,
+committed and no-commit optimistic values. Actual server snapshot/useId output is
+hydrated in Chromium, then responds to source event and store updates without
+recoverable mismatch. Keep the measured 24 Node stream pairs, four server HTML
+pairs, twelve browser stream pairs and 44 paired lifecycle checkpoints distinct.
+Abort explicitly settles the owned application task as well as the renderer;
+general cancellation, pre-shell failures, backpressure and the rest of the API
+inventory still require their own declared contracts and observations.

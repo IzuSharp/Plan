@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `fab0c08380be94091e79ab0c914eb50e0591140b`,
+Implement Design round-two **0.2.0 candidate**, publication pin `4fb670135b3d1fc726c54a4fa3174e2458765894`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B21**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -138,3 +138,29 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three research continuation
+
+BCL-R3-E09 executes the actual public UTF-8 Encoding.GetDecoder and selected
+Decoder array/count/convert/reset/fallback signatures through compiled Runtime
+DecoderNLS, Encoding.Internal and fallback-buffer bodies. Both generated variants
+pass 605 requests with zero residual EH frames. The corpus distinguishes 438
+incremental destination/state sequences, two identity/property sequences, 28
+compiled custom-fallback callback traces, 119 invalid-argument intersections and
+18 invocations of 14 original Runtime test methods. The latter preserve 331
+literal assertions and two separately recorded completion-only Reset cases.
+
+Thirty-four exact private bindings are statically referenced and actually invoked;
+20 keys join 19 selected declaration rows, with the two Fallback accessors joined
+to their shared property. Outside-selected fallback and exception dependencies
+remain visible. Source pointer wrappers become real typed spans, the four-byte
+carry becomes owned storage, and the Runtime scalar reference loops use the
+versioned UTF-8 Rune primitive. These adaptations do not claim SIMD equivalence.
+
+Use Design `bcl-validation-round3.md` E09 and `bcl-implementation-round3.md` for
+the exact source/signature and assertion boundaries. Preserve negative fallback
+indices, bytesUnknown, retry/no-progress behavior, count-without-consumption,
+pending-buffer assignment rejection and original custom object identity. Encoder,
+UTF-16/UTF-32/ASCII, public span/pointer overloads and arbitrary custom Encoding
+closures remain separate implementation obligations. This evidence does not
+change the task's planned-candidate or implementation-authorization state.

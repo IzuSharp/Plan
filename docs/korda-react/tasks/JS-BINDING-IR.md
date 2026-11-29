@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C07 v0.2.0 in
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C07 v0.2.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -145,3 +145,33 @@ record and does not authorize a private alternate tuple schema. Fingerprints
 must retain the declared domain, kind and all semantic edges; a read projection
 must not erase the exact-optional write distinction. Test graph round trips and
 closed variadic suffixes independently from generated execution.
+
+
+## Third-round actual C07 transport gate
+
+R3-N09 now produces the real C07 records from sixteen Checker roots and consumes
+them in an independent .NET executable referencing the existing shared assembly.
+Reconstruct its thirty canonical types, two signatures, nineteen symbols and 245
+actual inputs, then verify required/unknown fields, references, origins, enum and
+closed-profile rules plus independent options/public-shape/content hashes. Its 36
+corrupted transports are separate negatives. Preserve UTF-16 code units and exact
+IEEE payloads through every private projection stage; never recover them from a
+lossy JSON string or rounded integer.
+
+Actual leading-comment and unrelated-export Checker runs retain the prior root
+IDs; only the latter changes PublicShape. Restoring source and relocating the
+local checkout reproduce canonical bytes. These finite controls do not replace
+full generic scopes, symbolic variants, merged declarations, arbitrary module
+profiles or resource/cancellation publication tests. The repaired independent
+consumer now rederives the defined closed TypeId/SignatureId and signature Scope
+from schema-declared type/signature edges. Retain the documented rooted partition
+refinement, fixed UTF-16/integer encoding and nominal-symbol identity rules.
+Eleven controls distinguish six stale/forged identity rejections from five valid
+order/reindex/cycle admissions. Equivalent recursive sharing is stable; changed
+semantic properties are distinct. Full open/symbolic identity remains pending.
+
+Preserve the six independent review counterexamples and their original hashes.
+Four malformed property/BigInt/tuple/rest records receive structural diagnostics;
+predicates retain every field; equal export names retain distinct module/export
+identities. Reproduce these semantic repairs independently of stronger ID checks,
+so an incidental hash rejection cannot disguise lost information.

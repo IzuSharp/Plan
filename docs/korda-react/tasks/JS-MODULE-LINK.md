@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `4fb670135b3d1fc726c54a4fa3174e2458765894`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -158,3 +158,16 @@ prefix is not its schema. This lane emits one linked JS module, so independent
 ESM partitioning/lazy chunks and multiple load scopes still require this packet's
 own acceptance. Neither the 45 cases nor provenance hash admission is an
 incremental-cache implementation.
+
+FS-R3-E03 adds four real serializer assemblies and repeats 152 stateful inputs
+through independent STJ/generated-.NET/ordinary/optimized/browser lanes. The
+first link incorrectly followed a managed fallback body after an exact native
+provider had been selected. Implement selection after verified import but before
+body reachability. Preserve method identity/signature and traverse the selected
+implementation's declared dependencies; do not erase active user dependencies or
+add open-world reflection roots to hide the failure. Its ten admitted Bridge
+methods, 69 unchanged managed records and injective three-type private ABI
+relocation are reconstructible in Design `full-stack-validation-round3.md`
+section 7. Missing/duplicate provider and attempted user-factory replacement
+controls all reject. A provider's managed callback/allocation/initializer roots
+must remain explicit; this finite relocation is not general type unification.

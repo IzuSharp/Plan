@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `fab0c08380be94091e79ab0c914eb50e0591140b`; JS-C08/C09 v0.2.0,
+Design revision: `4fb670135b3d1fc726c54a4fa3174e2458765894`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 
@@ -170,3 +170,13 @@ record. Fifteen C# surface checks, three Node scenarios per variant, three brows
 scenarios per configuration and 24 paired Dialog observations have distinct
 counts. Independent native controls call the original packages directly. Do not
 count these selected entries as automatic projection of each complete package.
+
+R3-N08 adds actual generated imperative/optimistic Hooks, server Suspense streams
+and hydration. Reconstruct 24 Node stream pairs and four exact server HTML pairs,
+then twelve real browser stream pairs and eleven paired lifecycle checkpoints in
+each of four configurations. Preserve handle dependency/identity and cleanup,
+optimistic pending/commit/no-commit rollback, server snapshot seven to client nine,
+stable useId, click/store updates and zero recoverable hydration errors. Renderer
+abort and application-task cancellation are separate explicit operations; do not
+claim arbitrary Task cancellation from a completed renderer stream. Pre-shell
+errors/abort, backpressure, resumable prerender and ViewTransition remain separate.

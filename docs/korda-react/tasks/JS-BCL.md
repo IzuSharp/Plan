@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`,
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -186,12 +186,19 @@ not automatically admit original public facade rows. Design
 text/encoding, Regex and time/globalization closure. Keep these failures visible;
 adding plan tasks or counting successful requests cannot close untested members.
 
-The new exact row join covers 92 declarations across B02/B04/B05/B06/B07/B09/B11:
-E01's two public text/parse signatures, E03b's 30 Decimal signatures, E06's 38
-BigInteger signatures and E07's 22 LINQ/dependency rows. Two additional argument-
-exception constructors are dependencies outside the selected types. Every joined
-key is registered, statically referenced and observed in
-both passing variants of its named publication. This is not an arithmetic increase
-over the older 336-row total: overlap and provider revisions require a separately
-reconstructed aggregate. Most selected declarations still need implementation
-and branch assertions; portable renamed collation kernels retain separate credit.
+The new exact row join covers 195 declarations from 196 exact keys across
+B01/B02/B04/B05/B06/B07/B09/B11/B18/B20/B21. E01/E03b/E06/E07 supply the original
+92 rows. E08 adds 32 public CompareInfo rows; E09 adds 20 keys joining 19
+Encoding/Decoder and dependency rows, because the Fallback accessors share one
+property. E10 adds 51 Regex/capture/collection rows and one List.Reverse dependency
+row; its two observed ToString virtual-slot entries remain outside the direct
+method-reference row count. Fifteen distinct public dependency keys remain outside
+the selected types, plus three private decode/representation/throw dependencies.
+Every joined key is registered,
+statically referenced and observed in both passing variants of its named publication.
+This is not an arithmetic increase over the older 336-row total: overlap and
+provider revisions require a separately reconstructed aggregate. Most selected
+declarations still need implementation and branch assertions. CompareInfo's
+finite culture/option profiles, UTF-8 Decoder's tested array/state/fallback routes
+and invariant Regex match/capture/collection/split routes do not close their
+complete families.

@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `fab0c08380be94091e79ab0c914eb50e0591140b`, B17/B18 and
+Implement JS-C05 round-two candidate version 0.2.0 from Design `4fb670135b3d1fc726c54a4fa3174e2458765894`, B17/B18 and
 DS-26/28/29. DateTime/Offset/Only/TimeSpan use managed tick/flag representations;
 globalization uses portable algorithms plus pinned data. Intl is a tested adapter
 or optimization, not a claim that all CultureInfo behavior matches a browser.
@@ -113,3 +113,28 @@ review >15% regression against accepted identical-data workloads.
 Record selected data manifests, source/algorithm ports, exact culture/zone tests
 and native specialization proofs. Broad ICU/source reading is not broad local
 execution. Shared graph/manifest schema/project registration is coordinator-owned.
+
+
+## Round-three research continuation
+
+BCL-R3-E08 maps 32 exact public CompareInfo keys to actual Runtime validation and
+slicing bodies plus the portable ICU source closure: six String Compare overloads,
+twelve String/Char IndexOf and twelve LastIndexOf overloads, GetCompareInfo(String)
+and Name. Both generated variants pass 5,606 requests; 115 initialize fixed data.
+Original Runtime expectations independently cover 2,196 comparisons/searches from
+517 rows and 218 exact exception-type/ParamName assertions. Name lookup is bounded
+to ten registered cultures and 57 option packs, including selected sort aliases.
+
+The facade must preserve empty-source culture comparison, backward zero-length
+end adjustment and the external customized search-break iterator in pal_collation.
+Default ICU usearch and standard Unicode16 GCB alone failed twelve original CRLF
+observations. The separate Runtime rule profile now passes those inputs and 1,911
+independent native boundary checks, with cross-script Indic and noninitial RI
+cases. Keep original null/range/options precedence and the exact ASCII locale/
+options/Boolean-table policy; no culture or comparison option is silently ignored.
+
+Design `bcl-validation-round3.md` E08 and `bcl-implementation-round3.md` record
+this source/dependency closure. Prefix/suffix, SortKey/hash, Rune/span/out-match
+length APIs, arbitrary culture/LCID lookup, full cache/provider/data policy and
+all time/calendar/timezone work remain separate obligations. Neither the 32 row
+join nor this continuation changes the planned-candidate authorization state.
