@@ -245,3 +245,7 @@ Implement SqlStatement Render/RenderAndBind and the FromCompiledCommand overload
 ### E05 elapsed day-to-second intervals
 
 Preserve logical duration, exact physical conversion ID and SQL parameter occurrence order. Verify both subtraction directions, microsecond precision, structural literal fingerprints and parameter-shape stability.
+
+### E05 offset-date-time source disposition
+
+Gate the UTC-only offset date-time path on verified profile settings and existing exact UTC transport. Check PostgreSQL transaction-clock semantics and pre-dispatch rejection when the original offset is requested in a storage path that discards it.
