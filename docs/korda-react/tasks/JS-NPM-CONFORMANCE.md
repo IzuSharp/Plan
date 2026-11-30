@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `9681ba890243fd82f44eb844d57e958c58e1f755`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
+Design revision: `bbc7d757f5d731156b7f4436800b7a561bac8ec5`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -266,3 +266,41 @@ entry identity and integrity; recheck declarations without skipLibCheck, admit a
 fresh public graph, compile real positive/negative consumers under TS6/TS7 and C#,
 and compare actual native behavior independently. A configured application schema
 is an explicit adapter boundary, never evidence for the whole open library API.
+
+## Real Zod fourth-round increment
+
+Design R4-N05 now supplies the next original Zod 4.6.7 batch. Fourteen configured
+schema input/output roots use the actual public Checker with 171 inputs, including
+95 Zod declarations, and no filtered diagnostics. The independent public C07
+consumer admits 40 types before a fixed, reexecuted projection bridge generates
+nine shape classes and five literal carriers. Keep 24 TS6/TS7 consumers, 28 C#
+consumers, fourteen managed data observations and 22 original-Zod Node scenarios
+in distinct lanes. The native loader records the actual bytes of 95 Zod ESM files;
+a package name or unchanged public type shape cannot replace provider identity.
+
+Retain default-versus-prefault callback traces, transformed input/output types,
+ordinary optional present undefined, nullable required fields, partial/required
+mapping, exhaustive enum-record keys, readonly mutation failures and discriminated
+branches. A separate exactOptional source has CanOmit=true but a string write
+domain: native explicit undefined is rejected, TS6/TS7 report TS2375 and C# reports
+CS0029. Its two TS and two C# checks are separate from the 24/28 totals.
+
+The real default99→100 source control has equal public shape but changed full
+content and native behavior. An invalid configured-schema call yields TS2769 and
+no graph; do not label this an original package declaration defect. Keep the four
+independent review failures and fixes: case-distinct member collision, keyword
+parameter, missing mutable-array carrier, and forged private projection facts.
+Retain the subsequent three legal root-name failures and repairs as well: a C#
+keyword, runtime carrier name and facade container name. Allocate over whole
+scopes, keep ordinary unique names stable and preserve external-name mappings.
+Seven actual member-value observations and three native source variants supplement
+the compile controls; same-graph independent root re-admission/builds also pass.
+Legal source changes must survive actual generation/build, while altered admitted
+facts must fail before publication. Previous R4-N04 packages stay at their original
+bytes; its bridge hardening does not authorize repacking a published local version.
+
+The schema adapter is explicit. These new generated C# data shapes have not called
+Zod through C06/C03 or executed as generated JavaScript. Complete native conversion,
+array ownership/indexed presence, open library APIs and lifecycle integration
+remain separate acceptance obligations; earlier generated Zustand results retain
+their own original scope.

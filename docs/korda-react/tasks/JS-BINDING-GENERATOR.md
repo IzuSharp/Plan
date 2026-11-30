@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `9681ba890243fd82f44eb844d57e958c58e1f755`; JS-C07 v0.3.0 in
+Design revision: `bbc7d757f5d731156b7f4436800b7a561bac8ec5`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -233,3 +233,31 @@ failure, and retain the final 359-distinct-file publication chain. Its coinciden
 359 evaluated MSBuild item rows represent only 182 distinct paths. This evidence
 does not accept arbitrary package schema versions, multiple binding packages,
 middleware/generic combinations or full incremental generator distribution.
+
+## Round-four admitted facts and complete name scopes
+
+The R4-N05 real Zod data projection supplies actual generation failures for
+case-distinct properties, keyword parameters, missing mutable-array carriers and
+keyword/carrier/container exported aliases. Preserve their unchanged source or
+same-graph inputs as generator regressions. Full public graph admission does not
+make arbitrary caller-supplied projection facts trustworthy: bind consumed facts
+to the exact independent typed consumer result before producing any source.
+
+Allocate names for every complete scope: object and literal types together with
+runtime carrier names, facade methods with their container name, object members
+with inherited Object members, and constructor parameters. Count all preferred
+names before allocation. Preserve a unique legal preferred name when it is not
+reserved; otherwise use a deterministic prefix plus four hexadecimal digits per
+UTF-16 code unit of the stable entry key. Choose that prefix outside every
+preferred/reserved prefix so an authored name cannot collide with an encoded one.
+Use C# escaped identifier tokens consistently in declarations and references.
+Retain external alias/property names and their resulting managed mappings.
+For the finite structural-type profile, the stable type key is its full admitted
+structural fingerprint; facade/member keys are exact external names. Do not use
+a truncated digest alone to resolve a collision.
+
+The fixed independent inputs named event, JsNull and DataWitnesses must pass real
+C# compilation with their complete admitted domains intact. The existing names
+and original source/consumer package identities retain their stated boundaries.
+The new generated data shapes, compile controls and native .NET witnesses are
+not generated-JavaScript calls into Zod. Product status remains planned_candidate.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `9681ba890243fd82f44eb844d57e958c58e1f755`.
+Implement the proposed 0.4.0 declaration contracts from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -294,3 +294,48 @@ helper correction and factory composition as distinct evidence stages. The
 metadata-only producer's missing-layout failures are retained discriminators;
 they must not be relabeled passing because the later factory exists. No status,
 public declaration version, dependency edge or product authorization changes.
+
+## Round-four managed-reference layout component
+
+Design `runtime-layout-round4.md` adds real PE-metadata/native evidence for the
+GC-containing, Auto and bounded Explicit value categories excluded by the
+reference-free factory above. It transports actual public TypeLayout records to
+a separate component; its authored JS clients are not translated C# method
+bodies or acceptance of those operations by the new static-IL compiler.
+
+Resolve closed field types before selecting managed placement. Sequential
+metadata containing a managed reference, including through a nested value,
+selects the pinned CoreCLR Auto algorithm and does not use the Sequential
+Pack/Size formula. The same PackedGeneric<T> metadata yields size 77 for Int32
+and size 16 for Object on the executed Linux x64 profile. Keep the original
+public TypeLayout declaration unchanged and cache derived physical placement/GC
+slots separately under exact scoped closed type identity.
+
+Auto placement partitions direct references, primitive size groups and nested
+values, preserving metadata order within each category. The bounded value-type
+algorithm does not prove class inheritance or parent-hole handling. Explicit
+layout validates aligned OREF regions recursively, permits OREF/OREF overlap,
+rejects OREF/non-OREF overlap and rounds GC-containing final storage to pointer
+size. Equal geometry must not merge Pair<Object> with Pair<String> or make the
+wrong closed unbox succeed.
+
+The component compares 22 closed value instances, 74 field geometries and eight
+native behavior methods; 33 offsets also have separately compiled typed-byref
+measurements. Four actual PE declarations fail CLR loading and the component's
+corresponding rules. Five initially accepted malformed identity/profile inputs
+remain recorded failures; the repaired candidate rejects all fifteen transport
+controls. Independent review repeats those checks, adds seven refused structural
+mutations and compiles six new shapes with 22 additional fields. Its resulting
+29-row/96-field/55-compiled-offset totals include the baseline 23/74/33; do not
+add them. A new Boolean behavior exposes a real 1/0-versus-true/false failure,
+then passes independent replay after typed Boolean load/store normalization.
+Noncanonical Boolean bytes remain outside the profile. The component trusts the
+PE extractor's declaration facts and does not reopen the PE to verify its
+supplied hash/MVID/Contracts identity; these 15+7 controls are not complete
+untrusted-metadata verification.
+
+Product acceptance must use the single existing type/GC/layout registry and
+full public C03 verifier. Complete native and generated operations must retain
+the same original PE, declared metadata, derived context and copy/boxing state.
+The older 242/484 executions are not rerun by this component; task status,
+declaration schema and implementation authorization remain unchanged.

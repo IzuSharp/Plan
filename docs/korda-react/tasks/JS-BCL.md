@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `9681ba890243fd82f44eb844d57e958c58e1f755`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -492,3 +492,71 @@ Do not rerun or republish the old Dictionary/Queue/HashSet campaigns to inflate
 this continuation. Preserve the full upstream-suite and unexecuted-member gates
 already listed above. Product task status, dependencies and implementation
 authorization remain unchanged.
+
+## Round-four closed generic dependency propagation
+
+Consume Design `bcl-generic-closure-round4.md` after the definition-level inventory
+above. R4-B03 reads actual generic method/type contexts from fixed implementation
+PEs. It reuses the finite permutation/reset and expanding-position-cycle rules
+already established by language implementation §20 and validation §30; the old
+59/20/42 layout campaigns are not repeated or credited again.
+
+The new fifteen entry roots and two explicit demand queries discover 60 distinct
+method contexts over thirty-nine MethodDefs, with seventy-nine root-specific body reads and
+380 reason edges. All 219 System.Reflection.Metadata/PEReader versus native
+reflection comparisons pass: seventy-nine body-byte observations and 140 call/field/
+type token observations. Eleven queries have a finite graph in the selected static
+profile. Six retain an expanding-context frontier. Eight deferral events include
+two contexts later read through independent finite paths. Nine boundary controls
+pass. These quantities describe metadata and seventeen finite native executions;
+they do not increase JavaScript called-key or declaration-row coverage.
+
+An independent reviewer reruns the final fixed scanner/PE with all five result
+files byte-identical. Separate three-position drop/rotation and native 7-versus-70
+overload fixtures independently confirm finite completion, expansion deferral
+and the repaired open-definition join. Their changed-fixture counts remain
+separate from the base publication.
+
+Implement the following increments inside the existing linker/resolution path:
+
+1. Retain both ordered declaring-type and method argument vectors on every
+   reference. Decode TypeSpec/MethodSpec under the source context, then join the
+   target's complete signature under its own open owner and method formals before
+   applying the actual argument vector. A real new failure shows why: Pick(T)
+   and Pick(Int32) are distinct MethodDefs even when T=Int32 makes their substituted
+   signatures identical. The repaired nongeneric/generic overload pairs resolve
+   independently and return 1+2+11+22=36 natively. Resolve
+   real assembly scopes and forwarders; reject ambiguous or unavailable bindings.
+   Bind physical MethodDef/FieldDef tokens to their exact PE revision instead of
+   treating them as stable public symbols across recompilation.
+2. Key generic static fields and type-initialization state by the closed declaring
+   type. The actual Enumerable.Empty<T> → Array.Empty<T> → EmptyArray<T>.Value →
+   .cctor chain differs for Int32 and String even though the open body is shared.
+   Preserve original IL offset, opcode, token/table and closed owner on each edge.
+3. Include required initialization at entry to ordinary static methods on types
+   without BeforeFieldInit, even if their method bodies read no own static field.
+   Preserve static-field-triggered initialization separately. BeforeFieldInit
+   permits a different schedule; do not convert a retention candidate into a
+   claim that a specific initializer ran at a call site.
+4. Compose direct/constructor formal-position dependencies over the whole path
+   to matching ancestor definitions. Permutations, constant resets and transient
+   constructor substitutions can terminate. Constructor-bearing position cycles
+   retain a precise expansion obligation, not a CLR-invalidity diagnosis. Apply
+   the same analysis to field → cctor paths as to call instructions.
+5. Maintain successful decoding, active traversal and deferred context sets
+   separately. A later finite path can satisfy a previously deferred exact
+   context. Do not use a depth or context-count budget as proof of completion.
+   Preserve the originating root-to-obligation edge chain and composed witness.
+6. Keep one open body/template and serve separately requested exact contexts
+   through a revision/policy-bound cache. Reading the demanded context does not
+   erase its next expanding frontier. Preserve closed-array allocation and other
+   runtime requirements separately from metadata completion and execution
+   admission; the new run records 27 array-allocation requirement occurrences.
+
+The reviewed procedure specifies the new fixture transformations, entry depths,
+native results, cctor policy controls and actual PE/body hashes. The new scanner
+does not modify shared C03 code and does not implement product virtual dispatch,
+EH, arbitrary inherited-member binding, dynamic retention, layout construction
+or runtime allocation. Keep those owners and gates intact. The first round-four
+publication's 524-key / 519-row cross-publication ledger remains unchanged, as do
+this task's status, dependencies and implementation authorization.

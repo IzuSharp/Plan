@@ -3,9 +3,61 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.12. Date: 2026-11-30.
+Revision: 3.13. Date: 2026-11-30.
 
-## Reviewed clean-environment technical publication
+## Second reviewed clean-environment technical publication
+
+Design [bbc7d757f5d731156b7f4436800b7a561bac8ec5](https://github.com/IzuSharp/Korda-Design/tree/bbc7d757f5d731156b7f4436800b7a561bac8ec5/docs/korda-react)
+contains the reviewed managed-layout, contextual BCL and real Zod increment.
+Its tree is `a8e175191294efe2782f21a97d4b98afd9f0493b`, equal to the locally reviewed formal-document tree.
+This Plan publication follows `88dac259020156d2aea950c9d1d9b7f829cfd157` and pins
+all 77 normative Markdown files plus the unchanged task graph to that new Design
+commit. The first clean-environment publication below retains its historical
+compiler and evidence identities.
+
+| Line | New reviewed result | Remaining execution boundary |
+| --- | --- | --- |
+| Managed layout/storage | Actual PE/public TypeLayout, 29 total rows/96 fields/55 directly compiled offsets, eight original and one additional Boolean behavior; fifteen plus seven structural refusals. Independent review repairs numeric Boolean typed loads. | Authored component clients and trusted PE extraction; actual C03-generated value operations, general references, byref-like and broader class/external layouts are not accepted by this component. |
+| Contextual BCL closure | Fifteen roots plus two demands, 60 contexts/39 MethodDefs, 380 edges, 219 matching independent metadata checks, seventeen native requests and nine controls. Open-definition matching repairs closed-overload collapse. | Six queries retain expanding frontiers. This is per-query metadata closure; arrays, runtime dispatch, arbitrary contexts and generated BCL execution remain separate. |
+| Real Zod projection | Fourteen roots/forty public C07 types, 26 typed values; 24 TS6/TS7 and 28 C# consumer units, fourteen managed observations and 22 original-library Node scenarios. | Configured schema adapter and data projection; no C06/C03-generated Zod calls or complete open assignability/native conversion. |
+| Independent interop controls | Three member/carrier variants, forged private facts, three root-name aliases, seven managed review values, three native source variants, separate exactOptional positives/negatives, and preservation of original N04 package bytes. | Each review retains its exact projector revision. Source/metadata bridge checks do not replace the earlier full binary package-installation review. |
+
+The component failure and repair identities, actual upstream sources, fixture
+shapes, native expectations, full algorithms and implementation obligations are
+recorded in Design `runtime-layout-round4.md`, `bcl-generic-closure-round4.md`,
+`npm-round4-validation.md`, `interop-implementation.md` and `review-round3.md`.
+The BCL execution coverage does not change merely because more contexts are
+read. Public declarations remain 807 types and no task state or graph edge changes.
+
+### Next connected work after the second publication
+
+1. Integrate real struct/reference defaults, instance fields, nested copies,
+   generic values, explicit reference aliases and nonescaping locations through
+   the same actual PE → public C03 → independent verifier → static JS route.
+   Review malformed copy/type/receiver/lifetime/readonly inputs independently;
+   preserve real counterexamples, repair them and rerun only affected current
+   publications. Do not relabel the completed component as generated execution.
+2. Connect the now-resolved official Array.Empty<T>, EmptyArray<T> initializer
+   and Enumerable.Empty<T> bodies to admitted array allocation/length/reference
+   identity and closed static caches. The new BCL owner has prepared exact native
+   and metadata inputs, including cross-module contexts. New array execution
+   credit requires the original body identities and same-PE differential records.
+3. Exercise real React static prerender interruption/postponement and resume,
+   including fresh-process checkpoint consumption and resource/lifetime behavior.
+   Basic streaming success/rejection/post-shell cancellation remains inherited.
+   New native host behavior must stay distinct from future generated-C# integration.
+4. Continue remaining Full Stack, language, host/debug and consistent-runtime
+   gates from the maintained register. Shared core changes trigger only actual
+   affected current tests and necessary composition. The missing browser binary
+   and failed pinned download do not block Node, CLR or metadata research.
+
+Complete research acceptance remains open. All 75 future tasks stay
+planned_candidate with implementation_authorized false, retaining 74 start,
+438 acceptance and 506 distinct combined edges and the twenty-node longest path.
+Continue after this publication; neither documentation CI nor a checkpoint
+satisfies the user's full research acceptance requirement.
+
+## First reviewed clean-environment technical publication
 
 Design [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react)
 contains the first new reviewed technical increment after cleanup. Its tree is

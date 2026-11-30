@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `9681ba890243fd82f44eb844d57e958c58e1f755`.
+Implement the proposed 0.4.0 declaration contracts from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -266,3 +266,46 @@ nineteen publications or full compiler/source-map publication gate is credited t
 that regression. Retain the earlier R3-L18 and shared-composition gates separately.
 Future changed storage/layout composition must run its affected controls with the
 same PE and complete observations before product acceptance.
+
+## Round-four GC slots, explicit aliases and value copies
+
+Consume the metadata-derived closed geometry in Design
+`runtime-layout-round4.md` together with JS-TYPE-DISPATCH. The new evidence is a
+layout/storage component checked against actual compiled .NET methods; it is not
+generated execution of those C# bodies through the frozen scalar IL compiler.
+
+1. Keep non-reference storage bytes separate from typed strong-reference slots.
+   A reference field occupies the profile's pointer-sized slot, not the referent's
+   allocation size. Nested values translate their complete size and GC-slot map.
+2. Copy value storage and slot containers while preserving the reference objects
+   held by those slots. Nested value reads and stores honor CopyRequired;
+   locations and unboxed payload refs remain aliases into their actual owner.
+   Distinct boxing operations produce distinct identities.
+3. Explicit aliases share derived physical slots: assigning Second at the same
+   offset as First must update First. A nested reference overlay uses the same
+   rule. Independent named-property storage does not implement these aliases.
+   Non-reference unions retain actual shared bytes and exact integer bits.
+4. Refuse unsupported raw byte views over GC-containing storage. The actual
+   MemoryMarshal.AsBytes reference-containing-type refusal is a separate behavior
+   from legal typed field access. Do not turn JS references into numeric pointers
+   or silently expose zero-filled placeholder bytes as managed reference data.
+5. Validate all scoped identities and type/field IDs before publishing a layout.
+   Preserve the five observed initial admission failures, fifteen repaired
+   refusals and independent review scope. A failed derivation publishes no parent
+   row; copied snapshots do not mutate a completed cache entry.
+
+Native direct/nested copies, array load versus element location, independent
+boxes, explicit reference/numeric overlays, raw-byte refusal and equal-layout
+generic identity supply eight complete component comparisons. Independent review
+adds six native shapes and one Boolean-copy behavior. Its Boolean field load
+actually returned numeric 1/0 before repair; the final typed load returns
+true/false, its typed store admits Boolean values and writes zero/one, and
+noncanonical raw Boolean bytes remain explicitly outside the profile. The same
+independent PE/native records pass after repair. The component's 15 original and
+seven reviewer-added structural refusals depend on trusted PE extraction and do
+not authenticate the supplied PE/MVID/Contracts identities themselves.
+Integration still
+requires real imported IL, canonical Copy/Load/Store/Box operations and the shared
+Runtime on the same PE. General raw aggregate memory, byref-like fields, broader
+GC layout categories, source maps and other hosts remain separate gates. This
+increment does not change planned-candidate status or product authorization.

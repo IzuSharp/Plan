@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `9681ba890243fd82f44eb844d57e958c58e1f755`; JS-C07 wire 0.3 in Design
+Design revision: `bbc7d757f5d731156b7f4436800b7a561bac8ec5`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -233,3 +233,31 @@ merged declarations, intersections/indexers and resource/cancellation behavior
 remain explicit work. Do not erase an unresolved relation or infer a general write
 rule by stripping undefined from a readonly read. Next mature-package requests
 must establish their own exact source/version and native-runtime evidence.
+
+## Real Zod and private-facts admission increment
+
+Design R4-N05 extracts 14 actual Zod 4.6.7 schema input/output roots into 40 public
+C07 types from 171 tracked inputs, then independently admits 26 projected values.
+Preserve the distinct input/output domains of transforms/defaults, exhaustive
+record keys, partial/required mapping, readonly members and explicit null.
+Ordinary Zod optional permits present undefined; exactOptional retains CanOmit but
+forbids that write. Keep the independent write domain, including its complete
+undefined union, and represent omission separately. The actual two-compiler
+TS2375 and generated C# CS0029 exact-optional negatives are mandatory regressions.
+
+A private projection fact file cannot prove its own admission with a success flag
+and copied graph hash. Bind it to the precise typed consumer result; the research
+bridge now reruns the fixed consumer and compares output bytes before generation.
+Retain its actual string-to-number fact mutation refusal. The original R4-N04
+consumer/producer and 0.0.4 package bytes remain frozen; its added bridge guard is
+a separate increment, not a silent replacement of the old artifacts.
+
+Pass exact native keys and all read/write/presence facts to JS-BINDING-GENERATOR.
+Its emitter owns collision-free managed names, escaped parameters and mutable/
+readonly carrier surfaces across the complete type, method and member scopes.
+R4-N05's real case-distinct/keyword/mutable-array counterexamples and keyword,
+carrier-name and facade-container root aliases must compile after projection; do not drop a property or broaden
+its type to avoid an emission failure. The 24 TS and 28 C# baseline consumers,
+plus separate exact-optional positives/negatives, are data-projection evidence.
+The 22 original-library Node observations belong to the native lane; they do not
+prove C06/C03 execution or a general open-library facade.

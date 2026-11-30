@@ -1,10 +1,66 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.12, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.13, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed technical continuation
+## Current reviewed layout, generic-context and Zod continuation
+
+Design [bbc7d757f5d731156b7f4436800b7a561bac8ec5](https://github.com/IzuSharp/Korda-Design/tree/bbc7d757f5d731156b7f4436800b7a561bac8ec5/docs/korda-react),
+tree `a8e175191294efe2782f21a97d4b98afd9f0493b`, publishes the second reviewed increment after cleanup.
+It follows Design `9681ba890243fd82f44eb844d57e958c58e1f755` without replacing its original execution
+identities. This Plan revision continues published
+`88dac259020156d2aea950c9d1d9b7f829cfd157`; its containing commit and existing
+PR #42 identify the new Plan publication. All 77 normative Markdown files and the
+graph pin the actual new Design SHA. Both existing PRs remain open and unmerged.
+
+The new layout record establishes actual PE metadata/public TypeLayout to a
+separately authored storage component. Independent additional C# shapes yield
+29 observation rows, 96 fields and 55 compiled offset checks, including the
+original 23/74/33. Eight original behaviors plus one new Boolean-copy behavior
+match native execution. The Boolean typed-load failure and five original
+admission failures are repaired; fifteen original and seven added structural
+refusals pass. The PE extractor remains trusted. This is not generated execution
+of the layout clients through C03, nor complete untrusted-PE verification.
+
+Actual closed generic propagation adds fifteen entry roots and two exact demands:
+60 method contexts over 39 MethodDefs, 380 reason edges and 219 matching native
+metadata comparisons. Seventeen finite native requests and nine boundary controls
+pass. Six queries retain explicit growth frontiers; no depth cutoff establishes
+completion. A real overloaded-member collision proves that the MemberRef must
+join its open definition before closed type substitution. Independent 7/70
+bodies and three-position finite/growing transitions confirm the repair. These
+metadata/native results add no JavaScript BCL member credit; 64 current-body rows
+and the separate 524-key/519-row historical ledger union remain unchanged.
+
+Real Zod 4.6.7 supplies fourteen configured input/output roots, forty public C07
+types and twenty-six typed projection values. Twenty-four TS6/TS7 consumers,
+28 C# consumers, fourteen managed observations and 22 original-Zod Node scenarios
+pass in their respective lanes. Additional exactOptional, source-content and
+independent review controls preserve omission/undefined/null, transform/default
+behavior, injective names across all scopes and the fixed consumer-to-projector
+trust boundary. Seven actual review defects are repaired: three member/carrier
+source failures, forged facts and three root-name collisions. The guarded R4-N04
+bridge preserves its producer/consumer and original 0.0.4 packages; new source/
+metadata comparisons are distinct from the earlier binary installation review.
+No new C#-generated-JavaScript Zod invocation is claimed.
+
+The exact source, failure, algorithm and independent-review identities are in
+Design `runtime-layout-round4.md`, `bcl-generic-closure-round4.md`,
+`npm-round4-validation.md` and the new `review-round3.md` section. Public contracts
+remain aggregate 0.4.0 / 807 types; C03 wire 0.2 and C07/C10 wire 0.3 are unchanged.
+The 75 planned candidates, product authorization flags and graph topology remain
+unchanged. No experimental code, generated output or raw report is published.
+
+[The next connected work](research-plan.md#next-connected-work-after-the-second-publication)
+is already active: actual value loads/copies/locations through the common public
+C03 pipeline; original Array.Empty<T>/Enumerable.Empty<T> bodies and their closed
+static array caches; and real React prerender/abort/resume lifecycle boundaries.
+The existing browser executable/download block remains bounded to fresh browser
+work. Remaining language, Full Stack, build/debug and final integration gates
+remain open. Publication is not full research acceptance or a stop condition.
+
+## First reviewed clean-environment technical continuation
 
 The new Design publication is
 [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react),
