@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`e8066fdef6ea45dd97120e30919a085c62b76771`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -137,3 +137,37 @@ bundle. Printing does not add any application runtime helper by itself.
 Return package pins/license notices, fixture provenance, exact commands and
 provider-upgrade compatibility findings. Do not broaden a provider upgrade into
 an unreviewed semantic IR schema change.
+
+## Round-four static output and actual printer-content identity
+
+Consume Design `runtime-rebuild-generic-null-round4.md`. The new finite compiler
+uses a newly built 807-type Contracts DLL and real verified C03 wire 0.2 records.
+It does not inherit the preceding compiler's 611-record results. The independent
+consumer emits JavaScript functions and fixed control-flow blocks from public
+RegionBody operations; its generated block switch is not a runtime IL or C03
+expression interpreter. Babel prints ordinary and compact output, and both are
+parsed again before publication.
+
+Independent same-PE native and both generated formats pass 33 input records,
+with 202 actual body calls in each JavaScript format. Preserve captured operand
+order and explicit nonnull operations; the printer must not invent a nonnull
+check for direct calls. Unsupported typeof(T)/ldtoken imports publish no C03,
+so their 24 native observations supply no emitter execution credit.
+
+The initial recipe bound package versions and the lockfile but omitted installed
+package bytes. Recipe `core-rebuild-01/static-js/2-package-content` corrects that
+by recording real paths, sizes and SHA-256 hashes for 165 resolved files and
+fingerprinting their ordered path/hash pairs across eleven actual Babel packages,
+alongside consumer, runtime template,
+identity, Contracts, Protocol and Verifier identities. Preserve returned-source
+load observations separately from CommonJS disk-only checks; the aggregate does
+not claim to cover the entire host operating system.
+
+Only consumer source changes in this correction. The same 33 input records are
+actually replayed; all five canonical and five proof artifacts remain byte-identical,
+while manifests and generated outputs carry the new recipe. The author also
+re-emits the existing source-route publication and runs its same nine inputs in
+both formats against preserved same-PE native output, with no new Roslyn or native
+execution. These affected repeats add no distinct input or BCL-member credit.
+They do not restore the historical framed-worker, maps, module-transform or
+browser suites. Task status, authorization and dependencies are unchanged.

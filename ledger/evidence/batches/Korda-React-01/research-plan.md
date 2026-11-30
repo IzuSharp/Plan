@@ -3,9 +3,64 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.19. Date: 2026-11-30.
+Revision: 3.20. Date: 2026-11-30.
 
-## Eighth reviewed clean-environment technical publication
+## Ninth reviewed clean-environment technical publication
+
+Design [e8066fdef6ea45dd97120e30919a085c62b76771](https://github.com/IzuSharp/Korda-Design/tree/e8066fdef6ea45dd97120e30919a085c62b76771/docs/korda-react),
+tree `13897843a2faf0ecc2f4de8a049b60d78350a770`, records a newly built finite public-C03 compiler and its current
+generic-owner/null execution. This Plan revision follows `59b3affef90c4041b498803a4b42dabc59f81a31` and
+pins all 77 normative Markdown files and the graph to the actual Design commit.
+The public declarations, 75 planned-candidate states, authorization flags and
+dependency topology are unchanged.
+
+| Research question | Actual reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| New shared pipeline | Sixteen unchanged declaration units compile to 807 public types; new Producer, independent Verifier and static Babel consumer execute real public C03. | New binary/source/recipe identities; no inherited acceptance from the older 611-record replay. |
+| Generic-owner and null calls | Five publications pass 33 fixed-PE records in each native/ordinary/compact lane; 202 actual body calls per generated format. Exact inputs, source, six opcode changes, exceptions and traces are preserved. | Finite Int32/Object closed-owner behavior. Source-local roots have zero IL locals; direct-null Constant does not read this or T. |
+| Effects and independent admission | Original parent-effect defect is independently rejected after repair; three new schema and five new semantic controls return their expected refusals, with no canonical/proof artifacts or target execution. | Eight new definitions; the older twenty-one independent object controls remain unexecuted. Verifier development gaps are separately classified. |
+| Actual installed toolchain identity | Recipe 2 binds eleven Babel/dependency packages and 165 files. Same 33 inputs pass again, 260 pins stable; five C03 plus five proof artifacts stay identical. | Consumer-only identity change, no new input/BCL coverage. Real paths enter the local recipe digest; 122 source-byte and five CommonJS disk-only load observations remain distinct. |
+| Source-to-Emit route | Producer author executes the same nine owner input records across three roots through actual Roslyn Emit, independent admission, same-new-PE CLR and both JS formats. | Author execution, distinct scope/version/physical PEs. Recipe-2 repeat re-emits and runs only JS against retained native records. |
+| Generic type-context boundary | typeof(T) derivative has 24 native observations, including successful selected null direct calls; two actual current Producer requests refuse ldtoken before C03. | No universal CLI/JIT claim, no generated behavior and no internal compiler exception. |
+| Typed package continuation | Original Zustand executes five native schedule steps with two callbacks and none after unsubscribe. Fresh typed extraction/compilation work continues separately. | Baseline has zero managed/C07/C03/generated calls. Callback count after release is not off()'s incidental return value. |
+
+Complete source definitions, ordered inputs, algorithms, current identities and
+actual outcomes are in Design `runtime-rebuild-generic-null-round4.md`. Raw outputs,
+temporary prototypes and PEs remain outside both formal repositories. The BCL
+union is still 529 keys / 524 rows, historical across publications rather than
+a whole-union current replay. Product implementation remains unauthorized.
+
+### Next connected work after the ninth publication
+
+1. Continue from the verified finite rebuilt profile with exact generic constraints,
+   type-context operations, reference CFG/call-return lifetimes and constructor
+   EH. Preserve explicit profile refusals and source/PE identities. Add evidence
+   only for actual admitted and executed operations; do not silently transfer the
+   older arrays, values, interfaces, byref or async results to the new core.
+2. Complete actual TS6 public-Checker extraction and independent C07 consumption
+   for the original Zustand subscribe/listener/returned-unsubscribe route. Generate
+   and compile strong C# bindings from those facts. Keep binding compilation,
+   native package behavior and generated managed execution separately observed.
+   C06 call plans must join real C03 nodes/types, not guessed identifiers.
+3. Extend the shared research compiler with the finite existing public
+   native-call/delegate operations required by that route. Preserve callback
+   identity, exact arity/types, original provider execution, explicit lifetime
+   and returned callable invocation. Independently execute the complete schedule,
+   including no callback after unsubscribe, before claiming foreign integration.
+4. Repeat obligations affected by each shared-core or recipe change, using their
+   exact current input and provider revisions. The older twenty-one independent
+   managed-object admission controls stay open; unrelated new controls do not
+   silently discharge that gate. Broader dispatch/variance/constraints and
+   hostile-input/registration behavior require their own review.
+5. Continue generated Full Stack async/EH, resource ownership and HTTP/browser
+   transport from the reviewed native occurrence/ancestor policy, retaining
+   provider failures and distinct completion/bytes/disposal observations.
+6. Retain the complete language/BCL, React Props and Linux build/debug/package
+   register. The existing browser block does not prevent CLR/Node research.
+   Continue after this publication and CI; neither closes full research acceptance
+   or authorizes product implementation, merge or release.
+
+## Eighth reviewed clean-environment technical publication (historical)
 
 Design [c2ac675137d7fbb6fbcad6c4c932a5313627d0ff](https://github.com/IzuSharp/Korda-Design/tree/c2ac675137d7fbb6fbcad6c4c932a5313627d0ff/docs/korda-react),
 tree `44c45b30c7d38c3aeb69c82b6ebe9e9f410c787f`, records the exact generic declaring-owner repair and its

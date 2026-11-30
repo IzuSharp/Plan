@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`.
+Implement the proposed 0.4.0 declaration contracts from Design `e8066fdef6ea45dd97120e30919a085c62b76771`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -384,3 +384,35 @@ emitted PEs and retains that different identity boundary. Independent existing
 611-record fixed-PE replay passed, and 152 files across eighteen publications
 matched the preceding interface candidate byte for byte. These are finite
 research results, with no new BCL-member credit or product authorization.
+
+## Round-four rebuilt finite importer and generic null-receiver evidence
+
+Consume Design `runtime-rebuild-generic-null-round4.md`. The rebuilt single
+Contracts assembly contains the unchanged 807 public types with a new
+DLL identity; C03 remains wire 0.2. The new `rebuild-01-managed-i32` implementation
+is independently evidenced and does not inherit the preceding compiler's
+611-record results or its broader supported profiles.
+
+The current route resolves original PE members and imports actual RegionBody
+records. Exact declared-owner lookup uses the declaring generic definition,
+DeclaredOnly, module and token; tokens remain physical selectors. Compile-time
+stack propagation, captured operands and typed CFG spills feed the common public
+IR. The original Object constructor is an imported body. Independent same-PE
+execution passes 33 records in native .NET and each static JavaScript format,
+with 202 actual body calls per JavaScript format. The author separately executes
+the same nine owner inputs through real Roslyn Emit; this adds no input definitions.
+
+For nonvirtual callvirt, capture the receiver and every argument before the
+explicit nonnull operation. Direct call must not gain that check. The observed
+generic null receivers reach a body that reads neither this nor its type context;
+retain that exact body/runtime scope instead of inferring general CLI validity.
+A separate typeof(T) derivative has 24 actual native observations. Both derivative
+PE imports actually stop at ldtoken with a profile refusal, without C03, proof or
+JavaScript. Native success does not close that import boundary.
+
+Preserve the initial missing child-effects defect and the final Verifier's
+CHILD_EFFECTS rejection of its old canonical. Distinguish that Producer defect
+from overstrict Verifier development rules, environment approval rejection and
+compiler warnings. Recipe 2 repeats the same 33 fixed-PE inputs after binding
+actual emitter package contents; it adds no distinct coverage. Product task
+status, authorization and dependencies remain unchanged.

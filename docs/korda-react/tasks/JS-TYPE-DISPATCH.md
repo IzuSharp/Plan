@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`.
+Implement the proposed 0.4.0 declaration contracts from Design `e8066fdef6ea45dd97120e30919a085c62b76771`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -495,3 +495,32 @@ Existing interface/class/value/generic-cache/Tuple obligations account for the
 credit. The nine input records contain no method-generic method, and generic
 null-this has no new conclusion here. The interrupted 21 independent object
 controls remain unexecuted. Task identity, dependencies and status are unchanged.
+
+## Round-four rebuilt closed owners and bounded generic null observations
+
+Consume Design `runtime-rebuild-generic-null-round4.md`. The rebuilt 807-type
+Contracts DLL and finite `rebuild-01-managed-i32` compiler have new identities,
+while public C03 wire 0.2 remains unchanged. Earlier 611-record results and the
+old interface/value/array profiles are not acceptance of this rebuilt registry.
+
+Resolve open parameters by exact declaration owner and ordinal. Preserve closed
+nominal allocation types, substituted base views, instance field slots and
+closed-owner static storage in one registry. Original constructor bodies execute;
+Object construction is not replaced by a name shortcut. The same-number members
+in the three owner assemblies retain their distinct modules and declarations.
+
+Independent native, ordinary JavaScript and compact JavaScript execution passes
+33 records, with 202 generated body calls per format. The generic null-receiver
+PE pair differs only at six callvirt-to-call opcode bytes. Captured receiver and
+argument effects precede the explicit callvirt check. Direct calls reach the
+actual body, which returns 61 without reading this or its generic context.
+Source-local spelling lowers to dup/branch in this fixture; it does not establish
+a new managed-local lifetime or a general generic-null-this rule.
+
+The adjacent typeof(T) body has 24 native observations, including closed Int32
+and Object results for null direct calls. Both actual importer requests refuse
+ldtoken before publishing C03. That native evidence does not establish generated
+type-handle operations, reflection, arbitrary generic constraints or broader
+runtime dispatch. Recipe 2 replays the same 33 generated inputs after a printer
+content-fingerprint correction, with no runtime semantic change or new distinct
+inputs. Product status, authorization and graph stay intact.

@@ -1,6 +1,6 @@
 # JS-SOURCE-MAPS — Original C# origins and composable source maps
 
-Design baseline: [c2ac675137d7fbb6fbcad6c4c932a5313627d0ff](https://github.com/IzuSharp/Korda-Design/tree/c2ac675137d7fbb6fbcad6c4c932a5313627d0ff/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e8066fdef6ea45dd97120e30919a085c62b76771](https://github.com/IzuSharp/Korda-Design/tree/e8066fdef6ea45dd97120e30919a085c62b76771/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; use the graph's final pin.

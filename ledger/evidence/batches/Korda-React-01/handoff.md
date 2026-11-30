@@ -1,10 +1,68 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.19, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.20, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed generic declaration-owner publication
+## Current reviewed rebuilt-core and generic-null publication
+
+Design [e8066fdef6ea45dd97120e30919a085c62b76771](https://github.com/IzuSharp/Korda-Design/tree/e8066fdef6ea45dd97120e30919a085c62b76771/docs/korda-react),
+tree `13897843a2faf0ecc2f4de8a049b60d78350a770`, publishes the ninth reviewed technical increment after cleanup.
+This Plan revision follows `59b3affef90c4041b498803a4b42dabc59f81a31`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the graph
+pin this actual Design commit. Both PRs remain open and unmerged.
+
+`runtime-rebuild-generic-null-round4.md` records the newly written research
+compiler's own evidence. Sixteen unchanged declaration units compile to a new
+Contracts DLL with 807 public types. Aggregate 0.4.0, C03 wire 0.2 and C07/C10 wire
+0.3 remain unchanged. The new Producer, independent Verifier and static Babel
+consumer use actual public BoundModule/RegionBody records. The historical 611
+records and 152 artifact comparisons belong to the older implementation and do
+not transfer acceptance to this finite rebuilt profile.
+
+Independent current execution runs all six stages for five publications:
+import, verification, emission, same-PE CLR, ordinary JS and compact JS. All
+**33 records per lane** pass, with ordered value/exception/trace agreement and
+**202 actual managed-body calls per generated format**. Nine records reuse the
+original generic-owner definitions with newly built fixed PEs; 24 select
+Int32/Object generic null receivers under the exact six-opcode callvirt/call pair.
+Source-local methods optimize to stack operations, so no typed IL-local storage
+coverage is claimed. Direct-null success describes the selected Constant body,
+not a universal generic rule. Host trace-field operations are separately counted.
+
+A real parent/child-effect defect is repaired, and the final Verifier actually
+rejects the original canonical with CHILD_EFFECTS. Separate Verifier development
+restrictions retain their own classification. Eight newly authored schema/semantic
+controls are actually refused at their expected rules with no canonical/proof or
+target execution. The older twenty-one independent object controls stay unexecuted.
+
+Source review also repairs recipe identity: eleven actual installed Babel packages
+and 165 files enter the content fingerprint. Only consumer source changes among
+260 pinned assets. The same 33 inputs pass again on recipe 2, while five C03 and
+five proof artifacts remain byte-identical. Independent load review distinguishes
+122 returned-source observations from five CommonJS disk-only observations.
+The current execution receipt is
+`f807cc7d4358890e0788438f6e16b5c017911ee1f7240a692a7d3f09b22dff64`;
+the independent read-only review is
+`0843caa45a1c7464710b507a8673e1a7079bdd5c3376b8d496474ca9d9edccc3`.
+
+The Producer author separately executes the same nine owner inputs through real
+Roslyn Emit and same-new-PE native/two-JS comparison. After recipe 2, only emission
+and both JS lanes repeat against retained native output; Producer, Roslyn and
+native do not rerun in that source-route check. A separate typeof(T) body has 24
+native observations, followed by two actual current import refusals at ldtoken;
+it has no generated result. Original Zustand's five-step native baseline has two
+callbacks and none after unsubscribe, with no managed/C07/C03/generated execution.
+
+No new BCL-member credit is added; the historical union remains 529 keys / 524
+rows. All 75 tasks remain planned candidates with implementation authorization
+false. The 74-start/438-acceptance graph, including 506 distinct combined edges,
+is unchanged. [Next connected work](research-plan.md#next-connected-work-after-the-ninth-publication)
+continues exact type/context/lifetime behavior, actual typed foreign callbacks,
+generated Full Stack transport and the complete remaining register. Publication
+and CI do not end that work or restore unexecuted historical capabilities.
+
+## Eighth reviewed generic declaration-owner publication (historical)
 
 Design [c2ac675137d7fbb6fbcad6c4c932a5313627d0ff](https://github.com/IzuSharp/Korda-Design/tree/c2ac675137d7fbb6fbcad6c4c932a5313627d0ff/docs/korda-react),
 tree `44c45b30c7d38c3aeb69c82b6ebe9e9f410c787f`, publishes the eighth reviewed technical increment after cleanup.

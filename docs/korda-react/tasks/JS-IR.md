@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `e8066fdef6ea45dd97120e30919a085c62b76771`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -402,3 +402,34 @@ supplies their physical tokens. Do not strengthen that evidence by inventing
 token-bearing field origins. No new admission controls, generic-null conclusion,
 method-generic coverage or BCL-member credit follow from these class-owner inputs.
 Task state and product authorization remain unchanged.
+
+## Round-four rebuilt public transport and independently checked effects
+
+Consume Design `runtime-rebuild-generic-null-round4.md`. The unchanged declarations
+for 807 public contract types were rebuilt into a new DLL, with C03 wire 0.2 intact.
+The private `korda.research.c03-bundle/1` envelope carries real BoundModule and
+RegionBody records for the finite `rebuild-01-managed-i32` profile. Its new
+implementation identity does not inherit the previous compiler's 611-record
+results or broader admission boundaries.
+
+Use one strict Wire reader and canonical serializer. Module-qualified symbol
+framing retains exact UTF-16 fields; local IDs resolve only in their owning
+module. MethodBody, field Signature and TypeShape dependencies use separately
+domain-tagged hashes of the corresponding public records. Schema validity and
+matching hashes do not substitute for semantic checks or prove IL correspondence.
+
+Union each expression's own effects with all evaluated operands, including the
+outer and inner intrinsic metadata. The initial Producer omitted child effects
+from some Store parents. Its preserved old output is actually rejected by the
+final independent Verifier as CHILD_EFFECTS, with no canonical or proof. Keep the
+separate corrected Verifier restrictions on calling convention, dependency
+consumers, Default and nested spill stores classified as development false refusals.
+
+Eight newly authored independent controls actually reject three schema defects
+and five entry/closed-owner/allocation/dependency/branch defects under their
+intended rules. Semantic controls use refreshed valid content pins. They execute
+no target and do not replace the twenty-one older independent managed-object
+controls, which remain unexecuted. The positive 33-record three-lane result and
+consumer-only recipe-2 affected repeat retain their separate execution identities;
+the latter requires no duplicate Verifier-control credit. All recorded task state,
+product authorization and graph dependencies remain unchanged.
