@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -186,7 +186,7 @@ not automatically admit original public facade rows. Design
 text/encoding, Regex and time/globalization closure. Keep these failures visible;
 adding plan tasks or counting successful requests cannot close untested members.
 
-The new exact row join covers 231 declarations from 233 exact keys across
+The new exact row join covers 277 declarations from 281 exact keys across
 B01/B02/B03/B04/B05/B06/B07/B09/B11/B18/B20/B21. E01/E03b/E06/E07 supply the original
 92 rows. E08 adds 32 public CompareInfo rows; E09 adds 20 keys joining 19
 Encoding/Decoder and dependency rows, because the Fallback accessors share one
@@ -195,15 +195,28 @@ row; its two observed ToString virtual-slot entries remain outside the direct
 method-reference row count. E11 adds seven instance replacement/Result and five
 scoped String rows. E02b adds two exact Double infinity predicates; E12 adds 22
 rows after prior-record overlap: fifteen B21 Encoder/fallback and seven B06
-Char/Rune/String rows. Decoder and Encoder Fallback each share their accessor row.
-Twenty-seven distinct public dependency keys remain outside the selected types,
-plus seven private decode/representation/throw/weak-storage dependencies.
+Char/Rune/String rows. E13 adds 15 B21 rows: six public Encoder/Decoder Span
+entries, two ASCII factory entries and seven positively invoked UTF-8 one-shot
+dependencies. Its 83 registered private-manifest keys yield 58 directly referenced
+and invoked keys; the 25 uninvoked registrations receive no E13 credit.
+E14 adds 31 rows after the earlier AddRange overlap: 28 further List rows, two
+Array dependencies and a List/null-only ToList row. Its 45 exact private-manifest
+keys all have static references and positive calls; 34 selected keys join 32
+rows. Decoder/Encoder Fallback and List Capacity/Item each share their accessor row.
+Thirty distinct public dependency keys remain outside the selected types,
+plus fourteen private decode/representation/throw/weak-storage/list-storage dependencies.
 Every joined key is registered,
 statically referenced and observed in both passing variants of its named publication.
 This is not an arithmetic increase over the older 336-row total: overlap and
 provider revisions require a separately reconstructed aggregate. Most selected
 declarations still need implementation and branch assertions. CompareInfo's
-finite culture/option profiles, UTF-8 Decoder/Encoder's tested array/state/fallback routes
+finite culture/option profiles, UTF-8/ASCII Decoder/Encoder's tested array/span/state/fallback routes
 and invariant Regex match/capture/collection/split/replacement routes do not close
 their complete families. E11's casing uses an invariant culture profile and its
 Format(String,Object) binding admits String/null arguments, not general formatters.
+E13's seven explicit ASCII one-shot rejection controls remain separate from its
+1,122 positive semantic requests and do not admit those one-shot methods.
+E14's 1,275 semantic requests preserve source callbacks, live storage, physical
+array bounds, tail clearing and original assertions; twelve uncaught localized
+message differences are explicitly excluded. Its two non-List ToList rejection
+controls stay separate. General ToList and complete collection families remain open.

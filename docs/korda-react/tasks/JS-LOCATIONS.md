@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement JS-C03/05 version 0.2.0 from Design `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -102,3 +102,40 @@ obligations above remain required at JS-LANGUAGE-COVERAGE; they are delegated to
 that algorithm owner, not dropped. This packet owns typed value copying, boxes,
 reference cells/location capture and defensive-copy lowering. Its component tests
 consume frozen contiguous-storage fixtures without an acceptance cycle.
+
+
+## R3-L13 reviewed TypedReference research subset
+
+Actual emitted mkrefany/refanyval/refanytype now use an exact descriptor plus
+managed location in the shared research compiler. Carrier copies alias storage;
+ToObject boxes a snapshot. Actual byref-like metadata rejects prohibited boxes and
+array elements. Refanyval has Read and Throw effects, including the independently
+found wrong-type case. Preserve that effect and location/type identity through
+all later transformations; a passing runtime case does not supply a complete
+lifetime proof.
+
+The ten groups contain 116 actual .NET/generated inputs per output, including
+five unchanged Roslyn source programs, seven unchanged Runtime methods (24 source
+assertion sites, 26 executed adapter assertions), six original PE-source inputs
+and one executable nested-reference PE. Eight PE and nine source negatives retain
+exact diagnostics. Independent review rebuilt the mutant bytes and checked the
+implementation and effect delta. ILVerify's four Code=None capability diagnostics
+are not verification success. Design language-validation-round3 §§21–23 records
+the shared hashes and 3,079-input combination.
+
+CB-23 acquires this bounded association only. Managed/native varargs, public C03
+TypedReference, general lifetime analysis and physical-address interop remain
+required work. This result does not change planned-candidate product status.
+
+
+### Round-three reviewed isolated pinned clearing
+
+R3-L15 records an independently reviewed four-file candidate for the actual
+Roslyn pinned-local zero-clear pattern. Fifty-seven source/PE inputs pass both
+static outputs with full raw .NET equality, including both rounds of retained
+independent null-comparison failures. Seven unchanged PE variants are rejected
+by the narrower proof profile although CLR executes them; three signed-address
+controls reach an explicit capability diagnostic. Zero-value facts do not relax
+general byref assignment. Shared composition, full lifetime proof and native
+address ordering remain pending. See Design language-validation-round3 §24;
+this evidence does not change task state or the 193/24 row classifications.

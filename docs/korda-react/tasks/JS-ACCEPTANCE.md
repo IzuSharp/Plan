@@ -1,6 +1,6 @@
 # JS-ACCEPTANCE — Reconcile complete coverage, independent review and product evidence
 
-Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

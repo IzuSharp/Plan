@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed contracts0.2.0 from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`.
+Implement proposed contracts0.2.0 from Design `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -127,3 +127,16 @@ negative controls; default/abstract/virtual/protected runtime requirements are
 not erased. Four emitted libraries then run through PE import/JS with ten
 current-.NET comparisons. This is stronger than a current-reference positive,
 but is not an old-CLR execution claim.
+
+
+## R3-L13 static-IL extension admission
+
+The reviewed ordinary importer decodes actual mkrefany/refanyval/refanytype and
+retains source/external IsByRefLike metadata. Eight preserved PE negatives and
+nine C# diagnostic sets distinguish exact typed-profile rejection from the CLR's
+actual behavior; the executable nested-TypedReference PE remains an admitted
+positive even though C# source forbids that construction. Do not infer a CLR JIT
+rejection from every typed-profile rejection or treat ILVerify Code=None as a
+successful proof. The five unchanged Roslyn TypedReference programs execute; this
+does not close the OperationKind.None source-adapter obligation in CB-24.
+See Design language-validation-round3 §21 for review, provenance and limitations.

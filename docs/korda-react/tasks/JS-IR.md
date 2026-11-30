@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -194,3 +194,16 @@ reject under the final verifier. All 352 new/regression inputs pass four outputs
 with the documented exception-message exclusion and no residual EH frames.
 All generic combinations, lifetime proofs, other node families, optimizer legality
 and cross-module canonical consumption remain required by this packet.
+
+
+## R3-L13 private effect correction remains separate from C03
+
+Independent review found a throwing refanyval represented as Read-only in the
+ordinary typed-CFG prototype. The repaired TypedReferenceLocation declares Read
+and Throw; 51 actual nodes across ten groups satisfy the projection check and the
+original wrong-type runtime input still takes its InvalidCastException path.
+An effect-removal mutation fails the check. This precise invariant is not a full
+effect/lifetime verifier. Public C03 still explicitly rejects unimplemented
+TypedReference/ManagedVarArgPack families; the ordinary 116-input success cannot
+silently widen canonical admission. Design language-validation-round3 §21 records
+the reviewed delta and the combined shared regression.

@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.4, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.5, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -182,6 +182,16 @@ consume reviewed Design f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4, exact content
 tree 8abc92b7c62dbdebf73ac339b4a309f4cf5c378c. The remote tree equals the reviewed
 local content; existing ordinary-prose document routing selected zero checks.
 
+Published Plan is d997ba734c48c25f2a57a6f1d3f014086e16aab8, exact tree
+6cb32e107c6bfc9f877eb40570bb8c3fdba8b26e. Its committed full PR diff passed
+seven checks, including 54 self-tests, in 25.94 seconds. Exact-head remote
+Documentation CI succeeded for
+[Design](https://github.com/IzuSharp/Korda-Design/actions/runs/46312479367) and
+[Plan](https://github.com/IzuSharp/Plan/actions/runs/46312680637).
+Both original PR descriptions retain the earlier historical delivery and now
+identify this fourth checkpoint. No merge or product acceptance is inferred.
+
+
 | Domain | Reviewed observation and retained boundary |
 | --- | --- |
 | Nested cleanup | Real replacement source exposed illegal rejection and lost pending/catch state. The repaired linked-transfer/catch ownership rules pass original and controlled corpora plus eight independent source cases; original Task.Yield has two valid schedules. |
@@ -210,6 +220,66 @@ branches replace the corresponding active work at checkpoint three; all historic
 observations retain their original scope and hashes. Complete round-three research
 acceptance remains open. Product Korda stays read-only; all 75 task states and
 implementation_authorized=false remain unchanged.
+
+## Round-three checkpoint five: typed storage and effective runtime metadata
+
+This increment follows Design f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4 and Plan
+d997ba734c48c25f2a57a6f1d3f014086e16aab8. Both existing review PRs remain the
+delivery surface. The current main revisions were rechecked and remain Design
+ca66e1150122377a893d44b0c6456cabaa2e4233 and Plan
+ab712769a54d1870a73c07f2b8f356aa4821d545. Product Korda remains read-only.
+
+The reviewed Design increment is
+[`7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react),
+with exact content tree `4260938c3c89583c88e001208ad0d8480f3223ca`.
+The published tree equals the complete reviewed local tree. Its committed PR diff
+uses the existing ordinary-prose route: zero selected checks, completed in
+0.017 seconds. All 77 normative Plan documents and the graph now pin that Design
+revision. This structural check is separate from the semantic experiments below.
+
+| Area | New concrete evidence and limit |
+| --- | --- |
+| Array/interface identity | 1,297 exact assignment observations per variant, including signed/unsigned same-width and enum arrays; this is not every array interface operation or non-SZ metadata. |
+| TypedReference | 116 original/owned source and actual-PE observations per variant; source/PE rejection controls, preserved nested references and Read+Throw effect repair. Public C03 profile, lifetime and vararg acceptance remain separate. |
+| Constrained equality | 1,537 full-record comparisons plus independent null/interface/array/delegate controls; receiver boxing, actual nested ValueType.Equals dispatch and null receivers are repaired without blanket primitive unboxing. |
+| Observation and integration | Forty-four observer inputs fix nullable labels/actual type/public-field observation only. The stable combined compiler passes 3,079 inputs per variant in sixteen groups; semantic credit stays with the corresponding source tests. |
+| Encoding spans | E13 passes 1,122 inputs per variant with 243 explicit expectations, original Runtime methods and independently reproduced ASCII tables; uncalled one-shot/other-encoding members remain excluded. |
+| List source closure | E14 passes 1,275 inputs per variant in its declared comparison domain; 1,263 are complete raw matches, twelve differ only in localized uncaught messages. Independent review verifies 35 original List members, 62 source spans, 164 original assertion calls/166 counting units and two outside-positive ToList guards. |
+| Exact member join | 281 directly referenced and positively called exact keys map to 277 selected declaration rows. Historical attempted/registered/slot-only counts and the 11,076-declaration target remain distinct. |
+| Effective JSON metadata | E04 passes 281 full-record inputs per variant/host and a separate fresh capacity control. It executes actual compiled modifiers and mutable metadata, equivalent-options cache identity, recursive/failing configuration, exact collection validation, typed value entries and per-request cleanup in Node and Chromium; original Runtime tests and independent native controls remain the oracle. |
+| Review repairs | Original metadata property-type/duplicate-row/root-key false accepts now reject under a strengthened typed-identity gate. Additional null/foreign-type/foreign-options resolver controls distinguish cached null from cached exceptions. The original failed controls and subsequent fixed inputs remain separate evidence. |
+
+The stable shared runtime is
+500064e2d57b1671274f68ccef30f15101d41a1739ca95f64110aa733475bc83,
+lowering 36b4cb383f738cb90f54293781da4b450d4059f21441078427464a36db00f7a1,
+and compiler host b5c4f82dedf22e0acbe9d82b83dd9a5452b4cf0e8aa7f4568d23186ea6930ffc.
+The existing contracts remain 0.3.0, C10 wire 0.3 and C03/C07 wire 0.2. New typed
+codec targets use those actual declarations; direct target execution is not
+misrepresented as an additional public-contract consumer campaign.
+
+Independent List review re-emits no test answers: it reads the pinned source,
+recomputes original spans/expectations, executes the original PE and both generated
+variants, and verifies direct/static/positive exact-key joins. Independent E04
+review additionally re-extracts metadata and PE identity byte-for-byte, replays
+Node and browser behavior and preserves parsed false accepts before repair.
+The corresponding Design validation/review ledgers give frozen hashes and exact
+reconstruction boundaries. No raw source/output/log/binary or review working file
+is part of this delivery.
+
+Continuing work retains real counterexamples and isolated candidates. The
+pinned-clear/native-address candidate has passed independent replay of 57 positive
+inputs per variant and seven strict-profile PE rejections, including the retained
+zero-address conversion and branch failures; it awaits shared composition. The
+TimeSpan closure exposes signed i8 comparison and static-field address policy
+integration. Independent nullable expression controls exposed 27 new regressions
+per variant after its first 457-input repair passed. Those unchanged controls now
+pass in the separately reviewed 2,323-input candidate, with complete raw equality
+in both outputs; that repair also awaits shared composition. The 1,613-input
+TimeSpan corpus separately retains nine FieldInfo/Expression.Field failures.
+Neither isolated candidate changes the stable compiler above until composition
+and affected independent replay. Remaining BCL, dynamic, wire, ecosystem and
+tooling coverage stays open. All 75 product tasks remain planned candidates with
+implementation_authorized=false and the same dependency topology.
 
 ## Final round-two reviewed baseline
 

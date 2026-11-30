@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`; JS-C07 0.2.0 in Design
+Design revision: `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`; JS-C07 0.2.0 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -112,7 +112,7 @@ Checker API migration. Roslyn 5.12.0
 
 | Input | Expected projection or rejection |
 | --- | --- |
-| `{ [K in 'save'|'close' as \`on${Capitalize<K>}\`]?: (x: Values[K]) => void }` | Two exact callback properties with numeric/string payloads and distinct read/write presence |
+| ``{ [K in 'save'\|'close' as `on${Capitalize<K>}`]?: (x: Values[K]) => void }`` | Two exact callback properties with numeric/string payloads and distinct read/write presence |
 | `T extends Promise<infer U> ? U : T` with Promise<number>, string and a union | Checker-derived number/string/distributed alternatives; original relation retained |
 | Unbound conditional without a proven generic representation | KJSB1201 plus closed-request repair; no Any/Object facade |
 | `Box<{id:number;name:string}>.pick<K extends keyof T>(K):T[K]` | Numeric Id and string Name witnesses; wrong witness/result assignment fails actual C# compilation |

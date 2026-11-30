@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement Design round-two **0.2.0 candidate**, publication pin `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B21**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -161,8 +161,9 @@ Use Design `bcl-validation-round3.md` E09 and `bcl-implementation-round3.md` for
 the exact source/signature and assertion boundaries. Preserve negative fallback
 indices, bytesUnknown, retry/no-progress behavior, count-without-consumption,
 pending-buffer assignment rejection and original custom object identity. E12 below
-adds selected Encoder routes; UTF-16/UTF-32/ASCII, public span/pointer overloads and arbitrary custom Encoding
-closures remain separate implementation obligations. This evidence does not
+adds selected Encoder routes; E13 then adds selected UTF-8/ASCII Span profiles.
+UTF-16/UTF-32, public pointers and arbitrary custom Encoding closures remain
+separate implementation obligations. This evidence does not
 change the task's planned-candidate or implementation-authorization state.
 
 BCL-R3-E12 executes the corresponding UTF-8 Encoder array Count/Bytes/Convert,
@@ -183,7 +184,32 @@ post-failure state remain acceptance obligations. The initial actual failures
 required a Rune constructor location-write fix, shared Span.Empty entry and exact
 String copy dependency. Two additional original failing identity controls required
 private Encoding strategy storage keyed by the public Encoding object; fresh
-Encoders share default fallback but own distinct buffers. All failures were retained. Public Encoder spans/
-pointers, other encoding profiles, custom Encoding and remaining fallback APIs
-still require separate source and generated evidence. These research results do
+Encoders share default fallback but own distinct buffers. All failures were retained.
+The E12 publication alone does not establish public Encoder spans/pointers or
+other encoding profiles. These research results do
 not change planned-candidate status or authorize product implementation.
+
+BCL-R3-E13 composes the six original public Encoder/Decoder Span wrappers with
+NLS state bodies and adds the original ASCII fast/fallback paths. Both variants
+pass 1,122 requests with full-record equality and zero remaining frames: 704
+Encoder/Decoder state sequences, four cross-Decoder identity sequences, 160
+compiled custom callback traces, four stack-backed integrations, 232 adaptations
+of 58 original ASCII data rows, 11 original test methods with 111 assertions, and
+seven existing UTF-8 one-shot dependencies. The original data generators and
+expected helpers plus independent strict-unit derivation check 243 returned
+results in all three lanes. The first four cross-Decoder identity failures are
+retained; caching private strategy state by public Encoding identity fixes them.
+
+Preserve ASCII's single-character replacement fast path: it can count and emit
+separately for each surrogate half, and a NUL replacement writes NUL. The original
+mixed ASCII conversion test also retains buffered replacement output after input
+has been consumed. The custom Encoder valid-pair callback now executes under ASCII.
+Of 83 private-manifest keys, 58 have direct references and actual positive calls;
+25 uninvoked registrations confer no credit. Forty-eight selected keys join 46
+rows, contributing 15 B21 rows after prior-record overlap. Seven separate generated
+controls explicitly reject still-unadmitted ASCII one-shot Encoding methods while
+.NET succeeds; these are diagnostic evidence, outside the semantic-match count.
+Use Design E13 for the source/profile boundaries. UTF-16/UTF-32, ASCII one-shot,
+public pointers, arbitrary/custom or mutable/cloned Encoding configuration and
+remaining fallback APIs still require source and generated evidence. Task status
+and implementation authorization remain unchanged.

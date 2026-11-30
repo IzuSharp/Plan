@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`.
+Implement the proposed 0.2.0 contracts from Design `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -114,3 +114,39 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+
+## R3-L12 array assignment evidence
+
+The research runtime now shares one array relation across isinst/cast and
+Type.IsAssignableFrom. Port Runtime ArraySupportsBizarreInterface/CanCastParam:
+exact vector-only generic interface identities, Array's nongeneric interfaces,
+reference covariance, and integral/enum element normalization with Boolean/Char
+exclusions. Do not replace this with a BCL List branch special case.
+The preserved nine List controls plus 28×46 shape/target pairs pass actual .NET
+and both generated variants (1,297 inputs each); the independent source/diff/replay
+review and 61 existing span inputs also pass. Design language-validation-round3
+§20 records the exact publications. Interface method implementations and
+one-dimensional non-SZ metadata require separate gates; this evidence does not
+change this task's planned-candidate status or authorize production implementation.
+
+
+## R3-L14 constrained equality and receiver evidence
+
+Preserve the constrained descriptor into the selected fallback. Primitive
+Equals(Object) requires the exact boxed type; the value receiver's fallback uses
+ordinary boxing, including Nullable behavior. Struct field equality boxes copies
+and invokes virtual field Equals, preserving custom overrides, mutation isolation,
+field order, short-circuiting and exceptions. Existing selected generated overrides
+remain prior to the fallback. This is a source-backed reflective equality path,
+not a memcmp/GetHashCode or complete external virtual-slot implementation.
+
+Independent null controls exposed that a nonnull reference cell may contain null.
+The common constrained instance-call boundary now checks its dereferenced reference
+receiver, while excluding static calls and keeping Nullable value semantics.
+All 1,537 main inputs, twelve original review null inputs and twelve common-call
+controls match .NET in both shared outputs. Independent review added sixteen more
+controls; the original four Runtime List failures and final 1,275-input List
+integration recover. Design language-validation-round3 §22 owns the exact scope
+and failures. R3-H01's runtime-type/public-field observer repair is measurement
+parity and does not count as a dispatch feature.

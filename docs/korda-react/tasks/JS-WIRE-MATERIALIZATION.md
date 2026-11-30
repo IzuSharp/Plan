@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; use the final graph pin.
@@ -118,6 +118,44 @@ Read observations. Run the same admitted modules in Linux Node and Chromium.
 Negative plans reject stale symbols, incompatible constructor slots, a raw replay
 lease crossing Supply, an unregistered resolver delegate and unmatched serializer
 behavior hashes. A substituted handwritten DTO method must fail provenance.
+
+For FS-R3-E04, materialize mutable metadata from exact default member identities,
+then invoke the actual compiled modifier/delegate list. Implement the separate
+configuration state machine and readonly/error ownership in Design sections
+13.3–13.4: freeze before configuration, return an in-progress recursive metadata
+object, configure dependencies before user serialization effects, and retain the
+same configuration failure. Preserve mutable option resolution versus readonly
+cache use and canonical metadata.Options. The provider's 64 weak-context tracker
+has its own options equality and capacity rules; a service activation table is
+not a substitute for that algorithm.
+
+Port ConfigurationList and JsonPropertyInfoList validation order, parent retention
+after removal, exact List bounds and enumerator versions. Reconstruct the original
+empty/nonempty modifier tests, null insertion/indexer controls, three property-list
+shapes, cross-parent removal, recursive type graphs, cached configuration failures,
+equivalent/different options and reentrant filter traces. Do not collapse all
+setter validation: options/type NumberHandling validate flags immediately, whereas
+the selected JsonPropertyInfo setter has its own later configuration behavior.
+Validate resolver Type/Options compatibility inside the terminal-candidate capture
+scope. Keep a legitimate cached null separate from a captured exception: public
+GetTypeInfo creates a fresh missing-metadata exception after selecting that null,
+whereas an incompatible nonnull result rethrows the cached validation exception.
+Reconstruct mutable/readonly null, foreign-type and foreign-options returns with
+two initial failures and a repaired third factory policy; compare calls and all
+exception/returned-contract identities against the independent six-input oracle.
+For the missing-metadata resource, call the resolver's actual virtual ToString
+and substitute `<null>` only when the resolver or that result is null. Reconstruct
+both original controls and compare the complete messages; do not replace the
+virtual call with a type name or an empty display string.
+
+Compile the Int32 quoted-number parser from the selected Runtime body; require
+complete consumption and exact overflow/sign behavior. Preserve default/predicate
+precedence, stable property order, case-insensitive incoming property spelling,
+escaped object paths and UTF-8 line/byte positions. E04's full raw comparison
+includes caught error messages and parameter names. The separate Nullable observer
+repair is reporting evidence, not serializer execution coverage. The admitted
+object/int/nullable/string/Boolean profile does not establish every converter,
+collection or streaming policy.
 
 ```bash
 node tests/JavaScript/Conformance/run.mjs --suite wire-materialization --configuration Release --require-generated

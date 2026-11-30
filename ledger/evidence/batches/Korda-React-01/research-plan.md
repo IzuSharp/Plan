@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.4. Date: 2026-11-29.
+Revision: 3.5. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -90,14 +90,21 @@ corpus replaces, rather than adds to, that subset for coverage totals.
 ### Next actions
 
 1. Extend actual canonical C03 constraint/profile coverage and remaining dynamic,
-   typed-reference/vararg and async combinations. Preserve the final generic
+   vararg, typed-reference lifetime and async combinations. Preserve the final generic
    constraint counterexamples and separately executed type-equivalence profile;
-   repaired Single and nested-cleanup failures are not problems to rediscover.
+   repaired Single, nested-cleanup, array-interface and constrained-equality failures
+   are not problems to rediscover. Compose the independently reviewed isolated
+   pinned-clear/native-address repair, then rerun affected integration groups.
+   The signed-comparison/field-policy candidate also remains isolated after its
+   nullable expression regressions were repaired and independently replayed;
+   compose it only with the required common-version controls.
 2. Continue public BCL source-body closures, especially additional encoding
-   profiles, culture and collection/LINQ/date boundaries. The 233 exact called
-   keys joining 231 selected rows do not cover all 11,076 target declarations.
-3. Extend runtime effective JSON metadata modifiers, additional serializer
-   policies and complex generic DTOs from E03's actual four-PE identity boundary.
+   profiles, culture and collection/LINQ/date boundaries. The 281 exact called
+   keys joining 277 selected rows do not cover all 11,076 target declarations.
+3. Extend serializer policies and complex DTOs from E03's actual four-PE boundary
+   and E04's executed mutable metadata, configuration/cache and typed value-entry
+   profile. Its 281 main inputs and isolated capacity control are completed
+   within that scope; arbitrary converter/schema families remain open.
    Continue real npm automatic projection and React/worker host behavior from
    the now installed native-binding package and executed lifecycle subsets.
 4. Continue SDK/watch/cache/debug integration and package-upgrade boundaries.
@@ -244,6 +251,46 @@ are updated together. The independent review ledger records original failures,
 repairs, output hashes and comparison domains. This publication still leaves the
 complete round-three gate open; the 75 candidates, dependency graph, Linux scope
 and product authorization boundary are unchanged.
+
+### Fifth checkpoint: typed storage, source collections and runtime metadata
+
+The stable shared compiler now incorporates the reviewed array/interface relation,
+TypedReference execution/effect rules, constrained Equals/null-receiver repairs
+and an observer-only nullable/derived-field correction. Its sixteen combined
+groups contain 3,079 inputs per JS output with complete raw agreement and zero
+retained frames. Independent domain reviews retain their actual bounds: original
+TypedReference 116 and effect delta, array 1,297, constrained equality 1,537 plus
+targeted null/reference calls, and observer 44. The combined replay is not
+relabeled as a second independent replay of every historical compiler corpus.
+The 24 supplement rows now have 23 bounded generated associations and one
+projection association; that accounting does not close every semantic branch.
+
+BCL E13 adds 1,122 span/state Encoder/Decoder inputs with 243 explicit expected
+results and reproduced ASCII tables. E14 adds 1,275 List range/bulk/predicate and
+ToList inputs, 35 original List members, original assertion bodies and independent
+tail/alias expectations. Independent review preserves twelve message-only
+differences and two non-List ToList rejection controls outside the positive count.
+The exact source/static/positive-call join is now 281 keys over 277 declaration
+rows; the complete selected target remains 11,076 declarations. These new rows
+are not added arithmetically to historical overlapping attempts.
+
+E04 executes mutable JSON metadata and real compiled modifier, accessor, callback
+and codec bodies, with exact PE/MVID/member ownership. Its algorithms distinguish
+64 weak caching contexts, first-used equivalent options, raw terminal entries,
+separate configuration failures, property-parent/list mutation rules and typed
+single-value versus root-operation ownership. Independent review exposed parsed
+metadata type/row/key false accepts and incompatible/null resolver results; retain
+those original controls and the repaired admission/execution evidence. Existing
+C10 records express the resulting exact service/call bindings; no speculative
+new declaration unit or competing serializer contract is introduced.
+
+All formal algorithm/source/validation changes are paired with their existing
+implementation packets. New work remains active for vararg/pinning/native-address
+combinations, additional BCL closures (including the original TimeSpan/Int128
+counterexamples), broader dynamic/serializer/binding profiles and the unresolved
+warm-debug path. Isolated candidates with independently found failures do not
+enter the stable shared compiler or receive completion credit. This checkpoint
+does not authorize product implementation or close the expanded research gate.
 
 The following round-two sections are preserved historical research and delivery
 records. Their completion statements do not close the expanded round-three gate.

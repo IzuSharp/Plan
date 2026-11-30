@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -142,3 +142,25 @@ Deliver codec registry/root integration, generated managed facade artifacts,
 .NET context/config writer and exact typed corpus. JS-CLIENT owns transport and
 JS-SERVER owns endpoint registration. This packet neither duplicates the three
 algorithm tasks nor delegates an unresolved serializer architecture to Foundation.
+
+FS-R3-E04 adds exact generic single-value codec targets. Bind ReadValue<T>(ref
+Utf8JsonReader, JsonSerializerOptions, JsonTypeInfo<T>, RootReadScope) to JsonReader
+with Ref, SerializerOptions, and two qualified RetainedService arguments. Bind
+WriteValue<T>(Utf8JsonWriter, T, JsonSerializerOptions, JsonTypeInfo<T>) to JsonWriter,
+MemberValue, SerializerOptions and the metadata service. Use the existing
+RootOperation/DoNotCache/ExclusiveRegistration activation for the closed metadata
+lookup and a separate root-scope registration; the versioned provider retains its
+own shared metadata context and configuration lifecycle. The compiled wrapper
+derives effective options from metadata.Options. Do not invent another C10 record
+or change the SerializerOptions argument's meaning to conceal that derivation.
+
+The selected codec owns value shape/callbacks and handles null itself. Its final
+input profile has no read-ahead requirement. Root initial/trailing reads and
+writer/lease disposal execute once outside nested value calls. Reconstruct the
+two-value array-envelope controls with ordinary objects, null, quoted integers,
+callback traces, exact consumed-byte/terminal-token observations and a failing
+inner number path. Compare value calls with original STJ ref-reader/writer
+overloads, and compare the nested path with original outer-array deserialization.
+Do not count that envelope as acceptance of a general collection codec. Run all
+admitted inputs in both JS variants and actual Chromium, with per-request zero
+EH frames, equal writer creations/disposals, and no Node Buffer in the browser.

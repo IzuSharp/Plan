@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement Design round-two **0.2.0 candidate**, publication pin `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -162,3 +162,12 @@ Design `bcl-validation-round3.md` E07 and `bcl-implementation-round3.md` record 
 source files, original test groups, dependencies and publication. Ordering, sets,
 remaining reductions/terminal combinations and complete bulk-collection branches
 remain open. Status and product implementation authorization are unchanged.
+
+BCL-R3-E14 additionally executes the exact Enumerable.ToList signature as a
+List/null-only dependency of original List tests. Its source null check and
+List(IEnumerable<T>) body are retained; a private guard makes the omitted
+specialized Iterator branch unreachable. Two actual array/noncollection
+requests succeed on .NET and are explicitly rejected on both generated variants.
+This scoped row is not general ToList or optimized-iterator acceptance. E14's
+original assertions and callback/storage evidence belong to
+JS-SEQUENCE-COLLECTIONS; the broader LINQ obligations above remain open.

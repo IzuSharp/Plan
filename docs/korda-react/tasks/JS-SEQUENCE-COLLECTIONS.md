@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4`,
+Implement Design round-two **0.2.0 candidate**, publication pin `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B07/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -140,3 +140,32 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three public List continuation
+
+BCL-R3-E14 compiles 35 original List members behind 31 exact public
+constructor/mutation/predicate/copy/accessor keys. Six private typed primitives
+keep the original backing array, size and version live during callbacks; self
+insertion retains public owner identity. Both generated variants pass 1,275
+requests for values, post-failure state, callback/disposal order, original
+validation/ParamName and typed tail behavior. Twelve uncaught localized message
+differences are excluded explicitly. Thirteen original Runtime test methods
+execute 50 times with 164 original assertion calls; an independent audit checks
+those counter returns and fourteen authored tail/dependency expectations.
+
+Preserve the failed controls. The initial array relation defect required a
+shared assignability correction; E14 separately supplies actual Count/CopyTo slot
+execution. Thirteen subsequent List failures required the original physical
+indexer boundary and reference-sensitive RemoveAt tail clearing. Four original
+VerifyList assertions exposed constrained primitive Equals receiver boxing, fixed
+in the shared call path without rewriting the test. The final batch preserves
+all earlier semantic request objects.
+
+All 45 private-manifest keys are referenced and called in both variants; 34
+selected keys join 32 declaration rows, including two Array dependencies and a
+List/null-only ToList dependency. Two generated non-List ToList controls remain
+explicitly unsupported. Design `bcl-implementation-round3.md` and
+`bcl-validation-round3.md` E14 retain the precise source, original tests, failure
+history and publication. Remaining List/array interfaces and overloads,
+Queue/Stack/linked operations, enormous allocations and native costs still need
+their own closure. This research does not change product task status or authority.

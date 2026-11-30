@@ -1,6 +1,6 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4](https://github.com/IzuSharp/Korda-Design/tree/f07f2d4ab766ac3847fb14a873d9392e5ea2e2a4/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -98,13 +98,40 @@ selected callbacks can share one typed aggregate service, with one resolution.
 Extend MetadataAgreement/WireValidator with the 30 added independent protocol
 controls; the complete rebuilt declaration corpus is 806 types / 116 checks.
 
+FS-R3-E04 fixes the runtime-metadata integration in Design full-stack-implementation
+sections 13.3–13.5. Extract default metadata from the exact PE imported by the
+consumer, including MVID/content, property/field/accessor token associations,
+closed defining owners, constructor/callback targets and default policy attributes.
+Do not emit a second source compilation and assume its PE identity is unchanged.
+Validate these associations against an independent PEReader view and reject a
+wrong token, owner, module, source-body replacement or duplicate implementation.
+Only the six named E04 bridge methods may replace an owned source body in that
+profile; original tests, modifiers, getters, callbacks and codec bodies remain
+ordinary compiled methods. Preserve parsed-object controls separately from actual
+on-disk PE/source/metadata mutations.
+
+Represent admitted effectful metadata providers as versioned compiled codec/service
+implementations, not a build-time snapshot of an arbitrary modifier closure.
+Existing CodecRequirement and WireServiceBindingPlan suffice for E04. A closed-T
+metadata factory may be a RootOperation registration with DoNotCache and
+ExclusiveRegistration; MetadataType is null for that activation, and the exact
+closed T belongs to the factory method reference. The provider's internal shared
+metadata cache/configuration state is not duplicated by another service cache.
+RootOperation does not promise a newly allocated service instance per root.
+The read scope is a distinct registration; argument roles and both retained
+service types must match the exact managed signatures. Preserve explicit managed
+derivation of metadata.Options without changing SerializerOptions slot meaning.
+Reject ambiguous same-ValueType codec selection without a use-site CodecId.
+
 ```bash
 node tests/JavaScript/Conformance/run.mjs --suite wire-model --configuration Release --require-generated
 ```
 
 Traverse each interned type once per policy/context, including diamonds/cycles.
-Retain no provider Compilation/JsonTypeInfo/delegate in the owned cross-module
-artifact or browser bundle.
+Retain no host Roslyn Compilation, host-.NET JsonTypeInfo or host delegate object
+in the owned cross-module artifact or browser bundle. Owned runtime metadata and
+ordinary compiled delegate instances have their declared runtime lifecycle; they
+are not leaked provider objects.
 
 ## Delivery
 
