@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; use the final graph pin.
@@ -70,11 +70,16 @@ public codec facades and .NET context generation. No shared schema clone is adde
    nearest-ancestor ambiguity, unknown read/write policies and tagless mappings.
    Classifier copies retain the complete input window and actual final flag;
    non-final completeness probing cannot suppress final-input user effects.
-5. For Metadata writing, run the selected before callback phase, then read each
-   getter/field once in effective order. Evaluate ignore/default or ShouldSerialize
-   after that read; Always-ignored members never invoke a getter. Enforce getter
-   nullability, write the selected codec, and run OnSerialized only after success.
-   Continuation writers persist object-start/property/converter state across flush.
+5. For synchronous Metadata object writing, run the selected before callback phase,
+   then read each getter/field once in effective order. Evaluate ignore/default or
+   ShouldSerialize after that read; Always-ignored members never invoke a getter. Enforce getter
+   nullability, write the selected codec, and run OnSerialized after the object's
+   selected write phase completes. That callback is not transport commitment.
+   Continuation writers persist object-start/property/converter state across flush
+   and model the selected source's resumed getter/predicate evaluations and held
+   iterator. The synchronous read-once result does not admit this separate path;
+   changed omission after a property has started requires an explicit capability
+   policy, as FS-R4-E02 demonstrates.
 6. Generate ordinary managed ReadCore/WriteCore try/catch/rethrow scopes using the
    shared EH model. Preserve user error identity, attach missing JSON paths to
    the same JsonException, retain existing paths, and perform the explicit
@@ -176,3 +181,80 @@ Deliver typed plan verifiers, generated managed reader/writer functions and exac
 effect corpus. No parallel exception runtime, general schema interpreter or
 handwritten DTO execution engine is introduced. The public contract owner reviews
 protocol changes; final composition belongs to JS-WIRE-CODECS and Integration.
+
+## Fourth-round stateful stream cancellation boundary
+
+Design `full-stack-validation-round4.md` FS-R4-E01 combines retained converters
+with actual pending Stream reads. Its 52 native inputs/94 Deserialize calls are
+prerequisite observations, not new generated-JavaScript coverage. The same native
+assembly's two closed entrypoints are actually rejected by the then-frozen shared
+`r4-static-values-c03` producer with `PROFILE instance call`, before canonical
+publication. Keep that refusal and the planned product state.
+
+Preserve exact converter receiver/options/type-info identity across awaits and a
+retry on a new stream with an uncancelled token. A cancelled/failed attempt can
+leave converter counters and earlier user effects intact. Early-object allocation
+and assignment can precede cancellation; buffered construction can remain absent
+even though a deferred property converter already ran. OnDeserialized can finish
+before EOF validation, and a later read cancellation can prevent result delivery
+without rolling back those callbacks. Do not label explicit application capture
+of an observed instance as an internal serializer leak.
+
+Match actual cancellation checkpoints: converter-initiated cancellation in a
+non-final block is observed at a later read, while the selected already-final
+buffer completes despite the token becoming cancelled. Do not insert an implicit
+rollback, converter recreation or unconditional late cancellation check while
+claiming native parity. Retain synchronous Stream versus full-span construction
+order, original I/O/user exception identity, JSON member paths and caller Stream
+ownership. Execute the same combination through accepted Task/async/EH/instance
+and continuation implementations before admitting it as generated behavior.
+
+Independent review reproduces the entire 52/94 report byte-for-byte. Its separate
+six scenarios/eighteen native calls show that copied options plus new generated
+metadata can retain the same converter; only a fresh converter resets that state.
+An already cancelled token prevents a new conversion, while extra trailing JSON
+can fail at `$` after OnDeserialized. Retain these independent controls separately
+from the repeated base corpus and from the author-run C03 refusal.
+
+## Fourth-round output continuation and provider capability
+
+FS-R4-E02 executes 21 native inputs/33 SerializeAsync calls, including retained
+converter state, output writes, pending MoveNext and DisposeAsync, and resumed
+getters/predicates. It does not change the earlier synchronous generated writer
+result. Independent execution verifies all final observations and 701 assertions;
+five intermediate scheduling differences remain visible. Ten separately authored
+native calls add 267 independent checks. These are evidence counts, not generated
+coverage or product acceptance.
+
+The selected successful native continuation evaluates the getter and predicate
+twice in total when MoveNext suspends, or three times in total when cleanup also
+actually returns Pending and completes successfully.
+Keep the original enumerator independently of later getter values. Test the
+actual Pending observation, not only entry to DisposeAsync: an early owner release
+can select synchronous completion. Preserve exact getter/predicate errors and
+cleanup-failure replacement, including a third getter throwing after disposal.
+
+The fixed provider can return a completed Task and run OnSerialized after a resumed
+predicate becomes false, while emitting malformed JSON and omitting native
+enumerator cleanup. The raw bytes, parser rejection, callback and native/caller
+cleanup counts are separate observations; `allRequestedCapabilitiesPassed=false`.
+A property-name or array-start token already written cannot be treated as an
+unstarted omitted property. Define and test the admitted value/decision/converter
+state across suspension, or conservatively reject the unsupported behavior. An
+explicit snapshot policy changes effectful native getter/predicate semantics and
+needs its own identity and execution evidence; it is not an implicit optimization.
+
+Destination writes may already commit a prefix before a later callback/iterator
+failure. OnSerialized may run before the first write succeeds. Preserve retained
+converter state on fresh-stream retry, source-defined token checkpoints and the
+await of application-owned pending operations even after an output failure.
+Successful writes call destination FlushAsync in this provider; the serializer
+leaves the supplied Stream to its owner.
+
+All three actual E02 entrypoints are refused by Array-candidate producer
+`a532f706b7f53aac41c44cdd49ea6d7e10e7bcdbe1d99cb607a921c9a44b7857` under
+`r4-static-arrays-c03` with `PROFILE instance call`, before canonical publication.
+The independent review audits their frozen identity/requests/logs without rerunning
+that importer. This is separate from E01's older `r4-static-values-c03` refusal,
+from final Array acceptance, and from a combined C03 serializer implementation.
+Task/async, instance dispatch, EH and continuation support remain prerequisites.

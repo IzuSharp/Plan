@@ -3,9 +3,57 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.14. Date: 2026-11-30.
+Revision: 3.15. Date: 2026-11-30.
 
-## Third reviewed clean-environment technical publication
+## Fourth reviewed clean-environment technical publication
+
+Design [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react),
+tree `d1d97d1ddbddfbde6a62255f15b23ab96a7589f5`, records native streaming deserialization/serialization and the
+independently reviewed continuation limits in `full-stack-validation-round4.md`.
+This Plan revision follows `7e7e0c9e95d5353a75be8e6e0600aa71dd0c8310` and pins its 77 normative Markdown
+files and graph to the actual new Design commit. The preceding common-core
+publication below retains its source, generated execution and review identities.
+
+| Research question | Reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Read cancellation and retained state | Actual pending reads, failed/cancelled attempts and same-options retry preserve converter/callback side effects; object callbacks can precede EOF validation and result delivery. Independent controls separate fresh options from fresh converter ownership. | Native managed streams; the actual current-at-experiment C03 refusal remains a profile gap. |
+| Write commitment and lifecycle | Real write gates separate converter and callback execution from committed byte prefixes; cancellation/error may leave partial output, and the supplied stream remains caller-owned. | These observations are not HTTP or browser executions and do not provide transactional serialization. |
+| Async property continuation | Getters/predicates can repeat; continuation retains the original async enumerator even if a later getter returns another sequence. Actual pending disposal and synchronous disposal are distinct controls. | The original synchronous Metadata once-only evidence remains valid in its stated scope. |
+| Native predicate failure | After a property starts, a later false predicate can produce a successfully completed task with malformed JSON and no native enumerator disposal. Independent constant-getter control isolates predicate change. | Record the provider failure; do not accept it as valid JSON, generated parity or a repaired provider. |
+| Independent fixture correction | Actual replay reveals premature disposal release; the replacement gate observes the provider's Pending ValueTask status and keeps the original differences. | Entry notification alone is not evidence of a selected async continuation branch. |
+
+No new BCL member credit follows. The 807 public types, wire versions, 75 task
+states, implementation authorization flags and dependency graph are unchanged.
+The same original provider/source identities and complete reconstructible input
+definitions connect the design, plan and independent review. Raw experiments,
+native binaries, package copies and output reports remain outside the repositories.
+
+### Next connected work after the fourth publication
+
+1. Finish the active public-C03 array profile against the original Array.Empty<T>,
+   EmptyArray<T> initializer and Enumerable.Empty<T> chain. Independently verify
+   exact source bodies, closed generic static caches, element storage/copy,
+   covariance, initialization timing and the different exception points of stelem
+   and ldelema. Check the newly exercised String reference/host boundary explicitly.
+   Preserve original refusals and malformed-bundle admissions before each repair.
+   Publish only after freezing the common core and passing affected current tests.
+2. Continue the specific started-property serializer failure. Establish a precise
+   implementation policy or a finite original-source correction with actual
+   execution and independent review. Preserve observable repeated-getter/predicate
+   behavior where parity is claimed; label any changed decision policy separately.
+   Never treat a native completed Task as sufficient JSON or ownership acceptance.
+3. Continue wider managed locations, lifetime/control-flow combinations and the
+   remaining language/BCL dependency gates from the integrated representation.
+   Keep valid-CLR/profile refusals distinct from malformed inputs and run only
+   the affected current regressions after shared changes.
+4. Continue remaining React/typed-interop, Full Stack and Linux build/debug/package
+   questions under their current exact provider identities. Preserve the concrete
+   browser executable/download block without generalizing it to all research.
+5. Retain the complete earlier remaining-capability register and valid historical
+   suites. Documentation publication and CI do not complete that register or
+   authorize product implementation.
+
+## Third reviewed clean-environment technical publication (historical)
 
 Design [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react)
 publishes actual generated value integration, numeric exception/effect repairs,

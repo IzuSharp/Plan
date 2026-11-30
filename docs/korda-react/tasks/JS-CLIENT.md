@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -91,3 +91,48 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Fourth-round serializer state and request retry
+
+The native prerequisite in Design FS-R4-E01 keeps serializer effects separate from
+request completion. A converter or OnDeserialized callback may already have run
+when later EOF validation or stream cancellation prevents result delivery. A
+fresh stream and uncancelled token do not reset a retained converter/options scope;
+the next request can observe its accumulated state. Retry policy must name that
+scope and application side-effect ownership, in addition to whether the request
+body can be replayed.
+Independent native controls additionally show that copying options and rebuilding
+type metadata can still share the converter instance. Reusing an already cancelled
+token stops the new operation before conversion. Do not treat either a fresh
+stream or a copied options object as proof of an isolated application scope.
+
+The original serializer leaves its supplied Stream undisposed; the enclosing
+client/response owner performs its explicit cleanup. Preserve the default
+BufferedSynchronous mode and the separately admitted StreamingContinuation
+schedule. The 52-input native experiment uses an instrumented pending Stream,
+not new HTTP/Fetch/browser or public-C03 execution. Its current-profile refusal
+and product `planned_candidate` state remain explicit.
+
+FS-R4-E02 adds output-side native prerequisites. A retained converter and
+OnSerialized can finish before the first destination write succeeds; a smaller
+buffer can commit a prefix before a later callback or enumeration failure. A
+fresh output stream does not reset that converter. Request retry must therefore
+track already committed bytes and application effects separately from whether
+the encoder Task completed. A Stream FlushAsync observation is not proof of
+remote delivery or application commitment.
+
+The serializer may await an application-owned pending MoveNext even after its
+write fails or the caller cancels. Cleanup can remain pending, and its independent
+failure can replace the original error. The client cannot assume a token forcibly
+settles arbitrary application enumeration. Preserve actual body-owner cleanup and
+the selected encoder's state before deciding whether another request is safe.
+
+The fixed provider's resumed-predicate counterexample returns Task success and
+runs OnSerialized while producing invalid JSON and leaving the original iterator
+undisposed. Treat that combination as an explicit unsupported provider capability;
+a completed Task alone cannot certify a valid encoded body. A conservative guard
+or snapshot adapter requires its own declared semantics and actual evidence.
+The 21 native inputs/33 calls, independent terminal-state review and ten new
+independent controls do not execute new HTTP/Fetch/browser or generated-C03 paths.
+Keep E02's later Array-candidate importer refusal distinct from E01's historical
+refusal and from any future compiler/serializer integration.

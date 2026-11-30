@@ -1,10 +1,77 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.14, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.15, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed generated-values and native-continuation publication
+## Current reviewed native streaming and continuation publication
+
+Design [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react),
+tree `d1d97d1ddbddfbde6a62255f15b23ab96a7589f5`, publishes the fourth reviewed technical increment after cleanup.
+This Plan revision follows `7e7e0c9e95d5353a75be8e6e0600aa71dd0c8310`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the
+unchanged task graph pin the actual Design commit. The preceding public-C03 core,
+generated values, numeric repairs, React and toolchain results remain historical
+evidence at their exact original identities; this native-only increment does not
+claim a new common-core regression. Both PRs stay open and unmerged.
+
+`full-stack-validation-round4.md` joins the installed System.Text.Json 11.0.0
+assembly to its actual dotnet/dotnet VMR revision and that manifest's fixed
+dotnet/runtime revision. The relevant source files have exact content/blob joins;
+this is not a reproduction of the entire runtime build. FS-R4-E01 executes 52
+native input combinations and 94 Deserialize calls with real read gates,
+effectful retained converters, two construction schedules, cancellation, read
+failure, malformed input and same-scope retries. Independent replay and separately
+authored controls confirm that converter/callback effects can survive an operation
+that returns no DTO, that EOF can still be pending after OnDeserialized and that
+copying options does not necessarily isolate a retained converter instance.
+
+FS-R4-E02 uses actual write, MoveNext and DisposeAsync continuations. It separates
+converter/callback state, bytes already committed to the supplied stream, task
+completion, JSON validity and enumerator/stream ownership. Native property getters
+and ShouldSerialize predicates can execute again on continuation, so the earlier
+once-only rule is retained for its verified synchronous Metadata schedule rather
+than generalized to streaming. A returned replacement sequence does not replace
+the enumerator already stored in the continuation frame.
+
+An actual provider failure remains explicit: changing ShouldSerialize from true
+to false after an array has started can complete the native task and invoke
+OnSerialized while emitting invalid JSON and leaving its original enumerator
+undisposed. Independent first/second-pending and constant-getter controls preserve
+the exact bytes and distinguish native Dispose counts from later caller cleanup.
+This is neither an accepted serialization capability nor a generated-JavaScript
+result. Task success and callback completion cannot substitute for syntax and
+lifecycle acceptance.
+
+Independent replay also finds a real fixture scheduling defect: DisposeAsync
+entry alone did not prove that the provider had observed an incomplete ValueTask.
+The original source, outputs and differences are retained. The corrected control
+acknowledges the actual IValueTaskSource.GetStatus Pending result before allowing
+completion, and a synchronous-disposal control stays separate. The reviewed
+record preserves exact replacement source/assembly/output identities and actual
+replay results; no nondeterministic report is relabelled byte-identical.
+
+The then-frozen values producer actually refuses the two deserialization roots
+with an instance-call profile boundary before canonical output. Its identity is
+preserved and is not replaced by a later mutable array compiler. E02's three
+actual entrypoint refusals use the separately pinned array-candidate producer
+`a532f706b7f53aac41c44cdd49ea6d7e10e7bcdbe1d99cb607a921c9a44b7857`;
+independent review audits those identities and logs without claiming a second
+importer execution. Native streaming
+research grants no C03, HTTP, PipeReader, browser, Native AOT or product execution
+credit. Core aggregate 0.4.0 / 807 public types, C03 wire 0.2, C07/C10 wire 0.3,
+75 planned candidates, authorization flags and graph topology remain unchanged.
+
+The [next connected work](research-plan.md#next-connected-work-after-the-fourth-publication)
+continues actual array/static-cache integration, independent semantic admission,
+string/reference identity and affected common-core regressions. The newly exposed
+started-property serialization failure also requires an explicit, actually
+validated policy or finite source correction; native failure discovery is not
+that repair. Remaining language, BCL, managed-reference, ecosystem and Linux
+toolchain gates remain active. The concrete fresh-browser block does not stop
+Node/CLR work. Publication is a continuation point, not complete acceptance.
+
+## Third reviewed generated-values and native-continuation publication (historical)
 
 Design [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react),
 tree `03af59094fa345c76eb6d9a3663a5b8bd3e339bc`, publishes the third reviewed technical increment after cleanup.
