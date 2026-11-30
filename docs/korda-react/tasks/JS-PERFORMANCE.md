@@ -1,6 +1,6 @@
 # JS-PERFORMANCE — Measure attributable compiler, runtime, React and client costs
 
-Design baseline: [bbc7d757f5d731156b7f4436800b7a561bac8ec5](https://github.com/IzuSharp/Korda-Design/tree/bbc7d757f5d731156b7f4436800b7a561bac8ec5/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

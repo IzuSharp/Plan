@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `bbc7d757f5d731156b7f4436800b7a561bac8ec5`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
+Design revision: `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -304,3 +304,66 @@ Zod through C06/C03 or executed as generated JavaScript. Complete native convers
 array ownership/indexed presence, open library APIs and lifecycle integration
 remain separate acceptance obligations; earlier generated Zustand results retain
 their own original scope.
+
+
+## Resumable React provider and transport increment
+
+Design R4-N06 adds 28 native lifecycle instances across development/production and
+Node/Web APIs inside Node, with 44 successful render API calls including four
+complete-render comparison baselines. It retains four repeated-static-abort
+failures on the original React/React DOM 19.3.1 package. Keep native execution
+separate from R3-N08's compiled C# and browser counts. The Web API here resolves
+to the same Node renderer, not an independently executed browser/edge provider.
+
+Retain exact opaque checkpoint/source/provider identity through a new-process
+resume, original boundary/useId identity and nonduplicated shell, resource hints
+and bootstrap publication. Pre-shell abort can resolve an empty prelude with a
+checkpoint; it is not equivalent to root render-error rejection. allReady is not
+transport completion. The observed highWaterMark 64 destination buffers 263,299
+bytes while a callback is held, so it is not a memory-budget proof. Web renderer
+signal cleanup occurs after consumption in the exercised completion route.
+Transport cancellation leaves application-owned work pending until explicit cleanup.
+
+The independent single-boundary reduction has twelve second-abort Promise
+rejections across original/JSON/new-process checkpoints, with zero uncaught or
+unhandled process events and four ready-data completion controls. Do not erase
+these failures because direct server resume succeeds. Upstream PR 37876 fixes
+tracking and boundary identity, but merged source alone cannot admit a provider.
+The actual isolated react/react-dom 19.3.0-canary-edae846a-20261125 pair contains
+that fix and independently passes all four selected three-stage runs with the
+same unchanged input. Preserve its experimental/nonbaseline status, full npm
+integrities and the original 19.3.1 failure. No shared baseline pin is upgraded.
+
+The further replay-above-slot branch in open PR 37974 remains unaccepted. Generated
+C# static-result/postponed bindings, exact provider capability/version policy,
+application/renderer/transport cancellation, resource limits and browser hydration
+must establish their own implementation evidence. Product task status stays planned.
+
+
+R4-N07 narrows the remaining canary boundary. Sixteen native processes exercise
+synchronous/asynchronous interruption before a pending replay slot and two
+positive controls in each configuration. Eight above-slot cases resolve with
+null postponed state and client-recovery instructions; eight ready/inner-slot
+controls complete or retain a further checkpoint. Preserve that actual original
+provider failure and the open/unmerged status of PR 37974. A successful Promise is not
+proof of successful server continuation. Gate that requested capability separately
+from permission to fall back to the client, and do not add these native controls
+to generated-C#/browser acceptance totals.
+
+A separately labelled local adaptation applies three mapped algorithm hunks to
+one copied development renderer file. In the same-input paired matrix, all four
+development above-slot cases retain a checkpoint and complete; all four untouched
+production cases keep failing. The original canary keeps all eight failures, and
+both providers pass their eight positive controls. Keep the 32-process/76-call
+comparison separate from the original sixteen-process failure record. Affected
+N06 regression covers 28 previous instances/44 API calls per provider, 56 worker
+processes overall, with equal lifecycle observations. Neither the local repair nor
+these repeated checks admit a production or official npm provider. Retain exact
+adapter/renderer/manifest identities and the original package integrities under
+their distinct provenance; the copied npm lock does not authenticate patched bytes.
+Independent review reconstructs the same candidate, compares all 85 package files,
+checks the three mappings against the fixed upstream source and runs its own four
+development abort/wake processes through ten API calls. Both abort continuations
+and both direct wake controls complete. Keep the observed static-Promise versus
+prelude-consumption listener cleanup boundary; this review adds no production or
+browser acceptance.

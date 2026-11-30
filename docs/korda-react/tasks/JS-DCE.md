@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 6 from Korda-Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
+Implement JS-C04 v0.2.0 candidate section 6 from Korda-Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`,
 `docs/korda-react/compiler-backend.md`; consume JS-C03/05/06/13. This is C#-aware
 reachability before JS bundler tree shaking, not a replacement npm bundler.
 
@@ -135,3 +135,21 @@ with changed behavior always fails.
 Return retention explanation examples, negative diagnostics and actual task
 commit. KV-02's Kotlin sentinel result is starting evidence, not acceptance of
 this C# graph algorithm.
+
+## Round-four imported arithmetic effect counterexample
+
+Design `numeric-validation-round4.md` records eight actual public-C03 integral
+divide/remainder nodes that initially declared `Effects=None` despite reachable
+managed exceptions. The shared importer now marks Throw and the independent
+verifier rejects its removal after genuine public-wire rehashing. Treat this as
+an explicit optimizer input invariant: discarding an unused result must preserve
+both operand evaluations and the selected zero/overflow exceptions unless a
+separately justified range proof removes that effect. Never infer purity from
+unchecked context or from the JavaScript operator spelling.
+
+The repaired same-PE 68 observations and an additional seventy native-width and
+side-effect observations pass .NET and both Babel formats. The latter preserves
+left-then-right trace 12 even on exception routes. Neither experiment executes a
+semantic optimizer: compact Babel formatting supplies no DCE, motion or local
+optimization acceptance. Carry these cases into the owned optimizer fixtures
+when the actual pass exists, preserving the planned-candidate product boundary.

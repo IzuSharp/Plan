@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
+Implement JS-C01/03/05 version 0.2.0 from Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -186,3 +186,49 @@ This remains bounded research evidence. Each publication records its own compile
 revision and complete fixture observations. Remaining numeric overloads,
 user-defined lifted operators and full parse/format/generic math closure retain
 their existing acceptance gates.
+
+## Round-four public-C03 division and observable effects
+
+Design `numeric-validation-round4.md` records a real failure and repair in the
+smaller clean-environment public-C03 core. This is distinct from the earlier
+numeric implementation's already preserved remainder-overflow result. Eight
+authored C# division/remainder roots for signed/unsigned 32/64-bit kinds produce
+68 requests: 48 values and twenty complete exceptions. The same original PE is
+used before and after repair. Eleven requests differed in each generated format:
+Int32 minimum remainder by negative one, both signed Int64 minimum operations,
+and eight wide zero-divisor requests. Reimporting that identical PE through the
+frozen `r4-c03-emitter/3-values` recipe now matches all original native records in
+ordinary and compact Babel output.
+
+Lower each integral divide/remainder by evaluating left then right once into
+temporaries, checking representation-exact zero, checking signed minimum and
+negative one for both operators, and only then performing arithmetic and the
+existing typed normalization. Preserve managed exception type/message/inner
+records. Do not let BigInt's native zero-divisor error escape or wrap a signed
+division overflow into a normal value. Native-width kinds use the selected Linux
+x64 profile's 64-bit representation.
+
+An independently authored additional PE checks 34 nint/nuint operations and
+twelve side-effecting Int32/Int64 operations with 24 reset/read calls. All seventy
+records agree in native and both generated formats. The left helper appends digit
+1 and the right digit 2 to a static trace; every post-call trace is 12, including
+zero-divisor and signed-overflow exceptions. Those reset/read calls remain
+observation overhead in the count. Native integer arithmetic is independently
+checked using exact integer quotient/sign and `a - quotient * b`.
+
+All eight original imported arithmetic nodes incorrectly declared `Effects=None`.
+The producer now emits Throw and the independent verifier requires it. Each
+corpus has eight independently rehashed no-Throw mutations, all rejected with a
+semantic missing-effect diagnostic; positive wire roundtrips are byte-identical
+and accepted. Carry these exact cases into the owned numeric and conformance
+directories, with JS-STATIC-IL-IMPORT/JS-IR effect admission and JS-DCE retention
+of unused-but-throwing operations. Compact formatting provides no optimizer
+acceptance or performance result.
+
+The independent complete review is SHA-256
+`0dea67cfd0ca67e64a636779d441867c9c192e4ec325a75986360454c40d0d79`;
+all eleven frozen shared source/binary/contracts assets remain unchanged. These
+are eighteen authored fixture roots, including observation helpers, and add zero
+BCL member credit. Earlier floating/bit-carrier, widened arithmetic and generic
+math publications retain their own scope; unexecuted remaining combinations stay
+open. Product status and implementation authorization are unchanged.

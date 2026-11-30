@@ -3,9 +3,70 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.13. Date: 2026-11-30.
+Revision: 3.14. Date: 2026-11-30.
 
-## Second reviewed clean-environment technical publication
+## Third reviewed clean-environment technical publication
+
+Design [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react)
+publishes actual generated value integration, numeric exception/effect repairs,
+affected shared-consumer regressions and the separately labelled native React
+continuation increment. Its tree is `03af59094fa345c76eb6d9a3663a5b8bd3e339bc`, identical to the reviewed local
+formal-document tree. This Plan revision follows
+`09506b3d056633723d2b025e4f66468fa0b82ce9` and pins every normative task and the
+unchanged graph to that actual Design commit. Earlier publications below retain
+their own compiler/provider/evidence identities.
+
+| Line | New reviewed observation | Remaining boundary |
+| --- | --- | --- |
+| Generated values and references | Six roots/120 same-PE records agree in native and both static-JS formats; two separate default/location roots add five records. Independent malformed value/readonly/lifetime inputs now reject. | This is the bounded actual values profile, not complete object/ref/byref-like, escape, CFG-merge or exception-region support. |
+| Cross-module layout dependency | Five three-module records agree; missing/stale public TypeShape dependencies reject; missing actual provider prevents registration commit and poisons the rolled-back generation. | Required content conservatively pins provider PE revision; no finest-grained type-shape invalidation or arbitrary external-layout claim. |
+| Integer operations and effects | Same original PE/68 requests preserve then repair eleven differences; seventy additional native-width/evaluation-order records pass; both corpora's eight removed-Throw mutations reject after real wire rehash. | Authored operators add zero BCL credit; formatting variants do not establish optimizer or performance acceptance. |
+| Affected BCL and toolchain | Independent 64-original-body/3,210-input replay passes exact joins and expected values; ESM generations, cycles, refusal controls and eight real workers pass on the same frozen core. | No replay of old collection/host/debug campaigns; new member/scenario credit is zero. |
+| React continuation and transport | Original package failures, isolated official-canary comparison, independent same-checkpoint controls and a local adaptation of open PR 37974 establish precise provider-specific outcomes. | Native Node only; the local candidate changes one development file, production remains unpatched, and no product/provider upgrade, browser or generated-C# closure follows. |
+
+The common runtime recipe is `r4-c03-emitter/3-values`; all eleven sealed core
+assets stay unchanged during current reviews. Actual public records remain 807
+types with C03 wire 0.2 and C07/C10 wire 0.3. The maintained review record preserves
+all original failures, actual source mappings, complete test definitions,
+semantic algorithms and identities. No aggregate input count substitutes for
+complete language/BCL/host acceptance.
+
+### Next connected work after the third publication
+
+1. Extend the same public-C03 importer/runtime to the original Array.Empty<T>,
+   EmptyArray<T> initializer and Enumerable.Empty<T> chain. The actual first current
+   13-root/28-input prepared request stops at IntLength's IL `ldlen`, before any
+   canonical bundle or JS emission, both with the original default scalar profile
+   and with an explicit values-profile retry. Close length/allocation, typed elements,
+   reference/value identity and generic static caches in dependency order, with
+   independent exact-body and same-PE differential review. Existing B07/B11 rows
+   already have historical evidence, so a new current publication must not add
+   them again to the cross-publication member ledger.
+2. Continue wider managed locations and lifetime/control-flow combinations from
+   the newly executed value representation. Preserve actual valid-CLR/profile
+   refusals; do not relabel an unsupported profile as invalid IL. Integrate only
+   through the same public records, field identities, layout cache and transaction
+   system. Shared changes trigger the actually affected current regressions.
+3. Extend Full Stack's unresolved streaming/converter combination using actual
+   System.Text.Json cancellation/read gates: distinguish mutations already performed,
+   completion callbacks, final-input availability, token observations, same-options
+   retry and application-owned stream disposal. Preserve native-only evidence and
+   actual current-C03 refusal until generated execution is genuinely admitted.
+4. Continue remaining React provider/typed-interop, language/BCL and Linux tooling
+   gates. Keep the local upstream-PR candidate separate from an official release
+   and retain unpatched production failures. The fresh-browser executable and
+   pinned-download block remains real; Node, CLR and metadata work continues.
+5. Maintain the complete earlier remaining-capability register. Closed historical
+   suites are inherited, not reconstructed merely because cleanup removed files.
+   Necessary new composition and exact affected replay do not authorize a full
+   repeat or a blanket single-core claim.
+
+All 75 product tasks remain planned_candidate and implementation_authorized false.
+The 74 start, 438 acceptance and 506 distinct combined edges, twenty-node longest
+path and all-task final reachability are unchanged. Continue after publication;
+documentation CI and checkpoint counts are not full research acceptance.
+
+## Second reviewed clean-environment technical publication (historical)
 
 Design [bbc7d757f5d731156b7f4436800b7a561bac8ec5](https://github.com/IzuSharp/Korda-Design/tree/bbc7d757f5d731156b7f4436800b7a561bac8ec5/docs/korda-react)
 contains the reviewed managed-layout, contextual BCL and real Zod increment.

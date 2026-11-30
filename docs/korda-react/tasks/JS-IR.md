@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -236,3 +236,39 @@ The new two-/three-module executions establish the named MethodSpec/TypeSpec,
 FieldDef, cctor and static-storage subset. They do not accept every type/node,
 malformed metadata form, lifetime/alias proof, generic constraint or optimizer.
 All product state, dependencies and exclusive file ownership remain unchanged.
+
+## Round-four generated values and admission repair
+
+Consume Design `runtime-generated-values-round4.md` at the pinned revision. The
+new 120-input publication uses actual emitted IL, full public RegionBody records,
+a separate verifier and static ordinary/compact JavaScript. The earlier layout
+component is retained as component evidence. Contracts remain the 807-type 0.4.0
+candidate and C03 wire 0.2; this increment adds no public record.
+
+Enforce Value category at every admitted value consumer, including Convert,
+Call, Copy, Store value, Declare, Return, If, Switch and Evaluate. Same TypeId
+alone does not permit a Location where a value is required. Preserve the actual
+return-location false acceptance and its generated zero results, alongside the
+readonly, lifetime, condition-location and conversion-location failures. The
+independent 22-control set passes against both first-stage and final canonical
+inputs; this is one set replayed twice, not 44 distinct controls.
+
+Check exact instance-field receiver owner and substituted type, recursive
+writeability, body/local lifetime agreement, and value CopyRequired flags and
+explicit argument/return copy boundaries. Instance readonly writes remain
+refused because this profile has no instance constructors. Static readonly writes
+require the exact owning static constructor. Reconstruct closed value geometry
+from C03 and reject unaligned GC slots or GC/non-GC overlap before publication.
+The two initially accepted geometry mutants are retained.
+
+For each foreign value type in the public declaration/body graph, require its
+exact definition/layout and TypeShape dependency. The researched dependency
+content conservatively binds the provider PE revision; it is not a minimal
+layout-only invalidation key. Actual wire reserialization must recompute semantic
+hashes for mutants, including generic names with nontrivial JSON escaping. A
+stale hash cannot stand in for semantic verification. Division/remainder nodes
+require Throw as documented by Design `numeric-validation-round4.md`.
+
+The single-lifetime, short-lived location profile does not establish general
+managed-reference escape/ABI checks, constructors, arrays, boxing, EH or async.
+Retain those precise refusals and the planned-candidate authorization boundary.

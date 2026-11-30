@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -225,3 +225,31 @@ five independent counterexamples must fail at their intended boundaries. Preserv
 private-body byte stability for unrelated modules and new-runtime isolation for
 pending old-generation requests. These fixtures do not accept arbitrary ABI,
 state-preserving hot replacement or Browser/Worker memory semantics.
+
+### Shared values-core affected replay
+
+Design `toolchain-validation-round4.md` section 12 reruns these actual C03/module
+fixtures on the frozen values/numeric recipe `r4-c03-emitter/3-values`. The
+manifest writer now requires that exact version in validation and recomputation;
+its remaining source rules and the loader bytes are unchanged. New public-C03,
+PE, verifier, output and runtime hashes are joined afresh rather than copying the
+first scalar publication's receipts.
+
+Four native/generated g1/g2 routes, four generation/upgrade controls, all 22
+authored refusals, four real cycle routes and eight real workers/four scenarios
+pass. The coordinator also executes the unchanged seventeen independently
+authored assertions and eight baseline routes under new output paths; this is
+not another author's new review. The complete review is
+`a6071371a7783ec2295f6088b427583e93038ee625639c69c1065220852a189b`.
+All eleven frozen core assets remain unchanged. These are affected integration
+regressions, with no additional scenario credit, new Browser success or complete
+ABI/state-preserving replacement claim.
+
+The generated-values increment further proves why layout providers belong in
+the public semantic dependency closure: an intermediate module containing a
+foreign nested struct must require that defining module even when no method call
+crosses that edge. Missing/stale public TypeShape dependencies are independently
+rejected, and omitting the actual provider at runtime prevents transaction commit.
+After rollback, staged modules are absent and the failed generation is invalid.
+Keep this dependency in ordinary and compact artifact manifests, using the same
+registration transaction and runtime type/layout caches.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`.
+Implement the proposed 0.4.0 declaration contracts from Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -339,3 +339,35 @@ full public C03 verifier. Complete native and generated operations must retain
 the same original PE, declared metadata, derived context and copy/boxing state.
 The older 242/484 executions are not rerun by this component; task status,
 declaration schema and implementation authorization remain unchanged.
+
+## Round-four layout registration in actual generated code
+
+Consume Design `runtime-generated-values-round4.md` at the pinned revision. The
+previous layout/storage component now has a bounded public-C03 integration:
+Holder, nested Pair, a legal Explicit reference alias and closed
+GenericHolder<Object> execute through actual imported IL and the shared Runtime.
+Six source roots and 120 inputs pass native/ordinary/compact comparison; the
+separate five-input default/live-location probe also passes independent execution.
+Do not relabel the preceding component clients or older 242/484 requests.
+
+Keep raw TypeLayout declarations unchanged. Derive managed Auto placement and GC
+slots for the selected target inside the existing exact type registration entry,
+with its closed argument identity, field ownership and initializer identity. The
+closed-layout cache must not become another permanent type registry. Explicit
+reference/reference aliasing shares a slot within one value; a value copy owns
+independent storage and retains the same referent objects. Boolean loads/stores
+keep their declared value type and canonical storage form.
+
+A foreign struct referenced through a field or method type needs its actual
+definition/layout and a public TypeShape dependency. Preserve the initial
+Middle-to-Leaf omission and the repaired commit-time refusal/rollback. The
+verifier independently checks the public graph and closed geometry, including the
+retained unaligned-GC and GC/non-GC-overlap false acceptances. Its declared facts
+still come from the trusted PE extractor; hash claims do not independently
+authenticate every metadata fact.
+
+The frozen recipe is `r4-c03-emitter/3-values`, with all layout/runtime source in
+the fingerprinted closure and unchanged 807-type Contracts. The current 64-member
+BCL replay adds no member credit. General class dispatch, constructors, open
+generic value operations, ref-like values and other target ABIs remain separate
+acceptance gates; planned-candidate status is unchanged.

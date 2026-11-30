@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`.
+Implement the proposed 0.4.0 declaration contracts from Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -221,3 +221,35 @@ Implementation must retain these concrete repairs and acceptance inputs:
 These additions change no start/acceptance dependency, product authorization or
 ownership. The remaining full opcode, EH, lifetime, custom-modifier, dynamic
 reachability and broad canonical integration obligations above still apply.
+
+## Round-four real value and location import
+
+Consume Design `runtime-generated-values-round4.md` at the pinned revision. Its
+new optional `r4-static-values-c03` profile imports actual static managed method
+bodies; an omitted profile keeps the scalar route. The six-entry fixture has
+eight actual method bodies, eleven fields and 1,355 public expressions. All 120
+inputs match the exact emitted PE in both JavaScript printing variants. Separate
+new fixtures add five default/live-location observations and five three-module
+layout-closure observations; none is a new BCL member.
+
+Lower ldloca/ldarga/ldflda into exact public Locations, initobj into Default plus
+Store, instance fields into FieldExpression and typed Load/Store, and admitted
+Int32 indirect operations into the same location chain. Preserve copies at local,
+nested-field, by-value argument and return boundaries. The public representation
+and generator must carry CopyRequired/CopyExpression semantics; authored JS value
+clients do not satisfy this import gate. The initial ldloca, ldarga and stind.i4
+refusals remain separate evidence from their later implemented paths.
+
+Read raw layout kind/pack/size/offset declarations from the actual PE. Add value
+TypeShape dependencies from fields, signatures and body type uses, including
+closed type arguments. The real App/Middle/Leaf failure showed why a field's
+nested value-layout provider belongs in the executable module closure even when
+App never directly reads that nested field. Missing providers must fail admission
+or registration before managed execution, with no partially installed generation.
+
+Keep legitimate unsupported CLI separate from malformed IL: managed references
+across CFG merges and byref call/return signatures execute in the native controls
+but remain explicit profile refusals. Constructors, virtual/class operations,
+arrays, EH and async are not admitted by this result. Only the current session's
+source, C03, malformed-IL and transaction gates are replayed; historical language
+counts and product authorization remain unchanged.

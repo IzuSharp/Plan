@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`.
+Implement the proposed 0.4.0 declaration contracts from Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -309,3 +309,35 @@ requires real imported IL, canonical Copy/Load/Store/Box operations and the shar
 Runtime on the same PE. General raw aggregate memory, byref-like fields, broader
 GC layout categories, source maps and other hosts remain separate gates. This
 increment does not change planned-candidate status or product authorization.
+
+## Round-four generated typed storage and live locations
+
+Consume Design `runtime-generated-values-round4.md` at the pinned revision. This
+increment goes beyond the preceding authored component clients: actual initobj,
+field operations, local/argument/return copies and short-lived locations now
+materialize public C03 and execute through static JavaScript. The primary six
+roots have 120 same-PE comparisons. Two additional source roots and five inputs
+observe unread default fields and a previously obtained field location after
+whole-local reinitialization; native and both generated variants agree.
+
+Use byte storage and explicit managed-reference slots under the existing type
+registry. A copied value duplicates bytes and slot storage while preserving its
+referents. A location retains the actual containing local or by-value parameter;
+replacing that value must not leave an old field location bound to stale storage.
+Nested fields and legal Explicit reference aliases follow the same mechanism.
+Canonical Boolean stores write 0/1 and typed loads return Boolean; raw
+noncanonical Boolean bytes remain outside this profile.
+
+CopyRequired and CopyExpression must participate in the generated operations,
+and the verifier must distinguish values from locations at every consumption
+boundary. Retain the independent return/condition/conversion-location failures,
+readonly/lifetime failures and the repaired C03 geometry controls. Unsupported
+byref signatures or a managed-reference CFG merge are profile gaps, not malformed
+CLI. The new reference slots do not expose numeric pointers or raw byte views
+over references.
+
+This result does not admit Span/MemoryMarshal, boxing/unboxing, arrays, pointers,
+byref-like/inline-array values, EH or async. Their earlier component observations
+remain separately scoped. The actual shared Runtime and the current BCL/source/
+registration/toolchain affected replays use one frozen recipe; no historical
+corpus or BCL row is counted again. Product authorization remains unchanged.

@@ -1,10 +1,80 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.13, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.14, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed layout, generic-context and Zod continuation
+## Current reviewed generated-values and native-continuation publication
+
+Design [a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a](https://github.com/IzuSharp/Korda-Design/tree/a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a/docs/korda-react),
+tree `03af59094fa345c76eb6d9a3663a5b8bd3e339bc`, publishes the third reviewed technical increment after cleanup.
+This Plan revision follows `09506b3d056633723d2b025e4f66468fa0b82ce9`; its containing
+commit and existing PR #42 identify its own publication. All 77 normative Markdown
+files and the unchanged task graph pin the actual new Design SHA. The second
+publication below retains its original component, native and projection evidence.
+Both existing PRs remain open and unmerged; Korda stays read-only.
+
+The actual public-C03 producer/verifier/consumer now executes six independently
+authored struct/reference roots and 120 same-PE native/ordinary/compact records.
+These cover nested copies, legal Explicit reference aliases, by-value method
+arguments/returns, nonescaping locations and closed generic values. The independent
+22-definition admission set contains one legal roundtrip and 21 invalid bundles;
+five original false admissions are repaired and the same definitions pass on both
+the intermediate and final transports. Two additional source roots observe
+untouched default fields and a retained field location across whole-value reset;
+their five records agree in all three lanes and remain separate from the 120.
+Three-module layout closure has five passing records, semantic missing/stale
+TypeShape dependency refusals and two missing-provider transaction/rollback
+routes. Wider managed-reference/escape/control-flow profiles remain unaccepted.
+
+New integer division/remainder fixtures preserve eleven actual original failures
+on 68 requests and repair them on the identical original PE: 48 values and twenty
+exceptions now agree in all lanes. Another seventy ordered requests cover native
+width and operand evaluation order, including reset/trace observations; all agree.
+The importer declares Throw and the independent verifier rejects its removal
+after genuine public-wire rehashing. These authored operators add no BCL member
+credit and compact Babel output establishes no semantic optimization or timing.
+
+The common core recipe is `r4-c03-emitter/3-values`, runtime fingerprint
+`37855905369d476512e6007d8a68876d4d28d925047ca47df7e14883726b4855`.
+The independent BCL reviewer reimports 64 original bodies and compares all 3,210
+native/generated records with independent arithmetic expectations. Exact selected
+rows, tokens, PE/MVID and original body hashes agree. The coordinator reruns the
+affected ESM generations, 22 author refusals, actual cycles, eight Node workers
+and the seventeen independently authored review assertions. These are affected
+replays, not new coverage. The eleven shared core assets stay unchanged.
+
+React N06/N07 are original native Node-provider research. Original 19.3.1 repeated
+static abort rejects; a separately installed official canary containing an already
+merged fix passes that finite continuation but exposes another replay-above-slot
+failure. The latter resolves with lost checkpoint/client recovery. Independent
+same-checkpoint abort/data-wake controls isolate the defect. A local adaptation of
+open PR 37974 changes three mapped segments in one development renderer; independent
+reconstruction and execution confirm the bounded repair. Unchanged production
+retains its failure. The candidate is not an official build/release or a product
+upgrade. Node Web APIs and parsed HTML references supply no Browser, hydration
+or generated-C# acceptance. Application/renderer/transport lifetimes remain distinct.
+
+Formal definitions and exact source/PE/publication/review identities are in Design
+`runtime-generated-values-round4.md`, `numeric-validation-round4.md`,
+`bcl-closure-round4.md`, `toolchain-validation-round4.md`,
+`npm-round4-validation.md` and `review-round3.md`. Core aggregate 0.4.0 / 807 public
+types, C03 wire 0.2 and C07/C10 wire 0.3 are unchanged. The 75 planned candidates,
+authorization flags and graph topology remain unchanged. No raw experiment,
+generated file, package or binary is uploaded.
+
+[The next connected work](research-plan.md#next-connected-work-after-the-third-publication)
+continues original array/static-cache admission and the remaining references,
+language, BCL, Full Stack and tooling gates. The first current-core 13-root array
+request actually stops at `ldlen` in IntLength before producing canonical output;
+the explicit values-profile retry stops at the same instruction. Neither run is
+thirteen successful or independently failed JS roots. Native/metadata
+preparation and the known historical Array/Enumerable member credit remain separate.
+New stream/converter cancellation and retry research is also active. The concrete
+fresh-browser executable/download block does not block this Node/CLR work.
+Publication is not the full research acceptance gate or a stopping condition.
+
+## Second reviewed layout, generic-context and Zod continuation (historical)
 
 Design [bbc7d757f5d731156b7f4436800b7a561bac8ec5](https://github.com/IzuSharp/Korda-Design/tree/bbc7d757f5d731156b7f4436800b7a561bac8ec5/docs/korda-react),
 tree `a8e175191294efe2782f21a97d4b98afd9f0493b`, publishes the second reviewed increment after cleanup.

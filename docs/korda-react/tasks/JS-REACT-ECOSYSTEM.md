@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `bbc7d757f5d731156b7f4436800b7a561bac8ec5`; JS-C08/C09 v0.2.0,
+Design revision: `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 
@@ -180,3 +180,58 @@ stable useId, click/store updates and zero recoverable hydration errors. Rendere
 abort and application-task cancellation are separate explicit operations; do not
 claim arbitrary Task cancellation from a completed renderer stream. Pre-shell
 errors/abort, backpressure, resumable prerender and ViewTransition remain separate.
+
+
+## Fourth-round native prerender boundary
+
+Design R4-N06 exercises the previously open prerender/pre-shell and transport
+combination against original React/React DOM 19.3.1. The 28 successful native
+instances use Node-stream and Web-stream APIs in Node, not generated C# or a
+browser. A fresh process consumes opaque JSON checkpoints; shell, useId, boundary
+IDs, preload and bootstrap identities survive the selected direct streaming or
+completed static resume. Preserve separate result states for empty resumable
+prelude, successful completion, client recovery and a rejected render Promise.
+
+Renderer allReady and transport completion have distinct lifetime observations.
+Do not release transport-owned state solely on allReady, infer a hard memory
+budget from highWaterMark, or treat reader/destination cancellation as cancellation
+of arbitrary application tasks. Keep the actual reason policies of renderer abort,
+Web reader cancellation and Node destination failure separate.
+
+Repeated abort of an already emitted boundary fails in the 19.3.1 static
+continuation. Independent reduction verifies twelve catchable Promise rejections,
+not uncaught process failures. PR 37876's source repair is present in the separately
+installed official 19.3.0-canary-edae846a-20261125 pair; four actual three-stage
+controls and an independent repeat pass there using unchanged input. This pair is
+an experimental capability comparison and does not change the baseline. Open
+PR 37974's replay-above-slot path remains outside acceptance.
+
+The implementation must still connect typed native static results/postponed
+handles and lifecycle ownership to the shared compiler publication, then execute
+real C#-generated behavior and browser completion/hydration. Native prerequisites
+cannot be relabelled as that integration. Keep ViewTransition, broader replay and
+resource/cancellation coverage visible, with this task still planned_candidate.
+
+
+R4-N07 directly executes the previously untested replay-above-slot branch on that
+unchanged canary. Eight synchronous/asynchronous cases return null postponed state
+and `$RX` client recovery, while eight same-checkpoint ready/inner-slot controls
+succeed. That original-provider lane applies no proposed patch. Provider admission must name
+which resume operations are proved: baseline repeated-boundary rejection, canary
+repeated-inner success and canary above-slot client recovery are distinct results.
+A server-resumable application policy must refuse the last capability; an
+application permitting client recovery must expose that separate outcome.
+
+A local, unpublished adaptation of PR 37974 now repairs the four selected
+development above-slot cases and completes their retained checkpoints. Exactly
+one copied development renderer file changes through three mapped hunks; the
+four production cases retain the original failure. The official canary and shared
+baseline remain unchanged. Paired ready/inner-slot controls and the previous
+28-instance lifecycle scope pass for both directories. Keep this finite local
+algorithm evidence separate from an official merged/released provider and from
+production, browser or shared-C03 integration. Do not advance task status from
+the local candidate or count repeated regression as broader React coverage.
+Independent reconstruction/source review and a separate same-checkpoint fixture
+confirm both development abort-then-continue cases and both data-wake controls.
+Static Promise fulfillment still precedes listener removal during prelude
+consumption in those final passes; preserve that lifecycle distinction.

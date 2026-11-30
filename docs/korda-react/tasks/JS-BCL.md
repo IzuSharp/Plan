@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `bbc7d757f5d731156b7f4436800b7a561bac8ec5`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `a9d8b5e572d78fb5df2ace01a4fcee9e4c02145a`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -560,3 +560,39 @@ EH, arbitrary inherited-member binding, dynamic retention, layout construction
 or runtime allocation. Keep those owners and gates intact. The first round-four
 publication's 524-key / 519-row cross-publication ledger remains unchanged, as do
 this task's status, dependencies and implementation authorization.
+
+## Affected replay after the shared value/location extension
+
+The frozen `candidate3` shared core received a new independent replay of the
+existing 64 original BCL bodies and unchanged 3,210 input/expected records.
+Twelve BitOperations methods still produce 426 public C03 expressions and 702
+requests; fifty-two scalar methods produce 880 expressions and 2,508 requests.
+Fresh import → independent verifier → ordinary/compact emission → actual native
+and JavaScript execution agrees in every record, including the separate
+mathematical expectations. All 64 exact called keys, call counts, physical
+MethodDefs and facade/declaration joins remain consistent with the first
+publication. New member credit is zero; the union stays 524 keys / 519 rows.
+
+Bind this affected replay to producer
+`f0e5c486547b7d34b75a55b977406829e82e0cdf6e768a4f35a3da16b1077f99`,
+verifier `7609aaf721dccad29600bdd24da2a68ec45155e368a119d840bb6af37ee3253e`,
+the unchanged Contracts hash above and the `r4-c03-emitter/3-values` recipe.
+The emitted runtime hash is
+`89bed3ace4471c21892169f022201dcf33d09c486ea63d71af730d78c0441da2`.
+The independent execution report is
+`f4bc9eeec79dd52330290c5a42335de21e9a8c07a38e1ff1adfd0741c19d09a8`;
+the independent join to the owner's freeze is
+`69d97bb42abdde0af21c9245eda1e6de506a25498a98498daa581424aee3d5b6`.
+The reviewer checks 229 asset identities before/after, actual copied Contracts,
+verifier proofs, emitted-file hashes and each recipe fingerprint. New E01
+canonical is `ec16a835e6329c5be31339512e11e49d384e5d095adcca88bf5a36676e9a1f5d`;
+E02 canonical remains `31b28c9e958cef06786d051e25230a9b1233dabad635520b41b084ec880e7d62`
+but receives a new proof and emission recipe. Equal IR bytes do not authorize
+reuse of an old verifier proof or old installed module.
+
+Keep the first publication and its 16-site / 32-outcome instrumentation separate:
+this affected replay executes the fixed input set but does not rerun that
+instrumenter or any historical collection campaign. Design
+`bcl-closure-round4.md` records the full new identities and reproduction procedure.
+Whole-BCL, official-suite and unsupported-mechanism gates, product task status,
+dependencies and implementation authorization remain unchanged.
