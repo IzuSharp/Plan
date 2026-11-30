@@ -170,9 +170,11 @@ positions 1..N. Output slots are named and subject to C09 provider/direction rul
    version prefix and full-hash registrar suffix by that same rule. Compare
    identical registration atomically; conflicting identity is KORM-RAW-003.
    Do not silently retain whichever binder arrived first when models differ.
-5. Emit one public RawParameterRegistrar_<hash>, unique static constructor and
+5. Emit one public RawParameterRegistrar_<producerHash>_<inventoryHash>, unique static constructor and
    NoInlining EnsureRegistered per source assembly. Its module initializer invokes
-   it. Emit CompiledRawBindings(typeof(registrar), inventoryIdentity) as assembly
+   it. Derive producerHash from the emitting assembly identity as for external row
+   registrars. Compile a consumer of two equivalent producers to check both names
+   are directly addressable and their binding and inventory identities agree. Emit CompiledRawBindings(typeof(registrar), inventoryIdentity) as assembly
    metadata; do not try to encode `typeof(anonymous)` in an attribute.
 6. The final consumer generator reads reference markers, validates accessible
    registrar methods/version/inventory identities and emits direct EnsureRegistered
