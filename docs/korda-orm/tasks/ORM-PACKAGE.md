@@ -1,6 +1,32 @@
-# ORM-PACKAGE — eight fixed products and exact archive consumers
+# ORM-PACKAGE — one public distribution and exact component verification
 
 Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Public release boundary
+
+`Korda.Orm` is the sole public package for the new ORM. Its consumer restores
+one direct Korda package reference from a feed containing only the public
+candidate. Third-party packages resolve at their declared versions. The core,
+Execution, three provider components, Generators, Schema and Precompile retain
+their own internal build and verification inputs. The component-specific asset
+and test matrices below still apply. Where earlier examples use separate public
+IDs, exercise them as private component fixtures and run the public scenario
+through the aggregate archive. The promotion gate checks the exact tested archive
+hash and rejects any public dependency on a private Korda component.
+
+Test the public archive with one matching NuGet import pair,
+`buildTransitive/Korda.Orm.props` and `buildTransitive/Korda.Orm.targets`.
+Verify all three adapter identities and all four profile candidates are registered
+and the analyzer and host each activate once. Invoke the schema tool using
+`dotnet exec` on the DLL under `tools/net11.0/schema/` in that restored
+archive and exercise offline help, validation and generation. Its runtime config,
+deps file and dependencies travel with the tool. Standalone tool installation
+below exercises the private component only.
+
+Keep a pure-core fixture with the same ID and version as the public aggregate
+in a separate feed and cache. Validate the final archive's SHA256 on restore
+and once more at the promotion gate. The pure fixture cannot substitute for the
+public archive at either step.
 
 ## Fixed package boundary
 
@@ -10,7 +36,7 @@ Use the graph-pinned Design architecture, `implementation-spec.md`,
 Package boundaries are decided here; the implementer does not choose a
 new product split or silently swap the execution backend.
 
-| NuGet ID | Shipped managed/build assets | Normal dependency closure |
+| Component verification ID | Component assets | Internal dependency closure |
 | --- | --- | --- |
 | `Korda.Orm` | net11.0 pure Core/language/render/declared dialect/neutral Schema assemblies, XML docs and public metadata | BCL only; no Dapper, ADO/provider, generator runtime, Java or native executor |
 | `Korda.Orm.Execution` | The single net11.0 execution assembly, generated-mapping infrastructure and exact runtime adapter | Matching core product plus Dapper.AOT 1.1.0 runtime; no database driver or requirement to use Fluent/source generation |

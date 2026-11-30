@@ -6,6 +6,13 @@ Use the immutable Design commit in `../implementation-graph.json`, contracts v0.
 and `docs/korda-orm/implementation-spec.md`. The packet fixes implementation work;
 contradictions return to the contract owner before changing an interface or policy.
 
+## Consumer archive
+
+Use the [single public package boundary](ORM-PACKAGE.md#public-release-boundary).
+Record the exact `Korda.Orm` archive and its input fingerprint for public
+consumer evidence. The per-component fixtures and four provider profiles remain
+independently verifiable. Final consumer examples use one Korda.Orm reference.
+
 ## Inputs and gate
 
 Start only after the user accepts the paired Design/Plan revisions and authorizes

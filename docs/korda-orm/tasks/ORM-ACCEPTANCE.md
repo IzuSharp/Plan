@@ -3,6 +3,13 @@
 Status: `planned_candidate`; product implementation, release and migration remain
 unauthorized by this research plan.
 
+## Consumer archive
+
+Use the [single public package boundary](ORM-PACKAGE.md#public-release-boundary).
+Record the exact `Korda.Orm` archive and its input fingerprint for public
+consumer evidence. The per-component fixtures and four provider profiles remain
+independently verifiable. Final consumer examples use one Korda.Orm reference.
+
 ## Entry gate and ownership
 
 Start after actual Integration, Performance and Docs acceptance, including their

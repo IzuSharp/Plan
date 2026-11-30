@@ -2,6 +2,13 @@
 
 Status: `planned_candidate`; product implementation is not authorized by this plan.
 
+## Consumer archive
+
+Use the [single public package boundary](ORM-PACKAGE.md#public-release-boundary).
+Record the exact `Korda.Orm` archive and its input fingerprint for public
+consumer evidence. The per-component fixtures and four provider profiles remain
+independently verifiable. Final consumer examples use one Korda.Orm reference.
+
 ## Frozen decision and input contract
 
 Compose the graph-pinned Design `implementation-spec.md`, `contracts.md` ORM-C01–C09 version0.4.0,
