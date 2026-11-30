@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `3f0dc7048a7f199bc9390a085dc48f9875674994`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -342,3 +342,38 @@ prepared independent new mutation set was not executed. Independent legal-PE
 execution and existing affected semantic regressions retain their own scope.
 No general generic-null-this, constraint, interface-dispatch or constructor-CFG
 completion is claimed; task state and product authorization remain unchanged.
+
+## Round-four exact interface declarations and closed implementation bindings
+
+Consume Design `runtime-managed-interfaces-round4.md` at the pinned revision.
+The unchanged 807-type Contracts and C03 wire 0.2 carry real bodyless interface
+declarations, exact DispatchSlot records, effective MethodImplementations and
+Interface CallExpressions. A declaration has no generated executable function;
+its provider module still participates in registration and dependency closure.
+Keep declared InterfaceImpl views distinct from the transitive interface/base
+closure and from effective inherited/implicit/override mappings.
+
+Retain module-qualified declaration identity and complete constructed interface
+arguments. Explicit implementation F6 keys add the complete sorted raw MethodImpl
+declaration set; ordinary F5 and static F4 forms stay unchanged. The actual
+cross-module collision lost two physical bodies before this discriminator was
+added. Do not fix it by inserting PE hashes/tokens into semantic identity or by
+forbidding one legitimate body from implementing several declarations.
+
+The independent closed-slot swap exposed a second, separate C03 admission defect:
+matching only the F6 declaration Symbol was insufficient for `IKind<Int32>` and
+`IKind<Boolean>` with equal method signatures. Verify the full I-pair interface
+signature after substituting the selected body's declaring-owner arguments.
+Receiver ordinals and interface argument counts are not substitutes. Preserve
+the actual rejected mutant and the legal `Direct<T>`, inherited permutation and
+nested-interface positive paths.
+
+The private content profile is r4-c03-dependencies/3-interfaces. Recompute
+Signature and DispatchSlot contents in their explicit method-declaration and
+interface-bindings domains, alongside existing RegionBody/FieldDefinition
+domains and conservative nominal PE pins. Check exact public consumers, providers,
+origins and required edges without reading PE files in the verifier. Explicit
+mutation pin refresh must not invent a missing dependency. Final candidate 2
+has independent 244-record positive execution plus the same-mutant semantic
+rejection; the owner shared-body three records and author 26-control set retain
+their separate attribution. Product state and task dependencies are unchanged.

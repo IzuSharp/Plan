@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `3f0dc7048a7f199bc9390a085dc48f9875674994`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
+Design revision: `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -367,3 +367,77 @@ development abort/wake processes through ten API calls. Both abort continuations
 and both direct wake controls complete. Keep the observed static-Promise versus
 prelude-consumption listener cleanup boundary; this review adds no production or
 browser acceptance.
+
+
+## Nonempty Zustand selector endpoint: additional implementation prerequisites
+
+Design `npm-round4-validation.md` R4-N08 uses the original isolated Zustand 5.1.0
+package. Its 52 installed files match the official tarball, and Node records the
+actual vanilla and middleware bundle bytes at load time. Keep the exact package
+integrity, declaration chain and runtime entry identities; a child declaration
+re-export does not create a same-named runtime module. Shared TS/Babel/React/Zod
+pins remain unchanged. This new increment does not supersede R3's separately
+executed closed factory and installed-package acceptance.
+
+The requested initializer applies subscribeWithSelector<DemoState, [], []> to
+{count:1,label:'one'}, and the actual Checker confirms the resulting one-entry
+nonempty mutator tuple. Preserve the ordinary whole-state subscription and the
+selector `<U>` subscription, including the same U in selector, listener and equality
+positions. This endpoint becomes a public 25-type graph and a typed C# interface;
+it does not establish arbitrary middleware-list algebra, persistence or React
+integration. Generated C# invokes this new endpoint zero times through npm/C06/C03.
+No newly generated JavaScript or browser execution is claimed.
+
+Retain all twelve author scenario definitions in Design: independent number/string
+selectors alongside the plain overload; the one-argument value-returning function
+as a plain listener; immediate same-reference slice and idempotent off; immediate
+setState before registration; immediate setState then exact-sentinel throw;
+initial selector failure; Object.is NaN/signed-zero behavior; custom equality
+retaining the last notified slice; and notification equality, listener and selector
+failures with their different saved-slice transitions; nested registration inside
+an immediate callback. Forty assertions include six loaded/provider identity
+checks. State mutation already performed before a callback failure is retained.
+The failed outer immediate subscription is not registered, but that fact does not
+imply transaction rollback of separately completed effects.
+
+The independently authored inner-after-throw control makes that distinction
+concrete. An immediate outer callback installs an inner listener, sets 2/two and
+throws. Existing/inner listeners continue through 3/three; inner off followed by
+4/four leaves only the existing listener; existing off followed by 5/five leaves
+none. Totals are outer/inner/existing 1/2/3 and event counts 3/5/6/6. A second group
+subscribes one identical plain callback twice and observes cumulative 1/1/1 after
+the update and successive offs. Repeating the same selector and selected callback
+creates two wrappers instead: cumulative callbacks 2/3/3, selector evaluations
+2/4/5/5. A foreign implementation must preserve registration and unsubscribe
+identity, not deduplicate selector wrappers by the original delegate alone.
+These two new review groups remain separate from the author count of twelve.
+
+The author source matrices contain 25 TS definitions (15 positive, ten negative)
+in both TS6 and TS7, and 27 C# definitions (13 positive, 14 negative). Preserve the
+real callback-shape difference: TS permits fewer parameters and discarded value
+returns for void listeners; the exercised C# forms are CS1593 and CS0201. Optional
+argument undefined, optional property read and exact-optional property write are
+three domains. The local C# carrier's absent/Some states do not prove actual JS
+argument or property omission. The 24 managed observations exercise metadata and
+local carriers/delegates, not foreign callbacks.
+
+Keep the local extractor's omitted-undefined failure and corrected rejection of
+the old graph, the old consumer's overload-scope refusal, and the authored overload
+family whose old generated DLL built but whose caller failed CS0121. The fixed
+projector refuses that valid C07 graph with KJSB1201 before output; it has not
+implemented arbitrary overload resolution. A forged private snapshot is KJSB1183
+only after binding it to independently recomputed typed facts. Do not substitute
+hash-only rejection for semantic scope checks or count an expected refusal as a
+successful original-library invocation.
+
+The coordinator independently executes the complete frozen author driver in a
+fresh output directory, compares the unchanged source/result identities and
+checks each newly loaded DLL. Its rerun contributes no independently authored
+case definitions. The separate legal-API reviewer compiles two TS6 sources with
+five detached/plain/outer-U positive witnesses and the exact mutator tuple type;
+that witness function is not executed. Its two native groups, original provider
+and shared dependency checks pass without running the author's C07/C03/managed
+suite. Preserve these review boundaries and their actual receipts. All product
+task states remain planned; runtime conversion, callback ownership/error order,
+new binding-package installation and generated-C# npm execution still need their
+own implementation and independent gates.

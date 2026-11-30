@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [fa5cce8d2715d1ef1be3e6cdc93af939a34a3331](https://github.com/IzuSharp/Korda-Design/tree/fa5cce8d2715d1ef1be3e6cdc93af939a34a3331/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -203,3 +203,88 @@ previous complete generation remains usable under its original identity. This
 task still requires its full build/watch/package acceptance; the bounded research
 replay does not authorize product implementation or close interface/lifetime
 acceptance owned by other tasks.
+
+## Interface recipe and observed Worker termination
+
+Design `toolchain-validation-round4.md` sections 16–17 separate an affected
+interface-candidate replay from a newly defined host-lifecycle control. Candidate
+1 uses `r4-c03-emitter/6-managed-interfaces`. Relative to the managed-object writer,
+only the two exact expected recipe strings change; the recomputed fields, actual
+verifier/consumer/Contracts/runtime identities and output checks remain mandatory.
+This is an emitter-recipe update, not permission to reinterpret public schemas
+or admit a proof from a different verifier. Keep any later interface-binding
+repair and replay under its own frozen identity.
+
+The coordinator's eight-stage affected run repeats the established four
+ordinary/compact g1/g2 comparisons, four generation controls, 22 authored refusals,
+four reciprocal-cycle routes and four original Worker combinations using eight
+Workers. The unchanged independent review program also runs: eight baseline
+routes agree and seventeen admission/rollback assertions pass. Those original
+isolation/invalidation combinations still invalidate the peer Runtime before
+calling the survivor for 14/103 and terminate both threads afterward. The separate
+captured-generation combinations retain their g1/g2 isolation observations.
+Neither combination tests a survivor call after peer thread termination.
+
+The new independent control uses two fresh Workers per format, four in total.
+Both load the same frozen g1 publication, return Get(10)=14 and independently
+advance Tick to 101/102. It sends no invalidate request. The host actually
+terminates A, observes its exit and completed termination Promise, and only then
+sends B's next Get/Tick requests; both formats return 14/103. B is terminated only
+after those replies. The exact definition is twenty protocol requests: four
+loads and sixteen generated Get/Tick invocations. Its actual source loads and
+complete input files remain bound to the frozen hashes. Coordinator read-only
+review adds no execution. Keep this two-combination evidence separate from the
+existing eight-Worker affected run and from any later same-definition replay.
+
+For `Build/Workers/WorkerPool.cs` and `ProcessLifecycle.cs`, preserve operation,
+Worker and generation ownership separately. A termination request is not a
+terminal acknowledgement. Record actual completion before crediting a subsequent
+survivor operation; correlate replies with requests and reject replies from an
+inapplicable Worker/generation. Keep explicit Runtime invalidation and host
+termination as distinct lifecycle controls. Cleanup after failed setup or a
+failed assertion must release remaining Workers without recording a passing
+route. Bind the actual worker entry, loader, runtime and generated module bytes;
+a replacement host implementation cannot satisfy this generated-code gate.
+
+This research control establishes bounded host isolation for the already loaded
+scalar/static g1 fixture. It invokes no new CLR oracle or compiler and does not
+close interface body-binding admission, shared managed memory, cancellation/finally
+semantics, replacement/state restoration, Browser Worker or full build/watch
+acceptance. Task status and the existing implementation dependencies are unchanged.
+
+## Repaired interface candidate: same-definition delivery replay
+
+Design `toolchain-validation-round4.md` section 18 binds the required successor
+execution to candidate-2 seal
+`3dbdad52bec1c2dca25b20372ed49317328827ee63802216efd047edd662e417`.
+The closed-interface body-binding repair changes the verifier source and binary.
+The emitter recipe is still `r4-c03-emitter/6-managed-interfaces`, and writer
+source/binary and loader are unchanged. Nevertheless, the effective recipe and
+fresh C03 proofs must bind the repaired verifier. Recompute and verify actual
+publication artifacts; a version-string match or an older successful proof must
+not bypass content identity.
+
+The coordinator freshly repeats the eight established stages under
+`interfaces807c2`, including both formats of all four generation/cycle packages.
+The existing four comparisons, four generation controls, 22 refusals, four cycle
+routes, eight-Worker/four-combination program and independent eight-baseline/
+seventeen-assertion program pass within their original definitions. Preserve
+candidate-1 evidence and its separate binding failure instead of replacing its
+identities with the repaired candidate.
+
+The independently authored termination control also repeats its same two format
+combinations on the new g1 packages. Byte-identical driver/observer sources and
+unchanged expected values produce four actual Workers, twenty requests and zero
+invalidate requests. A's observed exit and termination completion precede B's
+next requests; B again returns 14/103 before cleanup. All 48 bound paths remain
+unchanged during that execution. Coordinator read-only review passes with zero
+added execution. This is a necessary affected replay, with **zero new scenario
+definitions**; it does not turn the original explicit-invalidation routes into
+termination evidence.
+
+Keep the tested boundary precise: the terminated peer is idle after completed
+managed requests. Pending-call/import interruption, managed cleanup, cancellation,
+replacement/state restoration and Browser acceptance remain separate requirements.
+The interface workstream owns its binding-specific positive/mutation evidence;
+this task records delivery integration and host lifecycle only. Task status,
+implementation ownership and the original dependency graph remain unchanged.

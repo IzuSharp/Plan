@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependency boundary
 
 Implement Design round-three **0.4.0 candidate**, publication pin
-`3f0dc7048a7f199bc9390a085dc48f9875674994`, JS-C05/C14/C15 and B18, using the canonical declarations
+`fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`, JS-C05/C14/C15 and B18, using the canonical declarations
 in `public-contracts.md`. Read `bcl-implementation.md` section 20 and
 `bcl-validation.md` BCL-R2-E18 before implementation. Linux is the build/oracle
 host. The product algorithm runs as ordinary generated JavaScript with versioned

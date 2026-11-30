@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
+Implement the proposed 0.4.0 declaration contracts from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -438,3 +438,37 @@ literal-null refusal is not general dynamic-domain verification. Exact interface
 slots, alternate implementations and null interface invocation remain the next
 separate gate, as do full constraints, virtual/value dispatch and arbitrary
 constructor CFG. Contracts, task status and product authorization are unchanged.
+
+## Round-four generated interface dispatch and exact closed slots
+
+Consume Design `runtime-managed-interfaces-round4.md` at the pinned revision.
+Keep declared interface views, substituted base closure and demanded effective
+implementation maps in the existing type registry. Interface slots contain the
+exact declaration SymbolReference and constructed interface arguments. Resolve
+each invocation against the actual branded receiver and substitute the target
+body's declaring-owner context; do not cache the first receiver or dispatch by
+a textual method name.
+
+The fixed corpus distinguishes same-named slots in one or two modules, closed
+Int32/Boolean views, alternating receivers, interface-array replacement, hidden
+methods, reimplementation and virtual override selection behind an interface.
+Two different provider modules may have zero executable bodies and still require
+installation. One ordinary implementation body may legitimately serve two slots.
+Interface arguments and reference views preserve the original allocation identity.
+
+Keep abstract descriptors nonexecutable and validate effective mappings against
+the provisional registration group before committing. Missing bindings, wrong
+body arity and absent declared interface membership must fail at registration,
+not become late lookup/raw JavaScript failures. Existing rollback/invalidation
+and no-execution-during-staging invariants continue to apply.
+
+Retain both actual failures: producer body identity collision, and the later
+public-C03 swap of two constructed explicit slots sharing one declaration Symbol.
+The latter requires comparing the complete F6 constructed-interface signature
+after body-owner substitution, including inherited parameter permutations and
+nested arguments. Candidate 2 changes only the verifier source/executable; its
+recipe fingerprints change because they bind that verifier. Independent
+244-record execution, one exact malformed-map refusal and owner shared-body
+three-record replay are finite evidence, not complete CLI dispatch acceptance.
+Generic null-this, general virtual/value dispatch, default interface bodies,
+variance and full constraints remain open. Product status is unchanged.

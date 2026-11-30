@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
+Implement the proposed 0.4.0 declaration contracts from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -325,3 +325,37 @@ executed; prepared independent new admission materials were not. The independent
 positive BCL join adds four keys/four rows to the historical union, without
 claiming that the whole union ran on this current core. Product authorization,
 task status and dependencies remain unchanged.
+
+## Round-four original interface metadata and executable body closure
+
+Consume Design `runtime-managed-interfaces-round4.md` and the phase-two section
+of `bcl-managed-reference-round4.md` at the pinned revision. Optional
+r4-managed-interfaces-c03 imports actual ITuple/alternate/null paths and lawful
+polymorphic C# PEs through public C03 and static JavaScript. Abstract declaration
+RVA 0 is not an executable body; the original Tuple private Length body and
+constructor dependencies remain real imported IL.
+
+Read declared InterfaceImpl rows from PE metadata with exact TypeDef/TypeRef/
+TypeSpec resolution. Compute demanded effective bindings on the pinned runtime,
+including implicit implementations, inherited mappings and overrides behind an
+interface; label those bindings as effective, not invented raw MethodImpl rows.
+Drain new body requirements and receiver bindings to a stable finite closure.
+Pin the actual reflection/runtime dependencies used for this extraction.
+
+Derive each explicit body discriminator from every raw MethodImpl declaration
+resolved in that body's owner context. Preserve complete module-qualified
+constructed interface signatures, stable sorted framing and HasThis. Detect
+one semantic key reaching distinct physical MethodDefs rather than silently
+dropping a body. Tokens identify revision-local physical rows; PE body edits
+must not become new logical identities. The retained cross-v1 execution failure
+and fixed cross-module providers establish this requirement.
+
+Capture receiver and argument effects before the interface invocation and its
+null check. Select a real body using the actual receiver; no BCL name/constant
+shortcut or universal IL interpreter is accepted. Final independent execution
+covers 244 records, with three separately authored shared-body inputs also
+independently replayed. The DefinedShape visibility correction is limited to
+the new profile and retains nonpublic ITupleInternal as Assembly. Default/static
+abstract interface methods, generic interface methods, variance, constrained or
+boxed receivers, general class-virtual calls and generic-owner token-collision
+research remain separate gates. Authorization and recorded status are unchanged.

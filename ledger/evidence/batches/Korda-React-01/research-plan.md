@@ -3,9 +3,62 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.17. Date: 2026-11-30.
+Revision: 3.18. Date: 2026-11-30.
 
-## Sixth reviewed clean-environment technical publication
+## Seventh reviewed clean-environment technical publication
+
+Design [fa5cce8d2715d1ef1be3e6cdc93af939a34a3331](https://github.com/IzuSharp/Korda-Design/tree/fa5cce8d2715d1ef1be3e6cdc93af939a34a3331/docs/korda-react),
+tree `bca1c27f98cf92cb10065e628aa7fd4e22b2b5f3`, records exact managed interface identity/dispatch, one original
+private BCL body, real nonempty npm mutator projection and actual Worker
+termination ordering. This Plan revision follows `2b02fc72bbc0ccc95dcb243cdd74b285b8e8bdb9` and pins all
+77 normative Markdown files and the unchanged graph to that Design commit.
+The 807-type Contracts, wire versions, 75 planned-candidate task states,
+authorization flags and dependency topology remain unchanged.
+
+| Research question | Reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Exact interface identity and dispatch | Independent fixed-PE native/C03/two-JS replay covers 244 records: 240 reviewer-authored legal records plus four reused original ITuple records. Actual receiver type, module-qualified slot and constructed arguments select the body. | Declared interfaces, effective bindings and physical MethodImpl rows remain separate. No general class virtual, variance, default/static-abstract or constrained/boxed receiver acceptance. |
+| Physical explicit-body collision | Two legal provider interfaces with identical names/signatures expose twelve differences per JS format. Complete raw declaration-set identity preserves the four distinct physical host implementations. | This is producer fidelity; the former internally coherent C03 is not mislabeled as a verifier false admission. Legal shared implicit bodies remain supported. |
+| Closed binding consistency | A separate independent body-swap C03 control is wrongly admitted and gives ten differences per format. The exact malformed canonical is rejected after owner-context-aware constructed-interface comparison; 27 new legal records protect substitution behavior. | One independently authored consistency control, separate from owner controls and the earlier still-unexecuted 21-case managed-object preparation. |
+| Original ITuple implementation credit | Four independent records join private Tuple Length to its exact reference/body/slot identities and actual call deltas. | Add one key / one existing private row once: 529 / 524 total. Abstract/public interface declarations, authored bodies, aliases and replays add no extra credit. |
+| Nonempty Zustand mutator | Public TS6/C07 production and independent consumption preserve overload-local binders and optional reads/writes. TS6/TS7 and strong C# consumers execute separate compile suites; original package callbacks receive native review. | Binding/carrier compilation and native npm behavior remain separate from foreignInvoke/C03/generated-C# execution, which is still zero for this increment. |
+| Actual Worker termination | Four actual Workers across two format combinations prove B.Get/Tick after A's exit and termination completion; twenty requests include no invalidate. | Loaded independent g1 runtimes only. Old explicit-invalidate evidence retains its old scope; final-core replay adds no new definitions. |
+
+Formal Design supplies exact input programs, mutation definitions, original
+failures, algorithms, metadata/provider identities, repaired outcomes and replay
+boundaries. Temporary experiments and raw outputs stay outside both repositories.
+
+### Next connected work after the seventh publication
+
+1. Continue the prepared cross-module generic-member ownership cases. A legal
+   generic base and derived provider can reuse the same MethodDef or FieldDef
+   number in different modules. Resolve an open definition under its exact
+   declaring module/type; first execute the fixed native-reviewed nine-record
+   preparation through the current C03 route and retain any actual failure.
+2. Preserve the still-unexecuted independent managed-object admission gate as
+   open. Owner controls, legal positive executions and the newly completed
+   interface consistency control do not replace it. Wider generic null-this,
+   managed-reference call/return lifetimes and constructor CFG/EH require their
+   own precise admitted protocol and native/generated observations.
+3. Extend the interface and generic ABI register from its admitted finite
+   profile, keeping general virtual dispatch, variance, default/static-abstract
+   members and constrained/boxed receivers separate until actually exercised.
+4. Continue strongly typed real-package interop toward actual foreign call and
+   callback execution through the shared compiler. Preserve binding projection,
+   local carrier behavior, native provider callbacks and generated integration
+   as separate evidence. An explicit refusal for ambiguous C# projection is not
+   an overload-dispatch implementation or full StateCreator algebra.
+5. Continue Full Stack from the occurrence-bound native policy and verified
+   ancestor admission. Broader object graphs, generated async/EH, ownership and
+   HTTP/browser transport need their own real execution; earlier provider
+   failures and the selected repeated-selection semantics remain explicit.
+6. Retain the complete language/BCL, React and Linux build/debug/package
+   capability register. Repeat affected scopes when a shared revision changes,
+   without relabeling historical suites as current. The recorded Chromium
+   executable/download block does not prevent CLR/Node work. Continue after
+   publication and document CI rather than treating either as final acceptance.
+
+## Sixth reviewed clean-environment technical publication (historical)
 
 Design [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react),
 tree `67ffcc518fc20597b825adf5456d28805c9cb7dd`, records original Object/Tuple bodies, managed class storage and

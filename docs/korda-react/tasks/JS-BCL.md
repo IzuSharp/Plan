@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -789,3 +789,99 @@ expected results and trace-count derivation for reproduction after removing
 temporary assets. Whole-family suites, interface/virtual dispatch and the
 unexecuted admission gate remain separate obligations. Task status, dependencies
 and implementation authorization remain unchanged.
+
+## Round-four original ITuple body and exact private-row join
+
+Consume the phase-two §8 of Design `bcl-managed-reference-round4.md` with
+`runtime-managed-interfaces-round4.md`. The fixed original NativeProbe PE now has
+an independent four-record positive execution on interface candidate 1: two
+Tuple interface-Length calls return 2, the same declaration on authored
+AlternateTuple returns 31, and the null receiver produces the complete native
+NullReferenceException before any target body call. Native, ordinary and compact
+records all agree. The canonical contains two modules, nine definitions, eight
+executable bodies and seventy expressions; the ninth definition is abstract.
+
+Carry these additional implementation premises into the existing task paths:
+
+1. Resolve the selected private explicit Tuple accessor from reference
+   System.Runtime `060012f0` to original CoreLib body `060027ba`, retaining the
+   exact instance signature `200008`, complete assembly identities, PE revision
+   and raw IL `182a`. MethodImpl `190007a9` binds public abstract declaration
+   `060081d0` to that concrete body. An abstract slot with absent IL is not an
+   executed implementation.
+2. Preserve complete module-qualified explicit-interface associations and their
+   constructed interface arguments in identity and dispatch. Bind an open
+   declaring owner's parameters by exact owner plus ordinal to the actual
+   allocation; do not require closed Int32 arguments on an open Tuple
+   MethodImplementation or substitute by display name. The candidate-1 reviewer
+   corrected that reader assumption only after the original execution; the
+   readonly finalizer ran no additional target.
+3. Attribute actual generated calls per record. Each of the first two records
+   calls TupleLength, original Tuple construction, original Object construction
+   and private Tuple Length once. The third calls AlternateLength, its authored
+   constructor and private Length once, plus original Object construction once.
+   The null record calls only its root. Thus each format has eight distinct
+   called bodies and thirteen calls, while the abstract declaration has none.
+4. Count only the one newly called, precisely joined B08 line-66 private property
+   row. Its property/accessor documentation aliases count once. Public ITuple
+   is outside the selected 206 types / 11,076 declarations. Object and Tuple
+   construction are already credited, and authored fixture methods contribute
+   no BCL members. The actual join adds **one key / one row**, giving a
+   **529-key / 524-row cross-publication union**; preserve the previous 528/523
+   section as phase-one history and do not award credit again on a repaired
+   candidate.
+
+Candidate-1 seal is
+`e346f94644c947486a9da652ba5cb9f8e5b685071ba09c6eecda346aa92a082c`;
+the four-record canonical is
+`124a4b3d6dee8c9f4be7da0ae635448406fb0f974bf8d85dcbac2c843ae4a400`.
+The independent executed-result/read-only-finalization receipt is
+`d7a97176973c63a6b3b2426c91c0a58fa497bc3680a1c16c3c119cfeb41d4a59`,
+and its actual-body/member join is
+`02f3cb94e54d0607321795fa0efc12226588e2aebdea18c015f2ebfeb51de51d`.
+All seventeen sealed core/auxiliary assets, three readonly provider pins and
+267 used asset identities remain unchanged across that execution. The source
+candidate link still does not establish a new downloaded-source byte join.
+
+The earlier twenty-one independent admission preparations remain unexecuted.
+A separate root review subsequently observed a candidate-1 closed-interface
+association admission defect. The verifier repair checks the full constructed
+interface membership, not only the declaration symbol; its independent control
+belongs to the runtime-interface record. The original nongeneric ITuple fixture
+does not establish that separate negative guard.
+
+After candidate 2 freezes, the reviewer freshly repeats these same four records
+with the corrected owner/ordinal reader. All complete native/ordinary/compact
+outputs, actual body paths and the unchanged canonical match candidate 1. The
+seventeen core/auxiliary assets, three readonly provider pins and 272 used asset
+identities match before/after. The new verifier changes proof and bound recipes;
+unchanged runtime source still emits a new recipe-bearing runtime artifact.
+This replay confirms the already-credited private body and adds zero new credit.
+
+The same final candidate also independently replays all existing 64 bodies and
+3,210 records: 12 leaves / 702 inputs / 426 expressions and 52 scalar bodies /
+2,508 inputs / 880 expressions. Fresh native, both formats and independent
+mathematical expectations all agree. The exact called keys/counts, original
+physical joins, old input files and historical ledger remain unchanged. The
+driver verifies 229 assets; its explicit freeze join checks seventeen core/auxiliary
+and three readonly providers plus seven preserved input/driver/historical pins.
+No new test input, branch instrumenter or historical collection campaign runs,
+and this affected replay adds zero member credit.
+
+Final candidate-2 seal is
+`3dbdad52bec1c2dca25b20372ed49317328827ee63802216efd047edd662e417`.
+The final four-record review is
+`bbb826b35c993ac35d187b609c96c055f7a0a1e7423bcc96f8f7a09fbc3e5992`,
+with member rejoin
+`75471c02475161882efe9a227a7961a239d892f26ed8da6a203cfbadac370a6b`.
+The 64-body affected review is
+`9b4421ece25ca24491893dc5043f156e37febe6454ba4f710f080110c0c7417d`,
+and its final freeze join is
+`7871a7813730f795fff74f7f0e07086acd28fbd271283fbecb0f0b8b4c45e7b1`.
+The compact final evidence index is
+`6564fe03d387de1671f4c1f742fa81a52f4ca2121f8cf374e26db950bf05521a`.
+Design §8 preserves the complete three-root/four-record reconstruction, all
+expected values/errors, the first reader failure and both publication identities.
+The maintained union remains 529 / 524; no whole-core or whole-family acceptance
+is inferred. Task state, dependencies, the current Design pin and implementation
+authorization remain unchanged.

@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `3f0dc7048a7f199bc9390a085dc48f9875674994`; JS-C07 wire 0.3 in Design
+Design revision: `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -261,3 +261,64 @@ its type to avoid an emission failure. The 24 TS and 28 C# baseline consumers,
 plus separate exact-optional positives/negatives, are data-projection evidence.
 The 22 original-library Node observations belong to the native lane; they do not
 prove C06/C03 execution or a general open-library facade.
+
+
+## Zustand selector overloads: additional implementation prerequisites
+
+Design `npm-round4-validation.md` R4-N08 extends the research boundary to one real
+Zustand 5.1.0 nonempty `subscribeWithSelector` mutator endpoint. This task remains
+`planned_candidate`; the research facades have no foreign-call implementation.
+Consume the actual public 25-type/12-signature/15-scope/three-alias graph and
+preserve the generic method's U through selector return, both listener inputs,
+options and both equality inputs. The upstream parameters with the same spelling
+in Write or StateCreator are different owners. Number, string, record and
+function examples do not authorize universal runtime generic projection.
+
+The projection model must retain optional argument, optional property read and
+exact-optional property write as separate domains. R4-N08's optional options
+argument admits explicit undefined or omission; its local C# representation is
+an absent JsOptional<SubscribeOptions<U>>. Property reads include undefined, but
+the declared writes are bool or Func<U,U,bool>. Some(JsUndefined) is a C# negative;
+an undefined property initializer is TS2379. Keep CanOmit independently from the
+write domain. Resetting a local presence carrier to default is a data-shape
+operation, not proof of a foreign setter, property deletion or actual omission.
+R3-N10's native-facing SetCount rule and R4-N05's explicit-undefined unions remain
+unchanged. The eventual foreign route needs its own executed presence/conversion
+policy; data-carrier compilation cannot discharge it.
+
+Do not equate the accepted TS and C# callback source sets. The real TS listener
+accepts a fewer-parameter, value-returning function, and a two-parameter arithmetic
+return, for a void callback. Matching C# expressions produce CS1593 and CS0201;
+a suitable two-parameter statement/block lambda compiles. Preserve public void
+unsubscribe semantics even though the original JavaScript callback happens to
+return Set.delete's boolean. Local managed equality delegate execution is neither
+an npm call nor generated-C03 execution.
+
+Retain the actual authored overlapping-overload counterexample. Two independent
+`<U>` signatures share selector/listener/optional-options parameters; one adds an
+optional marker:U. TS6 chooses the first generic overload and TS7 accepts the
+call, but the former C# emission builds an assembly whose two-argument caller is
+CS0121. Current research conservatively refuses KJSB1201 before source publication
+when an accepted arity has equal alpha-normalized C# parameter prefixes. This is
+a bounded rejection policy, not implemented general overload dispatch. A future
+resolved-overload adapter must preserve source selection and pass actual C#
+callers; it must not turn a successful declaration build into a callable-surface
+acceptance. Keep two same-named ordinal-zero U owners distinct and retain the
+KJSB1173 foreign-binder negative.
+
+Private facts must be bound to the exact public typed consumer result. The fixed
+research bridge reruns that consumer and compares output bytes; forged number to
+string facts are KJSB1183 without changing existing generated source or DLL.
+The original-package graph remains admitted after the overlap guard and its three
+generated source/project/metadata files remain byte-identical. This increment
+changes no public graph kind or Contracts assembly.
+
+Use the complete Design input matrices as implementation prerequisites: 25 TS
+units in each compiler, 27 C# units, 24 managed metadata/carrier checks, and the
+separately labelled graph/admission controls. The coordinator independently reruns
+that author suite using a new actual generated DLL and checks the loaded identity.
+The independent legal-API reviewer contributes two native groups and five
+compile-only TS6 witnesses, not another C# or generated runtime route. Keep those
+lanes separate. Full assignability, constructors/indexers/intersections, nested
+open callable policies, arbitrary middleware combinations, C06 conversion and
+actual generated C# invocation remain unaccepted work.

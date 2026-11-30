@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `3f0dc7048a7f199bc9390a085dc48f9875674994`; JS-C07 v0.3.0 in
+Design revision: `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -191,3 +191,50 @@ checks exact payload bytes and the actual managed assembly metadata before PE
 import; it does not rerun the Checker or independently establish every upstream
 typing decision. Keep that distribution validation separate from the remaining
 open/symbolic C07 semantic and identity gates.
+
+
+## Selector overload transport: additional implementation prerequisites
+
+Design `npm-round4-validation.md` R4-N08 carries the actual Zustand 5.1.0
+subscribeWithSelector endpoint through C07 wire 0.3 and the unchanged shared
+807-type aggregate. The requested roots are DemoState, Subscribe and PlainSubscribe;
+the real Checker separately confirms one nonempty mutator tuple. Preserve the
+25 canonical types, 12 signatures, 15 scopes and three aliases, with all 84 actual
+Program inputs, including eight original package declarations. Do not relabel
+this endpoint as complete StateCreator, conditional-type or augmentation transport.
+This task remains a planned candidate and defines no additional public kind.
+
+Derive each ordered overload's lexical owner before computing its signature
+scope. Singleton callables retain their existing path. Preserve the two real
+Subscribe signatures and the independent plain signature. The selector method's
+U is shared by selector return, listener pair and equality pair; its name and
+ordinal do not permit merging it with another signature owner. In the authored
+three-overload control, both U records have ordinal zero and the same name, yet
+have distinct public IDs and scopes. Borrowing one in the other's selector return
+must fail KJSB1173 even when complete hashes are deliberately bypassed for a
+semantic test. Retain owner collision, missing binder, escaped binder, wrong
+ordinal, reused signature owner and foreign-scope controls.
+
+ReadType for an optional property includes the implicit undefined read while
+WriteType retains the exact declared type. The first local extractor omitted that
+read alternative; the corrected consumer refuses its preserved old graph with
+KJSB1162. CanOmit alone must not choose a write domain or erase an explicitly
+allowed undefined write. Keep dangling read references as KJSB1163 and all enum,
+reference and scope checks ahead of downstream projection. The previous bounded
+consumer's KJSB1172 on the new overload graph remains its historical capability
+boundary; its source/binary is not silently replaced by this local consumer.
+
+The eight semantic mutations, four complete-hash mutations and reexecuted-facts
+negative retain their distinct gates. A stale source hash without recomputed
+content fails hash admission; actual file-byte/source provenance joins are a
+separate producer/replay check. Independent .NET typed/hash admission does not
+rerun or prove the TypeScript checker. A valid symbolic graph may still be refused
+by a C# projection policy: the actual overlap control passes C07 and reaches
+KJSB1201, without erasing an overload or widening a parameter. Preserve that
+separation and prohibit partial source/package publication after a failed root.
+
+Coordinator replay reexecutes the author C07 and projection controls against the
+same shared Contracts identity. The separately authored original-API reviewer
+executes zero C07 and zero C03/managed cases; its native callback/order observations
+are not additional schema coverage. Broader symbolic/merged/recursive graphs,
+constructor scopes, cancellation and resource bounds remain separate gates.

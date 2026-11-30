@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
+Implement the proposed 0.4.0 declaration contracts from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -404,3 +404,30 @@ controls. General managed-reference CFG merges, byref parameter/return ABI,
 Span/MemoryMarshal, arbitrary constructor control flow, unsafe memory and
 interface/virtual dispatch still need their own actual generated acceptance.
 No product authorization, status or dependency changes follow from this research.
+
+## Round-four interface views preserve existing managed storage
+
+Consume Design `runtime-managed-interfaces-round4.md` at the pinned revision.
+Interface assignment and argument passing retain the original managed object
+carrier. Effective dispatch uses the same closed class/base/field registry and
+static state as ordinary calls; it does not create interface-specific object
+copies or another storage implementation. The two-slot SharedBody positive
+actually updates one field through two interface views of one allocation.
+The mutable interface-array fixture reloads the current receiver after an
+element replacement and selects its different implementation.
+
+Generic interface identity retains complete arguments without erasing them to
+Object. A body inherited from `Base<TActual>` receives its own owner context, even
+when the actual receiver has a different parameter order. Nested `IApply<Box<T>>`
+identity remains structural. This closes a specific dispatch/admission rule;
+it does not establish generic value receiver boxing, byref ABI or physical CLR
+interface/object layout. Existing CopyRequired and location semantics continue
+to govern admitted value fields and arrays.
+
+Argument effects precede an interface null check; a selected body's own error
+occurs after its observable body effect. The fixed independent records preserve
+these distinctions and exact managed exceptions. Current interface evidence
+does not close Span/MemoryMarshal, constrained value calls, managed-reference
+CFG merges, byref parameter/return lifetimes, unsafe reference-byte views, EH
+or async. Keep those actual generated acceptance gates separate; task identity,
+dependencies and product authorization remain unchanged.

@@ -1,10 +1,99 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.17, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.18, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed managed-object and occurrence-policy publication
+## Current reviewed interface, selector-binding and Worker publication
+
+Design [fa5cce8d2715d1ef1be3e6cdc93af939a34a3331](https://github.com/IzuSharp/Korda-Design/tree/fa5cce8d2715d1ef1be3e6cdc93af939a34a3331/docs/korda-react),
+tree `bca1c27f98cf92cb10065e628aa7fd4e22b2b5f3`, publishes the seventh reviewed technical increment after cleanup.
+This Plan revision follows `2b02fc72bbc0ccc95dcb243cdd74b285b8e8bdb9`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the
+unchanged graph pin this actual Design commit. Both PRs remain open and unmerged.
+Earlier publications preserve their own sources, outcomes and execution identities.
+
+`runtime-managed-interfaces-round4.md` defines demanded interface dispatch through
+actual public C03 and static JavaScript. Declared InterfaceImpl views, effective
+receiver bindings and bodyless declarations remain distinct. The effective maps
+come from the pinned runtime's GetInterfaceMap; they are not all raw MethodImpl
+rows. Runtime lookup uses the actual receiver, the module-qualified declaration
+and its constructed interface arguments. Candidate 2 is sealed as
+`3dbdad52bec1c2dca25b20372ed49317328827ee63802216efd047edd662e417` with recipe `r4-c03-emitter/6-managed-interfaces` and dependency
+profile `r4-c03-dependencies/3-interfaces`. The 807-type Contracts, aggregate
+0.4.0, C03 wire 0.2 and C07/C10 wire 0.3 remain unchanged.
+
+Two real failures inform exact identity. First, two assemblies define identical
+interface names and signatures; a legal host implements both with different
+explicit bodies. The former producer merges bodies and gives twelve differences
+per JS format. Adding the complete sorted module-qualified raw MethodImpl
+declaration set to explicit body identity preserves all physical bodies, while
+multiple declarations may still share one implicit body. Second, independent
+review swaps the two bodies for `IKind<Int32>` and `IKind<Boolean>` in otherwise
+consistent C03. Candidate 1 accepts it and produces ten differences per format.
+The repaired verifier checks the complete constructed declaration under the body
+owner's arguments. The exact same malformed canonical is now rejected. These are
+separate producer-fidelity and public-C03 consistency defects.
+
+The coordinator freshly replays 244 records per lane on the final candidate:
+240 reviewer-authored legal records plus four reused original ITuple records.
+This comprises the prior 217 plus 27 legal explicit-owner records. Those new
+records cover direct generic explicit implementation, inherited parameter
+permutation and a nested generic interface argument. Native .NET, ordinary JS
+and compact JS agree with the independent fixed-PE/manual expectations. The
+owner's three-record shared-body positive is separately replayed; it is not
+counted as independently authored. The original Tuple phase-one eight records
+also remain a separate affected replay. A producer visibility correction maps
+the nonpublic ITupleInternal views to Assembly only in this interface profile.
+
+`bcl-managed-reference-round4.md` section 8 records the independent original-PE
+four-record interface execution and its exact per-entry body calls. Tuple's
+private explicit Length getter is called twice, the authored alternate getter
+once, the abstract declaration never, and the null input enters only its root.
+Reference accessor 060012f0, original CoreLib body 060027ba and MethodImpl
+190007a9 join one already-selected private B08 row. This adds one key and one
+row once, producing the **529-key / 524-row cross-publication union**. Final
+candidate replay adds no second credit. The reviewer retains its initial reader
+assumption failure and the exact owner/ordinal substitution correction separately
+from the compiler defect. The earlier twenty-one managed-object admission
+preparations remain unexecuted and receive no rejection credit.
+
+R4-N08 in `npm-round4-validation.md` projects the actual nonempty Zustand
+subscribeWithSelector mutator using public TypeScript 6 Checker facts and an
+independent public-C07 consumer. Original Zustand 5.1.0 bytes, exact optional
+read/write semantics, overload-local binders and nested selector/listener/equality
+types remain explicit. TS6 and TS7 each execute 25 compile cases; strong C#
+consumers execute 27 compile cases. Native package behavior has twelve author
+scenarios/forty assertions plus two independently authored boundary groups.
+The complete coordinator replay passes sixteen stable comparisons with all 695
+resolved file targets unchanged. Its rebuilt DLL is a distinct binary revision,
+not a different logical AssemblyIdentity. One real optional-read defect is fixed;
+a valid TS overload combination that yields ambiguous C# is explicitly refused
+by the conservative projection guard. These are native/provider and binding
+results: no new foreignInvoke, C03, generated-C# package call or browser execution
+is claimed.
+
+`toolchain-validation-round4.md` keeps the old explicit Runtime-invalidation
+Worker controls separate from the newly executed actual termination control.
+Two fresh Workers per format load g1 and independently advance their counters.
+The host terminates A, observes both exit and termination-Promise completion,
+and only then sends B's Get/Tick calls; B returns 14/103. The two definitions use
+four Workers and twenty protocol requests, with zero invalidate requests.
+Loaded Worker/loader/runtime/chunk bytes are observed and pinned. Necessary
+final-candidate replay preserves the same definitions without double counting.
+Existing ESM generations, cycles, refusal and rollback routes remain affected
+regressions. They establish no shared managed heap, termination cleanup semantics,
+Worker replacement, browser or complete build/watch acceptance.
+
+All 75 product tasks remain planned candidates with implementation authorization
+false. Identities, ownership and the 74-start/438-acceptance dependency topology
+are unchanged. The [next connected work](research-plan.md#next-connected-work-after-the-seventh-publication)
+continues exact generic member ownership, wider reference/CFG/ABI behavior,
+remaining admission gates, actual typed interop execution and the complete
+language/BCL, React, Full Stack and Linux toolchain register. Publication and
+document CI remain continuation points, not full research acceptance.
+
+## Sixth reviewed managed-object and occurrence-policy publication (historical)
 
 Design [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react),
 tree `67ffcc518fc20597b825adf5456d28805c9cb7dd`, publishes the sixth reviewed technical increment after cleanup.
