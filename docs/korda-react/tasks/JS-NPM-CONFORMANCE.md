@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `533308dc8b654465bfef2ef54d1d7b6932fb44ce`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `8a7754388976442d3530a4d7825ed927d332a089`; JS-C06/C07/C09/C13/C15 0.2.0 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope

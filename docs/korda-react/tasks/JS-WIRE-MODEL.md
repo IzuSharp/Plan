@@ -1,6 +1,6 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [533308dc8b654465bfef2ef54d1d7b6932fb44ce](https://github.com/IzuSharp/Korda-Design/tree/533308dc8b654465bfef2ef54d1d7b6932fb44ce/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [8a7754388976442d3530a4d7825ed927d332a089](https://github.com/IzuSharp/Korda-Design/tree/8a7754388976442d3530a4d7825ed927d332a089/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -139,3 +139,33 @@ Deliver the one declaration unit, authoring attributes, extractor/validator and
 metadata agreement fixtures. Materialization and Codecs consume this model;
 transport, endpoint registration and actual reader/writer algorithms have other
 owners. No duplicate Model directory redefines canonical C10 records.
+
+## FS-R3-E05 actual record admission
+
+The public-record experiment now binds real emitted methods through the unchanged
+0.3.0 Contracts assembly. Consume Design full-stack-implementation §§13.6–13.7 and
+full-stack-validation-round3 §9. Join the producer index with independent PE tables:
+actual assembly identity, ModuleDefinition.Name, MVID/content, type token/name and
+method token/owner/name/IL. Do not substitute a rehashed self-consistent index for
+that native association. Required negatives retain the original wrong type token,
+zero IL hash and consistently renamed module identity.
+
+Validate structural tables and rows before semantic lookup, including null
+codec/type/method entries and exact parameter positions. Preserve the 37 original
+profile controls, three frozen null-row counterexamples and eight current-stage
+structural controls without treating repeated shapes as new features. Diagnostics
+must precede service activation and must not leak host TypeError.
+
+Hash the actual factory/codec dependency closure, including reachable callees and
+selected providers. The conservative research closure uses the whole defining PE;
+the actual compiler's dependency table independently verifies completeness. Reject
+a removed provider even after all declared fingerprints are recomputed. Hash every
+factory invocation in order, including later multicast entries. Use the documented
+versioned UTF-16/ASCII canonical writer for this profile; native JSON serializers
+and JSON.stringify do not share an implicit escaping convention. Newly admitted
+polymorphic variants require their own discriminator-aware hash controls.
+
+This evidence is the static-call/root-operation profile. Existing instance,
+effective-contract, cross-module and streaming records retain their required
+implementation work and acceptance. No declaration revision or task authorization
+change follows from the experiment.

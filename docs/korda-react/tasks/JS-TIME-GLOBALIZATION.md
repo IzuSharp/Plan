@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`, B17/B18 and
+Implement JS-C05 round-two candidate version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`, B17/B18 and
 DS-26/28/29. DateTime/Offset/Only/TimeSpan use managed tick/flag representations;
 globalization uses portable algorithms plus pinned data. Intl is a tested adapter
 or optimization, not a claim that all CultureInfo behavior matches a browser.

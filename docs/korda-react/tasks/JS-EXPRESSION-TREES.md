@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`.
+Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -113,3 +113,34 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+## R3-L16 reviewed comparison and constant-timing mechanisms
+
+The independently reviewed 2,543-request candidate and its completed shared
+5,679-request combination are recorded in Design language-validation-round3 §25.
+The expression portion retains the original nullable, mutable-box and nested
+lambda counterexamples; input counts do not close every factory/node family.
+
+Resolve Nullable<T> to T before selecting a numeric comparison, then apply the
+factory's lifted null/result rules. Preserve unsigned width and floating unordered
+behavior. Required acceptance includes the actual six-type/six-operator/two-mode
+matrix and the original 66-input independent control; truncating fractions to i4
+or interpreting UInt64 as signed is a real semantic failure.
+
+ConstantExpression.Value retains its original object identity. Default Compile
+captures embeddable primitive values at that compilation, while admitted bound
+struct constants retain their box. Count access edges, including repeated use of
+one node; group by box identity and declared type. More than two uses require the
+Runtime-compatible per-invocation entry cache. Nested lambdas have separate caches;
+literal-lambda Invoke contributes to its caller's scope. Compile(true) retains its
+separately observed constant path. A reusable structural plan must create fresh
+per-Compile primitive captures and fresh per-invocation bound caches; graph identity
+alone cannot justify reusing either mutable value snapshot.
+
+Retain tests that mutate a box before Compile, between two Compile calls, before
+invocation, inside the expression, and while evaluating a nested call argument.
+Check original Constant.Value identity, both delegates' values, reference/type
+grouping and nested/literal-lambda entry timing. The original twelve independent
+cache controls and 24 scope controls remain required alongside the 44 constant
+mode inputs. Factory validation, loops/EH, provider translation and full reflection
+are still required work; this packet remains an unauthorized planned candidate.

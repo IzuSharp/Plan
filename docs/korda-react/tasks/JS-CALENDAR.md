@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `533308dc8b654465bfef2ef54d1d7b6932fb44ce`,
+Implement Design round-two **0.2.0 candidate**, publication pin `8a7754388976442d3530a4d7825ed927d332a089`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B17**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -138,3 +138,43 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three original TimeSpan research continuation
+
+BCL-R3-E15 now executes 1,729 requests per generated variant on the frozen,
+independently reviewed comparison/field/constant compiler candidate. Complete
+fixture result records match the original .NET PE and every invocation leaves
+zero frames. This is bounded research evidence; product status and implementation
+authorization above remain unchanged. A subsequent shared-composition publication
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`
+freshly compiles the same nine source files and original two binding manifests,
+then passes the same 1,729 requests against its actual .NET PE and both generated
+variants. Its complete fixture records and binding/field counts match the private
+run, with zero frames per invocation. Keep the separate publications and original
+failures; the replay adds no distinct inputs, assertions or declaration rows.
+
+The contribution retains 112 original TimeSpan members and 18 numeric dependency
+members. Multi-component integer factories use original scalar BigMul and private
+two-word Int128 arithmetic before their range check. Floating factories,
+multiply/divide, signed components, total properties, comparison/equality/hash,
+min negation and static values keep their exact source algorithms. Five constructor
+bodies and the exact public value/field/virtual-slot boundaries compose those
+generated bodies. General public Int128 and hardware intrinsic behavior are not
+accepted by the private arithmetic dependency.
+
+Of 71 private-manifest keys, 69 have direct MethodRefs and positive calls in both
+passing variants. They join 64 B17 TimeSpan rows, two Int64 rows, two Math rows and
+one already recorded exception constructor. TimeSpan.Equals(Object)/GetHashCode
+have separate actual virtual-slot evidence; Zero/MinValue/MaxValue retain separate
+field-reference and type-policy read evidence. The original official adaptation
+executes 374 requests, 665 original assertions and 698 instrumented checks. Its
+captured-field expression construction statements remain intact. Localized
+exception messages are outside the fixture observations; exact result ticks,
+Double bits, exception categories and selected ParamName checks are retained.
+
+Design `bcl-implementation-round3.md` and `bcl-validation-round3.md` E15 record the
+source/license adaptations, publication identity, original failures and precise
+join. TimeSpan parsing/formatting/provider/span/UTF-8 APIs and remaining interfaces,
+DateTime/DateOnly/TimeOnly/DateTimeOffset, Gregorian calendar boundary combinations
+and timezone providers remain separate closure obligations. Do not mark the whole
+504-declaration B17 selection accepted from this arithmetic batch.

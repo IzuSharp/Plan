@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`,
+Implement JS-C03/05 version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -136,6 +136,14 @@ static outputs with full raw .NET equality, including both rounds of retained
 independent null-comparison failures. Seven unchanged PE variants are rejected
 by the narrower proof profile although CLR executes them; three signed-address
 controls reach an explicit capability diagnostic. Zero-value facts do not relax
-general byref assignment. Shared composition, full lifetime proof and native
-address ordering remain pending. See Design language-validation-round3 §24;
-this evidence does not change task state or the 193/24 row classifications.
+general byref assignment. The subsequent shared composition with R3-L16 passes
+5,679 requests per variant across 44 positive publications, including these same
+57 inputs and the original source/PE refusal controls. Full lifetime proof,
+native address ordering and public C03 admission remain separate gates. See
+Design language-validation-round3 §§24–25; this evidence does not change task
+state or the 193/24 row classifications.
+
+Typed field-location reads must consult the same selected field policy as direct
+field loads. Preserve the actual TimeSpan static-field-address controls and the
+resolved generic context of field ldtoken operands. A successful shared runtime
+combination does not admit every external storage policy or opaque address cast.

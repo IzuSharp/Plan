@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`,
+Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -186,8 +186,8 @@ not automatically admit original public facade rows. Design
 text/encoding, Regex and time/globalization closure. Keep these failures visible;
 adding plan tasks or counting successful requests cannot close untested members.
 
-The new exact row join covers 277 declarations from 281 exact keys across
-B01/B02/B03/B04/B05/B06/B07/B09/B11/B18/B20/B21. E01/E03b/E06/E07 supply the original
+The new exact row join covers 345 declarations from 349 exact keys across
+B01/B02/B03/B04/B05/B06/B07/B09/B11/B17/B18/B20/B21. E01/E03b/E06/E07 supply the original
 92 rows. E08 adds 32 public CompareInfo rows; E09 adds 20 keys joining 19
 Encoding/Decoder and dependency rows, because the Fallback accessors share one
 property. E10 adds 51 Regex/capture/collection rows and one List.Reverse dependency
@@ -202,7 +202,11 @@ and invoked keys; the 25 uninvoked registrations receive no E13 credit.
 E14 adds 31 rows after the earlier AddRange overlap: 28 further List rows, two
 Array dependencies and a List/null-only ToList row. Its 45 exact private-manifest
 keys all have static references and positive calls; 34 selected keys join 32
-rows. Decoder/Encoder Fallback and List Capacity/Item each share their accessor row.
+rows. E15 adds 68 rows after its existing exception-row overlap: 64 TimeSpan,
+two Int64 and two Math dependencies. All 71 private-manifest keys have positive
+calls; 69 direct keys join 69 rows, and two TimeSpan Object virtual slots retain
+separate evidence. Three exact static-field reads are not MethodRef row credits.
+Decoder/Encoder Fallback and List Capacity/Item each share their accessor row.
 Thirty distinct public dependency keys remain outside the selected types,
 plus fourteen private decode/representation/throw/weak-storage/list-storage dependencies.
 Every joined key is registered,
@@ -220,3 +224,20 @@ E14's 1,275 semantic requests preserve source callbacks, live storage, physical
 array bounds, tail clearing and original assertions; twelve uncaught localized
 message differences are explicitly excluded. Its two non-List ToList rejection
 controls stay separate. General ToList and complete collection families remain open.
+
+E15 executes 1,729 requests in both generated variants on the independently
+reviewed comparison/field/constant compiler candidate. Complete fixture records
+match the real .NET oracle and each invocation leaves zero frames. Its 374
+official requests execute 665 original assertions and 698 instrumented checks;
+original captured-field expression construction remains in the source. The
+fixtures observe exact ticks/Double bits and exception category/selected ParamName,
+not localized Exception.Message. Preserve the initial arithmetic/field failures,
+the later nine expression-construction failures and the distinct two-request
+runner binding-omission failure. A separate shared-composition publication
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`
+freshly compiles the same nine source files with the same two bindings and passes
+the same 1,729 .NET/ordinary/optimized fixture records with zero frames. Its
+71 binding counts and three field counts match the private run. Preserve both
+publications; this replay adds no distinct inputs, assertions or selected rows.
+TimeSpan parsing/formatting/provider/span
+routes, remaining interfaces and other time/calendar types stay required.

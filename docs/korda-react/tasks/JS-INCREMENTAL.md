@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`533308dc8b654465bfef2ef54d1d7b6932fb44ce`, `docs/korda-react/compiler-backend.md` and
+`8a7754388976442d3530a4d7825ed927d332a089`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -177,3 +177,22 @@ and recomputed to clean-equivalent results. Preserve the broader required
 invalidation matrix above; a tested two-project sequence does not accept every
 source-plan, generic, npm, codec or public-C03 cache category. Coordinate output
 publication with JS-BUILD rather than introducing another current-pointer owner.
+
+## Executable wire implementation closure
+
+FS-R3-E05 preserves a concrete stale-fingerprint failure: change a reachable codec
+Write helper while ReadValue/WriteValue entry IL remains identical, and actual
+native output changes. The earlier entry-only hash misses the change. The repaired
+research closure includes the entire defining PE and actual selected helper,
+provider, compiler and configuration inputs; its declared membership is checked
+against the compiler publication. Deleting a provider and recomputing every
+declared hash still rejects. Multicast factory fingerprints include all calls in
+order, including the second call.
+
+This conservative closure intentionally invalidates on unrelated PE/build-identity
+changes. It is correctness evidence, not minimal cache reuse or deterministic Emit
+evidence. Preserve these changed-callee/provider/multicast controls when refining
+the existing stable-symbol dependency categories. Keep diagnostic/source artifacts
+separate under the established cache contract; do not weaken transitive invalidation
+to obtain a better reuse count. Design full-stack-implementation §13.7 defines the
+versioned hash representation and explicit output-cycle exclusions.

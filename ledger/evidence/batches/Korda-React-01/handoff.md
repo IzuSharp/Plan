@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.6, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.7, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -334,6 +334,64 @@ shared-core merge or TimeSpan completion follows from the earlier passing subset
 The public C10 record consumer has its own active independent review and is not
 claimed as published acceptance here. All 75 tasks remain planned_candidate with
 implementation_authorized=false, and full research acceptance stays open.
+
+## Round-three checkpoint seven: composed semantics and actual public records
+
+This increment publishes the reviewed language composition, original TimeSpan
+source/member closure, dependent E04 rebuild and actual C10 public-record consumer.
+The reviewed Design revision is
+8a7754388976442d3530a4d7825ed927d332a089, content tree
+784a0ae74511967e62b263965021d09324e7d307. The graph and all normative
+packets consume that exact revision. Both
+original PRs remain open and unmerged; document publication does not authorize
+product implementation or close the complete research gate.
+
+| Area | Completed evidence and boundary |
+| --- | --- |
+| Shared language | Forty-four positive groups / 5,679 requests per variant on composed runtime d3ac68d1 and lowering 1bbaf513; all complete results and per-case zero EH frames verified. Fifteen PE and nine source negatives retain their diagnostics, and three signed-address capability controls remain separate. The coordinator audits all records and 45 current gates, without claiming a second execution of all groups. |
+| TimeSpan | The original six-file/314-span source extraction, 1,729-request private and shared replays, 66-signature algorithm map and exact member joins are independently checked. Cumulative exact coverage is 349 keys / 345 selected rows; the target remains 206 types / 11,076 declarations / 1,544 accessors. Virtual slots, static fields, fixture assertions and direct public-member calls remain separate axes. |
+| E04 rebuild | Both coordinator and reviewer execute the unchanged 281 main inputs, isolated capacity input and six original value controls against the fresh shared publication. .NET, both Node variants and both Chromium variants agree on the complete fixture records. All 406 method IL/signature/EH/local records and 1,749 sequence points match the prior source-equivalent build; 72 build-identity bytes account for the PE difference. The Host does not request deterministic Emit. |
+| Actual C10 consumer | The .NET producer constructs and roundtrips the actual public records; the independent consumer binds generated factories/codecs. Nine main inputs pass in .NET, Node and Chromium. Original generic/null caller, mutable-field/manual-carrier, native identity, missing-provider, multicast, same-type dependency and Unicode/hash counterexamples have their own repaired controls. The final three null-row failures replay using exact original JSON/runtime inputs. The current admission profile is static call / RootOperation / single value. |
+
+Shared language checkpoint SHA-256 is
+d602c55a114b66bbc570ade0e82cfc61829216218ef66e883e390ed8bc9bf189;
+the coordinator's record/seal audit is
+7d5b28ce839c0e85c9745f3556fc94553cd38cca1b775e69dfe6e791697323cd.
+Shared TimeSpan compiler provenance is
+c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0,
+with independent actual replay
+5110d5a206fd434613f250bd54e0969fbefb5bae46f97a2cd18bb7864fcc5a17.
+E04's new publication is
+0c0dc7d385b9aa67a0cbe5b8fe13225d78a9b81fdbde0e73cbd77bda3ae40434;
+its independent delta review is
+d787623def342de81a42ce55f139ecbdf9856fe7e62ad85a6d1ea0ae0892aa2e.
+E05's final publication is
+d2c55bab7c032cc063eb080525c41c8c5583e50876e74105920874af3656c46c,
+with independent review
+f717d1557004a9771b57ae8219d0cf307f0ac93919eaca72aba3112b96b9a353.
+The Design validation and review documents distinguish actual repeated execution,
+unchanged inherited mechanisms, parsed semantic controls and physical mutations.
+
+The sixth checkpoint's exact remote heads were Design
+533308dc8b654465bfef2ef54d1d7b6932fb44ce and Plan
+d6b2ebe3b26090a4e030318f5b9fbef585ac0903. Both document workflows succeeded:
+[Design run 46329671615](https://github.com/IzuSharp/Korda-Design/actions/runs/46329671615)
+and [Plan run 46329831968](https://github.com/IzuSharp/Plan/actions/runs/46329831968).
+Plan's seven checks and 54 self-tests completed locally in 23.90 seconds. These
+results identify document verification; they are not semantic runtime evidence.
+
+The new NaN comparer/collection candidate has an independent private 280-input
+replay per variant and awaits controlled shared-provider composition with affected
+rebuilds. The original Dictionary source closure has passed a source check and
+awaits actual generated execution. The next dynamic-invocation experiment retains
+40 baseline differences among 47 inputs; its first private repair passes those
+unchanged requests but awaits independent boundary review and composition. No
+pending candidate is counted in this shared checkpoint. Configured C10 receivers,
+other lifetimes, cross-module consumer execution and broader language/BCL/host
+semantics continue from the maintained research plan. The sixteen declaration
+units remain candidate 0.3.0 / 806 public types; independent wire versions, all
+75 planned_candidate tasks, implementation_authorized=false and graph edges are
+unchanged.
 
 ## Final round-two reviewed baseline
 

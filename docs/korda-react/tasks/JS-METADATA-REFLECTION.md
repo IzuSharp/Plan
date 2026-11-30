@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`.
+Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -115,3 +115,27 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+## R3-L16 reviewed field-token context
+
+Field ldtoken records the resolved caller declaring-type and field-type context
+before passing a handle to a nongeneric helper. For the selected Runtime handle
+APIs, distinguish the approximate shared owner of an instance field from the
+exact constructed owner of a static field. Reference generic arguments can become
+System.__Canon; generic value-type arguments recursively preserve their definition
+and canonicalize their arguments. Do not confuse this CLR sharing descriptor
+with the independently versioned public C03 canonical IR.
+
+GetFieldFromHandle must preserve its actual default-owner and compatible explicit
+owner behavior. GetValue validates the returned declaring type, retaining
+TargetException for a null instance target and ArgumentException for an incompatible
+nonnull target. Expression.Field validates its receiver against the same resolved
+metadata. Field storage policies and reflection object identity stay within their
+existing owners instead of manufacturing a second descriptor system.
+
+Design language-validation-round3 §25 records the retained seven independent
+controls, the 72-input owner/field/handle matrix and twenty TypeHandle observations,
+including default-handle-to-null. Reproduce those actual source inputs against
+.NET before extending more handle branches. They participate in the reviewed
+2,543-request candidate and completed 5,679-request shared combination; none
+executes managed varargs or closes arbitrary token, access or invocation APIs.

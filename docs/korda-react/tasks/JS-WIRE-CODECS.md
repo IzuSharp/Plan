@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [533308dc8b654465bfef2ef54d1d7b6932fb44ce](https://github.com/IzuSharp/Korda-Design/tree/533308dc8b654465bfef2ef54d1d7b6932fb44ce/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [8a7754388976442d3530a4d7825ed927d332a089](https://github.com/IzuSharp/Korda-Design/tree/8a7754388976442d3530a4d7825ed927d332a089/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -164,3 +164,35 @@ overloads, and compare the nested path with original outer-array deserialization
 Do not count that envelope as acceptance of a general collection codec. Run all
 admitted inputs in both JS variants and actual Chromium, with per-request zero
 EH frames, equal writer creations/disposals, and no Node Buffer in the browser.
+
+## FS-R3-E05 actual public-record execution
+
+The connected experiment transports the unchanged public C10 records and
+binds them to real generated factory/value-entry bodies. Its nine main requests
+cover six original value comparisons and three root retry counts; retain every
+recorded native field and both Node/browser variants. Five indexed methods mean
+four main targets plus a separately exercised ForwardScope dependency, not five
+main execution claims.
+
+The implementation must use each selected call's exact retained-service reference
+and parameter ordinal. A same-type base service feeding a forwarded service is
+valid and cannot be rejected by a global type-only lookup. A multicast factory
+runs in order, publishes its final successful result and stops on failure; include
+every invocation in its implementation fingerprint.
+
+Keep caller carriers as real managed objects with actual fields. Getters and
+generic casts retain their ordinary compiled C# semantics. Before a value read or
+write, use the current metadata/scope fields and validate the exact metadata T.
+Wrong-type/null failures occur before cursor or writer effects. Preserve the eight
+original caller controls and six live-field/manual-carrier controls, including
+strict replacement metadata, an updated `$[7].Value` path, manual initialization
+and null fields. A hidden activation snapshot cannot override later field writes.
+
+Service activation, selected-call binding and single-value lifetime remain distinct:
+binding already supplied retained arguments cannot activate a second root or rerun
+factories. DoNotCache failures permit later roots to retry, while provider-shared
+metadata and per-root scopes retain their separate identities. Design
+full-stack-implementation §§13.6–13.7 gives the concrete admission and hashing
+order. This static-call/root-operation evidence does not accept every existing
+instance/effective-contract/cross-module/streaming profile or authorize product
+implementation.

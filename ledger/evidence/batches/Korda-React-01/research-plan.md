@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.6. Date: 2026-11-29.
+Revision: 3.7. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -93,18 +93,28 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    vararg, typed-reference lifetime and async combinations. Preserve the final generic
    constraint counterexamples and separately executed type-equivalence profile;
    repaired Single, nested-cleanup, array-interface and constrained-equality failures
-   are not problems to rediscover. Compose the independently reviewed isolated
-   pinned-clear/native-address repair, then rerun affected integration groups.
-   The signed-comparison/field-policy candidate also remains isolated after its
-   nullable expression regressions were repaired and independently replayed;
-   compose it only with the required common-version controls.
+   are not problems to rediscover. The pinned-clear and comparison/field/expression
+   repairs now form one actual 5,679-request shared combination. Preserve its exact
+   source/PE refusals and signed-address capability boundary. Subsequent language
+   mechanisms need their own independent controls and affected integration replay.
 2. Continue public BCL source-body closures, especially additional encoding
-   profiles, culture and collection/LINQ/date boundaries. The 281 exact called
-   keys joining 277 selected rows do not cover all 11,076 target declarations.
+   profiles, culture and collection/LINQ/date boundaries. E15's original TimeSpan
+   arithmetic and dependencies now have 1,729-request private and shared replays,
+   plus a complete 66-signature algorithm map. The 349 exact called keys joining
+   345 selected rows do not cover all 11,076 target declarations. Preserve the
+   separate NaN comparer/Dictionary/HashSet failures. The private repair now has
+   independent 280-input replay per variant; compose it only after this frozen
+   checkpoint and rebuild affected publications. The original Dictionary source
+   closure has passed a source check; actual Emit/import/execution and official
+   enumeration/capacity/comparer controls remain its next acceptance gates.
 3. Extend serializer policies and complex DTOs from E03's actual four-PE boundary
    and E04's executed mutable metadata, configuration/cache and typed value-entry
-   profile. Its 281 main inputs and isolated capacity control are completed
-   within that scope; arbitrary converter/schema families remain open.
+   profile. Its 281 main inputs and isolated capacity control now also pass on the
+   composed shared core. E05 adds actual public-record consumption, native method
+   identity and implementation-closure checks with preserved caller/field/hash
+   counterexamples. Extend its currently static-call/root-operation/single-value
+   profile to actual configured instance receivers and cross-module bodies;
+   arbitrary converter/schema families remain open.
    Continue real npm automatic projection and React/worker host behavior from
    the now installed native-binding package and executed lifecycle subsets.
 4. Continue SDK/watch/cache/debug integration and package-upgrade boundaries.
@@ -116,6 +126,48 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    still need their own evidence.
 5. Independently review each connected increment, run applicable document CI,
    publish maintained conclusions and reconcile immutable Design/Plan versions.
+
+### Seventh checkpoint: composed language, TimeSpan and executable C10 records
+
+The independently reviewed pinning/comparison/field/expression repairs now compose
+on one shared core. Forty-four positive groups execute 5,679 requests per variant;
+fifteen PE and nine source negatives preserve their separate diagnostic outcomes.
+The coordinator checks every result/frame record and all 45 current publication
+gates. This record audit is distinct from a second execution of all groups.
+
+E15 executes the unchanged 1,729 TimeSpan fixture requests on both the private and
+fresh shared publications. Original source extraction, six files/314 spans and
+the exact signature/member joins are independently verified. Sixty-nine direct
+keys join 69 changed rows, including one previously counted constructor; the
+cumulative join becomes 349 keys / 345 rows. Two virtual-slot-only keys and three
+static fields remain separate evidence. All 11,076 selected declarations remain
+in scope, including the unjoined remainder.
+
+E04's unchanged 281-input corpus, isolated capacity case and six original value
+controls are independently executed on the composed core in .NET, Node and
+Chromium. The native PE comparison identifies every changed build-identity byte;
+all 406 methods retain their IL/signature/EH/local records. The research Host does
+not assert deterministic Emit, and each extractor/importer still consumes its own
+exact defining PE.
+
+E05 transports actual public C10 records and binds ordinary generated codec and
+factory bodies. The final independently reviewed publication runs nine main
+inputs, the eight original caller and six mutable-carrier controls, plus original
+and new admission controls. The versioned UTF-16 canonical hash, native PE joins,
+whole-module/provider closure and complete factory invocation-list fingerprints
+have separate counterexamples and bounded evidence. Three original null-row
+failures are repaired and replayed using the exact original JSON/runtime context.
+Instance receivers, other service lifetimes and cross-module consumption are not
+inferred from this static root-operation profile. Contracts remain 0.3.0 / 806
+public types, C10 wire 0.3 and C03/C07 wire 0.2.
+
+The next isolated dynamic-invocation corpus preserves 40 original differences
+among 47 requests per variant. Its first private binder repair passes those same
+requests but still needs independent boundary review and composition. The NaN
+collection repair has independent private evidence, while the new original
+Dictionary closure is awaiting execution. These active experiments are not
+credited as shared checkpoint acceptance. The original 75 planned candidates,
+authorization=false and dependency topology remain unchanged.
 
 
 ### Sixth checkpoint: versioned debugger recovery

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `533308dc8b654465bfef2ef54d1d7b6932fb44ce`,
+Implement JS-C01/03/05 version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -154,3 +154,35 @@ shared verifier's rejection of legal constrained static-interface calls. Checked
 default-interface forwarding follows the three original Runtime operator bodies;
 it is not a universal checked-arithmetic rule. Other numeric types and generic
 conversion/default-interface combinations still need their own exact evidence.
+
+## Round-three TimeSpan numeric dependency continuation
+
+BCL-R3-E15 composes original TimeSpan arithmetic with two original Int64
+comparison/hash bodies, four original Math rounding/absolute-value/CopySign bodies,
+the Double sign mask, three scalar BigMul bodies and eight private Int128 members.
+The private widened factory arithmetic preserves opposite-sign cancellation before
+the final Int64 tick range check. Round(Double) retains its AMD AOCL BSD-3-Clause
+notice and operation-specific raw floating behavior. No general public Int128 or
+hardware intrinsic admission follows from these source dependencies.
+
+The complete 1,729-request TimeSpan publication passes both variants on the
+independently reviewed comparison/field/constant compiler candidate, including
+55 direct Round(Double)/Abs(Int64) observations and 374 original official-test
+requests with 665 original assertions. Two exact Int64 and two Math signatures
+gain direct selected-row evidence. The initial original Int128 comparisons exposed
+CLI signed-stack normalization errors; separate real nullable expression controls
+guard the resulting shared semantic fix. Design's language and BCL round-three
+ledgers keep those compiler controls separate from E15's BCL member counts.
+
+The subsequent shared-composition publication
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`
+recompiles the original nine source files and two binding manifests and again
+passes all 1,729 actual .NET/ordinary/optimized fixture records, with zero frames
+per invocation and unchanged admitted binding/field counts. Preserve the private
+publication and original failures; the shared replay adds no new input, assertion
+or member count.
+
+This remains bounded research evidence. Each publication records its own compiler
+revision and complete fixture observations. Remaining numeric overloads,
+user-defined lifted operators and full parse/format/generic math closure retain
+their existing acceptance gates.
