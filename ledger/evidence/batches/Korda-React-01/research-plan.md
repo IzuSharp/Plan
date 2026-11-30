@@ -3,9 +3,64 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.15. Date: 2026-11-30.
+Revision: 3.16. Date: 2026-11-30.
 
-## Fourth reviewed clean-environment technical publication
+## Fifth reviewed clean-environment technical publication
+
+Design [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react),
+tree `2989a3efa514b04246d8c42991d69e735a8a7df6`, records the integrated array profile, exact original BCL caches,
+public-content dependency admission and explicitly changed serializer policies.
+This Plan revision follows `222c86f53dc9876987aa3ca6fa5aa67306be88dc` and pins all 77 normative Markdown
+files and the graph to the actual Design commit. The common 807-type Contracts,
+wire versions, 75 task states, authorization flags and dependency topology remain
+unchanged. Each older publication retains its original evidence identities.
+
+| Research question | Reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Original BCL arrays and storage | Twenty roots/fifty records import and call actual original cache bodies; another 95 array/address/String records and four closed entry records receive independent native/generated comparisons. Complete formal input definitions preserve evaluation order and expected outcomes. | Eight publications/149 records per lane; the two public BCL members already have historical credit. The union remains 524 keys/519 rows. |
+| Managed identity and failure timing | Separate nonempty String carriers repair actual equal-text identity failures; host refusals precede body effects. stelem retains Index/RHS effects before failure, whereas value-element ldelema fails before RHS. Closed cache and entry state retains exact type arguments. | Bounded SZ arrays, short-lived value-element locations and declared host boundaries; no general String, class, interface or byref ABI acceptance. |
+| Independent semantic admission | Eleven invalid candidate-1 forms and legal alias/closed-entry failures are repaired. Exact public body/field hashes use independent versioned domains; separate byte extraction/hash checks and semantic mutations test actual edges. | Public-content consistency and exact selected closure, not arbitrary-publisher PE equivalence or complete generic constraints. Overlapping control sets are not summed as distinct defects. |
+| Current shared-core effects | Actual replay covers 64 BCL bodies/3,210 records, 130 value/default/closure records, 138 numeric records plus sixteen effect controls, and the affected source/admission/rollback gates. ESM generations, cycles, refusals, eight workers and existing independent controls pass. | Only these current candidates are replayed. Historical collections, layout and broader language/host/debug campaigns retain their prior scope. |
+| Started-property serialization | RejectDrift and Snapshot avoid the four native malformed-success outcomes under the stated direct-root shape. Independent fifty-call before/after execution and new entry/metadata controls verify exact policy semantics and admission cleanup. | Both policies change the contract. Snapshot suppresses later user effects; failure may retain committed bytes. Aliases, graphs, callback flow changes and generated async remain separate gates. |
+| Actual build inputs | A real SDK fixture resolves stale prior-output bytes before HintPath. Loaded-hash refusal and explicit source items correct the fixture; source and actual resolution receive a separate review. | A fixture/input-discovery defect, not a provider/SDK repair or broad incremental-build acceptance. |
+
+The complete algorithms, original failure cases, repairs, independent review
+identities and reconstructible inputs are maintained in Design. Temporary source,
+binaries, generated output and raw records remain outside the repositories. The
+corrected native serializer has its own actual array-candidate importer refusal
+before canonical output, distinct from older E01/E02 refusal identities.
+
+### Next connected work after the fifth publication
+
+1. Continue the prepared original Tuple<T1,T2> chain through one integrated managed
+   class model: allocation, constructor chaining, receiver identity, closed field
+   storage and getters. The first two prepared roots/eight native records use
+   Tuple<Int32,Int32> and Tuple<Int32[],Int32>. Preserve exact B08 facade/MethodDef
+   joins and give no generated member credit until those original bodies actually
+   execute through public C03 in both formats.
+2. Preserve precise call semantics. DirectInstance selects a target; separately
+   validate call versus callvirt receiver behavior against fixed native PEs and
+   the CLI rules. Capture receiver and arguments in IL evaluation order and
+   represent a required null check at its actual point. Then extend the prepared
+   ITuple slot cases, distinguishing
+   Tuple's result, an authored alternate implementation and the null receiver.
+   General virtual/interface dispatch requires its own exact closure and controls.
+3. Independently challenge managed object identity, inherited/closed field layout,
+   constructor side effects and null-call timing before freezing the next core.
+   Continue wider managed-reference CFG, call/return lifetime and ABI cases from
+   the same representation; a narrow class result does not replace those gates.
+4. Continue serializer state keyed to a serialization occurrence. E03 deliberately
+   excludes the same object appearing at two property paths. Execute actual native
+   callback/continuation schedules and failure/reentry/cleanup controls before
+   selecting a finite metadata adapter policy. Preserve original native failures
+   and distinguish policies from transparent provider parity.
+5. Retain the complete remaining language/BCL, React/typed-interop, Full Stack and
+   Linux build/debug/package capability register. Use affected current replay
+   after shared changes without claiming a blanket rerun of historical suites.
+   The concrete browser executable/download block does not prevent CLR/Node work.
+   Publication and document CI are continuation points, not product acceptance.
+
+## Fourth reviewed clean-environment technical publication (historical)
 
 Design [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react),
 tree `d1d97d1ddbddfbde6a62255f15b23ab96a7589f5`, records native streaming deserialization/serialization and the

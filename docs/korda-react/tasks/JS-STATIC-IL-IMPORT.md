@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e619f302bc041719ba4016b7e580e7ee9fa4d2ea`.
+Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -253,3 +253,37 @@ but remain explicit profile refusals. Constructors, virtual/class operations,
 arrays, EH and async are not admitted by this result. Only the current session's
 source, C03, malformed-IL and transaction gates are replayed; historical language
 counts and product authorization remain unchanged.
+
+
+## Round-four original arrays and closed cache import
+
+Consume Design `runtime-arrays-round4.md` and `bcl-array-cache-round4.md` at the
+pinned revision. Optional `r4-static-arrays-c03` imports the original Array.Empty,
+EmptyArray<T> initializer and Enumerable.Empty bodies through the common public
+RegionBody route. The original twenty roots/fifty observations, additional
+95 array/address/String observations and four closed-entry observations execute
+against their exact stage PEs in both static JavaScript formats. Existing B07/B11
+member evidence is not counted again as new historical-union coverage.
+
+Keep the actual first ldlen refusal: the first thirteen-root request stopped at
+its first method and produced no canonical artifact. Lower admitted array
+operations using existing array/location nodes and versioned intrinsics. Length
+has NativeUInt type. Capture real IL evaluation order, with the ldelema address
+check emitted at address formation and stelem checks after the RHS stack value
+has been evaluated. C# source expectations do not replace actual operand tokens,
+MethodSpec/TypeSpec/FieldDef resolution or original managed method bodies.
+
+Static-field access retains its closed initializer. Ordinary static method entry
+forces initialization for a type without BeforeFieldInit; the selected target
+policy does not force a BeforeFieldInit initializer from the method alone. The
+initial overconservative closure's Enumerable-cctor ldstr refusal is retained
+without labeling that permitted eager policy CLR-invalid. No BCL name shortcut
+replaces the admitted original initializer body.
+
+Preload explicitly named fixed provider PEs with full-identity/content checks;
+do not rebuild old preparation PEs merely to resolve a cross-module call.
+Assemble exact public dependency edges for calls, fields and recursive type uses,
+then bind their documented content domains. Keep the physical raw-IL ledger
+separate from public semantic-body hashes. Refuse unsupported multidimensional
+arrays, broader byref/lifetime operations, class allocation, virtual dispatch,
+EH and async until their own real import paths pass. Task status is unchanged.

@@ -1,10 +1,94 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.15, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.16, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed native streaming and continuation publication
+## Current reviewed arrays, dependency admission and writer-policy publication
+
+Design [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react),
+tree `2989a3efa514b04246d8c42991d69e735a8a7df6`, publishes the fifth reviewed technical increment after cleanup.
+This Plan revision follows `222c86f53dc9876987aa3ca6fa5aa67306be88dc`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the
+unchanged graph pin the actual Design commit. Both PRs remain open and unmerged.
+The preceding publications retain their original source and execution identities.
+
+The shared array candidate uses original managed IL, the actual public C03
+RegionBody, a separate verifier and a static JavaScript consumer. Its seal is
+`ac6f0b2adbc370bc17855fb9936a12840d05fe8be466be12df5f203cb28c5022`;
+all eleven core/contracts and six mutation-helper identities remain frozen during
+independent review and affected replay. Public Contracts remain 807 types at
+aggregate 0.4.0, C03 wire 0.2, and C07/C10 wire 0.3.
+
+`runtime-arrays-round4.md` and `bcl-array-cache-round4.md` contain the original
+algorithms and complete reconstructible inputs. Twenty original BCL fixture roots
+execute fifty records through three publications, including the real Array.Empty,
+EmptyArray initializer and Enumerable.Empty bodies. An independent reviewer
+reimports and executes them with two native oracles and both generated formats.
+The coordinator independently executes another 95 array/address/String records
+and four closed-entry records. The eight publications therefore cover 149 records
+per lane; their repeated reviews do not multiply feature coverage. Actual called
+MethodDefs, closed cache/initializer counts and physical body identities remain
+separate from registrations and static dependency discovery.
+
+The array route validates default element storage, value copies and reference
+identity, covariance, live element-field locations, and the distinct evaluation
+and failure points of stelem and ldelema. Actual equal-text String failures lead
+to explicit host import/export and managed carriers. Ten independent host
+definitions run in both formats, including rejection before generated-body
+effects. A native harness null-conversion repair gives no String BCL credit.
+
+Independent admission review preserves eleven original false admissions and the
+legal alias failure. The repaired candidate passes the 23-control set and a
+separate fourteen-control public-content/closed-entry review. Private dependency
+policy r4-c03-dependencies/2 hashes exact public body/field bytes under distinct
+domains; nominal type edges retain conservative PE pins. An independent helper
+and independent hash calculation verify the bytes without the shared hash
+routines. Module hashes alone cannot hide wrong consumer/provider/origin/content
+edges. Legal __proto__ aliases and Int32/String closed entry arguments execute;
+the latter must retain separate state and produce [1,1,2,2].
+
+Necessary current-candidate replay covers all 64 earlier BCL bodies/3,210 inputs,
+130 value/default/cross-module records and 138 numeric records plus sixteen
+effect-removal controls. Actual ESM generations, cycles, twenty-two refusals,
+eight workers and seventeen independently authored toolchain controls pass.
+The coordinator reruns those existing toolchain controls; their author receives
+only read-only cross-review credit this time. Historical collection, layout,
+language, debugger and other host campaigns are not relabelled as fresh replays.
+Array.Empty and Enumerable.Empty already have historical member credit, so the
+cross-publication union remains 524 exact keys / 519 declared rows.
+
+`full-stack-validation-round4.md` now records FS-R4-E03's explicit RejectDrift and
+Snapshot policies for one started async-enumerable property. The former preserves
+repeated user selection effects until explicit drift failure; the latter retains
+the first selection and suppresses later getter/predicate effects. Independent
+before/after execution of the fifty-call matrix and 1,021 assertions preserves
+their distinct semantics and all original native malformed-success failures.
+Twelve new cases/fourteen entry attempts expose scope reuse, missing metadata and
+ambient-flow admission failures; after repair six enter native serialization and
+eight reject before its effects. Seven more metadata cases give one native
+positive, two installation refusals and four entry refusals. Four author controls
+receive a separate read-only audit. All scopes bind actual frozen metadata,
+root/mode and wrapper identity, claim once, and clear only the admitted operation.
+
+The independent policy review also catches an actual SDK fixture selecting an
+old DLL from prior output directories before HintPath. Actual loaded-byte checks
+reject those stale results. Explicit source items select the intended repaired
+DLL, and a separate review checks the installed SDK's real reference resolution.
+The corrected serializer entry is actually refused by this array producer with
+PROFILE instance call before canonical output; no generated async serializer,
+HTTP/browser transport or upstream provider repair is claimed.
+
+All 75 product tasks remain planned candidates with implementation authorization
+false; graph identities, edges and ownership are unchanged. The
+[next connected work](research-plan.md#next-connected-work-after-the-fifth-publication)
+continues original Tuple construction/getters, managed objects and precise
+instance/interface calls; broader location/CFG/ABI behavior; repeated-object
+serialization occurrences; and the complete remaining capability register.
+The concrete fresh-browser environment block remains separately documented.
+This publication and document CI do not close those research gates.
+
+## Fourth reviewed native streaming and continuation publication (historical)
 
 Design [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react),
 tree `d1d97d1ddbddfbde6a62255f15b23ab96a7589f5`, publishes the fourth reviewed technical increment after cleanup.

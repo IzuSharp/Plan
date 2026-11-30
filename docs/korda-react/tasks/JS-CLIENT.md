@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -136,3 +136,31 @@ The 21 native inputs/33 calls, independent terminal-state review and ten new
 independent controls do not execute new HTTP/Fetch/browser or generated-C03 paths.
 Keep E02's later Array-candidate importer refusal distinct from E01's historical
 refusal and from any future compiler/serializer integration.
+
+## Fourth-round explicit encoder policy and per-request scope
+
+FS-R4-E03 supplies native execution evidence for two declared responses to the
+started-property failure. RejectDrift adds a conservative rejection after an
+observed selection change; Snapshot reuses the first property value/decision and
+intentionally removes later getter/predicate effects. Choosing either changes
+the encoder's contract and must be explicit. A selected enumerable reference is
+not a deep snapshot of the request body, element values or converter state.
+
+Bind the chosen encoder metadata and policy before the request can produce user
+callbacks or encoded bytes. A missing or changed installation cannot silently
+fall back to unmodified metadata. Validate the exact root and supported mode,
+then atomically claim a fresh scope for each attempt. A failed second admission
+must leave an active first request's scope intact. The native controls distinguish
+safe reuse of options/converter with new scopes from invalid reuse of the same
+active or closed scope. An ambient-scope policy must declare and enforce its
+execution-context-flow precondition; the tested Native control under suppressed
+flow remains valid and is not silently forced into that policy.
+
+The fifty-call matrix and independent entry/metadata controls prove the bounded
+native adapter behavior, including cleanup and selected overlap. They do not
+establish HTTP delivery, arbitrary concurrent converter safety or generated-C03
+execution. A policy failure can follow an already committed output prefix;
+Snapshot does not make output transactional, and a fresh scope does not undo a
+retained converter's effects. Keep these facts in retry/body-ownership decisions.
+The corrected adapter has its own actual Array-candidate-2 producer refusal,
+distinct from E01/E02, with no canonical publication or consumer execution.

@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; use the final graph pin.
@@ -258,3 +258,50 @@ The independent review audits their frozen identity/requests/logs without rerunn
 that importer. This is separate from E01's older `r4-static-values-c03` refusal,
 from final Array acceptance, and from a combined C03 serializer implementation.
 Task/async, instance dispatch, EH and continuation support remain prerequisites.
+
+## Fourth-round explicit property-continuation policies
+
+Design FS-R4-E03 executes two local policies for the exact direct root and its one
+async-enumerable property. RejectDrift preserves the selected repeated user
+getter/predicate evaluations until a changed enumerable reference or inclusion
+decision produces an explicit policy failure. Snapshot instead evaluates the
+actual getter and predicate once at their first phases and resumes the originally
+selected converter. It deliberately suppresses later user evaluations and their
+possible exceptions. Neither is an implicit native-parity optimization, a new
+product default or a change to the public C10 declarations.
+
+Preserve the already started property across both pending MoveNext and genuinely
+pending DisposeAsync. A predicate which first becomes false on the third entry
+can still omit the closing array token after the enumerator has been disposed;
+that differs from the earlier false branch which leaves it undisposed. When the
+same disposal also fails, native behavior, RejectDrift and Snapshot have different
+observed error priorities. Test the selected policy's exact outcome and error
+identity rather than treating all guards as interchangeable repairs.
+
+For an admitted policy, bind the exact installed metadata/mode, frozen options,
+property object and getter/predicate delegates before the first native call or
+callback. Reject missing installation, changed bindings, unsupported modes and
+the wrong root. Claim each operation scope atomically once; a rejected concurrent
+reuse must not clear an already admitted call's selection. New attempts require
+new scopes even when root, options and converter are intentionally retained.
+Clear per-operation receiver/value references in finally without resetting the
+converter. The tested ambient-scope implementation requires ordinary execution-
+context flow at entry and rejects suppressed flow before native effects; it does
+not override the caller's suppression or prove arbitrary callbacks preserve flow.
+
+The fifty-call native matrix consists of thirteen inputs under three modes, nine
+same-object retry calls and two controlled overlapping calls. Its 1,021 assertions
+and independent replay retain four original native malformed successes; both
+explicit policies avoid them within this shape. Independent before/after controls
+also cover twelve cases/fourteen entry attempts, with eight early refusals after
+the fix, and seven metadata cases, with two installation refusals and four entry
+refusals. Four further author controls receive a read-only review, not a replay.
+These results do not admit arbitrary nested graphs, aliases, custom collection
+converters, thread-safe user code or a generated async serializer.
+
+One actual corrected adapter entry is refused by frozen Array-candidate-2 producer
+`ac241e33ee127df4a9d7971ffd6428bd23aeb1f90b23f4907f749f6b6a9f7355` with
+`PROFILE instance call`, before canonical publication. Keep that refusal separate
+from E01/E02's older importer identities and from native policy execution. The
+independent review audits this invocation's request, hashes and error without
+reexecuting it. Public C03 Task/async/EH and instance support remain required.

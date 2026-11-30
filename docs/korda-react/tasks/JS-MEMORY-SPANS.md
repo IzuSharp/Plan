@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e619f302bc041719ba4016b7e580e7ee9fa4d2ea`.
+Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -341,3 +341,35 @@ byref-like/inline-array values, EH or async. Their earlier component observation
 remain separately scoped. The actual shared Runtime and the current BCL/source/
 registration/toolchain affected replays use one frozen recipe; no historical
 corpus or BCL row is counted again. Product authorization remains unchanged.
+
+
+## Round-four generated SZ array storage and element locations
+
+Consume Design `runtime-arrays-round4.md` at the pinned revision. The array route
+now composes original managed IL, public C03 and static JavaScript with the
+existing typed value storage. Allocate zeroed element bytes and explicit null GC
+slots under the exact closed element layout; preserve value copies and referent
+identity. Array reference loads retain the same managed array, while value element
+loads/stores use CopyRequired and explicit copies. A retained element-field
+location follows a whole-element reset instead of holding stale copied storage.
+
+Keep the independently measured instruction timing: stelem null/bounds failures
+retain Index and RHS effects (trace 12); value-element ldelema failures occur after
+Index but before RHS (trace 1). Negative allocation fails before either (trace 0),
+and successful access gives trace 12. Capture IL stack operands before generating
+checks and represent address formation explicitly. Rechecking a location later
+uses the same captured array/index, not newly evaluated source expressions.
+
+Reference-array stores enforce actual element compatibility after null/bounds
+checks. Canonical Boolean field storage remains zero/one with Boolean loads.
+NativeUInt length and explicit CLI integer conversions stay typed. Record the
+bounded allocation extent as a target-profile limit; these finite observations
+do not prove general host allocation or out-of-memory parity.
+
+The twenty-root original array preparation and additional array/address/String
+fixtures use unchanged public contracts and the single Runtime registry. Their
+current affected value, numeric, BCL, source and toolchain replays do not rerun
+historical collections or layout counts. Reference-element ldelema/readonly.,
+Span/MemoryMarshal, raw reference byte views, multidimensional arrays, pointers,
+byref-like values and managed-reference CFG/call/return ABI still need separate
+actual generated acceptance. Product authorization remains unchanged.

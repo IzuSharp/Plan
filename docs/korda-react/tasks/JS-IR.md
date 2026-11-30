@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `e619f302bc041719ba4016b7e580e7ee9fa4d2ea`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `31e87d70c4d71fcf3bcc275f7636967b71966333`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -272,3 +272,38 @@ require Throw as documented by Design `numeric-validation-round4.md`.
 The single-lifetime, short-lived location profile does not establish general
 managed-reference escape/ABI checks, constructors, arrays, boxing, EH or async.
 Retain those precise refusals and the planned-candidate authorization boundary.
+
+
+## Round-four array and dependency admission
+
+Consume Design `runtime-arrays-round4.md` and `bcl-array-cache-round4.md` at the
+pinned revision. The real array route uses the unchanged 807-type Contracts and
+C03 wire 0.2. Retain ArrayShape, NewArrayExpression, ArrayElementExpression and
+versioned IntrinsicExpression operands rather than adding parallel records.
+Validate vector/rank/element identity, Value versus Location at every operand,
+NativeUInt length, CopyRequired and Allocate/Read/Throw effects. The length and
+address-check intrinsics require exact authority/name/version and inner/outer
+ExpressionInfo agreement.
+
+Check every actual call and field access against its exact dependency consumer,
+provider, kind and origin. Include recursive array element and closed argument
+type uses in TypeShape closure. Check reverse cctor ownership as well as the
+initializer method's own declaring type. Module revisions must be unique and
+complete. The first array candidate's eleven false admissions remain required
+controls; full-bundle execution did not establish partial-load correctness.
+
+The researched private dependency policy `r4-c03-dependencies/2` distinguishes
+canonical public RegionBody and FieldDefinition hashes with explicit domains
+from raw IL hashes and conservative nominal-type PE revision pins. Build all
+bodies, fill dependency contents, then hash modules. The separate verifier
+recomputes public contents without reading PE files. Retain the original
+23-control repair set and independently checked body/field-content and closed
+entry controls; correct hashes must not hide wrong providers or missing edges.
+Mutation reserialization changes body pins only by an explicit operation; an
+intentionally wrong-content control must retain its bad pin.
+
+Private entry envelopes require exact identity, supported dispatch, unique names
+and correct closed arguments. Preserve legal export names such as `__proto__`
+and transmit valid type/method arguments instead of dropping them. This does not
+claim complete generic-constraint verification or arbitrary-PE authentication.
+All product state, dependencies and ownership remain unchanged.

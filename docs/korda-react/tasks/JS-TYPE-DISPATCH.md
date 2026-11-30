@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e619f302bc041719ba4016b7e580e7ee9fa4d2ea`.
+Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -371,3 +371,36 @@ the fingerprinted closure and unchanged 807-type Contracts. The current 64-membe
 BCL replay adds no member credit. General class dispatch, constructors, open
 generic value operations, ref-like values and other target ABIs remain separate
 acceptance gates; planned-candidate status is unchanged.
+
+
+## Round-four array and String reference identity
+
+Consume Design `runtime-arrays-round4.md` at the pinned revision. Keep array
+vector/rank/element identity, closed generic static fields and initializer states
+inside the same Runtime type registry. Original Array.Empty/EmptyArray bodies
+now exercise this mechanism through public C03. Equal element contexts reached
+from independent Left/Right modules share the same CoreLib cache; different
+closed elements remain distinct. Check both directions of initializer ownership.
+
+The actual reference assignment subset includes exact types, Object, SZ reference
+covariance and the exact CoreLib IEnumerable<T> array case. It does not implement
+interface method dispatch or arbitrary managed inheritance. Array stores check
+against the actual runtime element type, with bounds failure preceding an
+incompatible-reference failure. Value elements preserve their existing copy and
+layout identities, including reference-containing values and Boolean fields.
+
+Retain the real equal-text String identity failure. The bounded JSON bridge uses
+explicit hostString/stringText operations and privately branded managed carriers;
+nonempty imports are separate references, the empty carrier is canonical within
+one Runtime, null stays null, and array/argument reloads retain identity. Only a
+declared String result boundary unwraps text. Require generated method parameter
+metadata and validate host argument type/arity before initialization or body
+execution; old records must not bypass String validation. Raw/forged/foreign
+carriers are explicit host-boundary refusals, not new String BCL implementations.
+
+Preserve closed entry type/method arguments in the emitted manifest. The same-PE
+Int32/String counter entry now yields [1,1,2,2]; dropping those arguments caused
+four real execution failures. The new emitter recipe binds these changes and
+uses unchanged Contracts. General class allocation/constructors, virtual slots,
+String literal/intern semantics and broader generic constraints remain separate
+acceptance gates. Product authorization and task dependencies remain unchanged.

@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [e619f302bc041719ba4016b7e580e7ee9fa4d2ea](https://github.com/IzuSharp/Korda-Design/tree/e619f302bc041719ba4016b7e580e7ee9fa4d2ea/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -147,3 +147,32 @@ independent. Explicitly preserve the browser environment boundary: a launcher
 without a browser binary and a pinned download rejected with HTTP 403 are no new
 browser result. Do not relabel historical Vite/debug/package acceptance as a
 replay through the rebuilt public-C03 compiler.
+
+## Resolved references and artifact exclusion
+
+Design `toolchain-validation-round4.md` section 13 records an actual SDK 11.0.100
+reference-selection failure in a research fixture. Custom output directories
+inside the project became default `None` items. `ResolveAssemblyReference` selected
+their old same-name DLL through `{CandidateAssemblyFiles}` before the requested
+current `HintPath`; even Rebuild with an absolute hint retained that resolution.
+Actual loaded-content checks caught the old provider. The fixed single-source
+fixture uses explicit items and verifies the resolved and loaded repaired bytes.
+This corrects the fixture, not the SDK's documented search semantics.
+
+Extend `Build/InputCollector.cs` and the SDK item boundaries accordingly. Capture
+`ReferencePath`/`ReferencePathWithRefAssemblies`, actual compiler reference paths,
+selected content, `ResolvedFrom` and the effective resolution inputs after the
+real targets execute. Requested hints and matching assembly identities are not
+proof of which revision was compiled or loaded. Exclude generated/history/cache
+trees from source and candidate-item discovery unless deliberately declared as
+inputs. Preserve legitimate user items and normal resolution order; do not turn
+the review project's `EnableDefaultItems=false` into a universal application rule.
+
+Add a same-identity/different-content provider fixture with an old DLL in a custom
+output subtree and a new hinted DLL. Observe the original selected old path, then
+verify exclusion and actual selected new bytes; retaining the old hint text or
+running Rebuild alone must not falsely satisfy the check. A candidate-item add,
+remove or resolution-setting change must invalidate the relevant evaluated input
+snapshot. Keep the stale-reference execution outside repaired-provider evidence.
+This is a concrete build-input acceptance requirement, not a claim that the
+research has executed the complete watch/upgrade product workflow.

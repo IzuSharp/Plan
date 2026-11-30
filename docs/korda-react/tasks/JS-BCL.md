@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `e619f302bc041719ba4016b7e580e7ee9fa4d2ea`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -596,3 +596,105 @@ instrumenter or any historical collection campaign. Design
 `bcl-closure-round4.md` records the full new identities and reproduction procedure.
 Whole-BCL, official-suite and unsupported-mechanism gates, product task status,
 dependencies and implementation authorization remain unchanged.
+
+## Round-four original array-cache bodies and dependency admission
+
+Consume Design `bcl-array-cache-round4.md` (R4-B04) together with
+`runtime-arrays-round4.md`. The actual chain is Enumerable.Empty<T> →
+Array.Empty<T> → closed EmptyArray<T>.Value → its original cctor → newarr T.
+The new route imports the real managed IL through the common public C03
+producer/verifier/consumer/runtime. It does not select hand-authored JavaScript
+algorithms by BCL API name. Array allocation/storage belongs to JS-MEMORY-SPANS;
+closed owners and dispatch remain with JS-TYPE-DISPATCH. This task retains exact
+resolution, dependency explanations and member accounting.
+
+The original twenty roots and fifty fixed records are independently reimported
+and executed after the array candidate-2 freeze. All 42 values and eight exception
+records agree between a separate native audit, the shared native harness and
+ordinary/compact JavaScript. The three publications contain 16, 7 and 8 methods,
+199, 115 and 44 expressions; their physical union is 27 MethodDefs. All 27 are
+actually called: twenty-four authored entry/helper methods, two public BCL methods
+and the private BCL cctor. The prior static preparation's 34 contexts, 230 reason
+edges and 150 metadata comparisons stay distinct from these executions.
+
+Retain the exact B07 Array.Empty and B11 Enumerable.Empty facade/implementation
+joins, original PE/MethodDef/raw IL identities and actual called-key traces. Both
+public rows already have R3(E17)/R3(E07) credit in the historical 460-key set.
+They add **zero** keys/rows to the maintained **524-key / 519-row** cross-publication
+union. The cctor and fixtures add no public BCL credit. ReferenceEquals lowers to
+ceq and Length to ldlen, so neither implies another imported BCL method.
+
+The implementation sequence is now concrete:
+
+1. Preserve the distinction between the original unsupported ldlen request and
+   the later executing array profile. Admit NativeUInt length plus its explicit
+   conversion and existing public array/location/load/store/copy records. Keep
+   SZ-vector/rank/recursive-element identity exact; the bounded profile still
+   refuses multidimensional shapes.
+2. Import each open body once and preserve both closed argument vectors on
+   references. Key static fields and initialization by the exact closed declaring
+   type. Int32/String/Object/Atom cache owners stay distinct; the fixed Left/Right
+   modules converge on the same CoreLib cache for one element type. Actual traces
+   show 57/3/8 Array.Empty calls and 4/1/2 cctor calls in the three separately
+   installed publications. Do not claim one cache across separate runtimes.
+3. Preserve field-triggered initialization and the existing BeforeFieldInit
+   policy. The first attempted closure conservatively required Enumerable's
+   unrelated cctor and reached ldstr. The selected policy removes that unrelated
+   method-entry trigger while retaining the actual EmptyArray field/cctor
+   dependency; permitted eager BeforeFieldInit timing is not CLR-invalid.
+4. Derive exact dependencies from actual public calls, field uses, signatures,
+   locals, expression types and closed arguments. Validate consumer/provider
+   identity, origin, content and reverse cctor ownership. Under private policy
+   r4-c03-dependencies/2, MethodBody content is SHA-256 of UTF-8
+   `c03-region-body/0.2` + LF + exact Wire RegionBody bytes; field content similarly
+   uses `c03-field-definition/0.2` and FieldDefinition. Nominal TypeShape keeps an
+   exact provider PE pin. Fill requirements after all bodies, then hash modules.
+   Keep raw IL hashes as physical evidence; they cannot substitute for public
+   body content. Ordinary-call body requirements remain conservative; minimal
+   signature/slot invalidation is a separate optimization.
+5. Admit complete private entry MethodReferences and preserve their closed
+   arguments in emission. Correct arity, closed non-Void arguments, exact owner,
+   static unconstrained dispatch and unique aliases are necessary. A real legal
+   closed Int32/String counter entry now executes [1,1,2,2]; the legal `__proto__`
+   alias remains present and callable. Do not fix either by forbidding valid input.
+
+Candidate 1's successful fifty behavior records did not prove admission:
+independent review found eleven false admissions among 23 controls and separately
+executed the legal-alias failure. Those originals remain preserved. Candidate 2
+passes both original positives and all 21 negatives. Eight body-changing controls
+explicitly refresh their incoming body pins so the intended semantic rejection
+is not masked by a stale hash. An additional independent public-byte/domain review
+passes three positives and eleven negatives, including provider-body drift,
+wrong-content/raw-IL substitutions, a correctly hashed wrong-provider edge,
+field-definition drift, a missing field edge and malformed closed entry arguments.
+The control sets overlap; their totals are not a count of distinct mechanisms.
+
+The same frozen candidate receives the affected replay of all existing 64 BCL
+bodies and unchanged 3,210 input/expected records. Twelve leaves retain 426
+expressions/702 records; fifty-two scalar bodies retain 880/2,508. Fresh import,
+proof, both emitted formats, native execution and independent mathematical
+expectations agree throughout. Exact called keys, call counts and physical joins
+remain unchanged. The driver checks 229 assets; the explicit freeze join checks
+all seventeen shared/auxiliary identities. First-807 and value-candidate3 outputs
+remain separate. No historical collection campaign or 16-site/32-outcome
+instrumenter is rerun, and this affected replay adds no member credit.
+
+Use candidate-2 seal
+`ac6f0b2adbc370bc17855fb9936a12840d05fe8be466be12df5f203cb28c5022`,
+the unchanged 807 Contracts binary above and recipe `r4-c03-emitter/4-arrays`.
+The independent evidence index is
+`c15bbe6f868dd76ee442ca3a754e898024d0aac50445377b2eb4eee91f73ea9d`.
+Original-array execution is
+`fae425850bcf34658a64a1da9d77dbff2582c58e1b0481a0a79889f632d6e26c`;
+original admission repair is
+`eadbaaab41dfee13a142f198ff4f77cb23920f21e8e234e3cfe069cdd966cbeb`;
+the public-content/closed-entry review is
+`c15db66d3d97561ba10da14f9c871267668331c5225ced15902c3ef4f2eb367d`.
+The affected report is
+`37c907cf83c05e995d94ba35f4b953d20f45871323b3390d4272365b1eb46a92`,
+joined to the freeze by
+`d331a0fdbff995770d430a62365a1316aff408b3ff3441672940598a19b072eb`.
+Design records complete physical, semantic and emission identities and the
+reproduction procedure. Whole-BCL execution, official suites, general object/
+interface dispatch, EH/async and browser routes remain separate gates. This
+research does not change the task state, dependencies or implementation authority.
