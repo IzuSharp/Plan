@@ -8,7 +8,7 @@ production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
 Its reviewed immutable Design input is
-[`9a90f6a8445a3311b4168bab70eba961de37caea`](https://github.com/IzuSharp/Korda-Design/tree/9a90f6a8445a3311b4168bab70eba961de37caea/docs/korda-orm),
+[`ba5c8ad383c70fb2e9c017804ec71b47dc5784c1`](https://github.com/IzuSharp/Korda-Design/tree/ba5c8ad383c70fb2e9c017804ec71b47dc5784c1/docs/korda-orm),
 with **ORM-C01–ORM-C09 version 0.4.0**. Cross-file contract and packet review is
 complete for this delivery. Branch links are navigation, not an immutable
 implementation input. Any later contract change must update the graph pin and
