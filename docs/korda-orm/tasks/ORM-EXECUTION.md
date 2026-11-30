@@ -554,6 +554,16 @@ DisposeAsync changes 0→2; state 1 fails KORM-EXEC-003 without changing it. On 
 successful 0→2 transition dispose the connection only when owned. Never dispose
 a caller transaction.
 
+Expose the pure generated-code dispatch predicate
+`public static bool OrmSession.MatchesCompiledProfile(OrmSession? session, SqlProfile candidate)`
+from the existing session owner. Compare the complete immutable metadata and the
+two non-null provider rules by reference. Return false on a missing session or
+missing rules. Do not invoke service getters or the terminal preflight from this
+predicate. Cover independently built equivalent factory profiles, different
+settings, metadata-only profiles and rules from a different provider. The
+predicate may return a metadata match for a disposed session; the selected
+terminal performs its ordinary disposal/cancellation checks.
+
 Each BoundCommand and BoundMutation has one private, shared InvocationState with atomic unused=0,
 consumed=1; it is a class, not a publicly cloneable record. A template can Bind
 again to create a fresh invocation. Profile compatibility compares family, version interval and placeholder style,
