@@ -1,8 +1,45 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.10, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.11, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
+
+## Clean-environment continuation
+
+The current recovery baseline is Design
+`951a69f222c0bb055627a2451c12303242a3a3de` and Plan
+`574e7b5c2afef093f3c963221a42b7d580aef672`, verified through the existing PRs and
+remote branch refs. PR #25 and PR #42 remain open and unmerged. The ninth
+checkpoint below remains the latest inherited technical result.
+
+The user-authorized cleanup removed the old task worktrees with their Git
+registrations, task repositories, experimental compiler/Runtime/BCL projects,
+upstream clones, test dependencies, review outputs and temporary publication
+records. The checked task roots were `/workspace/scratch/1a8b8fb44737`,
+`/workspace/scratch/12811fa02111` and `/workspace/scratch/78ec6d1be04b`; their
+original upload directories were retained. No other task, shared cache, remote
+branch or published commit was deleted. There were no unpublished worktree
+changes or stashes to preserve.
+
+On the 20,957,446,144-byte filesystem, available space rose from 270,708,736 to
+16,357,765,120 bytes: 16,087,056,384 bytes released. Both task worktrees were then
+created from new GitHub clones. Old compiler and Runtime implementations were
+not copied into the new environment. Earlier results retain their documented
+source/compiler bounds and are not relabeled as new executions.
+
+The [continuation plan](research-plan.md#clean-environment-continuation) assigns
+public C03 cross-module import, automatic BCL IL closure, open C07 binder scope
+and independent ESM loading to separate owners, with one shared contract build
+and fixed dependency root. Minimal reconstruction is allowed where a new
+experiment requires it; wholesale replay of completed historical suites is not.
+The formal declaration baseline is already 0.3.0 / 806 public types / 116 recorded
+protocol observations. The 460-key / 455-row BCL execution join is unchanged.
+
+All remaining language, layout, BCL, interop, Full Stack and toolchain gates remain
+open at their exact recorded bounds. The 75 planned candidates, authorization
+flags and dependency graph are unchanged. This environment milestone is not
+research acceptance; continue to the new actual experiments and independent
+review before claiming any additional semantic result.
 
 ## Round-three restored baseline and active closure work
 

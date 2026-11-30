@@ -3,7 +3,50 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.10. Date: 2026-11-29.
+Revision: 3.11. Date: 2026-11-30.
+
+## Clean-environment continuation
+
+The existing PRs were checked through both GitHub metadata and `git ls-remote`.
+Design #25 remains open and unmerged at
+`951a69f222c0bb055627a2451c12303242a3a3de`; Plan #42 remains open and unmerged at
+`574e7b5c2afef093f3c963221a42b7d580aef672`. These are the ninth-checkpoint
+recovery baseline, not a new acceptance claim. Both use `task/Korda-React-01`.
+
+The authorized cleanup is complete. Both old task worktrees were clean, matched
+those published commits and had no stash. Their worktree registrations were
+removed before their task-owned repositories were deleted. The old React
+research, compiler, Runtime, source clones, dependencies, review directories and
+temporary publication records were removed after path and ownership checks.
+Other tasks, shared caches and original uploaded instructions were preserved.
+Filesystem capacity was 20,957,446,144 bytes; available space increased from
+270,708,736 to 16,357,765,120 bytes, releasing 16,087,056,384 bytes. Fresh independent
+worktrees were then checked out from new GitHub clones at the verified heads.
+
+All earlier bounded evidence remains valid at its recorded source/compiler
+identity. No historical suite is scheduled merely because its temporary files
+were deleted. The current declaration baseline is candidate 0.3.0, sixteen units,
+806 public types and 116 recorded protocol observations; 802/86 in the startup
+instruction predates the maintained formal results. C03/C07 wire 0.2 and C10 wire
+0.3 remain separate. The BCL target remains 34 families, 206 types, 11,076
+declarations and 1,544 accessors; the named-publication join remains 460 exact
+keys / 455 declaration rows until a new exact execution join is demonstrated.
+
+The next connected work has four nonoverlapping owners:
+
+| Owner | New research obligation | Initial evidence state |
+| --- | --- | --- |
+| Static IL and C03 | Restore the documented minimal Emit/import/public-record/independent-consumer path, then verify real cross-module identities and admitted managed-IL closure | Necessary foundation recovery; new cross-module branches unverified |
+| BCL closure | Map selected declarations to exact runtime definitions and reason-bearing IL dependency edges; distinguish managed bodies, runtime intrinsics, abstract slots and host requirements | No new runtime-member credit from discovery alone |
+| TypeScript interop | Exercise open alias/generic/infer/mapped/variadic scopes through the real Checker, C07 records and an independent consumer; preserve strong projection | Open symbolic scope remains unverified; closed N09/N11 evidence is inherited |
+| Coordinator and review | Independent ESM chunks, loading/generation boundaries, cross-owner integration, formal records and rotated technical review | Existing single-output linking and cache/publication tests are inherited |
+
+One shared contract build, one current compiler/Runtime and one shared fixed npm
+dependency root support these owners. The available Linux SDK is read-only shared
+with another task and is not moved or modified. All new experiments remain outside
+the repositories. The detailed remaining groups and ninth-checkpoint gates below
+retain their full scope; this first batch is not a replacement acceptance target.
+Checkpoint publication must be followed by the next unresolved research item.
 
 ## Round three: restore, reproduce and close remaining research
 
