@@ -44,7 +44,13 @@ Own these files and their tests under the existing graph scope:
 The portable source boundary is fixed. `Model/SchemaPlanBuilder.cs` converts a
 validated snapshot into neutral row/table models. `Emission/SchemaSourceEmitter.cs`
 provides `internal static ImmutableArray<GeneratedSource> Generate(SchemaSnapshot
-snapshot)`, where `GeneratedSource` is an internal record `(string HintName,
+snapshot)` for declaration-only requests. For requested mappings use the overload
+`Generate(SchemaSnapshot snapshot, SchemaMappingContext context)`. Bind the generated
+row declarations and their member types against the target compilation first, then
+supply neutral portable declaring/member identities and row plans in the context.
+A missing context for requested mappings is an error. Test the same schema under two
+defining assembly identities (distinct mapping hashes) and verify incremental and
+physical output agree within each assembly. In both overloads, `GeneratedSource` is an internal record `(string HintName,
 string Text)`. Keep these models and emission files free of Roslyn ISymbol,
 Compilation, SyntaxNode and Location values. C# syntax parsing/escaping may use the
 fixed Roslyn 4.14 utility APIs; user code is never compiled or executed by this

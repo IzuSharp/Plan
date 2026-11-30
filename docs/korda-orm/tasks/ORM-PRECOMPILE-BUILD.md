@@ -236,7 +236,9 @@ rules and cannot run concurrently against a leased root.
     CLR identity; metadata-only shared descriptors never query a runtime Type.
 14. Validate schema snapshots with the real SchemaModel. Invoke the generator's
     neutral `SchemaSourceEmitter.Generate` using the saved original generation
-    options. Add those declarations to the analysis compilation before query
+    options. For requested mappings, bind the schema declarations in the target
+    compilation, then pass the resolved neutral mapping context to the emitter.
+    Add those declarations to the analysis compilation before query
     binding. Both pure declarations and schema-requested mapping/marker outputs
     follow the existing generation contract; no duplicate type definition is
     emitted by a separately implemented compiler schema writer.

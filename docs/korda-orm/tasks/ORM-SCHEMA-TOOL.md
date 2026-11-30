@@ -41,7 +41,11 @@ linked copy of the schema types. Exclude RowGenerator/Analysis/generator Diagnos
 from the linked subset. Roslyn CSharp/Common 4.14.0 may be tool-only dependencies
 for validating/escaping supplied C# type/name syntax; no user assembly is loaded.
 The CLI calls the same SchemaSourceEmitter.Generate facade as the analyzer.
-Compiler-only symbol checks remain the generated application's build gate.
+For requested mappings, read the target compilation options, sources and reference
+metadata from the supplied response file. Bind the emitted declarations in memory
+and pass the resulting neutral mapping context to the shared emitter. Run no user
+code, analyzers or generation targets. Missing or invalid target input fails before
+replacing output. Mappings-disabled generation needs no response file.
 
 This tool is not Native AOT application runtime code. The selected deployment
 requires a .NET 11 runtime/SDK on the developer machine. Do not add Java, GraalVM,
@@ -94,7 +98,7 @@ queries or broaden connection permissions.
 | --- | --- | --- |
 | `acquire` | Required `--provider`, `--profile`, `--connection-env`, `--output`; optional repeatable `--include`/`--exclude`, `--overrides`, `--unresolved error|record`, `--namespace`, `--rows true|false`, `--mappings true|false` | Validate options, open the provider, read the already-transformed coherent snapshot, canonicalize and atomically replace one output |
 | `validate` | Required `--input` | Read and validate offline; no connection, environment-secret lookup or provider creation |
-| `generate` | Required `--input`, `--output`; optional `--mappings true|false` override | Validate offline, produce deterministic physical C# and an owned-file manifest under the output directory |
+| `generate` | Required `--input`, `--output`; optional `--mappings true|false` override; `--mapping-compilation <csc.rsp>` required for effective mappings=true | Validate offline, produce deterministic physical C# and an owned-file manifest under the output directory |
 | `--help`, `--version` | No secret or database arguments required | Print fixed help/version and return success without constructing providers |
 
 `--provider` is exactly `postgresql`, `sqlite`, `mysql` or `mariadb`. It selects a
