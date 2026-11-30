@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement Design **0.3.0 candidate contracts**, publication pin `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B08/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -138,3 +138,106 @@ unresolved member list. Domain acceptance requires all its declared fixtures and
 unexpected EH/suspension leaks; JS-BCL/parent facade/JS-INTEGRATION later verify combined
 closure. Any remaining algorithm or host/data difference stays named with its alternative
 route and next concrete experiment; implementation difficulty is not impossibility.
+
+## Round-three original Dictionary research
+
+BCL-R3-E16 executes original Runtime Dictionary, HashHelpers, comparer, pair/view
+and enumerator bodies through exact public facades. The independently reviewed
+private composition passes 434 original .NET/ordinary/optimized requests with full
+fixture-record equality and zero residual frames per invocation. Its selected
+Int32/String and custom-callback paths retain free-list reuse, ordinary resize,
+capacity/trim version behavior, array/List/enumerable copy specialization, live
+views and generic/nongeneric dispatch. No native JS Map supplies the algorithm.
+
+The corpus contains 52 original authored controls, 194 invocations of 57 original
+Runtime test methods, one false-assertion canary and 187 dependency controls.
+Original tests execute 4,648 assertion calls; source review checks 32 pinned files,
+322 UTF-16 spans and exact reconstruction of the prior algorithm/test inputs.
+Sixty directly referenced and observed exact keys join 59 selected declaration
+rows, with 26 concrete virtual-slot-only targets recorded separately. Design
+`bcl-implementation-round3.md` maps all 60 signatures to bodies/dependencies and
+`bcl-validation-round3.md` E16 preserves failures, publication hashes and independent
+review. Neither 206 extracted algorithm records nor the input count is member
+coverage.
+
+This private composition combines the separately reviewed typed-memory and primitive
+hash v1 deltas; it does not change or freshly rerun the shared provider. The primitive
+lane remains 191 positive requests out of 192, with default ValueType hash unresolved.
+The separate NaN comparer repair is not included. Preserve the original failures:
+the source Cyrillic test exposed Char.ToString, and boxed/generic calls required its
+real concrete Object slot in addition to a direct leaf.
+
+The original 434-request publication did not force randomized Dictionary rehash;
+separate fixed-seed Marvin tests did not close that branch. The natural-threshold
+continuation below records its independently accepted actual transition/lookup
+observations. Alternate lookup, serialization/ref-return APIs,
+remaining generic hash strategies, default ValueType and Char/Half comparer/key-hash
+integration, other collection families and complete callback contracts remain
+required. This bounded research leaves status and product authorization unchanged.
+
+### E16 natural-threshold rehash continuation
+
+The independently accepted publication executes 24 authored Dictionary<String,Int32> controls
+against native .NET and both generated variants, with complete 32-field equality
+and zero per-call EH frames. It preserves thirteen E16 algorithm/dependency source
+files and all frozen core/provider bytes. Its independent review is recorded
+in Design `bcl-validation-round3.md` section
+"E16 continuation: natural collision-threshold randomized rehash". The existing
+publication pin above remains authoritative; this research continuation does not
+change that pin or implementation authority.
+
+The reviewer repeats the 24 native/two-JS records and 216 native/two-source hash
+checks, independently derives all 32 observations, and audits thirteen source
+identities, 151 unshadowed private algorithm keys, 36 module dependencies and 38
+unchanged core/host/provider files. This review does not freshly compile source or
+rerun the prior 434 requests; no core/provider/original-algorithm change occurred.
+
+Use the additional fixed Runtime source anchors RandomizedStringEqualityComparer.cs,
+String.Comparison.cs, Marvin.cs and Marvin.OrdinalIgnoreCase.cs, alongside the
+Dictionary/HashHelpers/NonRandomizedStringEqualityComparer sources above. Retain the
+original TryInsert/Resize/GetRandomizedEqualityComparer/Create chain:
+
+1. Count actual traversed bucket-chain entries. After the ordinary insertion and
+   version update, test the source reference-key/nonrandomized-comparer guard and
+   strict collisionCount > 100 condition. Same-bucket collisions are sufficient;
+   do not force the branch by mutating internal arrays, comparer or counters.
+2. Resize at the current capacity with forceNewHashCodes=true. Copy `_count` slots,
+   then hash only live entries with next>=-1 using the new original randomized
+   comparer. Preserve free-list state and public comparer identity. Install/rebuild
+   bucket state in source allocation/order semantics, including the OOM boundary.
+3. Retain byte/char Marvin, Unicode ignore-case slow path, exact ReadUnaligned<UInt32>
+   location semantics and the versioned ordinal casing dependency. Do not replace
+   these source algorithms with a native Map or host hash shortcut.
+4. Resolve the declared entropy host capability. The research Node boundary uses
+   crypto.randomBytes(8) and UInt64 little-endian; original source splits p0/p1.
+   It is not a fixed test seed, a browser entropy implementation or a measurement
+   of entropy security. Keep fixed-seed arithmetic tests separately identified.
+5. Treat any diagnostic state reader as private test instrumentation. It may read
+   exact owned comparer/used/free state and allocate a result record; it must not
+   supply operation answers, write dictionary internals or become public reflection
+   admission. Audit all original algorithm keys against the replacement registry.
+
+| Required reconstruction / acceptance check | Exact requirement |
+|---|---|
+| Ordered collision inputs | First 108 strings `collision-` + invariant i with unsigned original ordinal hash %197=0; first 108 `ёж-` + i with original ignore-case hash %197=0. Native Runtime and both generated source hash bodies verify all 216 values. Each dataset has 108 distinct full hashes and shared bucket zero |
+| 24-control matrix | Default / Ordinal / OrdinalIgnoreCase × n=100,101,102,108 × holes=false,true; initial capacity 197; ignore-case lookups use uppercase `ЁЖ-` |
+| Free-list setup | Public Add of seed-0..seed-149 then public Remove in the same order; no direct state writes; distinguish `_count`=150 from smaller live Count |
+| Threshold evidence | 100/101 controls do not switch; 102/108 controls switch exactly at insertion 102; original RandomizedStringEqualityComparer.Create is actually invoked |
+| Complete behavior | Compare all 32 fields specified in Design: capacity/transition/used/free/count, weighted lookups, enumeration order, public comparer identity, EnsureCapacity(500), TrimExcess, Remove(out), TryAdd(999), indexer and missing out value |
+| Source/closure audit | Thirteen original files unchanged, 151 private algorithm-family keys unshadowed; actual generated Create/Marvin and exact primitive calls are distinguished from registrations |
+| Review and regression | Design records the accepted independent 24-control/216-hash replay and complete source/closure audit. The unchanged 434-request composed E16 run remains prior regression evidence; the new exact private observer is reachable only from this fixture |
+
+The observed trace has 12 generated randomized-comparer creations, 4,232 Ordinal
+hashes, 2,116 ignore-case hashes, 2,112 Unicode slow-path calls and 45,512 existing
+ReadUnaligned<UInt32> calls per variant. Thirteen seed calls include one static
+HashStorage seed and twelve new comparer seeds. Definition count, dynamic calls,
+216 hash inputs and 24 Dictionary scenarios remain separate quantities. No new
+public member-row credit is granted.
+
+The pinned official anchor is
+System.Collections/tests/Generic/Dictionary/HashCollisionScenarios/OutOfBoundsRegression.cs.
+ComparerImplementations_Dictionary_WithWellKnownStringComparers, its alternate-lookup /
+serialization branches and the large InputData OutOfBoundsRegression suite were
+inspected but are not executed by the authored matrix. Those tests, ref-return APIs,
+other comparer/types/hosts and the full packet acceptance remain obligations.
+Status, ownership, dependencies, publication pin and authorization are unchanged.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
+Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -124,3 +124,46 @@ through two methods/130 imported nodes. Both generated variants match .NET with
 zero EH frames. The BCL lane retains its original 48 accessor failures and its
 separate 1,124-input rerun; its other binding repairs are not attributed here.
 This does not discharge the packet's general memory/lifetime requirements.
+
+## R3-L18 live byte-view algorithm and acceptance
+
+Use one storage identity with byte offset and access type for primitive managed
+arrays, scalar locations and raw arenas. Array element width describes physical
+storage; the current indirect operation describes read/write width. Preserve live
+aliases when a Char array is read as UInt32 or an Int32/Double slot is viewed as
+bytes. Partial writes update the affected original cells. Ordinary writes made
+after view creation must remain visible. No persistent snapshot buffer or numeric
+cast may replace reinterpretation.
+
+Reference formation must not read storage. Preserve null and one-past references
+through Unsafe.As/AsRef and compare their storage identities without loading.
+Handle both `p + n` and `n + p`; same-storage subtraction yields a byte difference
+before element-size division. Keep same-storage order separate from opaque
+physical-address ordering. The exact byref ReadUnaligned<T>(Byte&) intrinsic
+uses this same typed load; its void-pointer overload requires its own admission.
+
+| Required control | Observation |
+| --- | --- |
+| Original String/Marvin hash bodies over UTF-16/byte inputs | All 124 original inputs, including 102 retained initial differences, equal actual .NET results |
+| Mixed-width Char/Byte/Int32/Double views and unaligned writes | Original storage and all existing aliases reflect the exact bytes |
+| Scalar/array/Span views followed by ordinary writes | Read current values; retain signed-zero and signaling-NaN bits where no arithmetic consumes them |
+| Null and one-past Unsafe.As, same-storage pointers and reversed addition | Form aliases without reading; original sixteen independent failures match .NET after repair |
+| Original memory, span bounds and pinning/zero-clear corpus | Preserve all 131 inputs and exact original PE bytes |
+
+The reviewed private candidate has 359 input executions per output and nineteen
+fresh same-PE publications. Its checkpoint SHA-256 is
+0b43aef84f1eb66bfc926dadc7cf09e96df90116589f178a89e6bc6023c037b2;
+independent review is
+68618496f9576ba72c79bfcf3a64d44a4c7a864c95ff8d91cd5abc645f1b2918.
+The reviewer executed the first 212 inputs and both versions of the sixteen
+extra controls, then checked every final observation, frame record and gate.
+General aggregate layout, noncanonical managed Boolean bytes, physical-address
+interop and allocation budgets remain in scope. This private evidence requires
+controlled shared composition; it does not change task status or authorization.
+
+The separate research composition is now complete for the affected corpus:
+Design language-validation-round3 §29 records fresh import/emission and actual
+native/dual-JS execution of 63 publications / 8,547 executions per output on the
+reviewed combined core. Its source/record/replay review scopes are explicit;
+original private publications retain their identities. Future product integration
+and any subsequent changed core still require their affected acceptance gates.

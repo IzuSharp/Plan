@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
+Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -150,3 +150,72 @@ controls; the original four Runtime List failures and final 1,275-input List
 integration recover. Design language-validation-round3 §22 owns the exact scope
 and failures. R3-H01's runtime-type/public-field observer repair is measurement
 parity and does not count as a dispatch feature.
+
+## R3-L19 primitive and default-value hash dispatch
+
+Design `language-validation-round3.md` §28, `language-implementation.md` §19 and
+`runtime-semantics.md` define the independently reviewed private hash algorithm
+and separately exercised scoped producer. This packet owns exact descriptor/slot
+selection and the per-type comparison cache. Consume the metadata owner's closed
+layout rows and the location owner's read/copy/box operations; do not duplicate
+those systems inside a Dictionary or HashSet implementation.
+
+1. Resolve source virtual implementations before builtin hashing. Identify the
+   Object.GetHashCode and Object.Equals base slots with exact signatures.
+   Same-named new methods, generic methods and overloads do not become overrides.
+   The builtin branch admits only the exact Object/ValueType/Enum fallback or
+   named primitive/Nullable member. An unrelated GetHashCode-looking method must
+   continue through its own implementation or explicit missing-member handling.
+2. Primitive hashing follows the exact width rules: Boolean 0/1; Char repeats
+   its UInt16 word; small integers preserve signedness; 32-bit values preserve
+   Int32 bits; Linux x64 64-bit/native integers XOR their two words. Floating
+   zero/NaN normalization is local to hash calculation and must not mutate raw
+   storage. Enum delegates to its actual underlying integral type.
+3. Nullable absence returns zero. A present constrained/direct Nullable call
+   retains the location of the underlying mutable value. Nested default-value
+   hash strategy instead boxes a value copy before invoking its true override.
+   Reference fields preserve identity and callback effects. Assert both mutation
+   paths explicitly rather than checking only returned hash relationships.
+4. Use the closed layout's pinned fast-path predicate: no references, no
+   hash-profile packing/overlap rejection, no actual InlineArray, no true
+   Equals/GetHashCode override and recursively admissible fields; Single/Double
+   fields disqualify fast bytes. The hash-profile declared sum is not the physical
+   storage sum: nested values contribute one under the pinned runtime rule.
+5. For the slow path, inspect instance fields in metadata order. Skip null
+   references. Select the first nonnull reference, floating hash, scalar bytes,
+   nested fast bytes or nested boxed override. Otherwise recurse into that nested
+   field and commit to its result; a nested None does not resume outer iteration.
+   Use actual offsets/widths and the pinned little-endian profile for bytes.
+6. Preserve the public/internal cache distinction. Public comparison/hash first
+   returns a checked result; a cold actual InlineArray throws before filling the
+   cache. An internal recursive probe can cache false without throwing. Equals
+   and GetHashCode share the cache. A failed cold public check must not manufacture
+   a checked entry. Static Object.Equals may short-circuit identical references;
+   instance ValueType.Equals must enter its body even for the same boxed object.
+7. Feed the nominal type token first to the pinned HashCode accumulator, then the
+   selected data. Use the exact four-lane/queue/word/byte algorithm and UInt32
+   wraps from Runtime HashCode.cs. Entropy and canonical runtime type tokens are
+   explicit leaves. Neither a source name nor a fabricated native address is the
+   nominal type identity. Preserve distinct same-named values from two scopes.
+
+Reproduce the original 129 primitive, 63 guard, 49 value-layout/copy, eight hiding
+and four overload requests. Preserve the eighteen original layout/cache requests
+as **twelve returned-result records plus six expected NotSupportedException
+records**; do not label them eighteen successful returns. Add the further
+39 controls over nested widths 1/2/4/8, generics, references and cold/warm
+Equals/hash ordering. Their old v2b producer/runtime differs on 34; the repaired
+ordinary and optimized outputs agree on all complete records.
+
+Port the pinned nine HashCode bodies and test 1,080 explicit-seed inputs through
+both real source-body compilation and a separately identified helper test seam.
+The helper seam replaces only the test entry and does not count as execution of
+the original source body. Compare exact mixer outputs; compare default hashes by
+relationships and observable effects because independent process entropy/type
+identity differs. All generated requests must finish with zero EH frames.
+
+Consume the metadata task's actual multi-PE Envelope<T> test after layout union,
+including boxed/unboxed relations, reference callback counts and same-name scope
+separation. Missing closed layouts must fail explicitly. Expanding generic layout
+dictionaries, arbitrary framework hash providers, opaque physical-address hashes
+and public C03 layout admission remain separately tracked work; the bounded
+research result does not grant those capabilities or authorize implementation.

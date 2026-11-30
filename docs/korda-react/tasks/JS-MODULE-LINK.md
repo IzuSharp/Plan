@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -171,3 +171,31 @@ relocation are reconstructible in Design `full-stack-validation-round3.md`
 section 7. Missing/duplicate provider and attempted user-factory replacement
 controls all reject. A provider's managed callback/allocation/initializer roots
 must remain explicit; this finite relocation is not general type unification.
+
+### E06 owning-module initializer repair
+
+Every owned type record must identify its actual defining module's initializer
+when that module has one. Resolve that association using the same scoped method
+identity as the imported `<Module>::.cctor`; name-based source substitutions are
+not an identity source. In a producer adapter, require each expected syntax edit
+to match exactly once. The preserved old adapter silently matched its initializer
+anchor zero times after new type facts were inserted, while still emitting
+otherwise plausible metadata.
+
+Retain the initializer dependency edge from each reachable owning type before
+optimized reachability is computed. Runtime initialization continues through the
+existing per-module/type state machine, including recursion and cached failure;
+do not add a second startup cache in the linker or JS wrapper. Validate a genuine
+cross-module call whose result depends on the initializer running, alongside
+same-named external types and generic Type.Name observations.
+
+Design full-stack-validation-round3 §10.4 independently repeats the original
+three PEs and both private metadata producers. The old ordinary/optimized JS
+outputs return zero for both initialization-dependent calls; corrected outputs
+match native 17 and 29 and the three name results, with zero residual frames.
+The linked graph has zero old versus six corrected initializer edges for those
+two actual initializers. This private producer/linker repair keeps its own
+publication identity. The separate fresh composed E04–E07 publications now pass
+actual native/Node/Chromium execution and independent review in §12, including
+required E06/E07 layout unions. Future core changes and product integration
+retain their affected publication-freshness gates.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement JS-C03/05 version 0.2.0 from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -143,7 +143,30 @@ native address ordering and public C03 admission remain separate gates. See
 Design language-validation-round3 §§24–25; this evidence does not change task
 state or the 193/24 row classifications.
 
+### R3-L18 byte-view integration
+
+The memory owner now has independently reviewed live primitive byte-view
+evidence. Preserve the original owner/path when handing an array element, scalar
+or Span base to that owner. Indirect access supplies its requested type and width;
+the location's original element type must not override a wider load. Partial byte
+writes and subsequent ordinary writes share the same storage. Unsafe.As forms a
+reference without reading its value, including null and one-past locations.
+
+Consume the memory owner's descriptor and equality/order/difference operations;
+do not add a second byte-buffer snapshot in this packet. Retain copy, readonly and
+lifetime rules when values cross actual managed calls. R3-L18's 359-input private
+candidate includes 131 original memory/span/pinning regressions and sixteen
+independent reference-formation/right-add controls. Shared composition and general
+layout/lifetime obligations remain separate acceptance gates.
+
 Typed field-location reads must consult the same selected field policy as direct
 field loads. Preserve the actual TimeSpan static-field-address controls and the
 resolved generic context of field ldtoken operands. A successful shared runtime
 combination does not admit every external storage policy or opaque address cast.
+
+The separate research composition is now complete for the affected corpus:
+Design language-validation-round3 §29 records fresh import/emission and actual
+native/dual-JS execution of 63 publications / 8,547 executions per output on the
+reviewed combined core. Its source/record/replay review scopes are explicit;
+original private publications retain their identities. Future product integration
+and any subsequent changed core still require their affected acceptance gates.

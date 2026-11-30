@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement Design **0.3.0 candidate contracts**, publication pin `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -171,3 +171,94 @@ requests succeed on .NET and are explicitly rejected on both generated variants.
 This scoped row is not general ToList or optimized-iterator acceptance. E14's
 original assertions and callback/storage evidence belong to
 JS-SEQUENCE-COLLECTIONS; the broader LINQ obligations above remain open.
+
+BCL-R3-E16 adds the exact two-parameter
+`Enumerable.Contains<T>(IEnumerable<T>, T)` as a dependency of original Dictionary
+tests. Original Contains/ContainsIterate and Iterator.Contains bodies execute under
+the declared IsSizeOptimized=false profile. Twenty-four added requests distinguish
+typed arrays, yield sources, custom ICollection implementations and null sources;
+they observe null/default equality, callback short-circuiting and disposal. The
+array ICollection.Contains fallback compiles the original scalar
+EqualityComparer.IndexOf loop with a documented static-receiver adaptation; a
+custom collection still receives its actual virtual implementation.
+
+These requests are part of the independently reviewed private 434-request E16
+publication, not a shared-provider rerun. The comparer overload and unexecuted
+original ContainsValue_Present test remain open; implementing this dependency does
+not execute an omitted test or accept every specialized Contains route. Design's
+E16 ledger and signature/body table preserve that boundary and the initial six
+unsupported Contains dependencies.
+
+## Round-three E17 terminal and enumeration dependency continuation
+
+E17 extends the historical E14 List/null-only ToList dependency to the admitted
+Array/List/Queue/Stack carrier profile, retaining the source null check and original
+List(IEnumerable<T>) body. The two rejected E14 controls remain historical evidence;
+E17's new publication exercises each of the four carriers at lengths 0, 1 and 5.
+This does not admit the omitted internal optimized Iterator<T>.ToList path.
+
+Additional exact entries are both IEnumerable<T>-based SequenceEqual overloads,
+ElementAt<T>(IEnumerable<T>, Int32), and the ReadOnlySpan comparer SequenceEqual
+dependency. Source authority remains Runtime
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT), at
+`System.Linq/src/System/Linq/{SequenceEqual,ElementAt,ToCollection}.cs` and
+`System.Private.CoreLib/src/System/MemoryExtensions.cs`. Array search and List
+constructor/Remove/IndexOf source closure belongs to JS-SEQUENCE-COLLECTIONS;
+JS-COLLECTIONS owns the combined facade seam. No dependency or ownership changes.
+
+1. Implement source null-validation order and exact public overload mapping before
+   specialization. For SequenceEqual, first precedes second; ToList/ElementAt retain
+   source. Ordinary managed errors preserve exception type, ParamName and timing.
+2. For two collections, retain SequenceEqual's exact-array/exact-List span check,
+   remaining count mismatch and IList path, then ordinary enumeration. Exact type
+   equality is required for span extraction; subclass/interface similarity alone
+   cannot select it. Capture backing storage plus length once, and compare through
+   the selected comparer without rereading a mutated owner's new array.
+3. Implement the scalar span comparison with length check, default comparer selection,
+   in-order callback invocation and early false. Preserve managed copies and real
+   callbacks. Record scalar versus accelerated branch policy; passing scalar tests
+   does not certify the unported SIMD/bitwise specialization.
+4. For ordinary SequenceEqual, acquire left then right, advance left before right,
+   access Currents only after both moves and perform the final right MoveNext after
+   left exhaustion. Generated nested using/finally disposes right then left. Right
+   acquisition failure still disposes left; left acquisition failure does not acquire
+   right. Do not replace this with a native iterator protocol of different lifetime.
+5. ElementAt<Int32 index> first uses an actual IList slot if applicable. Otherwise
+   reject negative index without enumerator acquisition, enumerate to selection or
+   exhaustion, and dispose once. Implement optimized Iterator subclasses and the
+   Index-based overload separately with their own exact source/test admission.
+6. Make all helper-originated enumeration calls with full closed interface descriptors
+   through the existing virtual resolver. Consume the sequence child's array/List
+   representation and SZGenericArrayEnumerator<T>.Empty; do not call a generic
+   carrier leaf in a way that bypasses source/type-policy slots. Preserve typed
+   Current, nongeneric boxing, Reset and IDisposable behavior.
+7. Integrate the List/Array dependencies using full helper/source closure. Forward
+   IndexOf validates null, startIndex and count; reverse search preserves its distinct
+   empty-array -1/0 start and zero-count policy. ToList's List constructor must observe
+   actual ICollection Count/CopyTo or exact enumeration, including Queue/Stack slots.
+
+| E17 regression definition | Required observation |
+|---|---|
+| ToList of Array/List/Queue/Stack containing 1..n, n=0,1,5 | Complete Count/Capacity/sum records, correct source order and real child constructor path |
+| SequenceEqual first `[1,2,3]` List with capacity 3 or 4; comparer appends 4 and sets index 1=90 on first call | Capacity 3: true with three comparisons over detached old storage. Capacity 4: false with two comparisons over shared storage. Both leave Count 4/index 1=90 |
+| Traced sources of lengths (2,2), (1,2), (2,1), throwing left GetEnumerator or throwing right GetEnumerator | Full event log matches acquisition/MoveNext/Current/disposal timing and right-before-left cleanup |
+| ElementAt of custom source yielding 0,1 at indices -1,0,1,2 | Correct selected value/index exception; -1 acquires nothing; acquired enumerators dispose exactly once |
+| Empty generic-interface List enumeration and Array.Empty<Int32> | Original shared per-T singleton, invalid Current and no attachment to subsequent List mutation |
+| Four-carrier generic/nongeneric Current/Reset/Dispose controls and later List/Queue/Stack mutation | Exact type-policy/interface dispatch, boxing/copy/version semantics |
+
+Use the complete event encoding and 78-control matrix in Design E17; retain the
+256 original Queue/Stack test requests and their 3,118 calls/3,134 checks. The
+independent review rebuilds the 412-request private publication and observes zero
+full-record differences/zero per-call frame leaks on both generated variants.
+Future product validation still requires a fresh combined-provider publication,
+selected closed-type/overload evidence and the existing task's complete acceptance
+suite. Remaining optimized Iterator, comparer and terminal overloads stay open;
+this continuation changes neither status nor implementation authorization.
+
+A later separately sealed research composition fresh-imports the original E17 and
+E16 PEs under one frozen core and composed primitive providers: Queue/Stack 412,
+Dictionary 434 and the separate NaN groups 128/152/16 all match native in both JS
+variants with zero per-call EH leaks. Thirteen source-facade helpers receive only
+import-path relocation and all frozen core/provider files remain unchanged. Design's
+composed-core follow-up records the exact hashes and overlap boundaries. This
+research integration preserves the future product acceptance gates above.

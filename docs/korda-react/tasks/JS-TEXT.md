@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-two candidate version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`, target profile
+Implement JS-C05 candidate contracts version 0.3.0 from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
@@ -159,3 +159,21 @@ null/empty/freshness/alias/lone-surrogate controls and the original Encoder test
 callers pass in both generated variants. Empty storage sharing and fresh nonempty
 arrays are observed separately from character equality; the range overload is
 not inferred from this no-argument signature.
+
+BCL-R3-E16 closes finite text dependencies exposed by the original Dictionary test
+bodies on an independently reviewed private composition. Char.ToString retains one
+UTF-16 code unit through direct, boxed Object, generic and constrained routes; the
+exact Object virtual slot is necessary. Its original IFormattable implementation
+ignores format/provider. Seventeen code units through six paths give 102 actual
+requests, including a provider that throws if queried. Preserve the Cyrillic test
+failure and 51 virtual-routing failures that a direct leaf did not resolve.
+
+The same publication executes 36 boxed Int32 formatting controls for null/empty
+format and null provider under the explicit invariant profile, plus 22 exact
+Int32.Parse(String) requests reusing E01's audited Integer grammar. Formatting
+retains the original default decimal quotient/remainder algorithm with a bounded
+owned buffer; general format strings and providers are outside this finite adapter.
+Original duplicate-key formatting callbacks retain both their normal and throwing
+behavior. These are scoped dependencies within E16's 434 requests, not complete
+IFormattable/culture acceptance or a fresh shared-provider run. The Design E16 source,
+signature and validation records identify the original bodies and exact boundaries.

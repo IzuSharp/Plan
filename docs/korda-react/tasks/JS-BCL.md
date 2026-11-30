@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-two candidate version 0.2.0 from Design `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.3.0 from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -186,7 +186,7 @@ not automatically admit original public facade rows. Design
 text/encoding, Regex and time/globalization closure. Keep these failures visible;
 adding plan tasks or counting successful requests cannot close untested members.
 
-The new exact row join covers 345 declarations from 349 exact keys across
+The checkpoint-seven E01–E15 exact join covers 345 declarations from 349 keys across
 B01/B02/B03/B04/B05/B06/B07/B09/B11/B17/B18/B20/B21. E01/E03b/E06/E07 supply the original
 92 rows. E08 adds 32 public CompareInfo rows; E09 adds 20 keys joining 19
 Encoding/Decoder and dependency rows, because the Fallback accessors share one
@@ -241,3 +241,85 @@ the same 1,729 .NET/ordinary/optimized fixture records with zero frames. Its
 publications; this replay adds no distinct inputs, assertions or selected rows.
 TimeSpan parsing/formatting/provider/span
 routes, remaining interfaces and other time/calendar types stay required.
+
+## Original collection bodies and the current exact join
+
+BCL-R3-E16 adds 53 exact keys / 52 rows after overlap, reaching 402 / 397.
+Its original Dictionary bodies and concrete dependencies execute 434 complete
+records per output, including 194 invocations of 57 original Runtime tests and
+4,648 original assertion calls. BCL-R3-E17 then joins 79 direct keys / 78 rows;
+58 keys / 58 rows are new. The cumulative named-publication inventory is now
+**460 exact called keys / 455 declaration rows**. Target scope remains all 206
+selected types, 11,076 declarations and 1,544 associated accessors.
+
+E17's direct contribution spans B01/B06/B07/B09/B11/B22, including original
+Queue/Stack bodies, source-backed List/enumeration dependencies and explicit
+scalar Array/Span/LINQ adaptations. Its 412 inputs contain 256 invocations of
+sixty original test methods, a separate assertion canary and retained/authored
+controls. The tests execute 3,118 assertion calls / 3,134 checks. Follow the exact
+test arguments, expected state and source transformations in Design E17 and the
+JS-SEQUENCE-COLLECTIONS / JS-COLLECTIONS / JS-LINQ packets; do not infer whole-type
+acceptance from those counts.
+
+Manifest joining must keep a key's own static MethodRef separate from a concrete
+implementation reached only through a virtual slot. E17's eleven selected
+slot-only keys, seventeen outside-inventory public dependencies and seven
+private dependencies do not become direct row credit. Property accessors retain
+one declaration row. The cumulative outside-inventory and private dependency
+unions are 49 and nineteen respectively, separate from the 460 selected keys.
+
+Both E16 and E17 also have fresh exact-PE publications on the resumed combined
+core. Relocate the complete provider-import closure, not just top-level manifests,
+and audit intentional exact-key overrides. A successful combined Queue/Dictionary
+replay does not relabel every earlier BCL publication as current under that core.
+Dictionary's new authored 24-control natural-threshold rehash continuation has
+independent acceptance. Its full official collision/alternate/serialization tests
+and excluded test dependencies, E17's inherited constructor/large-allocation profiles
+and other selected members remain visible implementation and research obligations.
+
+### Conditional Dictionary rehash closure and evidence admission
+
+The E16 natural-threshold continuation supplies an independently accepted result of 24
+native/ordinary/optimized controls with complete 32-field equality and zero per-call
+EH frames. Its independent review is recorded in Design
+`bcl-validation-round3.md`, section "E16 continuation: natural collision-threshold
+randomized rehash". The reviewer executes all 24 native/two-JS controls and all
+216 native/two-source hash inputs, independently derives all 32 result fields and
+audits thirteen source identities, 151 unshadowed algorithm keys, 36 module
+dependencies and 38 unchanged core/host/provider files. It does not freshly compile
+source or rerun the prior 434 requests. This adds no
+public-member credit: the named-publication aggregate stays 460 keys / 455 rows.
+The original 434-request evidence and historical failures retain their identities.
+
+The resolver must retain the conditional original Dictionary.TryInsert →
+Resize(forceNewHashCodes=true) → NonRandomizedStringEqualityComparer's virtual
+GetRandomizedEqualityComparer → RandomizedStringEqualityComparer.Create path.
+Include the selected Ordinal/OrdinalIgnoreCase implementation, original byte/char
+Marvin and Unicode slow paths, exact byref ReadUnaligned<UInt32>, casing and declared
+entropy capability. A short ordinary string collection may never invoke these
+conditional dependencies. Registration or a seed initialization is insufficient
+proof of their execution; missing reachable source/helper/host requirements must
+retain their ordinary exact dependency diagnostics.
+
+| Evidence to join | Required distinction |
+|---|---|
+| 3 × 4 × 2 public-call matrix | Three comparers, 100/101/102/108 inserts and optional public Add/Remove of 150 seed keys; initial capacity 197; inspect all 32 Design-specified observations |
+| 216 exact nonrandomized hashes | Two ordered 108-string datasets with unsigned hash %197=0, verified by actual native Runtime and generated original bodies; each dataset has 108 distinct full hashes and shared bucket zero. Input construction is separate from Dictionary case/member counts |
+| Original-body mapping | Thirteen original source files unchanged; 151 exact private algorithm-family keys are unshadowed, not 151 new/executed public members |
+| Actual branch | Twelve controls switch on insertion 102 and twelve do not switch; 12 real generated randomized-comparer creations plus Marvin/Unicode/read dependencies appear in both traces |
+| Private ReadState observer | Exact fixture-only key reads actual comparer/count/freeCount and writes only its new result array; do not admit general reflection or substitute generated algorithm results |
+| Node entropy | Existing crypto.randomBytes(8) / UInt64 little-endian boundary; keep host capability and source constructor/Marvin separately attributed. No fixed-seed, security-quality or browser-port inference |
+| Regression scope | Frozen core/providers and existing algorithms unchanged; the private observer is reachable only in the new fixture. Reuse the just-completed original 434-request regression identity without claiming another run |
+
+Reject any contribution that shadows an original Dictionary/comparer/hash algorithm
+with the observer, writes internal entries/comparer/count to manufacture the
+transition, or credits this fixture's private reflection as a public BCL route.
+The source/primitive call trace now includes the previously uncalled E16 ReadUnaligned
+dependency; keep the original zero-call report and the new positive record separate.
+No declaration/accessor/type strategy, member denominator or task status changes.
+
+The full official collision tests in HashCollisionScenarios/OutOfBoundsRegression.cs,
+including alternate lookup, serialization and the large InputData sequence, remain
+unexecuted. Other generic types/comparers, ref-return and host profiles retain their
+owners and explicit remaining tests. This aggregate consumes the hash shard's
+reviewed evidence; it does not implement or duplicate its algorithms.

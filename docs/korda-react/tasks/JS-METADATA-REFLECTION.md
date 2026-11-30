@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
+Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -73,6 +73,36 @@ ManagedAccessibility/MethodImpl/custom-modifier data, not export-name guesses.
 
 ## Required positive, negative and combination fixtures
 
+R3-L17 requires an authoritative simple-name fact from each actual type
+definition. Type.Name composes array/pointer/ref suffixes over that fact; scoped
+runtime keys and constructed-type display strings are not a substitute. Propagate
+the fact through every metadata producer, including independently compiled
+assembly hosts. Preserve IsAbstract and public parameterless-constructor facts
+for subsequent constraint validation without counting their presence as an
+implementation of new()/unmanaged constraints. The six independently checked
+name shapes include rectangular/jagged arrays, nested constructed generics,
+closed framework generics, pointers and delegates.
+
+The subsequent E06 producer audit requires the same facts from all single-PE,
+multi-PE and serializer metadata producers. Compare every owned definition with
+an independently enumerated defining PE; do not derive the expected owned set
+from the producer being checked. Cross-check simple name, abstract flag and
+public instance parameterless constructor against raw metadata as well as
+reflection. Same-named types from different defining assemblies retain distinct
+identities and constructor facts. Missing owned rows and missing/changed facts
+must reject before publication. The reviewed private control covers nineteen
+owned definitions and 546 external-header occurrences, plus seven mutations.
+These counts are scoped source evidence, not complete constructor constraints.
+
+When composing modules, preserve each authoritative table explicitly. Required
+closed value-layout rows cannot be inherited only from the first module. Join
+them by scoped closed type identity and require exact equality for duplicates;
+reject conflicting rows or an absent table in a layout-aware profile. Ordinary
+metadata generation must not execute source constructors or user hash methods.
+The new layout/cache controls and their affected replays remain prerequisites to
+accepting that layout profile. The existing public declaration and wire versions
+are independent of these private research facts.
+
 | Input / operation | Required result / observation |
 | --- | --- |
 | GetMethod exact int overload and invoke Add on X2 with3 | Result5, original X2, name Add |
@@ -139,3 +169,76 @@ including default-handle-to-null. Reproduce those actual source inputs against
 .NET before extending more handle branches. They participate in the reviewed
 2,543-request candidate and completed 5,679-request shared combination; none
 executes managed varargs or closes arbitrary token, access or invocation APIs.
+
+## R3-L19 closed layout discovery and selected-module producer gate
+
+Implement the concrete producer/merge rules in Design
+`language-implementation.md` §19 and `language-validation-round3.md` §28. The
+private probe has now executed the layout profile; it does not alter this task's
+fixed public contract version or authorization state. Metadata analysis owns the
+facts and discovery pass; JS-TYPE-DISPATCH consumes their existing scoped type
+identity and virtual slots. JS-LOCATIONS remains the storage/box owner.
+
+1. Emit simpleName, isAbstract and hasPublicParameterlessConstructor for both
+   owned definitions and reachable external headers. Independently enumerate all
+   definitions in each actual PE for the expected set. Do not let a missing
+   producer row remove its own expected comparison. Preserve initializer ownership
+   on every definition, including types whose records gain additional fields.
+2. Emit required closed layout rows with managed size, ordered instance fields,
+   exact substituted field types/identities, offsets, sizes, categories, reference
+   containment, overlay, InlineArray and exact Equals/GetHashCode override facts.
+   An override must be virtual, have the exact Object base slot and signature;
+   hidden methods and unrelated overloads do not qualify.
+3. Keep declaredStorageSize separate from the pinned hash-profile
+   declaredFieldSize. Ordinary nested values contribute one to the latter,
+   following MethodTableBuilder's zero logarithmic field-size entry. Scalars,
+   enums and pointers use the selected physical category. Do not replace this
+   profile fact with a general sizeof sum. Validate every actual field extent.
+4. Discover closed types from actual MethodSpec contexts, including locals and
+   operands inside generic method bodies. Seed a queue from closed references;
+   resolve metadata with the exact declaring/method argument environments and
+   enqueue newly discovered contexts. For a multi-module producer, both seed and
+   successor filters use the complete explicitly selected owned set. Keep emitted
+   generic bodies unchanged; no user method, constructor or hash callback is run
+   for discovery.
+5. Deduplicate identical resolved contexts. Detect recursive expansion of the
+   same method definition into strictly containing type arguments. The private
+   producer records these as deferred requirements. Product admission must either
+   provide the required runtime layout dictionary or diagnose the unsupported
+   profile before execution; it must not silently omit a required row or claim
+   that the CLR input is invalid. Broader dictionary support remains a separate
+   tracked completion condition.
+6. Merge all selected modules explicitly: owned type/method identities are unique;
+   external headers and closed layouts admit structurally identical duplicates
+   once and reject inconsistent rows. A layout-aware profile requires a table in
+   every input module, even when that table is empty. Reject duplicate assembly
+   identities and owned definitions leaked into external headers. Preserve every
+   initializer edge; using only the first module's layout table is invalid.
+7. When adapting an existing metadata producer, count every source splice and
+   fail on zero/multiple matches. The reviewed scoped probe has eleven exact
+   adapter splices, two owned/external fact sites and two selected-owned discovery
+   checks. Its repaired initializer anchor includes the full type-record prefix.
+   Carry the same semantic obligations into formal producer code without a
+   runtime dependency on text-patching scripts.
+
+Required acceptance reconstructs two actual three-PE graphs. The first contains
+public/private/abstract constructor types, nested generics, two same-named classes
+and module initializers returning 17/29; its five generated initializer/name
+inputs must agree with the unchanged PEs. The second has App calling a generic
+method in B with value types from A. The body alone declares `Envelope<T>` with a
+T field and byte tail. Execute 1/4/8-byte nested values, a nullable reference field
+with observable hash calls, same-named structs in A/B and initializers 41/53.
+The retained old assembly-only producer misses four closed Envelope layouts and
+fails fifteen of eighteen generated requests; the corrected producer passes all
+eighteen. Keep that actual failed producer as a test oracle for discovery coverage.
+
+The reviewed source experiment independently checks nineteen and twelve owned
+PE definitions, respectively; 546/538 header occurrences contain 197/180 unique
+headers within their groups. Each group rejects seven deleted/changed type/fact
+controls. All six modules union 36 layout occurrences into nineteen keys. Add
+six explicit union refusals: conflicting size, containsReferences, Equals override,
+hash override, absent table and duplicate assembly. Mutation counts do not replace
+native execution, and header counts across the groups must not be added as unique
+types. Both emitted variants must preserve the complete returned/error records
+and zero residual EH frames. Retain source/PE/host/helper joins and transitive
+publication freshness before and after the actual consumer run.

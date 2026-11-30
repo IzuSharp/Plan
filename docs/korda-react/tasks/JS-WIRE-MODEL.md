@@ -1,6 +1,6 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [8a7754388976442d3530a4d7825ed927d332a089](https://github.com/IzuSharp/Korda-Design/tree/8a7754388976442d3530a4d7825ed927d332a089/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [72bb20aaf9f48ec89b44aa493c679e9bcbd35265](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -169,3 +169,109 @@ This evidence is the static-call/root-operation profile. Existing instance,
 effective-contract, cross-module and streaming records retain their required
 implementation work and acceptance. No declaration revision or task authorization
 change follows from the experiment.
+
+## FS-R3-E06 instance records and PE-backed type facts
+
+The configured-instance profile uses the same Contracts 0.3.0 assembly and C10
+wire 0.3 records. Serialize the declared WireReceiverPlan polymorphically with the
+explicit ServiceWireReceiver discriminator. Canonicalization must preserve the
+declared root type: erasing it to Object produced an additional root discriminator
+and a real native/JavaScript hash disagreement. Use the same explicit polymorphism
+configuration for canonical serialization and transport, with the versioned
+UTF-16 ordinal/ASCII writer and safe-integer number domain.
+
+Read type attributes and the actual base type independently from each defining PE.
+Join every indexed type token/name, MVID, content hash, IsSealed and IsValueType
+to those native facts before the consumer uses them to admit a sealed reference
+receiver. Join each target's exact module, token, owner, method name and IL to
+the native table and imported method. Keep the closed runtime key and definition
+key distinct. Recomputed index/artifact hashes cannot replace these associations.
+
+Hash the four participating PEs and actual selected compiler/provider dependencies.
+For this conservative profile, only the two wire outputs are excluded from their
+own implementation closure; separately verify their transport and publication
+identities. Include the producer, importer/emitter, dependency walker and gate
+source identities with preserved snapshots. The final private candidate has 118
+closure inputs, including 25 build/validation tool inputs. This is a checked
+dependency inventory, not an execution or public-member count.
+
+Reconstruct four raw-byte controls for the defining PE, caller-options provider,
+generated module and validation-tool copy; fourteen rehashed index identity/flag
+controls; actual provider omission with all declared hashes recomputed; stale
+service fingerprints after a real provider edit; and three emitter bridge-selection
+refusals. The twenty-three controls preserve their individual diagnostics and
+restoration checks. Keep forty-nine parsed controls per output separate, including
+receiver/registration/null policy, argument roles/ref kinds, exact targets and
+malformed table rows. Fail before any managed invocation or published output.
+
+The five actual native polymorphic roundtrips cover ASCII, accented text, U+2028,
+a supplementary character and U+0085. Native canonical bytes/hashes equal
+JavaScript; twenty stale-hash controls reject. The real callee control changes
+only Token's constructor assignment to value + 1: direct Read/Write target IL is
+unchanged but seven of fifteen native outcomes change. Whole-PE dependency hashing
+changes both service and codec implementation fingerprints. This control establishes
+why entry-body hashes alone are insufficient; it does not claim generated mutant
+execution or complete support for every public polymorphic record.
+
+Coordinator review independently repeats the native/Node/Chromium application
+vector, native PE reader, parsed/protocol controls, native changed-callee outcomes
+and final producer fingerprints. It audits saved bytes/restoration for all physical
+controls without claiming a second execution of those twenty-three controls.
+Later shared compiler or host-fact changes require a fresh affected publication;
+the frozen private artifact is not relabeled as current by document edits.
+
+
+## FS-R3-E07 effective-contract records and cache identity
+
+Use the existing C10 0.3 service records. The retained binding has
+SerializerOptions/RetainedConfiguration/DoNotCache/ExclusiveRegistration with
+null Factory/MetadataType. The effective binding has SerializerOptions/
+EffectiveTypeContract/CaptureAndReplay/FirstPublishedEntry, exact closed Sample
+MetadataType and one nonnull DirectInstance factory returning CallbackSelection.
+A factory result service type and the metadata type it resolves are distinct.
+
+Admission follows Design full-stack-implementation §13.10: validate table shapes,
+qualified unique registrations, both activation matrices, exact receiver reference,
+closed type facts, defining module/method identity, zero-argument target and exact
+result. The versioned cache key combines ContractId, effective RegistrationId and
+MetadataType under the canonical UTF-16/ASCII writer. Compare both generated
+Bridge constants to actual PE metadata; the legacy `type:Sample` key is a separate
+entry. Hash the four participating PEs and actual compiler/host/provider closure;
+the two produced wire documents are the only cycle exclusions. Hash nonnull
+factory/receiver polymorphism with the same typed canonical root as transport.
+
+Preserve the thirty-five semantic refusals with recomputed transport hashes in
+each output and require diagnostics before managed calls. Separately run five
+native public-record Unicode roundtrips and fifteen stale-hash refusals for
+failure policy, Factory and MetadataType. A hash-valid bundle still needs native
+PE association and executable admission. E07's zero transported codecs are not a
+claim that arbitrary codec shapes can bypass validation. Existing declaration
+versions, product states and implementation authorization remain unchanged.
+
+## Fresh composed producer and publication closure
+
+Design full-stack-implementation §13.11 and full-stack-validation-round3 §12
+record actual E04–E07 composition. Keep the ordinary E04/E05 type-key domain;
+use the reviewed scoped producer for all four E06/E07 modules. Require a layout
+table from each selected module and merge by exact scoped closed key. Accept an
+equivalent duplicate once; reject every conflicting field/layout fact and a
+duplicate defining assembly. Retaining only the first module's table is invalid.
+Reconstruct the six controls independently for E06's thirty occurrences/eleven
+keys and E07's thirty occurrences/ten keys. These are finite fixture counts,
+not a general maximum or a reason to omit additional required layouts.
+
+Resolve every actual compiler/runtime/provider import before sealing the
+implementation closure. A byte-identical text provider under an obsolete root
+still invalidates the claimed composition. Reject that transitive selection,
+then produce fresh native wire records and PE identities. Preserve previous
+stages, original source/PE bytes and request expectations. The original public
+record producer and reader must reproduce the new stage documents exactly.
+No wire declaration or cache-key version changes for this composition.
+
+All four bounded profiles now pass independent native, ordinary/optimized Node
+and ordinary/optimized Chromium execution. E06/E07 also have independent fresh
+imports and union/admission controls. E04 physical controls distinguish owner
+execution from independent report/restored-hash audit; E06 also independently
+checks saved mutant bytes. Future changes repeat
+the affected gates; this acceptance does not cover arbitrary service lifetimes,
+metadata families, asynchronous activation or product implementation.

@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.7. Date: 2026-11-29.
+Revision: 3.9. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -12,7 +12,7 @@ reviewed deliveries remain valid for their recorded bounds; neither document CI
 nor a future task closes an unexecuted or failing semantic branch. Linux remains
 the only operating-system scope, with Linux x64 as the actual experiment baseline.
 
-Remote PRs were read at startup: Design #25 is open and unmerged at
+Remote PRs were read at the original round-three startup: Design #25 is open and unmerged at
 `95ce19726f6d9f36a420a1d7cafdf4983ef64456`; Plan #42 is open and unmerged at
 `3eab85454533a9c49bd597e9d6155e201c21afd5`. Both use `task/Korda-React-01`.
 The existing clean task/repository-named worktrees match those exact commits.
@@ -89,43 +89,145 @@ corpus replaces, rather than adds to, that subset for coverage totals.
 
 ### Next actions
 
-1. Extend actual canonical C03 constraint/profile coverage and remaining dynamic,
-   vararg, typed-reference lifetime and async combinations. Preserve the final generic
-   constraint counterexamples and separately executed type-equivalence profile;
-   repaired Single, nested-cleanup, array-interface and constrained-equality failures
-   are not problems to rediscover. The pinned-clear and comparison/field/expression
-   repairs now form one actual 5,679-request shared combination. Preserve its exact
-   source/PE refusals and signed-address capability boundary. Subsequent language
-   mechanisms need their own independent controls and affected integration replay.
-2. Continue public BCL source-body closures, especially additional encoding
-   profiles, culture and collection/LINQ/date boundaries. E15's original TimeSpan
-   arithmetic and dependencies now have 1,729-request private and shared replays,
-   plus a complete 66-signature algorithm map. The 349 exact called keys joining
-   345 selected rows do not cover all 11,076 target declarations. Preserve the
-   separate NaN comparer/Dictionary/HashSet failures. The private repair now has
-   independent 280-input replay per variant; compose it only after this frozen
-   checkpoint and rebuild affected publications. The original Dictionary source
-   closure has passed a source check; actual Emit/import/execution and official
-   enumeration/capacity/comparer controls remain its next acceptance gates.
-3. Extend serializer policies and complex DTOs from E03's actual four-PE boundary
-   and E04's executed mutable metadata, configuration/cache and typed value-entry
-   profile. Its 281 main inputs and isolated capacity control now also pass on the
-   composed shared core. E05 adds actual public-record consumption, native method
-   identity and implementation-closure checks with preserved caller/field/hash
-   counterexamples. Extend its currently static-call/root-operation/single-value
-   profile to actual configured instance receivers and cross-module bodies;
-   arbitrary converter/schema families remain open.
-   Continue real npm automatic projection and React/worker host behavior from
-   the now installed native-binding package and executed lifecycle subsets.
-4. Continue SDK/watch/cache/debug integration and package-upgrade boundaries.
-   TG09 and N11 now execute general and native-binding installed consumers;
-   TG-R3-10 now has an independently reviewed, version-specific post-binding GC
-   recovery without reload. Preserve the original unassisted failure, the
-   normalized runtime-vector boundary, cold-start and explicit-reload routes,
-   and each Kotlin row's exact scope. Other hosts and ongoing async workloads
-   still need their own evidence.
-5. Independently review each connected increment, run applicable document CI,
-   publish maintained conclusions and reconcile immutable Design/Plan versions.
+1. Continue the actual C03 families, generic-constraint variants, TypedReference/
+   vararg lifetime proof and remaining dynamic/async combinations. The repaired
+   hash/layout, live-memory, dynamic invocation, pinned-clear and field/expression
+   cases now have a fresh combined 8,547-execution regression. Preserve the
+   fifteen PE-profile and nine source refusals; they do not establish a universal
+   CLI rejection policy. Recursive expanding generic layouts, full dynamic
+   optional/params/accessibility/SetIndex/operator rules and broader reflection/
+   expression/Portable IL composition need their named source-backed controls.
+2. Continue original BCL member/body closure from the exact 460-key/455-row join.
+   The real Dictionary collision-threshold randomized-rehash branch now passes
+   24 independently executed authored inputs and 216 native/generated hash
+   controls, with original algorithm bodies and actual Node entropy. Continue the
+   full official collision suite, alternate lookup/serialization/ref-return and
+   broader host entropy admission without repeating this completed threshold proof.
+   Keep its five excluded official profiles, E17's two inherited constructor
+   profiles and three large-allocation tests explicit. Other encoding, culture,
+   Regex, time/calendar, set/concurrent and host/crypto branches remain required.
+   Queue/Stack 412 and Dictionary434 already pass the combined core; do not
+   schedule those completed dependency repairs as missing work.
+3. Extend C10 from the actual configured instance and effective-contract factory
+   records, keeping one compiled activation/cache/exception owner. The affected
+   E04/E05/E06/E07 publications now pass fresh composed-core native/Node/Chromium
+   execution and independent review of their entire runtime/provider closure.
+   Future core/metadata changes require another affected publication. Separate old initializer
+   omission, repaired selected-owned layout discovery and fresh provider
+   relocation from arbitrary converter/schema/lifetime/concurrency support.
+   Continue the broader real npm automatic projection and React/worker gates:
+   open symbolic/conditional/mapped/variadic C07 graphs, additional installed
+   binding packages, prerender/ViewTransition and async cancellation combinations.
+4. Continue SDK/watch/cache/debug and package-upgrade boundaries. Preserve the
+   independently reviewed version-specific post-binding debugger recovery,
+   original unassisted failure, cold-start and reload routes. Independently
+   loaded ESM chunks, broader watch invalidation, optimized/IDE locals and other
+   debug hosts remain distinct from current Linux Node/Chromium evidence.
+5. Independently review each connected increment, publish formal algorithms/test
+   definitions to the existing Design/Plan PRs, and reconcile every Plan pin to
+   the actual resulting Design commit. Run only the registered document checks;
+   no semantic result, CI pass or research review authorizes product execution,
+   main push, merge, release or deployment.
+
+### Resumed checkpoint: completed repairs and explicit integration
+
+At resumption the actual remote heads were Design
+`8a7754388976442d3530a4d7825ed927d332a089` and Plan
+`d74aec563f089ba8df772988c2595d3306408ff2`. The later maintained document edits
+and local experiments were preserved. The interrupted progress message was not
+used as a substitute for the actual candidate state: hash v2c already contained
+the eighteen-request repair, while the Queue/Stack official-test run still had
+136 differences among 334 requests per output.
+
+| Research line | Completed resumed result and honest boundary |
+| --- | --- |
+| Primitive/default-value hashing | The eighteen requests now have twelve matching results and six expected NotSupportedException records; all 39 added controls match, while the preserved old v2b fails 34/39. Original 253 controls and both 1,080-input mixer routes pass. Independent v2c review actually executes 114 requests per output and checks source/layout facts. Hash-specific nested-field accounting, true virtual override slots and warm InlineArray refusal order are explicit algorithms, not whole-layout acceptance. |
+| Scoped metadata and layouts | Independent host/PE rebuild and native/dual-JS execution cover the original five Facts requests and eighteen Layout requests. Two selected-owned MethodSpec discovery filters repair fifteen old failures. Required union retains all modules' tables: 36 occurrences / nineteen unique keys, with six conflict/missing-table/identity refusals. The earlier 17/29 initializer JS result was already independently complete; the new Layout initializers are 41/53. |
+| Original Queue/Stack | Final 412 requests pass native and both generated variants, with a separate independent fresh source compile/replay. The sixty original test methods execute 256 requests and 3,118 assertion calls / 3,134 checks. The new empty-List interface-enumerator control exposed a bug after the 334-request corpus passed; its original singleton/current semantics are now preserved. The subsequent same-PE combined-core publication also passes. |
+| Exact member evidence | E16 adds 53 keys / 52 rows to the earlier join; E17 adds 58 keys / 58 rows. The cumulative named-publication join is 460 direct keys / 455 declaration rows. E17's eleven slot-only, seventeen outside-inventory and seven private keys remain separate. The 206-type / 11,076-declaration / 1,544-accessor target remains unchanged. |
+| Combined language core | Actual same-PE rebuilding and native/dual-JS execution cover 63 publications / 8,547 request executions per output: 5,679 old baseline, 2,627 hash/dynamic executions and 241 missing memory inputs. All complete records and per-call frames match. The repeated mixer seam is counted as execution, not extra semantic features. All fifteen original PE-profile and nine source refusals retain exact expected diagnostics; seven pinning PE refusals remain finite-profile gaps, not invalid CLR. |
+| Combined collection providers | Fresh Queue412, Dictionary434 and NaN128/152/16 publications use the new core and actual relocated provider closure. An independent reviewer actually repeats all five native/dual-JS corpora, totaling 1,142 request executions per output, and reconstructs thirteen helper import-only changes. The NaN corpora overlap earlier 280/152 reviews and are not added as new coverage. |
+| Actual Dictionary randomized rehash | A separately reviewed 24-input supplement reaches the original threshold using real same-bucket keys and public Add/Remove operations. Twelve 100/101 cases do not switch; twelve 102/108 cases switch at insertion 102. All 32 fields and 216 native/generated collision hashes match; 151 algorithm keys are unshadowed. The observer only reads three fields. Existing Node randomBytes supplies actual seeds; no entropy-quality or Browser claim, no new member rows and no claim to the full official collision suite. |
+| Public C10 services and factories | All four affected profiles now have fresh composed publications and independent native, dual-Node and dual-Chromium review: E04 281+1, E05 nine, E06 fifteen and E07 twenty-five inputs. Required E06/E07 layout unions retain eleven/ten scoped keys from thirty occurrences each; all six union refusals pass. E07 retains one compiled activation/exception/cache owner, both reentry terminal orders, 32 factory events and ten balanced writer lifetimes. Parsed/protocol controls and record-audited physical controls remain separately counted. |
+
+Design's maintained language/BCL/full-stack ledgers and review-round3 contain the
+exact algorithms, source spans, test definitions and review identities. Product
+packets consume them through the existing ownership graph; JS-SEQUENCE-COLLECTIONS
+owns the original sequential bodies, JS-COLLECTIONS the facade/closure and JS-LINQ
+the enumeration consumers. Task packets now consistently name the aggregate
+0.3.0 declaration candidate; the independent C03/C07 wire 0.2 and C10 wire 0.3
+versions are unchanged.
+
+The composition preserves earlier private publications. New stages have their own
+PE/provider/output fingerprints and do not relabel every older BCL or Full Stack
+artifact as freshly tested. Fresh downstream E04/E05/E06/E07 publication gates and independent
+reviews are complete for their stated profiles. E06/E07 v2 also correct the first
+preparation's stale transitive text-provider path; original source algorithms and
+expected observations are unchanged. Exact checkpoint/provenance/review identities
+are in Design full-stack-validation-round3 §12. The original
+PRs remain unmerged, all 75 tasks remain planned_candidate and unauthorized, and
+the task DAG and complete target scope are unchanged. Full research acceptance is
+still incomplete.
+
+### Published resumed Design checkpoint
+
+The reviewed Design increment is published at
+[`72bb20aaf9f48ec89b44aa493c679e9bcbd35265`](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react),
+content tree `216ecfde56b8e9137d4835cc7c714714a6edb30d`. Its remote tree exactly
+matches the reviewed local commit. The committed Design PR diff selects zero
+checks under the existing ordinary-prose registry, and exact-head
+[Documentation CI succeeded](https://github.com/IzuSharp/Korda-Design/actions/runs/46373920432).
+The original Design PR #25 remains open and unmerged.
+
+All 77 normative Plan Markdown files and the task graph now pin that actual Design
+commit. The preceding published Plan head is
+`d74aec563f089ba8df772988c2595d3306408ff2`; the commit containing this section is
+identified by its normal Git history, avoiding a self-referential commit field.
+All 75 tasks remain planned_candidate and implementation_authorized=false.
+The graph retains 74 start edges, 438 acceptance edges and 506 distinct combined
+edges, with a twenty-node longest path and all 75 tasks reaching final acceptance.
+Only formal maintained documents are published; experiments, source copies,
+results, binaries and agent reports remain outside the repositories.
+
+Independent document review
+`99e6de0d1e41778dc1577447ad4b6bc8a3e8422cfadcf1cef42c14a6dea12cf9`
+checks the resumed 22 Design / 46 Plan technical-document changes, 288 relative
+links/anchors, seventeen named evidence reports and the unchanged target/DAG.
+Its review precedes the final pin-only propagation; that propagation preserves
+all task bodies, declaration/member boundaries, graph nodes and authorization.
+Documentation routing and exact-head CI do not establish complete language, BCL,
+ecosystem or product acceptance.
+
+The next independent private increments investigate original HashSet source
+bodies and finite versus expanding generic layout discovery, including actual
+nested physical-size controls. They retain their own failures, candidate hashes
+and review obligations; none is included in this accepted composed publication.
+
+### Checkpoint-seven continuation baseline (historical)
+
+The shared core/providers remain at checkpoint seven while independent candidates
+are reviewed. Actual published heads are Design
+8a7754388976442d3530a4d7825ed927d332a089 and Plan
+d74aec563f089ba8df772988c2595d3306408ff2; their exact-head document workflows passed.
+The following results do not relabel those older publications as current after a
+future composition.
+
+| Capability | Current observed result | Remaining concrete gate |
+| --- | --- | --- |
+| R3-L17 dynamic invocation | Independently rerun 157 inputs per output; original 40/47, 13/38, 18/36 and two subsequent CompareTo dependency failures repaired | Controlled combination, every metadata producer's simple-name facts, wider binder operations/constraints and C03 admission |
+| R3-L18 live memory views | 359 inputs per output across nineteen fresh same-PE publications; original hash/memory failures and sixteen independent null/one-past/right-add failures repaired | Shared integration, aggregate/Boolean raw layout and general lifetime/performance obligations |
+| NaN and HashSet admission | Two provider files independently reviewed; comparer constructor is a separate one-key repair with original custom-comparer controls | Combine reviewed provider/binding changes and rebuild affected publications; no original HashSet body credit |
+| BCL-R3-E16 original Dictionary | Independently executed 434 full records per output: 52 original requests, 194 original-test invocations, one assertion canary and 187 dependency controls; source reconstruction, 322 original spans, assertion expectations and 60 exact called keys / 59 rows independently agree | Controlled composition and fresh replay; forced randomized rehash, alternate-key/serialization/ref-return branches and five excluded original-test dependencies remain open |
+| R3-L19 primitive/default-struct hashing | Independently executed 1,333 distinct requests / 2,413 records per output, with the same 1,080 mixer requests separately taking generated original-body and runtime-helper routes; the original default-struct failure and eight hiding-method failures are repaired | Execute new generic-body-only closed-layout and warm InlineArray cache controls; merge scoped layout facts across producers before shared composition |
+| E06 configured C10 receiver | Final four-PE candidate independently reruns 15 caller inputs in .NET/Node/Chromium, PE-backed type flags, 98 parsed refusals, five protocol roundtrips/twenty hash refusals, and the actual changed-callee control; twenty-three physical controls separately audited | Fresh shared-core publication and metadata facts; wider converter/service/canonical profiles remain open |
+| Metadata producer consistency | Independently rebuilt three PEs and two private hosts; 19 owned definitions and 546 external-header occurrences agree with independent native/raw-PE facts, and seven fact/deletion mutations reject; the old adapter's missing module initializer association is preserved | Actual old/new static-JS initializer replay, scoped closed-layout union, and fresh E04/E05/E06 integration |
+
+Known source/semantic failures remain distinct from a retained disk-exhaustion
+compile failure. That failed publication is not counted as a test result; a new
+directory receives its retry. Historical intermediate files are preserved with
+byte-verified lossless archives. No raw experiment is committed or uploaded.
+The 75 task states, false implementation authorization and dependency topology
+remain unchanged. Full round-three research acceptance stays open.
 
 ### Seventh checkpoint: composed language, TimeSpan and executable C10 records
 

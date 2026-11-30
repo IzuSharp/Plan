@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-two **0.2.0 candidate**, publication pin `8a7754388976442d3530a4d7825ed927d332a089`,
+Implement Design round-three **0.3.0 candidate**, publication pin `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B07/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -169,3 +169,58 @@ explicitly unsupported. Design `bcl-implementation-round3.md` and
 history and publication. Remaining List/array interfaces and overloads,
 Queue/Stack/linked operations, enormous allocations and native costs still need
 their own closure. This research does not change product task status or authority.
+
+## Round-three original Queue/Stack source closure
+
+The newer BCL-R3-E17 result supersedes the earlier Queue/Stack dependency gap for
+its exact tested profile. Design `bcl-implementation-round3.md` §17 and
+`bcl-validation-round3.md` E17 provide the source-member map, sixty-method original
+test table, exact data arguments and authored control definitions. Keep the
+original Runtime Queue/Stack state machines and enumerator bodies from the pin
+above. Namespace relocation in the experiment is a source-port device; product
+facades keep the real public type/member identities and generated source bodies
+must not be shadowed by helper registrations.
+
+Implement the following connected obligations with the existing typed-storage
+and managed-dispatch contracts:
+
+1. Preserve Queue's occupied ring segments and head/tail/size/version transitions,
+   including wrap, empty/full states, growth normalization, Count/Capacity and
+   reference-containing tail clearing. Stack uses top-down copy/enumeration and
+   its own capacity/version rules; do not share Queue's invalidation policy.
+2. Copy original enumerator value fields while retaining the owner's reference.
+   Interface boxing creates one mutable boxed enumerator state. Generic Current
+   uses T's copy policy; nongeneric Current performs the original validation and
+   boxing. BCL helpers invoke exact closed interface descriptors through virtual
+   dispatch before carrier fallbacks, including Reset and conditional Dispose.
+3. Array.Resize distinguishes actual source storage U[], the admitted T[] access
+   view and the new T[] destination. Resizing String[] through Object[] produces
+   Object[] on a size change and retains String[] identity/store checks on a
+   no-op. Negative size rejects before assignment; null and zero-copy cases do
+   not dereference nonexistent storage. Keep scalar comparer-based IndexOf and
+   LastIndexOf validation order and element semantics.
+4. Reuse E14's live List storage for source constructors, Remove/IndexOf and
+   ICollection Count/CopyTo. The empty List IEnumerable<T> branch returns the
+   original per-T SZGenericArrayEnumerator<T>.Empty singleton; it is shared with
+   empty arrays and remains detached from later List mutation. Its Current throws,
+   while direct List.Enumerator.Current retains the distinct original behavior.
+5. Coordinate ToList, SequenceEqual and ElementAt with JS-LINQ. A List span captures
+   the actual backing array and length once: same-array mutation is visible,
+   later growth does not retarget the span, and callbacks/early-exit/throw paths
+   preserve source disposal. Iterator-specific optimizations require their own
+   closure rather than a guessed type-name shortcut.
+
+Rebuild and execute the exact 412-request corpus in native .NET and both generated
+variants: 25 original scenarios + 52 dependency controls + 256 invocations of
+sixty official methods + one canary + 78 added controls. Preserve the original
+334-request prefix and its 136 pre-repair failures; assert complete records and
+zero frames per request. The native official-test expectations are 3,118 assertion
+calls / 3,134 checks, with four separately caught deliberate canary failures.
+The independent fresh rebuild and the later exact-PE combined-core replay both
+pass this bounded profile. No duplicate shared algorithm implementation or product
+authorization follows from that research result.
+
+Retain the five excluded official profiles: two inherited EnumerableData
+constructor cases and three large-allocation methods. Other generic types,
+signed/unsigned/enum storage-equivalent moves, SIMD paths, LinkedList and uncalled
+interfaces/members retain their existing scope and acceptance obligations.

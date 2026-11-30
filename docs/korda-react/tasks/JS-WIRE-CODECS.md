@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [8a7754388976442d3530a4d7825ed927d332a089](https://github.com/IzuSharp/Korda-Design/tree/8a7754388976442d3530a4d7825ed927d332a089/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [72bb20aaf9f48ec89b44aa493c679e9bcbd35265](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -196,3 +196,108 @@ full-stack-implementation §§13.6–13.7 gives the concrete admission and hashi
 order. This static-call/root-operation evidence does not accept every existing
 instance/effective-contract/cross-module/streaming profile or authorize product
 implementation.
+
+## FS-R3-E06 configured instance call binding
+
+The reviewed private candidate consumes a real nonnull ServiceWireReceiver from
+the unchanged public C10 records. Bind the exact closed, virtual instance
+ConfiguredTokenConverter.Read/Write definitions from Services to the independently
+compiled Bridge, Codecs and App modules. Read arguments retain JsonReader with Ref,
+DeclaredValueType and SerializerOptions; Write arguments retain JsonWriter,
+MemberValue and SerializerOptions. Match every ordinal, exact closed type,
+ref-kind, result and defining method before emitting the call adapter.
+
+The registration is RetainedConfiguration, SerializerOptions lifetime,
+Factory=null, DoNotCache and ExclusiveRegistration. Retain the supplied object
+under the qualified registration/options identity. The configuration hash
+describes policy and must not merge live instances or snapshot mutable fields.
+The existing managed registration lookup and cast execute as ordinary C#.
+Distinguish an absent registration from a present null receiver. Pass the actual
+caller options even when they differ from the registration options. Later changes
+to an external registration dictionary do not replace an already registered
+instance. Original application constructors still execute.
+
+Only the two InstanceCalls.Read/Write wrappers join the ten existing reader,
+writer and options bridges. Derive that exact twelve-method allowlist from the
+actual Bridge metadata and compare it with both requested replacements and the
+emitter's selected methods. Missing/duplicate bridges and attempts to replace the
+original converter body reject before output. Keep GetReceiver, user converters,
+codec bodies, initial/trailing reads, exception paths and writer-finally logic in
+the static compiled route. The reconstructible fixture changes only the two
+recorded Token callsites in Codecs; Services, Transport and Cases remain unchanged.
+
+Execute the original Token scenarios 03/15/23/29 at offsets 0/17, then the seven
+controls for equal configuration with distinct instances/options, different caller
+options, registered null, missing registration, wrong type, duplicate registration
+and external-map replacement. The fifteen-input vector passes actual .NET and both
+Node/Chromium variants with every recorded field equal. Per host/variant, fourteen
+Read bodies and nine Write bodies execute; a separate null attempt makes twenty-four
+value events. Nine writers are created/disposed, with zero active writers and
+managed frames after every request. The eight original STJ comparisons belong to
+the same fifteen inputs, and 84 admitted source records do not imply 84 executed
+methods.
+
+Preserve the forty-nine parsed refusal controls in each output and the separately
+audited physical/dependency/emitter controls owned with JS-WIRE-MODEL. Full outcome
+comparison excludes fields the fixture does not observe, including exception
+messages. The unchanged Token.Read does not advance the reader or use
+typeToConvert; ref-location/type-role admission is demonstrated, while broader
+mutating-reader and managed-Type observations remain required. This bounded
+configured-instance result supplements E05. General converter families, other
+service lifetimes, asynchronous conversion and complete C03 admission remain
+separate obligations. Shared-core integration requires a new current publication.
+
+
+## FS-R3-E07 effective-contract factory execution
+
+Implement Design full-stack-implementation §13.10 without a second activation
+cache. Retain compiled `Codec.SampleScope` as the only Find/Capture/Cache/Throw
+owner. Generate the qualified registration and exact closed MetadataType cache
+key before caller compilation; use live options identity as the outer scope.
+Read the constants back from the Bridge PE. Implementation hashes are verified
+separately and do not appear inside the compiled cache-key constant.
+
+Bind the effective service factory to the exact DirectInstance `Services.ResolveSample()`
+target and the supplied retained `Services` receiver. Preserve compiled
+`GetReceiver(options)` lookup/cast. Permit only the one CreateSelection source
+bridge alongside the ten existing reader/writer/options leaves. No factory,
+callback, codec or SampleScope body can enter that replacement allowlist.
+
+On a cache miss, call the actual factory and capture its managed exception with
+ExceptionDispatchInfo. Publish using the first terminal entry for that options/key;
+then return the winning selection or rethrow its stored exception. Keep both
+inner-success/outer-failure and inner-failure/outer-recovery orders. A suppressed
+outer failure must not reach the caller's filter. Missing/null/wrong-type receiver
+failures preserve their distinct managed types and are cached under the same
+policy. A per-runtime bound-plan metadata cache cannot retain activation results.
+
+Reconstruct unchanged E03 scenarios 30–37 at offsets 0/17 and the nine controls
+from Design §13.10. Compare all six native Outcome fields and the sixteen original
+STJ records. Run the twenty-five requests in both Node/Chromium outputs with zero
+remaining frames or active writers after each request; expect thirty-two factory
+attempts and ten matched writer creations/disposals per output. These counts
+are fixture observations, not a requirement to add allocation or repeated calls
+when the accepted production implementation can preserve semantics more directly.
+The independently reviewed evidence is full-stack-validation-round3 §11.
+General factory/lifetime/async/metadata and C03 obligations remain separate.
+
+## Composed E04–E07 codec and provider preservation
+
+The actual new composition in Design full-stack-validation-round3 §12 keeps all
+original business sources, native PEs and managed consumer/cache algorithms.
+It uses the explicit all-module layout merge and complete provider closure from
+full-stack-implementation §13.11. Relocate only the declared helper/binding import
+specifiers, then reverse the transformation to prove equality with the old source.
+Do not silently replace a generated reader, writer, callback or cache body while
+updating its compiler paths. A provider import changed transitively must appear
+in the new closure and its affected acceptance runs.
+
+Reconstruct the original E04 281+1, E05 nine, E06 fifteen and E07 twenty-five
+generated inputs with their matching native observations. Run both emitted
+variants in Node and Chromium and check every result field, writer lifetime and
+EH frame after each call. Preserve E04's six additional native-only controls as
+such. Expected balanced writer counts for these fixtures are 69 in E04's main
+batch, two in E05, nine in E06 and ten in E07. Resource counts are observations
+of the retained fixtures, not independent API coverage or required allocations.
+All four profiles have now completed this fresh execution and independent review;
+general converter/schema/streaming/async/worker obligations remain distinct.

@@ -6,8 +6,8 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at 8a7754388976442d3530a4d7825ed927d332a089](https://github.com/IzuSharp/Korda-Design/tree/8a7754388976442d3530a4d7825ed927d332a089/docs/korda-react),
-JS-C01–JS-C15 candidate version 0.2.0. Current operating-system scope is Linux only;
+[IzuSharp/Korda-Design at 72bb20aaf9f48ec89b44aa493c679e9bcbd35265](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react),
+JS-C01–JS-C15 declaration candidate version 0.3.0; C10 wire schema 0.3 and C03/C07 wire schemas 0.2 retain their independent versions. Current operating-system scope is Linux only;
 other OS ports are not pending acceptance requirements. Do not substitute moving main or infer a product pass
 from these documents.
 
@@ -155,6 +155,17 @@ Count features, scenarios, input permutations and output variants separately.
 Exact registered helpers, static references and attempted runtime calls are not
 interchangeable with asserted per-overload behavior. Preserve arbitrary native
 UTF-16 names/literals using their typed code-unit payload, not lossy UTF-8/SerString.
+
+When composing separately reviewed compiler/provider changes, preserve their old
+publications and create fresh outputs from the exact original source or PE and
+request bytes. Relocate the entire selected import closure: replacing only a
+top-level binding manifest can still load an old provider transitively. Audit
+intentional exact-key overrides and compare actual dependency paths/hashes before
+claiming a common revision. Required multi-module metadata tables are unioned
+from every selected owning module with conflicts rejected; the entry module's
+table alone is insufficient. Keep independent source reconstruction, current-gate
+audits and actual semantic replay distinct in the result, and retain failed
+setup attempts separately from language or library failures.
 
 ## 5. Performance and semantic responsibility
 

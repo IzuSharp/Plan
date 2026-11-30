@@ -6,11 +6,11 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `8a7754388976442d3530a4d7825ed927d332a089`; JS-C08/C09 v0.2.0,
+Design revision: `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 
-The complete 0.2 declaration units in Design `public-contracts.md` and
+The complete 0.3.0 declaration candidate units in Design `public-contracts.md` and
 `public-contracts-ecosystem.md` supersede abbreviated first-round records. Shared
 immutable models live in `Korda.JavaScript.Contracts`; provider algorithms and
 React authoring facades remain separate. All execution/host acceptance is Linux.

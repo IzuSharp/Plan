@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.2.0 contracts from Design `8a7754388976442d3530a4d7825ed927d332a089`.
+Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -39,7 +39,8 @@ CreateArgumentArray, PopulateSymbolTableWithName, CSharpArgumentInfoFlags,
 CSharpBinderFlags, Semantics/ExpressionBinder overload/conversion routines,
 ExpressionTreeRewriter and CallSite rule caches supply the mature algorithms.
 Reuse narrow source ports and exact tests; do not replace the C# binder with JS
-receiver[name] calls. The current nine scenarios are a bounded scalar/member proof.
+receiver[name] calls. The original nine scenarios are a bounded scalar/member
+proof; the later R3-L17 invocation candidate below has separate evidence.
 
 ## Concrete algorithm and handoff
 
@@ -115,3 +116,44 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+## R3-L17 reviewed invocation algorithm
+
+Keep source evaluation, applicability, better-member selection and constraint
+validation as distinct stages. Named arguments are evaluated in source order and
+then assigned to real parameter positions. Ref/out arguments carry exact element
+types and original locations. Delegate Invoke metadata supplies names; do not
+guess framework Action/Func names from the caller. Static type receivers retain
+their separate binder flag.
+
+Use exact/lower/upper inference bounds over arrays and inherited generic
+interfaces with declared variance. Validate the uniquely selected method's
+constraints after overload selection; a rejected selected constraint must not
+fall back to another overload. Nullable boxing admits the underlying type's
+object, ValueType and interface targets. Apply the predefined signed-integral
+target table after identity and one-way conversions. Convert the selected return
+value using its actual method type and the call-site result type.
+
+R3-L17 preserves the original 40/47 baseline failures, 13/38 extension failures,
+18/36 independent failures and the two Int32 IComparable dependencies subsequently
+exposed by the nullable repair. The final private candidate executes 157 inputs
+per ordinary/optimized output: 47 main, 38 extended, nine original, 36 independent
+and 27 exact Int32 comparison controls. All complete fixture observations match
+the actual .NET PEs with zero frames. Four publications import the exact preceding
+PEs; only the 27-input comparison fixture is a new source Emit in this delta.
+The independent review hash is
+008a8f43f2774e8ff5656f1afce326f56f44354bb04d304f71832e8ad05c2d07.
+
+Integrate the required authoritative Type.Name metadata fact in every producer.
+The private ten-rule cache does not discharge full DLR layering, megamorphic
+behavior or invalidation. Optional/params, complete accessibility/hiding,
+new()/unmanaged constraints, SetIndex, remaining operators and C03 dynamic
+admission remain required. Compose the reviewed candidate and rerun affected
+publications before treating any shared result as current.
+
+The separate research composition is now complete for the affected corpus:
+Design language-validation-round3 §29 records fresh import/emission and actual
+native/dual-JS execution of 63 publications / 8,547 executions per output on the
+reviewed combined core. Its source/record/replay review scopes are explicit;
+original private publications retain their identities. Future product integration
+and any subsequent changed core still require their affected acceptance gates.
