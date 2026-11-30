@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e8066fdef6ea45dd97120e30919a085c62b76771`.
+Implement the proposed 0.4.0 declaration contracts from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -110,3 +110,18 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+The current actual route supports static noncapturing C# listener bodies and a
+nominal view of the original native returned release function. Cache adapters by
+the declared callback contract and complete admitted invocation identity; retain
+each subscription's managed delegate and actual native adapter until its exact
+returned off succeeds. Two independent subscriptions release separately; the same
+managed delegate object subscribed twice preserves original Set behavior. These
+observations do not prove separate equivalent delegate objects, capturing/instance
+targets, forced GC, leaks, arbitrary closures or async lifetime semantics.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

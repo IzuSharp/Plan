@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `e8066fdef6ea45dd97120e30919a085c62b76771`; JS-C07 wire 0.3 in Design
+Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -322,3 +322,16 @@ compile-only TS6 witnesses, not another C# or generated runtime route. Keep thos
 lanes separate. Full assignability, constructors/indexers/intersections, nested
 open callable policies, arbitrary middleware combinations, C06 conversion and
 actual generated C# invocation remain unaccepted work.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Project the actual closed plain-subscribe signature into nominal StateListener,
+Unsubscribe and StateView types. Preserve caller, ABI-owner and header type
+ownership through semantic re-interning. A raw header TypeId that happens to exist
+in the imported module is insufficient. Keep TS callback assignability and C#
+nominal surface controls separate. StateView currently validates only the native
+object carrier; property reads/writes and number/string validation remain open.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

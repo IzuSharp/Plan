@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 round-three declaration candidate version 0.4.0 from Design `e8066fdef6ea45dd97120e30919a085c62b76771`, target profile
+Implement JS-C05 round-three declaration candidate version 0.4.0 from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`, target profile
 B20 and the regex source additions in `dotnet-sources.md`. The default route is
 the portable .NET parser -> typed regex program -> interpreter/runner, with a
 symbolic nonbacktracking engine for that option. Native JS RegExp is a verified

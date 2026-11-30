@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e8066fdef6ea45dd97120e30919a085c62b76771`.
+Implement the proposed 0.4.0 declaration contracts from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -416,3 +416,17 @@ from overstrict Verifier development rules, environment approval rejection and
 compiler warnings. Recipe 2 repeats the same 33 fixed-PE inputs after binding
 actual emitter package contents; it adds no distinct coverage. Product task
 status, authorization and dependencies remain unchanged.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Consume the actual ldftn plus exact runtime delegate constructor into the public
+DelegateExpression and import the original callback IL body. Resolve only the
+exact generated facade/InternalCall and runtime Invoke declarations. Produce a
+public NativeCallPlan with caller-owned evaluation nodes and semantically joined
+ABI-owner conversions, with explicit body/signature/native-binding/PublicAbi/
+RuntimeAbi/type-shape dependencies. The former profile's actual ldftn refusal is
+retained; no arbitrary function pointer or NativeInt execution is admitted.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

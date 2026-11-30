@@ -1,10 +1,76 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.20, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.21, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed rebuilt-core and generic-null publication
+## Current reviewed typed original-package subscription publication
+
+Design [1d75dda37f26ad5082eb89a9ba00c82c532feaf0](https://github.com/IzuSharp/Korda-Design/tree/1d75dda37f26ad5082eb89a9ba00c82c532feaf0/docs/korda-react),
+tree `2fe41f1d62bf981828b01ecde2b9063ee1ec8263`, publishes the tenth reviewed technical increment after cleanup.
+This Plan revision follows `1d4213fb3340275401096d41654267bfbb2544c5`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the graph
+pin this actual Design commit. Both PRs remain open and unmerged.
+
+`runtime-native-subscription-round4.md` connects a fresh TypeScript 6.0.3 public Checker extraction of original
+Zustand 5.1.0 to compiled nominal C# bindings, actual IL import into public C03,
+independent admission and ordinary/compact static JavaScript. The provider retains
+the original `store.subscribe` reference. No host callback is substituted in a
+generated lane. Aggregate 0.4.0, C03 wire 0.2 and C07/C10 wire 0.3 are unchanged;
+the private research envelope/profile and actual compiler identities are new.
+
+Binding preparation captures 84 Program sources and three actually read package
+metadata inputs. It produces nine C07 types, three signatures and strongly typed
+C# facade/delegate/view declarations. Actual controls comprise ten TS6 cases,
+eighteen C# surface cases, ten C07 rejection cases and one admitted-snapshot
+mismatch; separately authored entry compilations keep their own count. The root
+independently replays the frozen author's nine-stage definition set, reproducing
+the actual graph, admitted facts, source, binding PE and entry PE. This is a repeat
+of those definitions, not another independent source-control corpus. TS7 executes
+zero times in this increment. Header preparation alone has zero target execution.
+
+The Producer author's actual Roslyn-Emit fixture reaches original subscribe and
+returned off through the admitted C03 route: each JS format observes five steps,
+two callbacks and fourteen actual managed-body calls. A separately authored root
+fixture, compiled by offline SDK csc and then imported from its fixed PE, supplies
+five schedules and 28 ordered host steps per format. Ordinary and compact outputs
+each execute **23 actual managed bodies, ten callbacks, seven original subscribe
+calls and seven original off calls**. Values, public Int32 fields and order match
+the predeclared expectations and five actual original-package reference runs.
+The cases exercise negative and wrapping counts, independent releases, the same
+delegate object subscribed twice, and stable nominal state-view reference identity.
+Subscription records and balanced foreign-segment events are measured; this is
+not a forced-GC, leak, arbitrary callback or full exception-boundary result.
+
+Root independently reconstructs 403 positive dependency hashes before preparing
+twelve new semantic controls; each mutation refreshes all affected dependency,
+ABI/catalog/content pins. Candidate 1 refuses eleven but wrongly
+admits a real bodyless ValidateState method moved to the wrong static owner. Its
+canonical/proof remain preserved and no mutant is executed. A minimal independent
+Verifier repair compares C03 MethodOwners with the exact actual PE DeclaringType.
+The **same twelve input byte sequences are then all refused semantically**, without
+canonical/proof or target execution. This fixes an actual admission defect; it
+does not turn a malformed input into a generated runtime counterexample.
+
+On the final Verifier, the five positive schedules pass again in both formats,
+and all five older fixed-PE publications complete fresh import/admit/emit/CLR/two-JS
+execution: **33 records per lane and 202 managed-body calls per JS format**.
+Canonical semantics remain unchanged by the owner repair; proof and recipe
+identities change with the Verifier bytes. The final independent schedule receipt
+is `a7da0751d41c926098d3e5b1b3cf93ba0ab6e37b4b754a20e676e61764d65629`; the twelve-control result is
+`e89e6ed2f5395cae2588a0b4f72044c4e91ddb175d4ef4258e51ae2837f7d369`; the affected 33-record result is
+`2fc814aa1c718cfd74f2dee0d3d0ecdb5bd146854f10398acaef038bafa2ccee`.
+
+No BCL-member credit is added; 529 keys / 524 rows remain a historical union.
+The older twenty-one object-admission preparations are still unexecuted. All 75
+tasks remain planned candidates with implementation authorization false; the
+74-start/438-acceptance graph and its 506 distinct combined edges are unchanged.
+[Next connected work](research-plan.md#next-connected-work-after-the-tenth-publication)
+continues generated callback exception/lifetime behavior, precise generic/reference
+semantics, generated Full Stack transport and the complete remaining register.
+Publication and document CI do not close that work.
+
+## Ninth reviewed rebuilt-core and generic-null publication (historical)
 
 Design [e8066fdef6ea45dd97120e30919a085c62b76771](https://github.com/IzuSharp/Korda-Design/tree/e8066fdef6ea45dd97120e30919a085c62b76771/docs/korda-react),
 tree `13897843a2faf0ecc2f4de8a049b60d78350a770`, publishes the ninth reviewed technical increment after cleanup.

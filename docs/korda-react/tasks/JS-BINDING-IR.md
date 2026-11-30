@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `e8066fdef6ea45dd97120e30919a085c62b76771`; JS-C07 v0.3.0 in
+Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -238,3 +238,16 @@ same shared Contracts identity. The separately authored original-API reviewer
 executes zero C07 and zero C03/managed cases; its native callback/order observations
 are not additional schema coverage. Broader symbolic/merged/recursive graphs,
 constructor scopes, cancellation and resource bounds remain separate gates.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Use the TS6 public Checker and retain every actually read Program source and
+package-resolution input; the current ordinary-subscribe graph has 87 inputs,
+nine types and three signatures. Recompute actual compiler options and graph
+identity before admission. Ten actual malformed graph controls and a separate
+admitted-snapshot mismatch refuse; root replays the same author definitions.
+Do not equate this finite graph with full TS projection or TS7 execution.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

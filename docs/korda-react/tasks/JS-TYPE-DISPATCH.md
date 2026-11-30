@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e8066fdef6ea45dd97120e30919a085c62b76771`.
+Implement the proposed 0.4.0 declaration contracts from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -524,3 +524,17 @@ type-handle operations, reflection, arbitrary generic constraints or broader
 runtime dispatch. Recipe 2 replays the same 33 generated inputs after a printer
 content-fingerprint correction, with no runtime semantic change or new distinct
 inputs. Product status, authorization and graph stay intact.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Keep StateView a nominal DefinedShape Class with NativeBoundaryValue policy and
+explicit structural conversion. Listener/release remain nominal Delegate shapes.
+CoreLib Delegate/MulticastDelegate are exact runtime-owned partial declarations,
+not general reconstructed layout/interface definitions. Associate bodyless headers
+with their true physical declaring type as well as exact symbol/signature/flags;
+an existing wrong static facade owner must not pass. No general virtual/interface,
+Clone, serialization, base construction or state-property execution is accepted.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

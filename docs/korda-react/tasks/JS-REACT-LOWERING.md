@@ -1,7 +1,7 @@
 # JS-REACT-LOWERING — Ordered Props lowering and proven React transforms
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `e8066fdef6ea45dd97120e30919a085c62b76771`; JS-C03/C06/C08 0.2.0 in the complete
+Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C03/C06/C08 0.2.0 in the complete
 Design public contracts, `react-props.md` and `interop-implementation.md`.
 
 ## Dependencies and exclusive files

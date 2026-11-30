@@ -3,7 +3,52 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.20. Date: 2026-11-30.
+Revision: 3.21. Date: 2026-11-30.
+
+## Tenth reviewed clean-environment technical publication
+
+Design [1d75dda37f26ad5082eb89a9ba00c82c532feaf0](https://github.com/IzuSharp/Korda-Design/tree/1d75dda37f26ad5082eb89a9ba00c82c532feaf0/docs/korda-react),
+tree `2fe41f1d62bf981828b01ecde2b9063ee1ec8263`, records the current typed original-package subscription route,
+its actual owner-admission counterexample and final affected executions. This
+Plan revision follows `1d4213fb3340275401096d41654267bfbb2544c5`. All 77 normative Markdown files and
+the graph pin the actual Design commit; task states, public contracts, authorization
+flags and graph topology are unchanged.
+
+| Research question | Actual reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Fresh typed binding input | TS6 public Checker captures 87 actual inputs; nine-type/three-signature C07 graph projects and compiles nominal C# view/listener/release/facade declarations. Ten TS6 and eighteen C# surface controls retain separate type-system meanings. | Original Zustand reference, one closed ordinary subscribe signature, no selector/rest/optional/receiver form. TS7 executions are zero. |
+| Independent binding replay | Root replays the frozen author's nine-stage definitions, including ten C07 refusals and one snapshot mismatch; graph/facts/source/PEs and 406-input/127-artifact seal agree. | Repeated author definitions, not newly authored controls. No target behavior follows from preparing the header. Full inventory comparison is measured after the replay. |
+| Actual managed callback route | Author five-step schedule passes each static format with fourteen body calls. Root independently authors five schedules, 28 steps, ten callbacks and 23 actual body calls per format; seven original subscribe/off calls each. | C# callback bodies come only from public C03. No CLR invocation of the unregistered external facade and no host callback injection. |
+| Native identity and release | Actual original Set behavior, per-handle root clearing, same-delegate duplicate subscription, nominal view reference continuity and Int32 wrapping agree in both formats. | Explicit bookkeeping and behavioral observation, not GC collection/leak evidence, different-but-equivalent delegate allocation or general closure support. State property contents are not read or validated. |
+| Independent semantic refusal | Twelve hash-refreshed controls initially produce eleven refusals and one wrong-owner false admission; exact PE declaring-type join repairs it. Same twelve bytes all refuse on the final Verifier. | Mutants have zero target execution. Prior false canonical/proof is preserved, and final rejection is semantic rather than a stale hash check. Old twenty-one controls remain unexecuted. |
+| Affected final validation | Final Verifier re-admits/re-emits/runs both five-schedule formats; the older fixed-PE five publications pass 33 records in each CLR/ordinary/compact lane, with 202 body calls per JS format. | Exact old input definitions repeated on current bytes; no new generic/BCL input credit and no replay of the historical 611-record union. |
+
+The current independent schedule, semantic-control and affected fixed-PE receipts
+are respectively `a7da0751d41c926098d3e5b1b3cf93ba0ab6e37b4b754a20e676e61764d65629`,
+`e89e6ed2f5395cae2588a0b4f72044c4e91ddb175d4ef4258e51ae2837f7d369` and
+`2fc814aa1c718cfd74f2dee0d3d0ecdb5bd146854f10398acaef038bafa2ccee`. Complete source definitions, algorithms,
+byte identities, intermediate failures and final review scope are maintained in
+Design `runtime-native-subscription-round4.md`. Raw logs, temporary compilers, binaries and receipts stay
+outside both formal repositories. The current finite profile does not restore
+the larger historical array/value/interface/byref/async/browser/worker corpus.
+
+### Next connected work after the tenth publication
+
+1. Continue the rebuilt native boundary with actual generated callback failures,
+   precise managed exception identity, release after failure and foreign-segment
+   cleanup. Separate normal-flow observations from throwing callback/native cases;
+   do not inherit the older compiler's exception, async or arbitrary-value results.
+2. Continue exact generic constraints and type-context operations, reference
+   CFG/call-return lifetimes, object/value behavior and constructor EH from the
+   retained explicit profile refusals. Original .NET IL remains the preferred
+   implementation; runtime/native primitives must be exact and finite.
+3. Continue generated Full Stack DTO/transport paths, strong React Props and the
+   remaining npm/projection/provider branches using the real shared contracts and
+   actual downstream algorithms. Retain original package behavior and all
+   unexecuted language/BCL/host/register entries as explicit remaining work.
+4. Review each increment, publish concise maintained Design/Plan with exact pins,
+   verify applicable CI, and continue the connected register. Product execution,
+   merge, deployment, main pushes and raw artifact uploads remain unauthorized.
 
 ## Ninth reviewed clean-environment technical publication
 

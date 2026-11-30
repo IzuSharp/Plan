@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `e8066fdef6ea45dd97120e30919a085c62b76771`; JS-C07 v0.3.0 in
+Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -261,3 +261,18 @@ C# compilation with their complete admitted domains intact. The existing names
 and original source/consumer package identities retain their stated boundaries.
 The new generated data shapes, compile controls and native .NET witnesses are
 not generated-JavaScript calls into Zod. Product status remains planned_candidate.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Generate and compile the real facade, listener, release delegate and opaque view
+declarations from admitted C07 facts; re-admit and byte-compare the supplied facts
+before source generation. Preserve the exact generated PE, actual runtime delegate
+constructor/Invoke headers and InternalCall declarations. The prepared C06 header
+is nonexecutable: caller NodeIds, imported bodies and actual NativeCallPlans are
+created only from real IL import. Eighteen C# controls and two authored-entry
+compilations keep distinct counts; internal object-valued view helpers do not
+replace the public strongly typed call surface.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

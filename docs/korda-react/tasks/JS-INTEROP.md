@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `e8066fdef6ea45dd97120e30919a085c62b76771`; JS-C06 v0.2.0 in
+Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -181,3 +181,18 @@ callback views by result and exception ABI, and permit reverse identity only for
 the same contract. Verify completed internal await separately from Promise
 microtask timing. Cancellation, realms, async-void and all untested result forms
 remain required gates; React suspension has its separate declared protocol.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Statically import the original provider export and execute its real subscribe/off;
+ordinary and compact generated callbacks come from admitted C03 bodies. Invoke
+conversions once in declared source order, keep the nominal typed view identity,
+and discard the returned off function's incidental boolean for native void. Public
+helper boundary declarations must match actual ForeignCall/ForeignEntry segments.
+Five independent schedules pass 28 steps, ten callbacks and 23 body calls per
+format, with seven subscribe/off invocations each. Callback throws, arbitrary
+native-thrown values, EH, realms, async and property contents remain separate gates.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

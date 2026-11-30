@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`e8066fdef6ea45dd97120e30919a085c62b76771`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`1d75dda37f26ad5082eb89a9ba00c82c532feaf0`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -171,3 +171,18 @@ both formats against preserved same-PE native output, with no new Roslyn or nati
 execution. These affected repeats add no distinct input or BCL-member credit.
 They do not restore the historical framed-worker, maps, module-transform or
 browser suites. Task status, authorization and dependencies are unchanged.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Compile actual public DelegateExpression and NativeCallPlan records into static
+JavaScript functions and original ESM imports; runtime does not receive an IR
+interpreter or fixture-answer table. Bind fifteen exact independent proof roles,
+all selected provider/header files and the resolved eleven-package/165-file Babel
+inventory into recipe identity. A Verifier change invalidates proof/recipe even
+when C03 bytes are equal. Final independent five-schedule outputs and the older
+33 fixed-PE records pass both formats, with source-load bytes and method/context
+counts checked separately from host static-field observations.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.

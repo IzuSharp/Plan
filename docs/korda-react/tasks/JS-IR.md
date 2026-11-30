@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `e8066fdef6ea45dd97120e30919a085c62b76771`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -433,3 +433,17 @@ controls, which remain unexecuted. The positive 33-record three-lane result and
 consumer-only recipe-2 affected repeat retain their separate execution identities;
 the latter requires no duplicate Verifier-control credit. All recorded task state,
 product authorization and graph dependencies remain unchanged.
+
+## Fourth-round typed original-package subscription evidence
+
+Design `runtime-native-subscription-round4.md` records the current finite research route.
+Validate the exact foreignInvoke intrinsic, its owned evaluation nodes, argument
+positions, source order, caller type, ABI-owner conversion, result, effects,
+subscription lifetime and dependencies. Twelve new controls independently refresh
+content hashes. A real bodyless-method owner reassignment was initially accepted;
+compare public MethodOwners with the exact PE DeclaringType semantically before
+issuing proof. Final bytes reject all twelve; malformed targets are not emitted
+or executed, and the old twenty-one object controls remain unexecuted.
+
+This adds bounded research evidence and required implementation behavior; task
+status and product implementation authorization remain unchanged.
