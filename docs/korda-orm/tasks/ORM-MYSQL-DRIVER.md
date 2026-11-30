@@ -93,7 +93,10 @@ class. The catalog reader takes the explicit family from options.Profile.
    connection; the returned session subsequently enforces its own operation lease.
 2. Inspect only the named client conversion settings using the driver's builder:
    TreatTinyAsBoolean=false, GuidFormat=None, DateTimeKind=Unspecified,
-   AllowZeroDateTime=false, ConvertZeroDateTime=false, IgnoreCommandTransaction=false.
+   AllowZeroDateTime=false, ConvertZeroDateTime=false, IgnoreCommandTransaction=false,
+   NoBackslashEscapes=true. MySqlConnector's text serializer reads the client
+   option independently of the session SQL mode. Both must agree to preserve
+   bound text and binary values.
    Reject mismatch with EXEC-001. Do not change these settings or silently coerce
    all CHAR(36) to Guid or TINYINT(1) to bool. The application configures its source.
 3. Execute one read-only command, associated with the supplied transaction:

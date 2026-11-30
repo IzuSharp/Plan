@@ -468,7 +468,7 @@ family, do exactly this:
    `Server=127.0.0.1;Port=<port>;Database=korda_orm;User ID=korda_orm;
    Password=korda_orm_fixture;SslMode=None;Pooling=false;AllowPublicKeyRetrieval=True;
    TreatTinyAsBoolean=false;GuidFormat=None;DateTimeKind=Unspecified;
-   AllowZeroDateTime=false;ConvertZeroDateTime=false;IgnoreCommandTransaction=false`.
+   AllowZeroDateTime=false;ConvertZeroDateTime=false;IgnoreCommandTransaction=false;NoBackslashEscapes=true`.
    The semicolon-separated values are assembled without the visual line breaks.
    Save and restore prior environment values; do not set legacy NW_TEST_POSTGRES
    or KORDA_TEST_POSTGRES_URL as a side effect of an ORM service.
