@@ -3,9 +3,64 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.16. Date: 2026-11-30.
+Revision: 3.17. Date: 2026-11-30.
 
-## Fifth reviewed clean-environment technical publication
+## Sixth reviewed clean-environment technical publication
+
+Design [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react),
+tree `67ffcc518fc20597b825adf5456d28805c9cb7dd`, records original Object/Tuple bodies, managed class storage and
+instance behavior, affected current-core replay and native occurrence-state
+serialization. This Plan revision follows `6ff2a5b892179a8dec308c55fbce9112d210b070` and pins all 77
+normative Markdown files and the graph to the actual Design commit. The 807-type
+Contracts, wire versions, 75 task states, authorization flags and dependency
+topology remain unchanged. Older publications keep their original evidence pins.
+
+| Research question | Reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Original Object/Tuple body reuse | Independent fresh native/C03/two-JS execution of two roots/eight inputs and exact four-member reference/body/call joins. Four newly executed keys join four rows, giving the 528-key/523-row cross-publication union. | Actual bodies and exact selected signatures; no ITuple or complete union-wide current-core replay. |
+| Managed object and instance semantics | The coordinator independently authors and executes 179 records, including a five-opcode-byte call/callvirt comparison and escaped partial objects after constructor failure. Every lane agrees byte for byte. | Class allocation and closed field slots, ordinary DirectInstance semantics and specific straight-line constructors; general virtual/interface dispatch and constructor CFG/EH remain separate. |
+| Stack inference repair | Three generic value-field records formerly return generated 9 against native 15. Int32 promotion and fixed-point join propagation repair the same nine-input owner fixture. | Boolean storage remains Boolean; this does not close all typed-stack, byref-lifetime or generic ABI cases. |
+| Admission evidence | Owner 29 public-C03 controls and 52 Runtime observations pass; coordinator twelve-item source inspection adds zero executions. | The separate prepared 21-case independent admission set is unexecuted. Typed generic null-this remains without a dynamic conclusion. These gates remain explicit. |
+| Affected integration | Fresh 64-body/3,210-input BCL, 149 array, 130 value, 138 numeric plus sixteen effect controls and established source/registration/rollback replays pass. Current ESM/generation/cycle/worker routes also pass. | Only necessary affected scopes are current. Historical broad language, layout, collection, host and debugger results remain inherited. |
+| Per-occurrence serialization | Seven scenarios in three modes give 33 actual native calls. An explicit first-selection policy separates two occurrences of one receiver; callback, retry, partial-write and disposal effects are preserved. | The policy changes repeated-selection semantics; original malformed-success remains a provider failure. No generated async, transport or general graph acceptance. |
+| Ancestor admission | Independent A-to-B-to-A nesting exposes an immediate-parent-only guard; a stable parent chain repairs it. The same independent PE produces eight native calls/six early refusals over fourteen attempts and seventy checks. | Ten boundary definitions; metadata writes/factory refusal are counted separately. Final outcomes agree while intermediate gate snapshots can differ. |
+
+Complete algorithms, original failures, actual repairs, independent review and
+reconstructible case/input definitions are maintained in the formal Design.
+Temporary experiment sources, binaries, generated modules and raw records remain
+outside the repositories. Publication does not grant product implementation.
+
+### Next connected work after the sixth publication
+
+1. Complete the still-unexecuted independent managed-object admission gate using
+   a frozen candidate and precise valid/profile/invalid classifications. Keep
+   owner self-controls, independent positive runs and read-only source inspection
+   separate. Resolve the dynamic generic null-this boundary without extending
+   the current non-generic observations by analogy.
+2. Continue the prepared ITuple slot cases from the integrated class model.
+   Import the actual interface member and selected implementation closure, then
+   execute Tuple's result, an alternate implementation returning 31 and a null
+   receiver. Preserve declared interface identity and dispatch provenance; a
+   constant result or direct selected-method shortcut cannot establish dispatch.
+3. Extend managed-reference CFG, call/return lifetimes and the remaining generic
+   ABI cases, preserving typed storage, copying and exact closed ownership.
+   General constructor control flow and EH require their own admitted protocol
+   and current native/generated evidence.
+4. Continue real-package interop with a nonempty Zustand subscribeWithSelector
+   mutator: preserve overload-local generic scope across selector, listener and
+   equality parameters, validate public C07 with an independent consumer, and
+   compile strong C# positive/negative consumers. Native subscription effects,
+   generated binding compilation and actual C03 execution retain separate states.
+5. Continue Full Stack from the current occurrence-bound native policy, keeping
+   selected semantics, failure cleanup, resource ownership and original provider
+   failures explicit. Broader graphs, changed callback flow, generated async/EH
+   and HTTP/browser transport require their own real execution.
+6. Retain the complete remaining language/BCL, React, Full Stack and Linux build/
+   debug/package register. Reexecute affected current scopes after shared changes
+   without presenting historical suites as rerun. The concrete fresh-browser block
+   does not prevent CLR/Node work. Continue after publication and document CI.
+
+## Fifth reviewed clean-environment technical publication (historical)
 
 Design [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react),
 tree `2989a3efa514b04246d8c42991d69e735a8a7df6`, records the integrated array profile, exact original BCL caches,

@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -698,3 +698,94 @@ Design records complete physical, semantic and emission identities and the
 reproduction procedure. Whole-BCL execution, official suites, general object/
 interface dispatch, EH/async and browser routes remain separate gates. This
 research does not change the task state, dependencies or implementation authority.
+
+## Round-four original reference construction and exact four-member join
+
+Consume Design `bcl-managed-reference-round4.md` (R4-B05) with
+`runtime-managed-objects-round4.md`. The new shared profile imports the original
+CoreLib Tuple constructor, Item1 and Item2 getters and their real Object
+constructor dependency. Two fixed fixture roots use `Tuple<Int32,Int32>` and
+`Tuple<Int32[],Int32>`. There is no authored JavaScript replacement selected by
+the Tuple API name, and the original PE is not rebuilt during the replay.
+
+The independent positive run freshly executes eight records in native .NET and
+ordinary/compact JavaScript. All results equal separate unchecked-Int32
+expectations. Fresh public C03 has two modules, six physical MethodDefs, two
+fields and 135 expressions. Each generated format calls PairSum five times,
+PairArrayAlias three, Tuple's constructor eight, Item1 eleven, Item2 eight and
+Object's constructor eight. These actual calls are distinct from the static
+slice's nine closed contexts, eighteen token edges and twenty-seven body/token
+comparisons. The native auditor's broader five-root metadata inventory does not
+add interface-root JavaScript execution.
+
+Carry the following resolution requirements into this task's existing paths:
+
+1. Resolve the reference `System.Runtime` declarations to actual
+   `System.Private.CoreLib` definitions with full assembly identity, open
+   signature, return type, calling convention and original revision. For this
+   fixed PE, Object's constructor is `06000634`, and Tuple's constructor/Item1/
+   Item2 are `060027ac` / `060027aa` / `060027ab`. These physical selectors do not
+   replace public symbols. Preserve original raw IL hashes separately from the
+   public RegionBody content requirements.
+2. Import one open method body and retain complete ordered closed declaring-type
+   and method arguments on every reference. Instance canonical keys now retain
+   explicit HasThis; preceding static key spelling is unchanged. Join current
+   symbols through the exact physical origin and structured signature, not an
+   earlier development key or a display name.
+3. Retain constructor → base-constructor and getter/store → exact field edges,
+   including substituted owner, field type and readonly metadata. Tuple's two
+   Item2 instantiations return Int32 but still have different receiver owners.
+   Preserve the valid Object-base receiver and the array reference returned by
+   Item1. Allocation, receiver checking, constructor provenance and generic
+   copy remain shared compiler/runtime mechanisms owned by their existing tasks.
+4. Join positive actual call keys to the precise selected declaration and check
+   historical overlap before assigning credit. The new independent join rereads
+   all 11,076 formal rows and rechecks forty earlier accounting pins. B01 Object
+   construction and B08 Tuple construction/Item1/Item2 are four selected rows,
+   all absent from both the historical 460-key set and the preceding new64 set.
+   Property/getter aliases, closed instances, private fields and the two fixture
+   roots add no further member credit.
+
+This publication adds **four exact original BCL keys / four declaration rows**.
+The maintained cross-publication union is consequently **528 keys / 523 rows**.
+It does not establish one current-core execution of all 528. Preserve the older
+524/519 sections and the 34 member packets' historical R3 markers as their own
+publication evidence. The existing source-candidate links do not establish a
+new downloaded-source byte join or a rebuilt-official-source provenance claim.
+
+The independent malformed-input preparation and its helper remain unexecuted.
+No prepared case or successful positive verifier proof supplies independent
+rejection coverage for wrong closed owners, readonly stores, receivers or
+constructor dependencies. That review remains open. Deleting an entire
+callvirt check can form a different valid direct-call C03 program; proving
+original-IL translation fidelity requires the separate fixed-PE/order evidence,
+not a claim that every such C03 edit must be structurally refused.
+
+The same frozen candidate independently replays the unchanged sixty-four
+original BCL methods and all 3,210 records: twelve BitOperations leaves retain
+426 expressions / 702 inputs, and fifty-two scalar methods retain 880 / 2,508.
+Native, both JavaScript formats and independent mathematical expectations all
+agree. All sixty-four exact keys, call counts and physical joins match the prior
+ledger. This affected replay adds zero new credit, preserves earlier outputs
+and does not repeat historical collection campaigns or branch instrumentation.
+
+Use candidate-1 seal
+`38a5cafb0d416bcd3ed649bbed878b8bcca1a87ea73f3726e18c6bbce03f905b`,
+the unchanged 807 public contract types and recipe `r4-c03-emitter/5-managed-objects`.
+All seventeen sealed assets are unchanged before/after both independent runs;
+the positive Tuple driver checks 212 used assets and the BCL replay checks 229.
+The Tuple canonical is
+`2140005346f2d4e688a3f5e1f7aee198465529d4b0b0e9dc1acf77f21df7fd10`.
+Its positive review is
+`c2d8e717f2b3008cce5359be5a61eb8dcb920cbf5b410a8653779a1589f0ed12`,
+and the actual-call/member join is
+`b9b406d935058e6f91e9371e7581d20d5294011a450e0f4c87688876c925b1f8`.
+The affected64 report is
+`047c9a751208a86311b669bcb25d7c5b14ddd429ee3a531be392454ad7a00dc8`,
+with freeze join
+`2e06581ca94036ba21113d43bbff008f1e420fef2a05393a402bedf4f0723617`.
+Design contains the complete two-root operations, all eight input values/order,
+expected results and trace-count derivation for reproduction after removing
+temporary assets. Whole-family suites, interface/virtual dispatch and the
+unexecuted admission gate remain separate obligations. Task status, dependencies
+and implementation authorization remain unchanged.

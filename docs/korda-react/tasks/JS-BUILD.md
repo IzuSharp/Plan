@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -176,3 +176,30 @@ remove or resolution-setting change must invalidate the relevant evaluated input
 snapshot. Keep the stale-reference execution outside repaired-provider evidence.
 This is a concrete build-input acceptance requirement, not a claim that the
 research has executed the complete watch/upgrade product workflow.
+
+## Managed-object recipe and current generation integration
+
+Design `runtime-managed-objects-round4.md` and
+`toolchain-validation-round4.md` section 15 bind the current instance-method and
+class-storage integration to `r4-c03-emitter/5-managed-objects`. Preserve the
+distinction between a new code-generation recipe and unchanged public wire
+schemas. The researched manifest writer updates its two expected recipe literals
+and keeps the loader byte-identical; actual current verifier, canonical content,
+emitted module, Runtime and recipe receipts remain required at publication.
+
+The coordinator freshly executes the established g1/g2/g3/cycle and Node worker
+campaign on this core: four ordinary/compact native comparisons, four generation
+controls, 22 existing authored refusals, four reciprocal-cycle routes and eight
+actual workers. The unchanged independently authored program is also executed
+by the coordinator, with eight matching baseline routes and seventeen passing
+admission/rollback assertions. Keep these affected replays separate from new
+scenario counts, historical native host controls and unexecuted browser gates.
+
+For production implementation, carry precise instance signatures and closed
+owner descriptors through the same independently admitted generation boundary.
+A new managed feature must not bypass manifest identity, dependency completeness,
+immutable URL rules or invalidation of a failed registration transaction. A
+previous complete generation remains usable under its original identity. This
+task still requires its full build/watch/package acceptance; the bounded research
+replay does not authorize product implementation or close interface/lifetime
+acceptance owned by other tasks.

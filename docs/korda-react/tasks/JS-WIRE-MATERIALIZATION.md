@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; use the final graph pin.
@@ -305,3 +305,51 @@ One actual corrected adapter entry is refused by frozen Array-candidate-2 produc
 from E01/E02's older importer identities and from native policy execution. The
 independent review audits this invocation's request, hashes and error without
 reexecuting it. Public C03 Task/async/EH and instance support remain required.
+
+## Fourth-round occurrence ownership for a repeated receiver
+
+Design FS-R4-E04 executes one root whose two direct properties return the same
+child, with a pending async-enumerable property. A whole-operation cache keyed
+only by receiver and property chooses the wrong enumerable on its second
+appearance and can reuse an earlier false decision. Treat that receiver-only
+candidate as rejected. An explicit snapshot policy needs occurrence ownership
+in addition to operation, receiver and metadata identity.
+
+The finite candidate creates a frame before the real child OnSerializing, caches
+the first value/decision for that occurrence, and removes the exact frame in a
+finally around the original OnSerialized. A callback error retains its original
+identity. A failed before callback or failed disposal has no matching after
+callback; leave the unmatched frame to the admitted operation's final cleanup,
+without inventing a user callback. Clear selected references and restore any
+prior ambient operation after native completion. A fresh-operation retry still
+retains its deliberately shared converter state.
+
+Construct bindings through the factory and freeze the exact metadata/options
+before entry. Require the declared root/state/mode and execution-context behavior.
+An unused operation scope alone does not make an active mutable root safe to
+re-enter. Independent A-to-B-to-A execution exposes the original immediate-parent
+check: the third A runs and contaminates the outer result. The repair binds an
+active parent chain, rejects any matching ancestor root before native effects,
+and clears only the admitted operation's own parent/root/selection references.
+Its positive nested control has a different root/state and synchronously completed
+inner API. The chain is not a global concurrent graph registry.
+General graphs, cycles, reference preservation, custom object/collection converters
+and arbitrary callback changes to flow remain separate obligations.
+
+The author matrix has seven scenarios under three modes, 33 actual native calls
+including nine retries and three nested calls, and 1,337 assertions. Independent
+replays before and after the ancestor repair agree on thirty terminal outer/retry
+records, three nested records and final event order; each comparison retains
+eight intermediate snapshot differences, so raw reports are not byte-identical.
+Ten reviewer-authored definitions execute fourteen Start attempts per revision:
+nine native calls before the repair and eight after it, with five then six early
+entry refusals. Three metadata assignments and one invalid-mode Bind are separate
+from those attempts. The same reviewer executable verifies the repair with only
+the adapter dependency changed. Its 63 before checks record the actual defect;
+all 70 after checks pass. The repaired main matrix also passes its 1,337 assertions
+on independent replay. The exact ten inputs and final review identities are in
+Design sections 17–18; acceptance remains limited to that executed profile.
+Keep the original malformed-success provider result distinct from the rejected
+local receiver-cache candidate and the limited occurrence policy. Its two before/
+three after callbacks and eventual native disposal differ from E03's single-root
+cleanup failure. This is no new C03/generated-JavaScript acceptance.

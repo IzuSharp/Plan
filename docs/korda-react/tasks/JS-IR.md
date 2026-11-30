@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `31e87d70c4d71fcf3bcc275f7636967b71966333`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `3f0dc7048a7f199bc9390a085dc48f9875674994`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -307,3 +307,38 @@ and correct closed arguments. Preserve legal export names such as `__proto__`
 and transmit valid type/method arguments instead of dropping them. This does not
 claim complete generic-constraint verification or arbitrary-PE authentication.
 All product state, dependencies and ownership remain unchanged.
+
+## Round-four exact instance and constructor representation
+
+Consume Design `runtime-managed-objects-round4.md` at the pinned revision. The
+unchanged 807-type Contracts/C03 wire 0.2 now carry actual managed-class bodies
+through ThisExpression, NewObjectExpression, DirectInstance and ordinary public
+field/copy operations. Instance canonical signatures explicitly retain HasThis;
+declared argument ordinals do not count the receiver. No parallel public object
+or constructor IR is introduced.
+
+Validate exact constructor attributes/name/signature, Void constructor result,
+closed allocation owner, parameter/order bindings and Allocate/Throw effects.
+Class field and instance-call receivers require exact substituted declaring
+owners or a proven base view; identical getter results do not justify merging
+different Tuple instantiations. Check raw base/layout metadata, sealed-base and
+cycle rules, generic copy policy, Value/Location categories and the field's
+potential null-dereference effect. Existing public body/field content domains
+remain distinct from physical IL hashes.
+
+The researched straight-line constructor proof follows executed immutable-this
+provenance, requires initialization before normal return and rejects delegation
+cycles. An InitOnly instance write requires the exact declaring constructor and
+tracked receiver. Own field initialization before the base call is retained;
+other valid CLI constructor flows remain profile gaps. Missing body edges and
+incorrect HasThis identity cannot be masked by valid content hashes.
+
+Keep C03 semantic validity separate from IL correspondence: removing a complete
+nonnull operation can describe a different legal direct-call program. The
+fixed-PE call/callvirt pair and ordered execution establish translation fidelity;
+the C03 verifier checks the remaining graph. The author executed 29 semantic
+control definitions, including one byte-identical positive roundtrip, while the
+prepared independent new mutation set was not executed. Independent legal-PE
+execution and existing affected semantic regressions retain their own scope.
+No general generic-null-this, constraint, interface-dispatch or constructor-CFG
+completion is claimed; task state and product authorization remain unchanged.

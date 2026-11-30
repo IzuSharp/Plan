@@ -1,10 +1,104 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.16, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.17, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed arrays, dependency admission and writer-policy publication
+## Current reviewed managed-object and occurrence-policy publication
+
+Design [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react),
+tree `67ffcc518fc20597b825adf5456d28805c9cb7dd`, publishes the sixth reviewed technical increment after cleanup.
+This Plan revision follows `6ff2a5b892179a8dec308c55fbce9112d210b070`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the
+unchanged graph pin the actual Design commit. Both PRs remain open and unmerged.
+The preceding publications retain their own source and execution identities.
+
+`runtime-managed-objects-round4.md` and `bcl-managed-reference-round4.md` specify
+class allocation, exact closed field slots, constructor chaining, readonly writes,
+receiver identity and ordered instance invocation through actual public C03 and
+static JavaScript. The candidate seal is
+`38a5cafb0d416bcd3ed649bbed878b8bcca1a87ea73f3726e18c6bbce03f905b`,
+recipe `r4-c03-emitter/5-managed-objects`. All seventeen core/helper assets remain
+frozen throughout independent review and affected execution. Public Contracts
+remain 807 types at aggregate 0.4.0, C03 wire 0.2 and C07/C10 wire 0.3.
+
+The original Tuple PE was actually refused at newobj by the preceding array core.
+The new candidate imports and executes the original Tuple constructor/getters
+and Object base constructor. A separate reviewer freshly executes two roots and
+eight fixed inputs in native .NET and both generated formats, with complete
+agreement. Actual per-format calls are Tuple constructor 8, Item1 11, Item2 8 and
+Object constructor 8. The reviewer rereads all 11,076 declaration rows and checks
+reference signatures, implementation PE/MVID/MethodDef/body, HasThis C03 identity
+and actual calls. Four newly executed exact method keys join four new declaration
+rows; the cross-publication ledger becomes 528 keys / 523 rows. This preserves
+historical compiler identities and does not imply that the entire union was
+replayed on the current core.
+
+The coordinator independently authors and executes 179 fixed-PE records per lane:
+84 object/field, 36 callvirt, 36 direct-call and 23 constructor-failure records.
+The two call PEs differ in exactly five opcode bytes. Results and exception
+records agree byte for byte across native and both JS formats. Constructor
+argument/initialization/body order, copied value fields, inherited storage,
+non-generic null-call timing, escaped partially initialized objects and later
+successful construction remain separate observations. The owner's nine-record
+generic fixture preserves a real former 15-versus-9 result and its repair: small
+integer promotion and fixed-point propagation prevent Boolean stack spills from
+losing Int32 bits while Boolean storage stays typed.
+
+The owner executes 29 public-C03 controls and records 26 Runtime observations
+in each format, giving 52 Runtime observations in total. The coordinator separately inspects
+twelve source boundaries without adding target executions. The prepared 21-case
+independent managed-reference admission set remains unexecuted; helper builds,
+expected diagnostics and development snapshots receive no rejection credit.
+Generic null-this behavior remains open: the import check covers a statically
+recognized null stack value, not every possible typed null. Interface dispatch,
+general constructor CFG/EH and wider reference lifetimes also remain open.
+
+Necessary independent affected replay covers the earlier 64 BCL bodies and
+3,210 inputs, 149 array/cache/address/String/closed-entry records, 130 value/
+default/closure records and 138 numeric records plus sixteen effect controls.
+Existing value semantic and missing-provider rollback controls also pass. The
+owner separately repeats ten source records, 26 C03/publication controls, six
+malformed PE cases, one valid-CLR EH profile refusal and eight registration/
+rollback cases. Fresh ESM generations, cycles, 22 existing refusals, eight actual
+workers and the coordinator's replay of seventeen independently authored
+assertions pass. The writer changes only two expected recipe literals; loader
+bytes stay fixed. A read-only review clarifies that the peer Runtime is invalidated
+before observing the other worker; thread termination is later cleanup, with no
+post-termination survivor-call claim. Broader historical suites retain their old scope.
+
+`full-stack-validation-round4.md` sections 16–18 record FS-R4-E04. Two ordered
+properties return the same receiver, so receiver-only state incorrectly reuses
+one occurrence's selection at the other. The explicit occurrence policy binds
+selection to the current operation and occurrence and intentionally suppresses
+later getter/predicate effects within that occurrence. Seven scenarios in three
+modes produce 21 outer groups and 33 actual serialization calls, including
+failure retries and nesting, with 1,337 assertions per author/coordinator run.
+The native resumed-false malformed-success case remains a provider failure with
+its actual callback and disposal effects preserved.
+
+The independent reviewer adds ten boundary definitions and fourteen Start
+attempts per revision. A-to-B-to-A nesting exposes admission that checks only the
+immediate parent. A stable active-parent chain repairs this concrete failure.
+The same reviewer PE now produces eight native calls and six early entry
+refusals, with seventy checks passing. Three frozen-metadata assignments and one
+invalid factory mode are separate from Start attempts. A fresh corrected corpus
+replay preserves all thirty outer/retry terminal records, three nested records
+and final event sequences. Eight intermediate gate snapshots differ in each
+comparison and are not treated as byte-identical progress. Parent cleanup is
+checked before comparison normalization. No generated serializer, HTTP/browser,
+general graph or upstream-provider repair is claimed.
+
+All 75 product tasks remain planned candidates with implementation authorization
+false; graph identities, edges and ownership are unchanged. The
+[next connected work](research-plan.md#next-connected-work-after-the-sixth-publication)
+continues the unexecuted independent object-admission gate, actual ITuple dispatch,
+wider location/CFG/ABI behavior, nonempty npm mutators and the remaining language,
+BCL, React, Full Stack and Linux toolchain capability register. Browser remains
+blocked by the separately recorded executable/download environment. Publication
+and document CI are continuation points, not full research acceptance.
+
+## Fifth reviewed arrays, dependency admission and writer-policy publication (historical)
 
 Design [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react),
 tree `2989a3efa514b04246d8c42991d69e735a8a7df6`, publishes the fifth reviewed technical increment after cleanup.

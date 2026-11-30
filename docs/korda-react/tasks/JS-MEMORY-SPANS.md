@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
+Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -373,3 +373,34 @@ historical collections or layout counts. Reference-element ldelema/readonly.,
 Span/MemoryMarshal, raw reference byte views, multidimensional arrays, pointers,
 byref-like values and managed-reference CFG/call/return ABI still need separate
 actual generated acceptance. Product authorization remains unchanged.
+
+## Round-four class fields composed with existing value storage
+
+Consume Design `runtime-managed-objects-round4.md` at the pinned revision. Managed
+reference classes now store admitted scalar, reference, array and nested value
+fields through actual imported constructors/getters/setters. A class allocation
+has one reference identity; a by-value field read, argument, assignment or return
+uses the existing typed copy mechanism. Generic T is not erased to Object:
+closed scalar/reference instantiations preserve identity while nonprimitive
+values copy bytes and reference-slot storage, retaining their referents.
+
+Default every base/derived field once, and keep a field's exact closed declaring
+owner in its logical slot identity. Reuse the current type/layout registry and
+value storage; do not create a second permanent object-layout registry. This
+logical class mechanism does not establish physical CLR object sizes, parent
+holes, raw reference-byte views or other target ABIs.
+
+The actual generic Cell cases mutate source and returned copies independently,
+retain contained Object references and preserve Boolean field semantics. The
+observed 15-versus-9 mask failure was an inference/CFG-spill promotion defect;
+repairing it must not change declared Boolean fields to Int32. The constructor
+failure sequence also proves that publishing this before a later division error
+leaves the earlier readonly field visible and the unwritten field defaulted;
+instance failure does not roll back memory or cache a cctor failure.
+
+The independent 179-record legal-PE corpus and original Tuple eight-record
+publication are separate from the owner nine-record mechanism and its author
+controls. General managed-reference CFG merges, byref parameter/return ABI,
+Span/MemoryMarshal, arbitrary constructor control flow, unsafe memory and
+interface/virtual dispatch still need their own actual generated acceptance.
+No product authorization, status or dependency changes follow from this research.

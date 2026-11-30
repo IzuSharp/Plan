@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [31e87d70c4d71fcf3bcc275f7636967b71966333](https://github.com/IzuSharp/Korda-Design/tree/31e87d70c4d71fcf3bcc275f7636967b71966333/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3f0dc7048a7f199bc9390a085dc48f9875674994](https://github.com/IzuSharp/Korda-Design/tree/3f0dc7048a7f199bc9390a085dc48f9875674994/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -164,3 +164,41 @@ Snapshot does not make output transactional, and a fresh scope does not undo a
 retained converter's effects. Keep these facts in retry/body-ownership decisions.
 The corrected adapter has its own actual Array-candidate-2 producer refusal,
 distinct from E01/E02, with no canonical publication or consumer execution.
+
+## Fourth-round repeated-object encoding occurrences
+
+FS-R4-E04 separates a request operation from each serialization occurrence of an
+object inside it. The same child can appear at two request properties and select
+different source values on those appearances. Reusing a receiver-wide cached
+value or omission decision changes the encoded body. An explicit snapshot option
+must identify each admitted occurrence and retain its own selection across awaits;
+it must not silently become a whole-object or whole-request snapshot.
+
+The finite native candidate binds metadata through a factory, creates occurrence
+state at the actual before callback, removes it in finally around the after
+callback, and clears unmatched state on operation failure. Retain exact callback/
+cleanup errors and already committed output. A new retry scope clears selection
+state, not the converter's previous application effects. A different-root nested
+call restores its caller's operation; a new scope does not authorize re-entry of
+an already active mutable root. The independent A-to-B-to-A counterexample
+demonstrates that checking only the immediately current root is insufficient.
+The corrected candidate checks every active parent before native effects and
+releases only its own scope references. This is execution-context ancestry,
+not general concurrent request-state safety.
+
+Independent base replays before and after the ancestor repair each execute
+21 groups/33 native calls and pass 1,337 assertions. Final effects/bytes/errors and
+event sequences agree; eight intermediate snapshot records differ in each
+comparison and remain retained. The same independent ten-control executable
+runs fourteen entry attempts per revision: the repair reduces native calls from
+nine to eight by rejecting the third A before source effects, while outer A and B
+retain their correct bodies. The 63 before checks preserve the actual defect;
+70 after checks verify the limited repair and the other declared entry/cleanup
+controls. Three metadata assignment refusals and one invalid-mode Bind refusal
+are additional actions, not entry attempts.
+
+The original provider can still report a completed Task while producing malformed
+JSON and repeating a child after callback; eventual iterator disposal does not
+certify a valid body. Keep this distinct from the local receiver-cache defect and
+from an admitted transport result. No HTTP, Fetch, browser or new C03 request
+executes in this increment.

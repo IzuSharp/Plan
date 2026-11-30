@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
+Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -404,3 +404,37 @@ four real execution failures. The new emitter recipe binds these changes and
 uses unchanged Contracts. General class allocation/constructors, virtual slots,
 String literal/intern semantics and broader generic constraints remain separate
 acceptance gates. Product authorization and task dependencies remain unchanged.
+
+## Round-four generated reference classes and constructor identity
+
+Consume Design `runtime-managed-objects-round4.md` and
+`bcl-managed-reference-round4.md` at the pinned revision. Actual original Tuple
+and Object constructor/getter bodies now compose public C03 with ordinary
+managed class allocation. The independently executed 179-record corpus observes
+object identity, generic field copies, inherited fields, defaults, ordered
+nonnull checks and partial objects after constructor failure. The original
+Tuple two-root/eight-record join separately establishes four previously uncovered
+public member keys; repeated contexts and traces are not extra members.
+
+Keep closed class/base/field plans in the existing type registry. Every inherited
+slot includes its exact field symbol and closed declaring owner; use verified
+base assignment rather than requiring all receivers to equal the owner's nominal
+definition. A single privately branded allocation defaults base and derived
+slots once. Base/delegating constructor calls retain that allocation, and real
+Object constructor execution must not disappear behind a name-based shortcut.
+Logical class field storage does not claim physical CLR class offsets.
+
+Ordinary class instance calls do not themselves trigger strict initialization.
+Allocation/constructor entry uses the existing static-initialization state after
+argument evaluation; constructor failure preserves published partial state and
+does not become a cached cctor failure. Explicit instance function/receiver
+metadata validates invocation and keeps readonly writes in the exact constructor
+context. Forged and foreign-runtime class carriers are refused at typed receiver
+boundaries.
+
+Preserve the nongeneric call/callvirt opcode distinction and its null/argument
+timing observations. Generic null-this has no completed conclusion; a static
+literal-null refusal is not general dynamic-domain verification. Exact interface
+slots, alternate implementations and null interface invocation remain the next
+separate gate, as do full constraints, virtual/value dispatch and arbitrary
+constructor CFG. Contracts, task status and product authorization are unchanged.

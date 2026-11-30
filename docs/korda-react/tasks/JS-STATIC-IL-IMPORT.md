@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `31e87d70c4d71fcf3bcc275f7636967b71966333`.
+Implement the proposed 0.4.0 declaration contracts from Design `3f0dc7048a7f199bc9390a085dc48f9875674994`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -287,3 +287,41 @@ then bind their documented content domains. Keep the physical raw-IL ledger
 separate from public semantic-body hashes. Refuse unsupported multidimensional
 arrays, broader byref/lifetime operations, class allocation, virtual dispatch,
 EH and async until their own real import paths pass. Task status is unchanged.
+
+## Round-four original constructors and direct instance bodies
+
+Consume Design `runtime-managed-objects-round4.md` and
+`bcl-managed-reference-round4.md` at the pinned revision. Optional
+`r4-managed-objects-c03` now imports the original Tuple constructor/getters and
+Object constructor through public RegionBody, with no authored replacement
+body. The original two roots/eight records and independently authored 179
+class/call/constructor-failure records match their actual fixed PEs in both
+static JavaScript formats. Nine separate owner development records include the
+retained Boolean-origin arithmetic/CFG failure and its same-PE repair. Appendix A
+preserves complete operations, ordered inputs and expected outcomes.
+
+Preserve instance HasThis in canonical signatures, map IL argument zero to exact
+ThisExpression, and keep declared parameter ordinals separate. NewObject uses
+the real nonstatic constructor, exact closed result owner and ordered arguments.
+DirectInstance carries a separately typed receiver. For nonvirtual callvirt,
+capture all operands and emit the explicit receiver check after argument effects;
+plain call must not acquire that check by accident. The independent five-opcode
+PE pair establishes the observed nongeneric distinction. There is no generic
+null-this conclusion; the narrow literal-null check does not cover that dynamic
+domain.
+
+Retain exact declared field owners and substituted bases, original InitOnly bits,
+all real constructor-body dependencies and generic CopyRequired/CopyExpression
+boundaries. Inference and emission must use the same CLI arithmetic promotion and
+merge fixed point; Boolean field storage itself remains Boolean. Separate strict
+type initialization from ordinary reference-class instance calls and preserve
+constructor side effects when a later operation throws.
+
+The initial constructor proof handles a bounded straight-line pattern with
+tracked this and a terminating base/delegating chain. Broader constructor CFG,
+interface/virtual dispatch, value-type instance calls, byref ABI, EH and async
+remain separate gates. Author 29 C03 controls and 52 Runtime observations were
+executed; prepared independent new admission materials were not. The independent
+positive BCL join adds four keys/four rows to the historical union, without
+claiming that the whole union ran on this current core. Product authorization,
+task status and dependencies remain unchanged.
