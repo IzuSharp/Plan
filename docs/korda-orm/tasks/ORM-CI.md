@@ -2,6 +2,16 @@
 
 Status: `planned_candidate`; product implementation is not authorized.
 
+## Public package scheduling
+
+The [package boundary](ORM-PACKAGE.md#public-release-boundary) gives ORM-only
+diffs either zero or one consumer package job, keyed by `Korda.Orm`. Compute
+the affected internal checks, provider profiles and asset inputs from the
+module graph. Deduplicate those checks within the selected consumer job.
+Register only the aggregate archive as a publishable ORM candidate. Verify that
+a PR and a korda-orm push publish nothing and that even a verified main event
+cannot publish a component ID. Other independent products keep their own jobs.
+
 ## Inputs and scope
 
 Start and accept registry scaffolding after Foundation. Read the graph-pinned

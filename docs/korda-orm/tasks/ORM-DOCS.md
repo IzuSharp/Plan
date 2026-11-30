@@ -2,6 +2,13 @@
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
+## Consumer archive
+
+Use the [single public package boundary](ORM-PACKAGE.md#public-release-boundary).
+Record the exact `Korda.Orm` archive and its input fingerprint for public
+consumer evidence. The per-component fixtures and four provider profiles remain
+independently verifiable. Final consumer examples use one Korda.Orm reference.
+
 ## Fixed outcome and dependencies
 
 Document the graph-pinned Design API and behavior in `implementation-spec.md`,

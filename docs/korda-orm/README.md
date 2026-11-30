@@ -8,7 +8,7 @@ production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
 Its reviewed immutable Design input is
-[`fba0e076396f5e1c1f426855646e5ccd4be37c35`](https://github.com/IzuSharp/Korda-Design/tree/fba0e076396f5e1c1f426855646e5ccd4be37c35/docs/korda-orm),
+[`63c690b5cd3044462651d708bfda834f39e78562`](https://github.com/IzuSharp/Korda-Design/tree/63c690b5cd3044462651d708bfda834f39e78562/docs/korda-orm),
 with **ORM-C01–ORM-C09 version 0.4.0**. Cross-file contract and packet review is
 complete for this delivery. Branch links are navigation, not an immutable
 implementation input. Any later contract change must update the graph pin and
@@ -28,9 +28,8 @@ normal incremental generation of RowFactory subclasses, and mature .NET drivers.
 The selected build-time frontend analyzes ordinary strongly typed Fluent calls,
 uses the same SQL semantics/renderer, and replaces approved whole query regions
 in intermediate source copies with typed captures and static executable plans.
-The independent eighth package, Korda.Orm.Precompile, is imported automatically
-through a provider product together with normal mapping generation. Ordinary
-provider consumers need no direct tool references, profile JSON, DTO annotation,
+The sole public ORM package, Korda.Orm, brings in the provider adapters, normal
+mapping generator and precompiler automatically. Ordinary consumers need no direct tool references, profile JSON, DTO annotation,
 mode property or Interceptor configuration. Auto misses and Off retain the static
 runtime execution path under Native AOT. Applications retain the normal Fluent API.
 C09 adds natural Raw SQL, provider batching and a narrowly source-adapted typed

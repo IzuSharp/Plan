@@ -2,6 +2,13 @@
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
+## Consumer archive
+
+Use the [single public package boundary](ORM-PACKAGE.md#public-release-boundary).
+Record the exact `Korda.Orm` archive and its input fingerprint for public
+consumer evidence. The per-component fixtures and four provider profiles remain
+independently verifiable. Final consumer examples use one Korda.Orm reference.
+
 ## Fixed question, inputs and dependencies
 
 Measure the accepted C# implementation's additional construction, rendering,
