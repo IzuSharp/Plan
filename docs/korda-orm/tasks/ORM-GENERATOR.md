@@ -175,7 +175,12 @@ name within each declaring type; constructor parameter order is separate.
 Emit an assembly `CompiledRow(typeof(T), typeof(Registrar), mappingIdentity)` marker for every
 valid generated DTO and closed Row mapping. DTO registrars are public static
 infrastructure classes named `Korda.Orm.Generated.RowRegistrar_<hash>`; hash is the
-full lowercase SHA-256 of the row's fully qualified CLR metadata name. Each
+full lowercase SHA-256 of the row's fully qualified CLR metadata name.
+When emitting a fallback mapping for a DTO defined in a different assembly,
+append an underscore and the full lowercase SHA-256 of the UTF-8 Roslyn
+`Compilation.Assembly.Identity.GetDisplayName()` to its registrar name. Two
+independent producers can then emit directly nameable registrars for the same
+external DTO. The producer suffix does not enter the mapping fingerprint. Each
 has an explicit static constructor containing the sole Mapping<T>.RegisterGenerated call with its identity,
 and a public parameterless void EnsureRegistered method marked NoInlining.
 The declaring module initializer invokes that registrar. The final consumer also
@@ -438,8 +443,8 @@ that identity/codec contract, fail validation rather than silently changing it.
 
 Hint names are ASCII role prefixes plus the full lowercase SHA-256 of the stable
 schema/CLR metadata identity and `.g.cs`; no absolute path or source traversal
-number enters the name. Registrars hash the fully qualified CLR metadata name,
-so offline generation does not need the eventual application's assembly version.
+number enters the name. Schema DTO declarations and their mappings belong to the
+same target, so their registrars use the unsuffixed row-name hash above.
 CLR symbol comparisons and compiled-marker validation still include assembly
 identity. Two different referenced types that cannot be named unambiguously by
 the emitted fully qualified C# name fail ORMGEN001; no arbitrary winner is selected.
@@ -634,7 +639,9 @@ attributes; do not create generator-private versions of those public contracts.
 Add native positive cases for unannotated local and external class/record/struct,
 init/required construction, closed generic DTO, local generic helper substitution,
 producer-owned registration, two independent equivalent consumers and Raw/Multi
-return types. Negative cases cover inaccessible construction, ambiguity, missing
+return types. Build two separate libraries that each request a fallback mapper
+for the same external DTO. A final Native AOT consumer referencing both must
+compile its direct root and observe their one equivalent mapping. Negative cases cover inaccessible construction, ambiguity, missing
 open/opaque demand, conflicting fingerprints and wrong registrar signatures.
 Exercise concurrent equivalent initialization and verify one immutable winning
 entry; ordinary duplicate strict Register must still fail.
