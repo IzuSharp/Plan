@@ -1,10 +1,10 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [951a69f222c0bb055627a2451c12303242a3a3de](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
-Design revision: 0.3 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
+Design revision: 0.4 candidate; use the final immutable `design.commit` in the implementation graph and the complete public-contracts declaration units.
 Read [execution-protocol.md](../execution-protocol.md) and the graph before work.
 
 ## Goal and frozen inputs
@@ -129,3 +129,21 @@ Restore remains a distinct dependency phase; semantic compilation cannot perform
 an implicit network install. JS-PACKAGES owns archive identity and clean consumer
 construction; this task owns actual evaluated inputs and successful generation
 lineage. These results do not establish a complete released SDK or watch loop.
+
+## Clean-environment generation delivery seam
+
+Consume Design `toolchain-validation-round4.md`. The build's successful manifest
+must be derived from independently verified canonical input and the actual
+emitter/output receipt, with complete dependency identity and resolved profile.
+The research C# writer independently checks both formatted outputs, exact PE and
+per-module semantic revisions, current proof/verifier identity and printer recipe.
+Publication under an existing immutable module URL is forbidden even when the new
+file's hash is correct; host module caches may still return the previous namespace.
+
+The loader imports the full needed group before a synchronous registration
+transaction. A failed installation permanently invalidates that generation,
+including previously exposed runtime handles. A prior complete generation remains
+independent. Explicitly preserve the browser environment boundary: a launcher
+without a browser binary and a pinned download rejected with HTTP 403 are no new
+browser result. Do not relabel historical Vite/debug/package acceptance as a
+replay through the rebuilt public-C03 compiler.

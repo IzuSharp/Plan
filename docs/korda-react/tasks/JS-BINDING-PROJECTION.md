@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `951a69f222c0bb055627a2451c12303242a3a3de`; JS-C07 0.2.0 in Design
+Design revision: `9681ba890243fd82f44eb844d57e958c58e1f755`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -194,3 +194,42 @@ proved single-call policy, with no public empty-object constructor. Keep exact
 merge/replace overload and literal domains. The two error-free TS/native number
 declaration violations are explicit runtime-domain rejections, not successful
 value-equivalence scenarios.
+
+## Fourth-round open binders and admitted closed projections
+
+Design `npm-round4-validation.md` R4-N01–N04 adds research against the shared
+807-type aggregate candidate 0.4.0 and C07 wire 0.3. Keep this task
+`planned_candidate`; no product authorization follows from those probes.
+GenericAliasType retains the declaration's symbol, scope, ordered parameters and
+target. The actual Checker erases unused Phantom parameters from its number body,
+so body traversal cannot substitute for declaration binding. Preserve nominal
+alias identity separately from structural result identity and reject 0.3 on a
+0.2 reader before reading new kinds.
+
+Retain the 16-root/83-type/27-scope open fixture, 31 negative controls and ten
+source variants as reproducible inputs. Keep infer true/false branch scope,
+repeated inference, nested generic callbacks, mapped key binding, earlier-parameter
+defaults, nominal recursion and unused arity. Binding diagnostics for these
+controls use KJSB1160–1184; old experimental KJSB24xx labels are historical only.
+Reference validation includes unreachable table entries and explicit signature
+receivers. Same-owner binder revisits are idempotent; foreign owners still fail.
+Canonical identity must use the specified ordinal UTF-16 JSON encoding, including
+non-BMP declaration names and lone-surrogate native literals.
+
+The actual 18 closed AST requests now pass through a separate public 50-type C07
+graph and independent typed/hash admission before C# facts are exported. The
+29 Checker objects reduce to 28 value classes, with one named recursion anchor.
+Mapped readonly comes from the effective expanded TypeNode, not a missing or
+outdated source property modifier. The finite output has four shape classes,
+nine literal carriers and 18 facade methods; the two independently installed
+packages retain the open-to-closed source relation. Fifteen positive/thirteen
+negative C# compilations, fourteen TS6/TS7 consumers and sixteen native .NET
+observations are separate lanes. They do not execute generated JavaScript.
+
+The readonly optional constructor profile covers a finite literal subset and
+retains complete read/write/presence facts. General creation domains, asymmetric
+accessors, open generic callables, full ClosedProjectionRequest service transport,
+merged declarations, intersections/indexers and resource/cancellation behavior
+remain explicit work. Do not erase an unresolved relation or infer a general write
+rule by stripping undefined from a readonly read. Next mature-package requests
+must establish their own exact source/version and native-runtime evidence.

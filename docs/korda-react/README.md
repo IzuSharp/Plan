@@ -7,14 +7,15 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 951a69f222c0bb055627a2451c12303242a3a3de](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react),
-contracts JS-C01–JS-C15, candidate version 0.3.0. The graph and every task packet
+Design baseline: [IzuSharp/Korda-Design at 9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react),
+contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
 
-Round-three research remains active. This pin includes four independently reviewed compiler/BCL/interop/service,
-module, installed-package and executable toolchain increments; it does
-not declare full language, BCL or toolchain research acceptance. The 75 task
+The clean-environment continuation remains active. The inherited publications
+retain their compiler and provider identities. New public-C03 import, exact BCL
+closure, open C07 alias scopes and independently loaded ESM evidence have their
+own bounded records; they do not declare full research acceptance. The 75 task
 states and implementation authorization flags are unchanged.
 
 ## Read the plan
@@ -79,8 +80,10 @@ parallelism, not a claim that 74 workers ran. Four research owners worked
 concurrently under disjoint ownership.
 
 Foundation instantiates the already determined **16 complete declaration files**
-in one pure `Korda.JavaScript.Contracts` assembly, with the current 116-check bounded
-protocol corpus and independent direct producer/consumer commands. It does not design missing
+in one pure `Korda.JavaScript.Contracts` assembly. Candidate 0.4.0 has 807 public
+types; the historical 0.3.0 corpus contains 116 bounded observations. Preserve
+those fixtures and add the new C07 alias/scope controls; they are separate from
+the targeted new C03/C07 producer-consumer executions. It does not design missing
 interfaces or install success-returning production stubs. Its packet records the
 single final owner of every file. React authoring facades and provider algorithms
 are separate projects, and providers depend on the contract assembly.

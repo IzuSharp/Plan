@@ -1,9 +1,9 @@
 # JS-FOUNDATION — Instantiate the frozen contracts and transfer exclusive ownership
 
-Design baseline: [951a69f222c0bb055627a2451c12303242a3a3de](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
+Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design
 pin is `design.commit` in the implementation graph. Read
 [execution-protocol.md](../execution-protocol.md) before work.
 
@@ -15,11 +15,14 @@ projects and records ownership transfer; it does not reopen the IR, serializer,
 interop or Props design. Unresolved foundational research must be settled in the
 Design round before this candidate task can be activated.
 
-The research declarations already compile together in one provider-free Contracts
-assembly; its round-three 806 public types and separately built producer and
-consumer execute 116 structural/protocol
-checks. Those are bounded contract checks, not acceptance of a production IR
-verifier or compiler. Preserve that distinction when constructing the real seed.
+The research declarations compile together in one provider-free Contracts
+assembly. Candidate 0.4.0 contains 807 public types after the evidence-driven
+GenericAliasType addition; C07 wire is 0.3. The earlier 0.3.0 assembly has 806
+public types and 116 recorded structural/protocol observations. The new build
+and targeted independent C03/C07 consumers do not claim those 116 historical
+observations were all replayed. Preserve their fixtures and the new alias/scope
+controls when constructing the real seed; bounded checks are not acceptance of
+a production verifier or compiler.
 Pin Linux .NET SDK 11.0.100, C# 15, Roslyn 5.12.0 and every provider/package identity
 in the accepted source manifests. No moving latest resolver is introduced.
 
@@ -90,8 +93,8 @@ requires a completed conformance runner for the initial direct protocol checks.
    JS-IR. Profile IDs do not replace resolved profile content hashes in caches.
 6. Compile with C# 15 and warnings as errors. Inspect public API and assembly
    references for provider-object leakage. Compile independent producer/consumer
-   projects without implementation assemblies and execute the current 116 protocol
-   checks: twenty core, fifty historical wire, thirty service-activation,
+   projects without implementation assemblies and reconstruct the historical 116
+   protocol checks: twenty core, fifty historical wire, thirty service-activation,
    two binding-index and fourteen runtime-origin/execution-owner observations. Preserve
    closed generic/service/delegate identities, reader leases/final flags and
    independent index read/write domains and module-qualified activation/throw/
@@ -102,8 +105,13 @@ requires a completed conformance runner for the initial direct protocol checks.
    Include required WireContractBundle.Services and the C10 wire-0.3 activation
    matrix. Reject missing/default/null tables, unmatched service identities,
    incompatible factory signatures/results, premature DTO/reader roles and
-   options-to-operation captures. The declaration assembly candidate is 0.3.0;
-   independent C03/runtime/binding/build schema versions retain their own values.
+   options-to-operation captures. Add public GenericAliasType declaration identity,
+   unused arity/default/constraint and lexical binder controls, explicit callback
+   this, closed enum domains and arbitrary UTF-16 identity vectors. Reject the
+   C07 0.3 envelope in old readers and reject its new kind masquerading as 0.2.
+   The declaration assembly candidate is 0.4.0; C07/C10 wire 0.3 and C03 wire 0.2
+   retain their independent values. New fixture counts must be reported from
+   actual execution rather than adding unrelated historical totals.
 7. Record exact hashes, project reference edges and the one-owner transfer table.
    Later changes require affected producer/consumer compilation under the same
    version protocol. Foundation does not become a permanent integration bottleneck.

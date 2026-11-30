@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `951a69f222c0bb055627a2451c12303242a3a3de`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `9681ba890243fd82f44eb844d57e958c58e1f755`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -207,3 +207,32 @@ effect/lifetime verifier. Public C03 still explicitly rejects unimplemented
 TypedReference/ManagedVarArgPack families; the ordinary 116-input success cannot
 silently widen canonical admission. Design language-validation-round3 §21 records
 the reviewed delta and the combined shared regression.
+
+## Round-four exact identities and semantic-boundary controls
+
+Consume Design `il-closure-validation-round4.md` at the pinned Design revision.
+Its new source/IL producer materializes the existing public records; the separate
+consumer reads only those records and their exact resolver closure. Do not credit
+the larger historical typed-CFG corpus as this new canonical implementation.
+
+Use unambiguous structured keys for internal interning and lookup. The researched
+length-framed tuple measures invariant lengths in UTF-16 code units and preserves
+item count. Frame all six module components, canonical symbol key, generic
+arguments, parameter signatures and return type independently. Required controls
+include scope `a`/assembly `b|c` versus scope `a|b`/assembly `c`, commas in assembly
+components and generic argument strings, zero arguments versus one empty argument,
+and astral Unicode. The public ModuleIdentity/MethodReference records remain
+structured; this repair requires no C03 schema change.
+
+At canonical admission, validate exact declared local/argument/field/return types,
+not merely the CLI I4/I8 compatibility class. Producers must explicitly bridge
+stack representation, signedness, width and Boolean truth. Require the retained
+wrong-return false acceptance to fail, alongside the recorded scope, arity,
+effect, key-hash, literal, category and dangling-reference mutants. A proof binds
+actual canonical and resolver bytes, contract and verifier identities; content
+hashes do not replace semantic checks.
+
+The new two-/three-module executions establish the named MethodSpec/TypeSpec,
+FieldDef, cctor and static-storage subset. They do not accept every type/node,
+malformed metadata form, lifetime/alias proof, generic constraint or optimizer.
+All product state, dependencies and exclusive file ownership remain unchanged.

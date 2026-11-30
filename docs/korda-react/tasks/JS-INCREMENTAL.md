@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`951a69f222c0bb055627a2451c12303242a3a3de`, `docs/korda-react/compiler-backend.md` and
+`9681ba890243fd82f44eb844d57e958c58e1f755`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -196,3 +196,21 @@ the existing stable-symbol dependency categories. Keep diagnostic/source artifac
 separate under the established cache contract; do not weaken transitive invalidation
 to obtain a better reuse count. Design full-stack-implementation §13.7 defines the
 versioned hash representation and explicit output-cycle exclusions.
+
+## Clean-environment immutable ESM generation evidence
+
+Design `toolchain-validation-round4.md` specifies actual C03 g1/g2/g3 artifacts.
+A private Lazy-body edit changes only Lazy's emitted module bytes; App/Core bytes
+and public ABI remain unchanged. A real signature edit changes the bounded ABI
+and rejects an old consumer before lazy import. A request suspended before g1
+import retains g1's value/state while a separate g2 runtime serves new requests.
+This is generation isolation, not live state migration.
+
+The emitter recipe fingerprints exact consumer, runtime-template, Contracts,
+verifier, Babel parser/generator and format identities. Namespace admission checks
+that recipe because a byte check can observe a newly written file while Node
+returns a stale cached module at its old URL. Bind the complete graph to immutable
+URLs and compare namespace semantic/recipe receipts. Do not include a whole-bundle
+hash in every module, which would invalidate unrelated outputs. These obligations
+extend the recorded incremental keys without rerunning closed TG-R3 process and
+package suites or claiming the entire cache implementation is now executed.

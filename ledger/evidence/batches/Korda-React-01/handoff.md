@@ -1,10 +1,72 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.11, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.12, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
+## Current reviewed technical continuation
+
+The new Design publication is
+[9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react),
+tree `41f3294f3b3318a37c78e9e02a791dd81c87b3a0`. The tree exactly matches the reviewed
+local commit. This Plan revision continues published
+`60e216ee804d5c565fecf6865c3b725b36cc749c`; its containing commit and the existing
+PR #42 identify the Plan publication. All 77 normative Plan Markdown files and
+implementation-graph.json pin the actual new Design commit. PR #25 and PR #42
+remain open and unmerged; Korda remains read-only.
+
+The four round-four Design validation records preserve the complete new
+algorithms, exact fixture definitions, original failures, repairs and independent
+reviews. Shared contracts are aggregate 0.4.0 / 807 public types after the minimal
+C07 GenericAliasType addition; C07/C10 wire are 0.3 and C03 wire is 0.2. The
+historical 806-type / 116-observation baseline remains separately identified.
+
+The automatic scan joins all 11,076 declarations plus 1,544 accessors to actual
+metadata and records 30,762 MethodDefs plus one array synthesis, 4,332 types and
+380,720 reason edges. Independent full reconstruction agrees exactly. This is
+static discovery, not admission of the whole closure. The actual current C03
+execution publication covers 64 original CoreLib bodies/rows, 3,210 inputs in
+native and both JS formats and all outcomes at sixteen conditional sites. Their
+exact member/body joins are independent of the historical 460-key/455-row record.
+The 524-key/519-row union is a cross-publication ledger, not a unified compiler pass.
+
+Open C07 admission now preserves alias arity/defaults, lexical scope, explicit
+this, enum domains and UTF-16 identity. Independent 31 negatives/ten source
+variants and six invalid/two legal review controls pass. Eighteen real Checker
+specializations enter a 50-node public graph; independent typed admission feeds
+strong C# projection and two actual installed packages. Independent fresh-cache
+verification repeats sixteen native observations and 28 C# consumers (15 positive,
+13 exact-diagnostic negative), checks both installed graphs and package bytes.
+Fourteen TS6/TS7 consumers agree. These authored type-only identity probes are not
+new generated-JS, native npm or React execution.
+
+Independent ESM review exposes and repairs omitted actual dependencies, swapped
+code owners, reused-URL stale code, wrong resolved policy, partial registration
+and empty installation. The final shared recipe and independent loader pass
+eight complete native/static-JS routes, four generation controls, 22 authored
+refusals and seventeen independent review assertions. Eight real Node workers
+exercise four additional isolation/generation scenarios. The namespace/recipe
+checks and exact-once transactional registration are required implementation
+rules, not optional test harness guards. Fault-injected packages are explicitly
+outside the trusted writer; this is not an arbitrary-JavaScript sandbox claim.
+
+The current browser attempt cannot execute: the installed launcher has no
+Chromium binary, no reusable executable was found in the inspected locations,
+and pinned Playwright Headless Shell 151.0.7922.34 download retries return 403.
+There is no new browser success. Historical Chromium results remain unchanged.
+
+Continue immediately with the [active next work](research-plan.md#active-next-work-after-publication):
+GC-bearing/Auto/Explicit layout, closed generic-context body propagation and real
+Zod transform/undefined/mapped boundaries are already assigned and underway.
+Other language/Full Stack/React/build/debug gates remain at their precise formal
+bounds. This reviewed increment is not complete research acceptance or a stop
+condition. No historical experiment is rerun solely because its old directory
+was removed. The task graph, states and product authorization remain unchanged.
+
 ## Clean-environment continuation
+
+This is the preserved startup recovery record; the reviewed continuation above
+supersedes its initial work-allocation statuses.
 
 The current recovery baseline is Design
 `951a69f222c0bb055627a2451c12303242a3a3de` and Plan
@@ -32,7 +94,7 @@ public C03 cross-module import, automatic BCL IL closure, open C07 binder scope
 and independent ESM loading to separate owners, with one shared contract build
 and fixed dependency root. Minimal reconstruction is allowed where a new
 experiment requires it; wholesale replay of completed historical suites is not.
-The formal declaration baseline is already 0.3.0 / 806 public types / 116 recorded
+The startup declaration baseline was 0.3.0 / 806 public types / 116 recorded
 protocol observations. The 460-key / 455-row BCL execution join is unchanged.
 
 All remaining language, layout, BCL, interop, Full Stack and toolchain gates remain

@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `951a69f222c0bb055627a2451c12303242a3a3de`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `9681ba890243fd82f44eb844d57e958c58e1f755`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -199,3 +199,29 @@ publication identity. The separate fresh composed E04–E07 publications now pas
 actual native/Node/Chromium execution and independent review in §12, including
 required E06/E07 layout unions. Future core changes and product integration
 retain their affected publication-freshness gates.
+
+## Clean-environment public-C03 ESM continuation
+
+Consume Design `toolchain-validation-round4.md` sections 3–8. The new evidence
+uses real BoundModule/RegionBody transport and separate static ESM modules, not
+the earlier broad typed-CFG transport. Reconstruct g1/g2 private-body and g3
+signature changes plus the actual reciprocal metadata/cctor fixture. Keep managed
+cctor state independent of ESM evaluation and preserve the complete cached
+TypeInitializationException/inner-exception record.
+
+Manifest production must derive provider dependencies from actual verified C03,
+join actual PE hash/MVID and per-module semantic hash, and bind output bytes to
+the exact emitter receipt. A truthful assembly identity and recomputed output
+hash alone are insufficient. Loader admission compares resolved host policy and
+namespace registration/recipe after import as well as output bytes before it.
+Each physical URL belongs to one immutable content revision. Parent query strings
+do not version sibling imports.
+
+Register each complete imported dependency group synchronously and atomically.
+Staged bodies cannot execute. Validate exact owner/dependency closure at commit;
+an installation failure discards staging and permanently invalidates the complete
+runtime generation, including previously exposed callable handles. The recorded
+five independent counterexamples must fail at their intended boundaries. Preserve
+private-body byte stability for unrelated modules and new-runtime isolation for
+pending old-generation requests. These fixtures do not accept arbitrary ABI,
+state-preserving hot replacement or Browser/Worker memory semantics.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.3.0 declaration contracts from Design `951a69f222c0bb055627a2451c12303242a3a3de`.
+Implement the proposed 0.4.0 declaration contracts from Design `9681ba890243fd82f44eb844d57e958c58e1f755`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -186,3 +186,38 @@ inputs pass both typed variants and both C03 formatting variants. Actual generic
 ownership remains rejected; the broader
 typed importer is still not an all-opcode canonical implementation. The evidence
 ledger separates the two C03 formatting variants from typed optimization.
+
+## Round-four original-IL and cross-module canonical increment
+
+Consume Design `il-closure-validation-round4.md` and
+`bcl-closure-round4.md` at this packet's pinned Design revision. The new Linux
+research compiler is rebuilt from the formal algorithms, directly emits public
+C03, and has a separately compiled verifier and a C03-only static JS consumer.
+The two-/three-assembly generic-field and same-name FieldDef cases are actual
+source executions; twelve BitOperations and fifty-two additional scalar methods
+use original implementation IL. Wider scanned dependency counts are not executable
+coverage. Ordinary and compact Babel output are printing variants, not optimizer
+proofs. Preserve each publication's exact contract/provider identities.
+
+Implementation must retain these concrete repairs and acceptance inputs:
+
+- Resolve roots by complete parameter **and return** signature. For an explicit
+  path already loaded by the host, require exact assembly identity and PE-content
+  agreement before reuse; reject conflicting revisions.
+- Resolve actual declaring-module ownership for methods, fields and cctors.
+  Primitive CoreLib types can own static definitions despite PrimitiveShape;
+  do not invent a DefinedShape merely to satisfy the implementation.
+- Keep CLI stack-category joins in the IL verifier. The public C03 boundary uses
+  exact semantic types and explicit width/signedness/Boolean conversions on
+  arguments, fields, locals, merge stores and returns. Preserve the real
+  Int32-return-to-Boolean-signature false acceptance as a required negative.
+- Import required cctors for static calls as well as field accesses. Share open
+  generic bodies while retaining closed MethodSpec and FieldRef arguments.
+- Retain the six actual malformed-PE controls and distinguish the valid
+  try/catch method's new-compiler profile refusal from CLR invalidity. Normalize
+  resolver exceptions into product diagnostics; the bounded experiment's host
+  exception text is not the final public diagnostic API.
+
+These additions change no start/acceptance dependency, product authorization or
+ownership. The remaining full opcode, EH, lifetime, custom-modifier, dynamic
+reachability and broad canonical integration obligations above still apply.

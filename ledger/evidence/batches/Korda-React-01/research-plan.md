@@ -3,9 +3,69 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.11. Date: 2026-11-30.
+Revision: 3.12. Date: 2026-11-30.
+
+## Reviewed clean-environment technical publication
+
+Design [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react)
+contains the first new reviewed technical increment after cleanup. Its tree is
+`41f3294f3b3318a37c78e9e02a791dd81c87b3a0`, equal to the reviewed local tree.
+The Plan continuation begins at published `60e216ee804d5c565fecf6865c3b725b36cc749c`;
+all 77 normative Markdown files and the graph now pin that actual new Design SHA.
+Both existing PRs remain open. Publication is followed by the next research below.
+
+| Line | New actual evidence | Exact remaining boundary |
+| --- | --- | --- |
+| Shared contracts and static C03 | Sixteen units compile to 807 public types; aggregate 0.4.0, C07/C10 wire 0.3, C03 wire 0.2. Actual cross-module generic/static fixtures, exact-owner identities, typed verifier refusals and the common emitted-module recipe are independently exercised. | The rebuilt scalar/static compiler does not inherit all nodes/semantics from historical broader compilers. Complete EH, value/reference, dispatch, constraints, lifetime and optimization gates remain. |
+| Automatic BCL closure | All 12,620 target entries join actual reference/implementation metadata; 30,762 MethodDefs plus one synthesis, 4,332 types and 380,720 reason edges across forty actual modules. Full independent reconstruction and fourteen controls agree. | Definition-level discovery does not close virtual/dynamic targets, constructed generic contexts or host/runtime synthesis. |
+| Original BCL bodies | 64 exact CoreLib methods / 64 rows, 3,210 requests in .NET and ordinary/compact static JS with independent mathematical checks; all 32 outcomes at sixteen conditional sites are observed. | Historical 460 keys / 455 rows remain separately identified. Their ledger union is not a single-core acceptance total; the remaining target surface is not executed. |
+| Open C07 and strong projection | Actual generic-alias loss proves the public binder addition. Independent 31 negatives/ten source variants plus six invalid/two legal reviewed controls pass. Eighteen closed Checker requests become 50 public nodes; admitted typed facts produce two installed C# packages. | Authored type-only fixtures are not native npm or generated-JS business behavior. Complete open assignability, services, asymmetric accessors and strong generic projection remain. |
+| Installed projection consumers | Fresh-cache independent installation, sixteen native observations, fifteen positive/thirteen negative C# compilations, fourteen TS6/TS7 consumers, exact installed graph/payload checks and real NU1605 conflict. | Preserve the preliminary private-snapshot lane separately; only the final public-C07 chain has the new package identity. |
+| ESM and Node worker delivery | Eight native/generated chunk/cycle routes, four generation controls, 22 authored refusals, seventeen independent review assertions and eight real Node workers/four worker scenarios. | Actual browser admission, complete ABI, live-state migration and shared managed worker memory are not proved. The new browser replay is environment-blocked. |
+
+Formal algorithms, exact test inputs, source/binary identities and original failures
+are in Design `il-closure-validation-round4.md`, `bcl-closure-round4.md`,
+`npm-round4-validation.md`, `toolchain-validation-round4.md` and the continuation
+section of `review-round3.md`. The complete independent C07 package review is
+`8b780bb8b4fc9540076e8621edc09493d64199f3c8d861fc1e910e39759450c8`; final ESM review
+is `f432ad99ffc9d070bfcdc96609064460ca3e675e780cff5d2cff904b50cd6d16`.
+These are identities of local evidence, not reports uploaded to the repositories.
+
+### Active next work after publication
+
+1. Continue GC-containing, Auto and Explicit layout from real PE metadata and
+   independent native field-offset/size/reference-copy observations. The accepted
+   reference-free Sequential factory remains inherited; do not replay its old
+   59/20/42 suite. The new runtime owner has a separate candidate and source map.
+2. Propagate actual closed type/method contexts through the discovered IL graph,
+   preserving finite permutations/resets and explicit expanding contexts. No
+   arbitrary depth cutoff or readable-body count may establish closure. Reuse the
+   already settled discovery principles and test only the unclosed new mechanism.
+3. Continue the actual Zod 4.6.7 package's input/output transform/default/prefault,
+   mapped and readonly boundaries through actual Checker/C07/strong projection
+   and native library observations. Keep the completed authored package lane and
+   earlier mature-library publications separate.
+4. Continue full ABI/host delivery and other remaining build/debug mechanisms
+   from their recorded boundaries. Fresh browser replay needs an available pinned
+   executable: the system launcher lacks its binary and the fixed Playwright
+   download returns HTTP 403. This does not block Node, native CLR or independent
+   metadata/interop work.
+5. Retain the detailed remaining language/BCL/Full Stack/React register below.
+   Existing E04–E07, TG-R3-08–10, N09–N11 and collection publications remain valid
+   only in their original compiler/provider profiles. Full research acceptance
+   requires their remaining branches and any necessary affected integration,
+   rather than whole-suite replay or automatic credit under the new compiler.
+
+The 75 task states, 74 start edges, 438 acceptance edges and 506 unique combined
+edges are unchanged; final acceptance still reaches all 75 with a twenty-node
+longest path. Every product task remains planned and implementation is unauthorized.
+No product implementation, main push, PR merge, deployment or package release is
+part of this publication. Local experimental code/results remain outside Git.
 
 ## Clean-environment continuation
+
+This is the preserved startup recovery record; the reviewed continuation above
+supersedes its initial work-allocation statuses.
 
 The existing PRs were checked through both GitHub metadata and `git ls-remote`.
 Design #25 remains open and unmerged at

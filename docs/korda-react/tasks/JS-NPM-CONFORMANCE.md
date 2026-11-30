@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `951a69f222c0bb055627a2451c12303242a3a3de`; JS-C06/C07/C09/C13/C15 0.2.0 in the
+Design revision: `9681ba890243fd82f44eb844d57e958c58e1f755`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -236,3 +236,33 @@ inference. Retain exact assembly-qualified helper registrations, the real NU1004
 locked-restore negative, 22 parsed-manifest/item controls and the publication's
 359 distinct input hashes. General schema/multi-package/generic distribution
 remains a separate acceptance gate.
+
+## Fourth-round public open/closed binding boundary
+
+Design `npm-round4-validation.md` R4-N01–N04 runs the real TS6 Checker and a
+separate .NET C07 consumer against the shared 807-type aggregate 0.4.0, C07 wire
+0.3. The new GenericAliasType preserves unused parameters/defaults independently
+of the checked target. Retain 31 expected invalid-record/hash/legacy rejections,
+ten real source variants and the independent review's six rejected records/two
+legal sources. Do not count repeated validation or schema metadata as npm runtime
+coverage. Unknown enums, orphan references, explicit this and repeated callback
+binder traversal are mandatory regression cases; use binding KJSB1160–1184 rather
+than the preliminary persistent-collections-range labels.
+
+Eighteen actual AST specialization requests produce a 50-type public closed graph,
+independently admitted before C# generation. Two packages, Core and Extra 0.0.4,
+are packed locally; Extra consumes installed Core, and a new PackageReference
+consumer compiles from their installed DLLs. Preserve eight byte-checked package
+payload entries, both buildTransitive manifest items, lock integrities and actual
+NU1605 version-conflict rejection. Retain 15 positive/13 negative C# consumers,
+14 TS6/TS7 consumers and 16 native .NET observations with exact diagnostic codes.
+
+These are authored type-only fixtures and managed facade probes. They add no
+original npm invocation or generated-JS scenario to R3-N10/N11 and do not prove
+general generic package distribution. The next lane must use a pinned mature
+library's actual declaration roots and runtime, such as Zod 4.6.7 input/output,
+transform, default/optional and mapped-shape relationships. Keep that library's
+entry identity and integrity; recheck declarations without skipLibCheck, admit a
+fresh public graph, compile real positive/negative consumers under TS6/TS7 and C#,
+and compare actual native behavior independently. A configured application schema
+is an explicit adapter boundary, never evidence for the whole open library API.

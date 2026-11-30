@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.3.0 from Design `951a69f222c0bb055627a2451c12303242a3a3de`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `9681ba890243fd82f44eb844d57e958c58e1f755`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -404,3 +404,91 @@ beyond UnionWith, CreateSetComparer, alternate lookup, serialization, large
 allocation/concurrent-mutation profiles, the HashSet randomized threshold and
 unadmitted derived/variance cases. This finite source result does not satisfy the
 whole HashSet contract or the aggregate's product acceptance gates.
+
+## Round-four automatic body resolution and new public C03 execution
+
+Consume Design `bcl-closure-round4.md` as the implementation procedure and exact
+member ledger. The research still preserves 206 selected types, 11,076 declarations
+and 1,544 associated accessors. It resolves all **12,620 target entries** against
+the actual SDK 11.0.100 / Runtime 11.0.0 reference and implementation files, with
+zero missing selected joins. Twenty-seven reference assemblies and forty actual
+runtime modules participate. Reference facade identity and implementation
+ModuleIdentity remain distinct; MVID and SHA-256 are revisions, not type identity.
+
+The actual-IL/metadata graph contains **30,762 MethodDefs**, one synthesized array
+constructor, **4,332 type definitions** and **380,720 reason edges**, with zero
+decode/token failures. It is a definition-level graph, not an admission result
+for those methods or forty full assemblies. An independent agent reparses every
+formal inventory row and reruns the final scanner and fourteen boundary controls;
+the final graph, join and summary are byte-identical in that separate run.
+
+Implement the following obligations in the owned inventory/resolution paths:
+
+1. Join documentation IDs to full recursive reference signatures, then resolve
+   the true implementation declaration. Include return type, generic binder and
+   arity, custom modifiers, ref/pointer/array shape and calling convention; keep
+   in/out and other declaration metadata. Retain original tokens/signature blobs
+   and the reference and implementation revisions. Do not use a display name or
+   a concatenated delimiter string as a canonical key.
+2. Follow actual forwards and nearest declared-only inheritance. The current
+   join has 152 forwarded types and 120 inherited entries. Preserve the nearer
+   abstract `System.Type.get_Module` slot for TypeBuilder instead of matching the
+   older concrete MemberInfo accessor. Classify 61 implicit value defaults as
+   synthesis; an explicit parameterless struct constructor remains a real body.
+3. Share the current UTF-16 length-framed identity protocol with JS-C03. Keep
+   closed type/method arguments on references, separate from the open MethodDef.
+   Pass both generic contexts to MethodSpec/TypeSpec resolution. Check actual
+   assembly identity after binding: this runtime can return loaded CoreLib 11
+   for a CoreLib 99 request, so a successful load is insufficient validation.
+4. Traverse real IL call/field/type/function-address tokens, locals, EH types,
+   custom-modifier and generic-constraint dependencies, type/base/interface/field
+   metadata, cctors and decoded StandAloneSig operands. Each edge retains its
+   reason and original IL token/offset. The method/context fixed point, concrete
+   dispatch, callbacks, dynamic retention and host capabilities belong in the
+   existing linker; do not promote the scanner's definition quotient into a
+   complete executable closure.
+5. Classify managed body, managed-with-intrinsic-marker, abstract slot,
+   InternalCall, P/Invoke, runtime-supplied method and synthesis separately.
+   Five discovered UnsafeAccessors resolve to four actual native targets plus
+   one missing runtime-profile type. Keep their requested-versus-actual assembly
+   bindings and target-runtime/host obligations. Resolving a target does not
+   implement runtime-generated accessor behavior in JavaScript.
+6. Feed admissible original IL into the shared public C03 producer/verifier and
+   consumer. Primitive operations are shared width/representation mechanisms;
+   do not implement selected BCL APIs by JavaScript-name substitutions. Unsupported
+   EH/ref/instance/float/custom-modifier or other shapes fail explicitly until
+   their owning compiler/runtime mechanism and relevant tests are available.
+7. Join positive actual call keys to full C03 identity, original MethodDef, PE
+   revision and IL-body hash, then to the precise facade/declaration row. Keep
+   imported bodies, static references, registrations, actual calls, branch
+   outcomes and whole-family acceptance as different quantities.
+
+The final shared 807-declaration C03/registration-recipe publication executes
+**64 original CoreLib members / 64 exact selected rows**: 37 B02, fifteen B03
+and twelve B34. Twelve BitOperations roots yield 426 public C03 expressions and
+702 authored requests. Fifty-two scalar roots yield 880 expressions and 2,508
+requests. The reviewer freshly imports the unchanged requests, independently
+verifies/emits them and compares native .NET plus ordinary and compact JavaScript
+against independent mathematical expectations. All **3,210 records** match in
+all three lanes. Sixteen real conditional sites take both outcomes in both output
+formats, joined to C03 and original IL offsets. This does not claim C# source
+binding for every root, optimizer validation, original official-test execution
+or full numeric-family coverage.
+
+Preserve the discovered same-width branch-zero rejection, primitive-owner
+rejection and accepted-then-repaired Int32/Boolean return mutation as shared
+mechanism failures. The final actual canonical publications are E01
+`a5e47b64ffaa287fa8c293f84efb2d011253b760174a3ce41f03f780d216f5df`
+and E02 `31b28c9e958cef06786d051e25230a9b1233dabad635520b41b084ec880e7d62`.
+The shared runtime's later registration/recipe changes received a fresh affected
+replay of these same 64 members. Earlier 806, framed-807 and pre-recipe runs are
+separately sealed; none is silently relabeled as the final run.
+
+The exact historical `R3(...)` markers independently reconstruct 460 method/accessor
+keys and 455 rows. The new 64 keys/rows have no overlap with that set, so the
+**cross-publication ledger union is 524 keys / 519 rows**. That is a union of
+separately identified evidence, not a claim that all 524 ran on this new core.
+Do not rerun or republish the old Dictionary/Queue/HashSet campaigns to inflate
+this continuation. Preserve the full upstream-suite and unexecuted-member gates
+already listed above. Product task status, dependencies and implementation
+authorization remain unchanged.

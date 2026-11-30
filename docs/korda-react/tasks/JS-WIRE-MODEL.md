@@ -1,9 +1,9 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [951a69f222c0bb055627a2451c12303242a3a3de](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [9681ba890243fd82f44eb844d57e958c58e1f755](https://github.com/IzuSharp/Korda-Design/tree/9681ba890243fd82f44eb844d57e958c58e1f755/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
-Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
+Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design
 pin is `design.commit` in the implementation graph. Read
 [execution-protocol.md](../execution-protocol.md) before work.
 
@@ -96,7 +96,9 @@ Do not serialize live service objects, closure cells or cached exceptions into
 the artifact. Factory/body dependency closure is hashed and rooted. Several
 selected callbacks can share one typed aggregate service, with one resolution.
 Extend MetadataAgreement/WireValidator with the 30 added independent protocol
-controls; the complete rebuilt declaration corpus is 806 types / 116 checks.
+controls; that historical 0.3.0 declaration corpus has 806 types / 116 checks.
+The current aggregate 0.4.0 adds the independently validated C07 alias declaration;
+C10 remains wire 0.3 and its prior executions retain their original build identity.
 
 FS-R3-E04 fixes the runtime-metadata integration in Design full-stack-implementation
 sections 13.3–13.5. Extract default metadata from the exact PE imported by the
