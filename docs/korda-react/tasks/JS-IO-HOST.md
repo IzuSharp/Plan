@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
-`fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
+`c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
 this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
 Code First generation and transport interfaces, not these BCL implementations.
 

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`.
+Implement the proposed 0.4.0 declaration contracts from Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -472,3 +472,26 @@ recipe fingerprints change because they bind that verifier. Independent
 three-record replay are finite evidence, not complete CLI dispatch acceptance.
 Generic null-this, general virtual/value dispatch, default interface bodies,
 variance and full constraints remain open. Product status is unchanged.
+
+## Round-four declaring owners survive inherited reflection views
+
+Consume Design `runtime-generic-owners-round4.md` at the pinned revision.
+An inherited member can be reflected through a derived constructed type while
+its actual declaration remains in a base type and another module. Preserve that
+declaring owner and its closed arguments when resolving the original definition.
+Equal numeric MethodDef or FieldDef tokens across modules do not identify one
+member. Use `DeclaredOnly`, exact declaration type and declaration module/token
+for the physical lookup; retain existing semantic identity for public references.
+
+The fixed three-assembly corpus distinguishes inherited and own methods and
+separate own/base fields under closed Int32 owners. Its nine records passed
+actual CLR and both static JS formats after the Producer-only repair. Independent
+structural review confirms the method Origins and closed field owners; physical
+FieldDef tokens came from separate metadata, not null public field binary origins.
+The registry, dispatch algorithm, static state and storage were unchanged.
+
+Existing interface/class/value/generic-cache/Tuple obligations account for the
+611-record independent affected replay; they do not create new input or member
+credit. The nine input records contain no method-generic method, and generic
+null-this has no new conclusion here. The interrupted 21 independent object
+controls remain unexecuted. Task identity, dependencies and status are unchanged.

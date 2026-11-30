@@ -1,10 +1,69 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.18, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.19, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed interface, selector-binding and Worker publication
+## Current reviewed generic declaration-owner publication
+
+Design [c2ac675137d7fbb6fbcad6c4c932a5313627d0ff](https://github.com/IzuSharp/Korda-Design/tree/c2ac675137d7fbb6fbcad6c4c932a5313627d0ff/docs/korda-react),
+tree `44c45b30c7d38c3aeb69c82b6ebe9e9f410c787f`, publishes the eighth reviewed technical increment after cleanup.
+This Plan revision follows `0c690ed0e1ba7203d5541c6f91d03279b10654be`; its containing commit and existing
+PR #42 identify its own publication. All 77 normative Markdown files and the graph
+pin this actual Design commit. Both PRs remain open and unmerged. Historical
+publications retain their own implementation, provider and execution identities.
+
+`runtime-generic-owners-round4.md` preserves the complete three-assembly fixture,
+ordered nine inputs, initial failures, exact repair and independent affected
+execution. The inherited BaseMember route already passes three inputs. OwnMember
+and OwnField each stop in producer import with a real multiple-match exception;
+neither publishes C03 or reaches verification, native execution or JavaScript in
+that failed request. Same-number MethodDef/FieldDef rows in different modules
+are separate declarations, even when reflection exposes one derived view.
+
+The common lookup now normalizes through the actual DeclaringType's generic
+definition, declared-only members and the exact declaration type/module/token.
+Method-generic normalization still precedes owner normalization, and field
+references retain the raw owner's closed arguments. Physical tokens remain out
+of public logical identity. Only Producer source and executable changed in the
+twenty-asset freeze; Contracts, verifier, consumer, runtime, wire and recipe did
+not change. The historical repaired seal is
+`12328a5c4b87abfea12fb9949f4af8f5de25a8c154601c9a5b9793738c1a1563`.
+
+The owner and then the coordinator independently execute all nine original
+fixed-PE records through fresh import, real public C03, separate verification,
+native .NET and both static JS formats. Correct method Origins and closed field
+owners are checked separately; physical field tokens come from reflection because
+the public field Origin.Binary payloads are null. The owner also replays ten
+existing source records using newly emitted PEs with their own physical revisions.
+Those results do not establish fixed-old-PE reproduction or broader method-generic
+coverage from the nine class-owner inputs.
+
+Independent affected execution passes **611 existing fixed-PE records per lane**:
+244 interface, 179 class, 130 value/default/closure, fifty generic BCL-array/cache
+and eight Tuple records. Eighteen existing publications retain all **152 compared
+artifacts byte for byte**, including canonical, proof, manifest, runtime and every
+ordinary/compact generated module. Existing value controls remain separate from
+the still-unexecuted twenty-one independent managed-object preparations. No new
+BCL member credit is added; the historical union remains **529 keys / 524 rows**.
+
+A later transient-workspace reset removed the prototype and raw local outputs.
+The formal conclusions were recovered from retained session observations and
+source definitions. Original report hashes identify those completed executions;
+they do not assert current availability or a recovery-time rerun. Recovered SDK
+providers match their prior pins, but any reconstructed compiler must carry new
+identities and earn its own current execution results. The earlier 611 records
+are not inherited as acceptance of a rebuilt compiler.
+
+Contracts remain aggregate 0.4.0 with 807 public types, C03 wire 0.2 and C07/C10
+wire 0.3. All 75 tasks remain planned candidates with implementation authorization
+false. The 74-start/438-acceptance graph, including 506 distinct combined edges,
+is unchanged. [Next connected work](research-plan.md#next-connected-work-after-the-eighth-publication)
+restores the shared static pipeline and continues generic null-this, reference
+CFG/lifetimes, actual typed foreign callbacks, generated Full Stack transport and
+the complete remaining register. Publication and CI do not end that work.
+
+## Seventh reviewed interface, selector-binding and Worker publication (historical)
 
 Design [fa5cce8d2715d1ef1be3e6cdc93af939a34a3331](https://github.com/IzuSharp/Korda-Design/tree/fa5cce8d2715d1ef1be3e6cdc93af939a34a3331/docs/korda-react),
 tree `bca1c27f98cf92cb10065e628aa7fd4e22b2b5f3`, publishes the seventh reviewed technical increment after cleanup.

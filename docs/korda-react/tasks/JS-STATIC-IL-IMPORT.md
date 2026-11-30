@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`.
+Implement the proposed 0.4.0 declaration contracts from Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -359,3 +359,28 @@ the new profile and retains nonpublic ITupleInternal as Assembly. Default/static
 abstract interface methods, generic interface methods, variance, constrained or
 boxed receivers, general class-virtual calls and generic-owner token-collision
 research remain separate gates. Authorization and recorded status are unchanged.
+
+## Round-four exact generic declaring-owner lookup
+
+Consume Design `runtime-generic-owners-round4.md` at the pinned revision.
+The actual fixed-PE `OwnMember` and `OwnField` imports failed because inherited
+members from distinct modules shared one numeric metadata token. `BaseMember`
+already passed. Treat the two failures as legal-input producer defects; neither
+published C03 or reached the verifier/JavaScript. The common correction in
+`FieldKey` is not a third independently observed failure.
+
+Normalize constructed members through their actual `DeclaringType` definition.
+Search only its declared members, with exact declaration type, module and token.
+Do not select the definition from `ReflectedType` or the runtime receiver.
+Keep method-generic-definition normalization before owner normalization and retain
+constructors through `MethodBase`. Preserve the raw field owner's closed arguments
+when constructing a public field reference. Tokens remain physical selectors;
+the module-qualified public semantic key does not acquire tokens or PE hashes.
+
+Only Producer source and executable changed. Contracts, public wire, verifier,
+consumer, runtime and recipe remain unchanged. Owner and independent same-PE
+nine-record executions passed; the owner ten-source affected replay used freshly
+emitted PEs and retains that different identity boundary. Independent existing
+611-record fixed-PE replay passed, and 152 files across eighteen publications
+matched the preceding interface candidate byte for byte. These are finite
+research results, with no new BCL-member credit or product authorization.

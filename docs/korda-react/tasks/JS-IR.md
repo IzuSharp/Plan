@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -377,3 +377,28 @@ mutation pin refresh must not invent a missing dependency. Final candidate 2
 has independent 244-record positive execution plus the same-mutant semantic
 rejection; the owner shared-body three records and author 26-control set retain
 their separate attribution. Product state and task dependencies are unchanged.
+
+## Round-four physical member lookup preserves public identity
+
+Consume Design `runtime-generic-owners-round4.md` at the pinned revision.
+Keep declaration lookup separate from the public symbol contract. The actual
+generic-owner failures arose before canonical C03: an inherited-member search
+combined declarations from two modules and compared only their numeric tokens.
+The shared Producer helper now selects the actual generic declaring definition's
+declared member by exact type, module and token. Closed field arguments remain
+attached to the public reference, and the existing key/signature format is intact.
+
+No Contracts, C03 wire, verifier, consumer, runtime or content-domain change is
+required by this repair. The fixed nine-input corpus passed owner and independent
+execution, with canonical/proof/manifest equality for the previously passing
+base-member root. The independent 611-record affected replay preserves 152 output
+files across eighteen existing fixed-PE publications byte for byte. Keep those
+observations separate from the ten-source owner replay that produced new PE
+revisions and from the two original producer import exceptions.
+
+Public method Origins support the recorded method-row joins. The public field
+Origins have no binary payload in this corpus; the separate reflection inventory
+supplies their physical tokens. Do not strengthen that evidence by inventing
+token-bearing field origins. No new admission controls, generic-null conclusion,
+method-generic coverage or BCL-member credit follow from these class-owner inputs.
+Task state and product authorization remain unchanged.

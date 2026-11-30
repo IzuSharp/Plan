@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `fa5cce8d2715d1ef1be3e6cdc93af939a34a3331`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `c2ac675137d7fbb6fbcad6c4c932a5313627d0ff`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature

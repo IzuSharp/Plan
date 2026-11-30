@@ -3,9 +3,64 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.18. Date: 2026-11-30.
+Revision: 3.19. Date: 2026-11-30.
 
-## Seventh reviewed clean-environment technical publication
+## Eighth reviewed clean-environment technical publication
+
+Design [c2ac675137d7fbb6fbcad6c4c932a5313627d0ff](https://github.com/IzuSharp/Korda-Design/tree/c2ac675137d7fbb6fbcad6c4c932a5313627d0ff/docs/korda-react),
+tree `44c45b30c7d38c3aeb69c82b6ebe9e9f410c787f`, records the exact generic declaring-owner repair and its
+independent fixed-PE execution. This Plan revision follows `0c690ed0e1ba7203d5541c6f91d03279b10654be` and
+pins all 77 normative Markdown files and the graph to the actual Design commit.
+The public contract, 75 planned-candidate states, authorization flags and
+dependency topology remain unchanged.
+
+| Research question | Reviewed result | Acceptance boundary |
+| --- | --- | --- |
+| Cross-module generic owners | The inherited base-method route passes; derived-method and own-field imports raise two actual internal multiple-match exceptions. Declared-only lookup under the exact declaring generic definition and module/token pair repairs both. | Legal-PE producer defects before C03; FieldKey uses the same repair but is not a third independently observed failure. |
+| Repaired fixed-PE execution | Owner and independent nine-record runs agree across native .NET and both static JS formats. Method Origins and closed field references retain their exact owners. | Three roots with three inputs each; no method-generic method. Field tokens come from separate metadata, not null public field binary origins. |
+| Existing affected obligations | Independent 611-record fixed-PE replay passes. All 152 compared artifacts across eighteen publications are byte-identical to the preceding interface candidate. | Existing records and artifact comparisons add no new input or BCL member credit. Unchanged standalone numeric, scalar-BCL, Worker and toolchain campaigns are not claimed as rerun. |
+| Fresh source replay | Ten existing generic/collision source records pass with newly emitted PEs; Modules without Origins and the separate Entries array remain equal. | New physical revisions retain their own identities. No unexplained PE digest change is assigned an unobserved cause. |
+| Recovery after completed execution | Retained source definitions and observations support the formal record; three source hashes and recovered provider pins match. | Original temporary compiler and raw outputs were lost. Historical hashes do not establish availability, replay or acceptance of a reconstructed core. |
+
+No BCL keys or rows are added: the historical union remains 529/524. Complete
+sources, ordered inputs, algorithms, before/after outcomes and receipt identities
+are preserved in Design. Temporary implementations and raw outputs remain outside
+the document repositories. The older twenty-one independent object controls
+remain unexecuted; existing controls and positive programs do not replace them.
+
+### Next connected work after the eighth publication
+
+1. Reconstruct the shared research pipeline from the unchanged public contracts
+   and reviewed algorithms. Give regenerated Contracts, Producer, independent
+   Verifier and static JS consumer/runtime fresh source/binary/recipe identities.
+   Rebuild actual C# fixtures and compare the same new PEs across native and both
+   generated formats; do not transfer the old core's historical regression credit.
+2. Execute the prepared typed generic null-this routes through that current
+   pipeline. Preserve exact call/callvirt ordering, body effects and typed
+   parameter/result boundaries. Source locals optimized away by Roslyn do not
+   establish typed IL-local coverage. Keep native preparation and generated
+   execution distinct, and record any actual refusal or failure at its stage.
+3. Continue precise generic constraints, reference CFG/call-return lifetimes and
+   constructor EH from a verified finite profile. Keep general virtual dispatch,
+   variance, default/static-abstract members and constrained/boxed receivers
+   separate until exercised. The earlier independent object-admission gate stays
+   open; positive runs and owner self-controls do not replace it.
+4. Continue actual strongly typed package calls and callbacks through public
+   C03 and the shared compiler. Use the existing public native-call/delegate
+   contracts, with binding compilation, original npm behavior, registration and
+   generated execution separately observed. Begin from a finite subscribe,
+   callback and returned-unsubscribe sequence before broader selector algebra.
+5. Continue Full Stack from the occurrence-bound native policy and verified
+   ancestor admission. Broader graphs, generated async/EH, resource ownership and
+   HTTP/browser transport require their own execution. Preserve original provider
+   failures and the selected repeated-selection semantics.
+6. Retain the complete language/BCL, React and Linux build/debug/package register.
+   Repeat scopes affected by shared changes and identify untouched historical
+   results honestly. The recorded browser block does not prevent CLR/Node work.
+   Continue after this publication and CI; neither grants full research acceptance
+   or product implementation authority.
+
+## Seventh reviewed clean-environment technical publication (historical)
 
 Design [fa5cce8d2715d1ef1be3e6cdc93af939a34a3331](https://github.com/IzuSharp/Korda-Design/tree/fa5cce8d2715d1ef1be3e6cdc93af939a34a3331/docs/korda-react),
 tree `bca1c27f98cf92cb10065e628aa7fd4e22b2b5f3`, records exact managed interface identity/dispatch, one original
