@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.3.0 candidate contracts**, publication pin `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
+Implement Design **0.3.0 candidate contracts**, publication pin `951a69f222c0bb055627a2451c12303242a3a3de`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B08/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -241,3 +241,110 @@ serialization branches and the large InputData OutOfBoundsRegression suite were
 inspected but are not executed by the authored matrix. Those tests, ref-return APIs,
 other comparer/types/hosts and the full packet acceptance remain obligations.
 Status, ownership, dependencies, publication pin and authorization are unchanged.
+
+## E18 original HashSet source and exact facade continuation
+
+Design `bcl-implementation-round3.md` §18 and `bcl-validation-round3.md` E18 record
+an independently accepted authored-input closure of the original pinned Runtime
+HashSet<T> bodies. Review SHA-256 is
+`fdfb775c29a53362c429ad01d2e43833581a4a882f9580f1815778fed794cf9e`.
+The reviewer executes all 158 requests against the same C# PE in native .NET and
+both generated outputs, with complete equality for 131 returned records and 27
+managed exception records, and zero residual frames. A separate isolated replay
+of 38 overlapping requests checks process-order behavior; it is not 38 additional
+inputs or an official-test suite.
+
+The source extractor selects 49 normalized member records and retains 47 after
+excluding the serialization constructor and AlternateLookup declaration. Nested
+Entry/Enumerator declarations are included in that count. All 42 private HashSet
+method definitions and 166 source-family definitions remain unshadowed; the public
+facade cannot supply collection answers. Thirty of 32 registered exact facade keys
+are observed. Explicit ICollection<T>.Add and HashSet's nongeneric
+IEnumerable.GetEnumerator are registered but unobserved and require separate
+acceptance controls. Neither these counts nor 158 inputs grant member-row credit.
+The current direct member join remains 460 keys to 455 rows.
+
+### Original algorithm and dependency implementation requirements
+
+1. Keep the original capacity/empty/comparer/enumerable constructor chain,
+   Initialize, ConstructFrom, AddIfNotPresent, FindItemIndex, GetBucketRef, Remove,
+   EnsureCapacity, Resize and TrimExcess bodies. Use source one-based buckets,
+   stored hashes and removed-next encoding -3-oldFreeHead. Preserve free-slot
+   reuse, live-entry enumeration order and TryGetValue's original stored value.
+   Ordinary growth uses stored hashes without invented comparer callbacks.
+2. Preserve source mutation/version differences. Successful new insertion updates
+   the version; duplicate insertion preserves the stored value. Remove, Clear and
+   capacity growth do not acquire an added enumeration invalidation. Actual
+   trimming retains the source version change. RemoveWhere calls the predicate
+   through its exact managed slot and counts only removals that still succeed
+   after the callback. Retain callback throws and reentrant mutation observations.
+3. ConstructFrom must distinguish dense source-array cloning from sparse
+   reconstruction and retain effective comparer checks. Six public constructor
+   signatures route to the original generated constructor bodies. The research
+   facade unwraps exact public HashSet carriers only; a derived HashSet's
+   ConstructFrom shortcut and other variance/derived carrier shapes remain
+   unadmitted. Product support requires their exact dispatch and fresh controls.
+4. Bind full public signatures to the concrete generated source methods and carry
+   closed T through value copies and enumerator adapters. Typed Enumerator copies
+   must have independent value state; the set/storage identity remains shared.
+   A native JS Set/Map cannot implement the collection algorithm. Private wrapper
+   identity maps are adapters, not replacements for source lookup or iteration.
+5. Reuse the actual E16 hashing/casing/storage dependencies and the E17 Int32 guard,
+   ThrowHelper and List construction dependencies with explicit source/closure
+   joins. The accepted packet verifies 40 dependencies and 38 unchanged frozen
+   files. Int32 guard use does not establish every numeric static-interface type.
+   Preserve managed callback counts, raw NaN payloads and signed-zero fields.
+6. Implement Array.Clone as an exact typed SZ-array storage primitive: allocate
+   the same element type and length and shallow-copy each element through the
+   shared value-copy/store policy. Primitive/value cells copy independently;
+   reference fields and nested array references retain their original aliases.
+   Multidimensional and nonzero-lower-bound arrays need their own adapter contract.
+7. Resolve the four reached enumeration resources from the fixed neutral-English
+   CoreLib source resource file. Preserve exact source throw timing and messages
+   for failed version, not started, ended and invalid enumeration state. This
+   bounded resource closure does not implement general localization/formatting.
+   Compare the complete original exception records; do not erase Message or
+   replace the original caller with an observer that hides its differences.
+8. Retain the per-T empty enumerator singleton and original MoveNext/Current/
+   Dispose state transitions. In the isolated 38-request process, the two empty
+   message controls observe 'Enumeration has not started. Call MoveNext.' In the
+   ordered 158-request process they observe 'Enumeration already finished.'
+   Earlier constructors enumerate the singleton; Dispose does not reset it.
+   Recreate both process orders and compare their separate native oracle records.
+
+### Required reconstruction and remaining branch gates
+
+Rebuild the authored request matrix from the C# fixture and ordered generator in
+Design E18. Keep the original 112 requests and their complete observation domain;
+append 38 enumeration/clone/message controls and eight Single controls. The first
+112 caller bytes and native results are unchanged across the three publications.
+
+| Group | Requests and required observations |
+|---|---|
+| Basic Int32 operations | 20: five counts × two seeds × holes on/off; free-list reuse, capacity/trim, enumeration and stored-value lookup |
+| Constructors | 36: six constructor/source cases × counts 0/3/20 × sparse on/off; array/List/enumerable and dense/sparse HashSet paths |
+| String and custom Int32 comparers | Six each; default/Ordinal/OrdinalIgnoreCase with null cases, and two equality moduli with constant hashes and normal/hash-throw/Equals-throw paths |
+| Double and original enumeration | Four Double raw-bit/default-comparer controls and 27 count/mutation enumeration combinations |
+| Predicates and guards | Three predicate/reentrancy cases and ten complete argument/guard observations |
+| Supplement | 27 further enumeration observations, five shallow-clone controls and six exact-message controls |
+| Single supplement | Eight: two raw-bit patterns × four comparer forms, including source-defined bit-sensitive callbacks |
+
+Retain the initial 103 mismatches on the original 112 inputs, including 21 message
+differences caused by empty resource substitutes. Their repeated original same-PE
+failure records remain evidence; the additional observer does not turn them into
+passes. The final comparison closes them through the actual dependencies/resources
+and includes every original message. Preserve the clone fixtures for primitive
+cells, a covariant String array, a struct holding a reference, nested arrays and
+an empty array, plus default/custom floating comparer callback counts.
+
+The trace reaches ordinary HashSet growth and trimming but zero
+RandomizedStringEqualityComparer.Create calls; its one HashStorage seed call does
+not prove a HashSet threshold transition. E16's accepted Dictionary rehash does
+not close this HashSet branch. Require actual HashSet collision-threshold tests,
+set algebra beyond UnionWith, CreateSetComparer, alternate lookup, serialization,
+large allocation and concurrent mutation, plus original official HashSet tests.
+Other derived/variance/host profiles and the two unobserved facade keys remain
+explicit obligations. The review re-extracts the source and executes the bounded
+matrix; it does not freshly run the full compiler/source-map publication gate.
+No new public member join, product acceptance, dependency edge, publication pin or
+task-status change follows from E18.

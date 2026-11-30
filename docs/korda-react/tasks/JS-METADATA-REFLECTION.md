@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
+Implement the proposed 0.3.0 declaration contracts from Design `951a69f222c0bb055627a2451c12303242a3a3de`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -201,13 +201,13 @@ identity and virtual slots. JS-LOCATIONS remains the storage/box owner.
    successor filters use the complete explicitly selected owned set. Keep emitted
    generic bodies unchanged; no user method, constructor or hash callback is run
    for discovery.
-5. Deduplicate identical resolved contexts. Detect recursive expansion of the
-   same method definition into strictly containing type arguments. The private
-   producer records these as deferred requirements. Product admission must either
-   provide the required runtime layout dictionary or diagnose the unsupported
-   profile before execution; it must not silently omit a required row or claim
-   that the CLR input is invalid. Broader dictionary support remains a separate
-   tracked completion condition.
+5. Deduplicate successfully scanned resolved contexts. Use the position-aware
+   formal-variable flow and composed wrapping-cycle rule in the continuation
+   below; an all-argument containment heuristic incorrectly rejects finite swaps
+   and constant resets. Deferred paths do not mark a context completed. Product
+   admission must provide an admitted runtime layout route or diagnose the missing
+   profile; it must not silently omit a required row or declare legal CLR method
+   recursion invalid. Broader dictionary support remains separately tracked.
 6. Merge all selected modules explicitly: owned type/method identities are unique;
    external headers and closed layouts admit structurally identical duplicates
    once and reject inconsistent rows. A layout-aware profile requires a table in
@@ -242,3 +242,103 @@ native execution, and header counts across the groups must not be added as uniqu
 types. Both emitted variants must preserve the complete returned/error records
 and zero residual EH frames. Retain source/PE/host/helper joins and transitive
 publication freshness before and after the actual consumer run.
+
+## Finite discovery and open layout fact production
+
+Design `language-implementation.md` §20 and `language-validation-round3.md` §30
+continue the earlier closed-layout producer with position-aware finite discovery,
+open TypeDef templates and independently measured native alignment. Implement the
+metadata contract below without executing user code or changing the eager generic
+method/type IR. Producing a template, including one for an unsupported shape, does
+not authorize its runtime use. Factory execution and its independent acceptance
+remain separate evidence from these producer obligations.
+
+### Position-aware discovery and completed-context policy
+
+Capture the open method definition's references and its closed metadata scan in
+matching order. Define each context vector as declaring-type arguments followed
+by method arguments. For each source/destination formal position, record no edge,
+a direct parameter edge, or an edge beneath a type constructor. Closed constants
+have no dependency; equal instantiated values do not identify formal positions.
+Compose matrices along the actual call path, preserving a wrapping edge whenever
+any participating edge wraps. For every ancestor with the same method definition,
+stop that metadata-discovery path only if the composed graph has a cycle containing
+a wrapping edge. Permutations and constant resets are finite. A mixed path can
+have an expanding composed cycle even when each individual transformation does not.
+
+Use Runtime RecursionGraph.AddDependency/HasExpandingCycle for the formal-variable
+and cycle reasoning; do not transplant its parent/interface declaration rejection
+policy onto legal recursive method bodies. The pass may defer an unbounded family
+without declaring the C# invalid. No fixed depth limit substitutes for the graph.
+Only successfully admitted/scanned contexts belong to the completed set. Deferred
+contexts must not mark that set; a later finite path can scan the same context and
+remove its deferred record. Validate reference shape/definition matching before
+publishing successful processing, and abort a failed scan without publishing
+partial metadata. Both seed and successor ownership checks use the complete
+selected-module set, not only the entry assembly.
+
+### Additive template and alignment records
+
+Emit two separately identified arrays in every selected module, including empty
+arrays. Preserve existing closed valueLayouts and all eager executable IR.
+
+| Record field | Required producer meaning |
+|---|---|
+| Template key/definition and genericArity | Same owned open generic value TypeDef key with full assembly scope; total arity includes enclosing-type parameters |
+| layout, pack and declaredSize | Actual TypeDef layout flag and raw ClassLayout metadata; preserve raw Pack=0 and distinguish metadata Size from physical size |
+| isByRefLike and InlineArray facts | Actual TypeDef/attribute metadata, including unsupported consumer profiles; no support inference from table presence |
+| overridesEquals, overridesGetHashCode and hashMethod | Exact Object virtual slots; hidden methods and generic/unrelated overloads do not qualify |
+| fields | Instance fields only, in strictly increasing valid FieldDef token order `0x04000001..0x04ffffff`; key/name/open TypeRef/metadataToken and an explicit offset only for Explicit layout, otherwise null |
+| Open TypeRef | Parameter position and owning TypeDef, nested arguments and element information; nested Outer<T>.Inner<U> retains both parameters and their real owner |
+| Alignment key/alignment/authority | An independently measured native alignment for each existing closed reference-free value row; no fabricated alignment for reference-containing or excluded byref-like values |
+
+Produce templates directly from owned TypeDefs, excluding enums and nongeneric
+definitions. Do not guess new closed instantiations to manufacture an open row.
+For alignment, use a host-owned Sequential, Pack=64 probe with `byte Prefix; T Value`
+and compute the address difference to Value using local/field-address IL. Pack 64
+is the pinned native DEFAULT_PACKING_SIZE. Check a power of two in 1..64; do not
+infer alignment from sizeof, maximum visible field width or a predicted factory
+answer. The probe invokes no user constructor/hash/equality/initializer. Native
+closed size/offset facts retain their separate established producer route.
+
+Merge all selected modules by full identity. Require both arrays in every module,
+accept equivalent keyed duplicates, reject conflicts and unowned/wrong-definition/
+wrong-arity templates, and compare field identity/open type/order with the actual
+owned TypeDef. Reject repeated, out-of-range or wrong-table FieldDef tokens and
+invalid Sequential offsets. Alignment rows must refer to existing closed
+reference-free rows, be valid native alignments and cover every eligible row.
+Reject orphan rows, missing alignment and alignment attached to a GC-containing
+row. Duplicate table insertion order may change the final array order; compare
+keyed contents while keeping every pre-existing merged array unchanged.
+
+### Required producer and composition controls
+
+Reconstruct original32, supplement23 and alternate-path4 as 59 requests in both
+single-PE and three-PE forms. Preserve the old and finite-only result stages. The
+finite/physical-size baseline still has nine demands for growing closed layouts;
+NoLayout controls establish that expansion alone is not a failure. Add the
+42-request proof from fourteen families at depths 0/1/2, including nonaligned
+Size=5/7 children and generic declarations, Pack=1, Boolean/enums, empty/nested
+values, InlineArray, real override and hidden-slot cases. Before the factory,
+its preserved baseline is 14 equal records, 26 KJS.ValueHashLayout failures and
+two KJS.PhysicalLayout failures per PE form/output; do not weaken those inputs.
+
+Independently measure 24 native types in each PE form with a separately declared
+OracleProbe<T>: return actual sizeof(T), native field-address alignment and wrapper
+size. Include Sequential Size=5 with alignment4/wrapper12, Explicit Size=13 with
+alignment8/wrapper24, Pack=1 byte+Int64 size9/alignment1/wrapper10 and generic nested/
+InlineArray/phantom/override values. These are native measurements, not generated
+JS execution of the unsafe measurement probe. Include Zed-before-Alpha field names
+to expose accidental alphabetical ordering and nested parameter-owner controls.
+
+Retain all seventeen producer mutation refusals and the equivalent-duplicate
+acceptance; add token values from another metadata table, zero RID and the two
+valid range boundaries to the field-token integrity controls. Include the
+explicit `valid token + 2^32` control: a bitwise table-byte test must not coerce an
+out-of-range Number into a valid token. Preserve prior RID-zero and wraparound
+acceptance failures as regression evidence. Check native facts without consulting
+the runtime factory. Preserve the earlier equivalent-duplicate
+checker correction as instrumentation history. A required final join compares
+exact-row priority, factory demand and failure-cache behavior through actual C#
+consumers; source/record checks alone do not certify that runtime stage. Pins,
+public wire versions, graph ownership and task status remain unchanged.

@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [72bb20aaf9f48ec89b44aa493c679e9bcbd35265](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [951a69f222c0bb055627a2451c12303242a3a3de](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design

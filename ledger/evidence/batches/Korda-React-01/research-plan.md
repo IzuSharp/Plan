@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.9. Date: 2026-11-29.
+Revision: 3.10. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -94,7 +94,9 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    hash/layout, live-memory, dynamic invocation, pinned-clear and field/expression
    cases now have a fresh combined 8,547-execution regression. Preserve the
    fifteen PE-profile and nine source refusals; they do not establish a universal
-   CLI rejection policy. Recursive expanding generic layouts, full dynamic
+   CLI rejection policy. Extend the separately reviewed on-demand Sequential
+   layout factory to its remaining managed-layout/public-C03 categories; do not
+   reschedule the completed 59/20/42 private profile as missing. Full dynamic
    optional/params/accessibility/SetIndex/operator rules and broader reflection/
    expression/Portable IL composition need their named source-backed controls.
 2. Continue original BCL member/body closure from the exact 460-key/455-row join.
@@ -106,8 +108,12 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    Keep its five excluded official profiles, E17's two inherited constructor
    profiles and three large-allocation tests explicit. Other encoding, culture,
    Regex, time/calendar, set/concurrent and host/crypto branches remain required.
-   Queue/Stack 412 and Dictionary434 already pass the combined core; do not
-   schedule those completed dependency repairs as missing work.
+   Queue/Stack412 and Dictionary434 already pass the checkpoint-eight core. E18's
+   original HashSet158 and dependency controls are separately complete on that
+   frozen baseline. Continue its unobserved facades, original official suites,
+   broader set algebra and actual HashSet threshold rather than repeating closed
+   repairs. Any migration to the later layout-factory core needs a fresh affected
+   publication and complete provider closure.
 3. Extend C10 from the actual configured instance and effective-contract factory
    records, keeping one compiled activation/cache/exception owner. The affected
    E04/E05/E06/E07 publications now pass fresh composed-core native/Node/Chromium
@@ -129,7 +135,81 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    no semantic result, CI pass or research review authorizes product execution,
    main push, merge, release or deployment.
 
-### Resumed checkpoint: completed repairs and explicit integration
+### Ninth checkpoint: original HashSet and runtime physical layouts
+
+This increment continues the published Design 72bb20aaf9f48ec89b44aa493c679e9bcbd35265
+and Plan d4ca3b9e763f7a6766f26b5a33d41805d494f1ba. Earlier publications retain their
+exact compiler/provider identities. The original-HashSet and runtime-layout
+candidates now have separate source, execution and independent-review records.
+
+| Research line | Completed bounded result | Remaining gate |
+| --- | --- | --- |
+| Original HashSet E18 | 158 ordered requests = original 112 + 38 dependency + eight Single controls; 131 results and 27 complete exceptions agree in native and both JS variants. Independent execution also repeats the isolated 38. Original 103-difference baseline, selected source spans and unchanged native records remain preserved. | No official HashSet suite or new member-row credit; two registered facades unobserved, other set algebra, derived carrier constructor fast paths, alternate keys, serialization and HashSet collision threshold remain open. |
+| Physical size and exact primitive keys | Sixteen physical controls plus twelve prototype-name controls; unchanged new PE demonstrates 9 failures, then 3 after only sizeof Map, then zero after both size and memory Map repairs. The independently accepted physical-v2 keeps native field extent separate from hash contribution. | General raw aggregate storage, noncanonical Boolean bytes and arbitrary address/lifetime behavior remain separate. |
+| Finite generic metadata discovery | Parameter-position direct/wrapped flow and successful-context tracking repair finite permutations/reset/alternative-path discovery. The original 59 requests retain nine valid runtime-created layout requirements before the factory. Both hosts and twelve imports are independently reproduced. | No semantic depth cutoff, no claim to a maximal finite prefix of every growing graph; broader public C03 admission remains required. |
+| Templates and on-demand factory | Original 59, deeper 20 and new layout 42 pass in both PE shapes and both JS variants. Native probes independently check 184 (PE closure, closed key) rows and 398 field observations. The reviewer actually executes 242 native / 484 JS requests; four extra empty closed types remain separate. | Factory profile is owned, reference-free, non-byref-like Sequential generic values; open Auto/Explicit, GC-containing and broad external construction remain unaccepted. |
+| Composition and refusal boundaries | Fresh imports execute physical28 and hash129; retained static JS with one exact import rebound executes memory359 against fresh native. A separate full three-source publication passes strict42 and complete before/after closure gates. Each shape/output rejects 23 transport mutants and accepts three controls, each twice. | The memory route is not fresh emission. Previous collection/Full Stack/Browser and 8,547-execution publications are not relabeled as new-core reruns. |
+
+The producer join's original RID-zero and 2^32-wrap acceptance is retained; its
+v2 joins reject both. The separate factory originally accepted RID zero, while
+already rejecting 2^32 wrap; its final predicate is a safe integer in the valid
+one-based FieldDef range. Complete-success caching, failed-parent retry and
+independent child-cache retention are specified separately from hash eligibility.
+The original invalid-exact-size harness expectation is also preserved: hash
+rejects first in the unchanged caller, then a direct sizeof check independently
+rejects the damaged size. No native expectation is weakened.
+
+Design's language implementation §20, validation §30, BCL implementation §18,
+validation E18 and ninth review checkpoint contain reproducible rules, exact test
+definitions and independent evidence identities. JS-TYPE-DISPATCH,
+JS-METADATA-REFLECTION, JS-MEMORY-SPANS, JS-HASH-COLLECTIONS and JS-BCL consume those
+requirements. The latest increment adds no declaration/version changes or new
+member credit: 460 direct keys / 455 rows, 206 target types / 11,076 declarations /
+1,544 accessors and the language association strata are unchanged.
+
+Factory checkpoint b2400d15b3f927a2e5c9d2da2de5fac423afa222e154db43005416748f720aa4
+is accepted by independent review
+5583dd777c68248bf59c210a9dabf7e254c57141d334c88cdf7766d01c8bfa98;
+its full-source publication provenance is
+33e56ce825d62b88473e789b4dc3a3dc12bf8b315641c70ef098df375135e8ca.
+The review's actual 242/484 behavior, native geometry and cache/empty executions
+are separate from its record/identity audit of owner physical28/hash129/memory359
+and publication42. E18's independent review is
+fdfb775c29a53362c429ad01d2e43833581a4a882f9580f1815778fed794cf9e.
+
+All 75 tasks remain planned_candidate with implementation_authorized=false. The
+74 start / 438 acceptance / 506 combined edges, twenty-node longest path and full
+75-task terminal reachability remain unchanged. Product implementation, main
+push, merge, release and deployment remain outside this research authorization.
+
+### Published ninth Design checkpoint
+
+The reviewed Design increment is published at
+[`951a69f222c0bb055627a2451c12303242a3a3de`](https://github.com/IzuSharp/Korda-Design/tree/951a69f222c0bb055627a2451c12303242a3a3de/docs/korda-react),
+content tree `a4dbd39ffc61db73a77c8e90fd59b651734cd9fc`. The remote tree exactly
+matches the reviewed local committed tree. The actual committed Design PR diff
+selects zero checks under the existing ordinary-prose registry;
+[Documentation CI succeeded](https://github.com/IzuSharp/Korda-Design/actions/runs/46386518070)
+for that published head. The existing Design PR #25 remains open and unmerged.
+
+All 77 normative Plan Markdown files and the task graph pin that actual Design
+commit. The preceding Plan head is d4ca3b9e763f7a6766f26b5a33d41805d494f1ba;
+the containing Plan commit is identified by its ordinary Git history. Pin
+propagation changes no task state, authorization, dependency edge or semantic
+body. The substantive task changes belong to the five named packets above; the
+two maintained records carry revision 3.10 and explicit historical boundaries.
+
+Independent document review
+`b654dec8c77697cc73ff8616d79973039082edeb8c6a6ad42691cfbe86b3f991`
+accepts ten Design and seven Plan files before this final pin/publication-section
+update. It checks 197 relative links/anchors, exact source/review identities,
+unchanged inventories and the complete task graph, with no unresolved must-fix.
+The final pin delta receives a separate review. Document CI and these bounded
+research conclusions do not establish whole-language, BCL or product acceptance.
+Only formal documents are published; local experimental and review artifacts
+remain outside the repositories and external storage.
+
+### Eighth resumed checkpoint: completed repairs and explicit integration (historical)
 
 At resumption the actual remote heads were Design
 `8a7754388976442d3530a4d7825ed927d332a089` and Plan
@@ -169,7 +249,7 @@ PRs remain unmerged, all 75 tasks remain planned_candidate and unauthorized, and
 the task DAG and complete target scope are unchanged. Full research acceptance is
 still incomplete.
 
-### Published resumed Design checkpoint
+### Published eighth Design checkpoint (historical)
 
 The reviewed Design increment is published at
 [`72bb20aaf9f48ec89b44aa493c679e9bcbd35265`](https://github.com/IzuSharp/Korda-Design/tree/72bb20aaf9f48ec89b44aa493c679e9bcbd35265/docs/korda-react),
@@ -179,8 +259,8 @@ checks under the existing ordinary-prose registry, and exact-head
 [Documentation CI succeeded](https://github.com/IzuSharp/Korda-Design/actions/runs/46373920432).
 The original Design PR #25 remains open and unmerged.
 
-All 77 normative Plan Markdown files and the task graph now pin that actual Design
-commit. The preceding published Plan head is
+At checkpoint eight, all 77 normative Plan Markdown files and the task graph
+pinned that actual Design commit. The preceding published Plan head was
 `d74aec563f089ba8df772988c2595d3306408ff2`; the commit containing this section is
 identified by its normal Git history, avoiding a self-referential commit field.
 All 75 tasks remain planned_candidate and implementation_authorized=false.
@@ -198,10 +278,10 @@ all task bodies, declaration/member boundaries, graph nodes and authorization.
 Documentation routing and exact-head CI do not establish complete language, BCL,
 ecosystem or product acceptance.
 
-The next independent private increments investigate original HashSet source
-bodies and finite versus expanding generic layout discovery, including actual
-nested physical-size controls. They retain their own failures, candidate hashes
-and review obligations; none is included in this accepted composed publication.
+The original HashSet, physical-size and generic-layout work was outside this
+checkpoint-eight publication. Its later independently reviewed outcomes appear
+in the ninth checkpoint above; neither stage changes the other's source, failure
+or compiler identity.
 
 ### Checkpoint-seven continuation baseline (historical)
 

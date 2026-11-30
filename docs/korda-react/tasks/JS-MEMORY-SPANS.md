@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
+Implement the proposed 0.3.0 declaration contracts from Design `951a69f222c0bb055627a2451c12303242a3a3de`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -167,3 +167,102 @@ native/dual-JS execution of 63 publications / 8,547 executions per output on the
 reviewed combined core. Its source/record/replay review scopes are explicit;
 original private publications retain their identities. Future product integration
 and any subsequent changed core still require their affected acceptance gates.
+
+## Physical size and demand-driven generic placement
+
+Implement Design `language-implementation.md` §20 and
+`language-validation-round3.md` §30 together with the metadata and type-dispatch
+owners. Physical storage size, native alignment and hash-packing contribution
+are separate facts. The independently reviewed physical-size v2 repair is
+`64ea6eb26af4303e156a0288fe341c909396bce488bcfde0791c628f9fcbddab`.
+Its two corrected lookups and the later open-template factory are distinct
+changes; factory execution requires its own native/generated and independent
+acceptance evidence. Neither result changes the task's implementation authority.
+
+### Size and storage classification
+
+Use explicit primitive widths and the declared Linux x64 reference/pointer slot
+width of eight. A reference slot's width is not the referenced allocation size.
+For an admitted value type, use the complete positive physical size supplied by
+the shared layout resolver. Do not substitute declaredFieldSize,
+declaredStorageSize, a sum of visible fields or the nested-value hash contribution
+one. Reject an unknown or invalid required size with its exact type identity;
+byref-like values remain a separately admitted profile.
+
+Use Map or an equivalent explicit own-key store in both the physical primitive
+size table and the memory primitive-specification table. Correcting only sizeof
+leaves a second error if memory classification treats an inherited property as a
+primitive DataView specification. The v2 correction preserves all fifteen scalar
+size entries and fourteen memory-specification entries; it changes no entry's
+width or existing storage algorithm. Legal global types named toString,
+constructor and __proto__ must follow their actual structured-value path.
+
+Structured array byte offsets use the existing element-index route, dividing by
+the actual element sizeof and checking alignment. Preserve typed field access and
+array-store checks after selecting the element. This rule does not admit arbitrary
+byte reads/writes over structured values or invent a DataView layout for them.
+Keep the prior live primitive-byte-view contract and typed location identity.
+
+### Placement from owned open metadata
+
+An exact closed native row has priority. If present but invalid, it must fail at
+the responsible integrity/physical-size boundary; do not silently replace it with
+a template. For an otherwise unknown closed reference-free Sequential generic
+value, consume the owned TypeDef template and separately measured native child
+alignment from JS-METADATA-REFLECTION. The initial factory profile does not derive
+Auto, open Explicit, reference-containing or byref-like layouts.
+
+1. Validate scoped definition/arity, complete substitution, instance field
+   key/name/type and original ordering. Require strictly increasing FieldDef
+   tokens in `0x04000001..0x04ffffff`, with no zero RID or other metadata table.
+   Sequential template offsets must be null. Validate true Object virtual slots
+   and InlineArray metadata without invoking those methods.
+2. Resolve every child's actual physical size and alignment. Primitive/enum
+   widths use their real representation; exact closed value children require
+   their independent native alignment row. A parent's Pack limits field
+   alignment, not the child's size. Preserve raw Pack=0 in metadata and apply
+   pinned DEFAULT_PACKING_SIZE=64 during placement; other admitted Pack values
+   are powers of two through 128.
+3. In metadata order, align the running offset to min(child alignment, effective
+   Pack), place the full child extent, and retain the maximum admitted field
+   alignment. Check every aligned offset, extent and sum against UInt32 layout
+   arithmetic and the pinned CLR FieldDesc offset limit where applicable. Do not
+   reorder fields or derive alignment from the child's total size.
+4. With nonzero metadata Size, use max(Size, field end) without an additional
+   tail-alignment round. With zero Size, align the final field end to the aggregate
+   alignment. Floor the completed extent at one; preserve a larger nonzero
+   metadata Size even for an empty value. An admitted InlineArray has one real
+   field and its declared positive length multiplies the completed base extent,
+   with overflow and field-descriptor-limit checks.
+5. Record physical size, alignment, field offsets and full field extents. Keep the
+   storage sum and hash-packing sum separate: an ordinary nested value contributes
+   one to the pinned hash-packing test while occupying its full physical extent.
+   InlineArray's source-defined hash/Equals refusal remains independent of a
+   successfully computed physical size.
+6. Use the shared scoped resolver/cache, not a memory-specific duplicate layout
+   algorithm. Invoke no user constructor, initializer, Equals or hash callback to
+   measure storage. Publish a derived row only after complete validation, clear
+   its active marker on failure, and expose copied diagnostic snapshots. A failed
+   parent has no partial row; already completed child rows may remain valid.
+
+| Required control | Exact discriminator |
+|---|---|
+| Original sixteen physical requests | Primitive widths, nested/packed/explicit/empty/InlineArray/nullable/enum/reference storage, pointer strides and initialization counters retain all original results |
+| Three prototype-like global names × four operations | Actual C# direct sizeof, Pack=1 envelope, managed-array second-element field access and stackalloc pointer stride; all twelve native/generated records agree |
+| Same PE under old, runtime-only and two-lookup corrections | Preserve nine, three and zero differences per output respectively; the three intermediate array failures are real System.IndexOutOfRangeException observations |
+| Six transport negatives through real callers | Exact KJS.PhysicalLayout refusal with target type key and zero frames; these mutated metadata controls are not six new native C# semantics |
+| Nonaligned metadata Size and independent alignment | Size=5/7 children and a closed Explicit Size=13, alignment8 child retain native placement; field-sum or sizeof-as-alignment guesses fail these controls |
+| New closed Sequential, Pack=1 and generic InlineArray values | Compare actual native size/alignment/field extents with derived rows, including nested owner parameters and checked extent arithmetic |
+| Malformed FieldDef RID/table/order, valid token + 2^32, Pack/Size or missing child alignment | Deterministic integrity/profile refusal without a partial parent cache row; valid token endpoints remain admitted only with matching metadata |
+| Size-before-hash, hash-before-size and repeated failing InlineArray calls | Physical cache use does not create a successful hash/Equals cache entry or suppress subsequent source-defined failures |
+| Unknown, byref-like, reference-containing and open Auto/Explicit demand | Use an already admitted exact route or reject the unsupported derivation profile; do not claim universal layout or host coverage |
+
+The physical-v2 reviewer actually repeated the 28 positive requests, both historical
+failure stages and six negatives in both outputs, and freshly imported/re-emitted
+the two small PE inputs. Its 359-request memory regression was an identity/source/
+record audit: the owner freshly executed native .NET and rebound each original
+static JS output's single runtime import in memory. No new import/emission of those
+nineteen publications or full compiler/source-map publication gate is credited to
+that regression. Retain the earlier R3-L18 and shared-composition gates separately.
+Future changed storage/layout composition must run its affected controls with the
+same PE and complete observations before product acceptance.

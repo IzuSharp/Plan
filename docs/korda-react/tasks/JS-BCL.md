@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.3.0 from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.3.0 from Design `951a69f222c0bb055627a2451c12303242a3a3de`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -323,3 +323,84 @@ including alternate lookup, serialization and the large InputData sequence, rema
 unexecuted. Other generic types/comparers, ref-return and host profiles retain their
 owners and explicit remaining tests. This aggregate consumes the hash shard's
 reviewed evidence; it does not implement or duplicate its algorithms.
+
+### Original HashSet source closure without new member credit
+
+BCL-R3-E18 supplies independently reviewed execution of 158 authored public-C#
+requests: the unchanged original 112, an additional 38 enumeration/Array.Clone/
+message observations and eight raw Single/comparer controls. All 131 result records
+and 27 complete top-level exception records match native and both JS outputs,
+with zero per-request frames. The reviewer also reruns the overlapping 38 in fresh
+runtimes to preserve the specified singleton-order difference. It re-extracts the
+fixed source and audits dependencies; it does not perform another full source
+compile/source-map publication. The initial same-PE v1 failures remain historical
+record evidence, not a passing gate.
+
+Consume Design `bcl-validation-round3.md`, section "BCL-R3-E18: Original HashSet
+bodies and typed dependency closure", and the corresponding implementation section.
+The independent review SHA-256 is
+`fdfb775c29a53362c429ad01d2e43833581a4a882f9580f1815778fed794cf9e`;
+final source/publication provenance is
+`0c59e056f383cdedf8438b59ce8983276fdff11839b586bbbaa50caec7e52767`.
+This aggregate consumes JS-HASH-COLLECTIONS' source algorithms and the existing
+collection/type/location/memory owners' exact contributions. It neither duplicates
+those algorithms nor changes task dependencies, pins or planned-candidate status.
+
+1. Resolve the six exact HashSet<T> constructors and the Design-listed content,
+   capacity, CopyTo, RemoveWhere and enumeration signatures to original generated
+   HashSet bodies. Preserve public carrier identity, closed generic arguments,
+   typed Enumerator copying/boxing, out locations and exact interface slots.
+   Remove competing old linear-set bindings from the composed input manifests;
+   reject a contribution that shadows a private HashSet algorithm with a helper.
+2. Retain the original constructor's comparer-selection and ConstructFrom branches,
+   original AddIfNotPresent/FindItemIndex/Remove chains, stored hashes, free-list
+   encoding, TryGetValue stored-element identity and source version policy.
+   Exact public-carrier unwrapping is the admitted constructor boundary; a derived
+   HashSet or a wider variance profile needs separate source/slot evidence.
+3. Carry the E16 original hash/comparer/Marvin/UTF-16/empty-enumerator dependencies,
+   E17 original Int32 guards/leaves and List constructor/storage dependencies, and
+   their declared exact host/storage boundaries through the ordinary resolver.
+   Missing ThrowIfLessThan<Int32>, ThrowIfNegative<Int32>, List(IEnumerable<Int32>)
+   or Array.Clone must identify that exact dependency and owner, not become a
+   default return or a general HashSet capability label.
+4. Admit Array.Clone only with the typed SZ-array shallow-copy primitive and the
+   five native/generated storage controls. A new array retains runtime element
+   type and length; values copy with managed semantics and reference aliases stay
+   shared. Keep multidimensional and nonzero-lower-bound arrays outside that
+   adapter's demonstrated scope. Array.Clone is a storage dependency, not a set
+   implementation or inferred admission of every Array member.
+5. Retain the four pinned neutral-English enumeration resources and their original
+   throw sites. Join full type/Message records for the unchanged original inputs.
+   Do not erase the original 21 empty-Message differences by weakening the fixture,
+   changing expected text or comparing only exception category. Other localization
+   and formatting requirements remain separate contributions.
+6. Preserve shared SZGenericArrayEnumerator<T>.Empty state per closed T and runtime.
+   The fresh isolated 38-request batch reports NotStarted for two empty Current
+   calls; after the original 112, the ordered 158 stream reports Ended for those
+   same two calls because earlier MoveNext changed the singleton index. Both orders
+   require their actual native/dual-JS equality. Do not reset shared state between
+   requests, count the overlap as additional coverage, or treat different process
+   orders as one comparison lane.
+7. Keep raw Single/Double NaN payloads and signed-zero observations intact through
+   custom/default comparers, TryGetValue, enumeration, typed copies and removal/
+   reinsertion. Custom comparer counters, argument logs, throwing callbacks and
+   RemoveWhere's reentrant/partial-mutation behavior are semantic observations.
+   Preserve the original 103 first-observed v1 failures and the actual dependency
+   repairs as separate evidence, even when the final 158 pass.
+
+| Evidence quantity | Admission rule |
+|---|---|
+| 49 extracted / 47 retained source records | Selection includes fields, properties and nested declarations; it is not a public-method or official-test count |
+| 42 compiled HashSet definitions / 166 audited source-family definitions | Verify no algorithm shadowing; declaration counts do not prove every method or branch executed |
+| 32 registered / 30 positively observed public facade keys | Explicit ICollection<T>.Add and HashSet's nongeneric IEnumerable.GetEnumerator remain unobserved; exact row admission still needs its own direct/slot/overlap join |
+| 40 module dependencies / 38 unchanged frozen files | Check the complete provider-import closure and concrete revisions, not just the root manifest |
+| 158 authored requests and an overlapping isolated 38 replay | Zero original official HashSet test methods and zero new public-member-row credits |
+| One seed initialization / zero randomized-comparer creations | Retain conditional dependencies, but do not infer the HashSet collision-threshold path from startup or from E16's separate Dictionary controls |
+
+No new direct member join was prepared. The cumulative named-publication inventory
+stays **460 exact called keys / 455 declaration rows**, with target scope unchanged.
+Required remaining work includes the original official HashSet suite, set algebra
+beyond UnionWith, CreateSetComparer, alternate lookup, serialization, large
+allocation/concurrent-mutation profiles, the HashSet randomized threshold and
+unadmitted derived/variance cases. This finite source result does not satisfy the
+whole HashSet contract or the aggregate's product acceptance gates.

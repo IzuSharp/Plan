@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.3.0 declaration contracts from Design `72bb20aaf9f48ec89b44aa493c679e9bcbd35265`.
+Implement the proposed 0.3.0 declaration contracts from Design `951a69f222c0bb055627a2451c12303242a3a3de`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -215,7 +215,82 @@ identity differs. All generated requests must finish with zero EH frames.
 
 Consume the metadata task's actual multi-PE Envelope<T> test after layout union,
 including boxed/unboxed relations, reference callback counts and same-name scope
-separation. Missing closed layouts must fail explicitly. Expanding generic layout
-dictionaries, arbitrary framework hash providers, opaque physical-address hashes
+separation. If neither valid exact facts nor an admitted template supplies a
+required layout, fail explicitly. Broader generic layout dictionaries, arbitrary
+framework hash providers, opaque physical-address hashes
 and public C03 layout admission remain separately tracked work; the bounded
 research result does not grant those capabilities or authorize implementation.
+
+## Closed generic layout demand and cache separation
+
+Implement the continuation in Design `language-implementation.md` §20 and
+`language-validation-round3.md` §30 together with JS-METADATA-REFLECTION and
+JS-MEMORY-SPANS. Metadata discovery supplies facts and deferred requirements;
+this task preserves the canonical closed descriptor, exact substitution context
+and hash/Equals slot decisions when an operation demands a layout. The private
+physical-size correction has independent review
+`64ea6eb26af4303e156a0288fe341c909396bce488bcfde0791c628f9fcbddab`.
+That review does not accept the later runtime template factory or the complete
+generic dictionary implementation. Admit factory execution only through its
+separate source, native/generated controls and independent review in Design §30.
+
+1. Keep declaring-type parameters followed by method parameters as distinct
+   ordered positions, including their owners. Consume the discovery pass's
+   position-aware substitution graph; equal closed argument values do not merge
+   formal variables. Direct flow, flow beneath a type constructor and constants
+   remain distinct. A deferred expanding path must not poison the completed set
+   for a later finite path to the same context. No global generic depth cutoff or
+   all-argument containment test becomes a language restriction.
+2. Resolve layout by full scoped closed identity. An exact native row wins before
+   any derived row or template. A damaged exact row must produce the responsible
+   integrity/physical-size error; do not silently repair it with a template. If
+   no exact row exists, use only a compatible owned open value TypeDef template
+   with the exact generic arity and parameter ownership. Unknown definitions,
+   unresolved type parameters and missing required facts remain explicit gaps.
+3. Share one layout resolver between physical sizeof consumers and default-value
+   hash/Equals. Its result contains physical size/alignment, ordered field
+   offsets/extents and separate hash strategy facts. The factory's initial
+   profile is reference-free Sequential generic values under Linux x64; consume
+   exact closed native child facts and their separately measured alignment.
+   Byref-like fields, managed byrefs, reference-containing unknown layouts and
+   open Auto/Explicit derivation need their own implementation and tests.
+4. Validate each substituted field against the owned TypeDef: exact key/name/type,
+   instance-only membership, original order, null Sequential offset and valid
+   strictly increasing FieldDef tokens in `0x04000001..0x04ffffff`. Validate arity,
+   Pack/Size, InlineArray metadata and actual Object Equals/GetHashCode virtual
+   slots. Hidden new-slot methods and overloads never become overrides because
+   their names match. A template is a metadata description, not a trust bypass.
+5. Keep physical layout caching separate from the existing fast hash/Equals
+   eligibility cache. Mark a closed key active during construction; reject a
+   recursive value-field layout and clear that marker in finally. Publish a
+   derived row only after every field and final extent validates. A failed key
+   must leave no partial row or checked hash entry; independently completed child
+   rows may remain valid. Return copies from diagnostic snapshots so a caller
+   cannot mutate the cache.
+6. Layout construction may inspect descriptors and supplied native facts, but
+   must not invoke user constructors, field initializers, Equals, GetHashCode or
+   reflection callbacks. Type interning and layout demand do not trigger cctor
+   execution merely to discover a size. Retain the original closed-type static
+   initialization and public/internal InlineArray hash-cache rules independently.
+7. Use Map or an equally explicit own-key store for all size/classifier/descriptor
+   lookup tables. Legal global C# names `toString`, `constructor` and `__proto__`
+   must select their actual type or missing-layout path, never an inherited
+   JavaScript property. Keep same-named types from different assemblies distinct.
+
+| Required control | Observation to retain |
+|---|---|
+| Swap/rotation/permutation and constant-reset recursion | Formal-position flow admits finite reachable contexts; a closed depth-six value is not rejected by a guessed recursion limit |
+| Mixed composed cycle and alternate independent path | Compose every matching ancestor path; defer a wrapping cycle without marking it successfully scanned, then admit the same context reached through a finite path |
+| Grow/GrowMutual/Mixed/Anchored/ARecursive demand versus NoLayout | A legal expanding method family is not a CLR-invalid declaration; only an actual unresolved layout demand needs the factory/profile boundary |
+| Exact row plus conflicting or invalid template | Exact row remains authoritative; damaged exact facts are not silently replaced by a new derived answer |
+| New closed wrappers, Pack=1, Size=5/7 and generic InlineArray | Physical extent uses actual child size/alignment; ordinary nested value contribution one remains local to hash packing |
+| Hash-before-size, size-before-hash and repeated failing InlineArray operations | Physical layout demand does not warm a successful hash cache or convert repeated source-defined failures into success |
+| Constructor/hash callbacks with counters and same-name scoped values | Discovery/layout construction adds no user calls and preserves type/scope/cache separation |
+| Bad FieldDef token/order, arity, open field type or recursive field graph | Deterministic integrity/profile refusal with no partial derived cache row and no leaked active marker |
+
+Reproduce single-PE and three-PE forms with the original C# bodies and unchanged
+expected records. Keep finite discovery, template/alignment production, physical
+helper correction and factory composition as distinct evidence stages. The
+metadata-only producer's missing-layout failures are retained discriminators;
+they must not be relabeled passing because the later factory exists. No status,
+public declaration version, dependency edge or product authorization changes.
