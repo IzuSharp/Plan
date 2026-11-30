@@ -1,6 +1,6 @@
 # JS-DEBUG — Preserve C# source origins through maps and real debugger sessions
 
-Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [533308dc8b654465bfef2ef54d1d7b6932fb44ce](https://github.com/IzuSharp/Korda-Design/tree/533308dc8b654465bfef2ef54d1d7b6932fb44ce/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; the final immutable Design
@@ -124,5 +124,53 @@ invalidating script-ID-specific ranges. Reload visibly resets application state.
 Diagnostic tier flags narrow the observation but do not prove an engine defect:
 warm jitless/no-sparkplug controls pause, while no-lazy/no-opt/no-maglev do not.
 Disabling JIT is not the product fix. An accepted/bound breakpoint remains distinct
-from a confirmed mapped pause. Keep late attach without reload open until a
-separate normal-flags repair and regression demonstrate the required behavior.
+from a confirmed mapped pause. The unassisted late-attach route remains negative;
+the following separately tested profile adds an explicit recovery without reload.
+
+## Round-three versioned warm-attach recovery
+
+TG-R3-10 preserves the installed TG09 bundle/map and establishes a bounded
+post-binding HeapProfiler.collectGarbage recovery on Linux Chromium
+158.0.8127.0, reported revision df5c5abe6527926adf7ebf8540a8e6a0f9df7945,
+V8 15.8.62. Official Chromium DEPS selects V8
+50e276f4a8110c6458b7a8db41bd0ab91298741d. The exact source inventory and inference
+boundaries are in Design toolchain-debug-sources.md; the adapter algorithm is
+toolchain.md §9.6. This remains planned_candidate research evidence, not product
+implementation authorization.
+
+Implement the recovery within the existing session adapter ownership:
+
+1. Verify artifact, map, debug ABI, exact host profile and current script identity.
+   Bind original-source breakpoints and retain separate bound/confirmed states.
+   A code path that has not run is not a demonstrated missed hit.
+2. Offer an explicit recovery action for a running debug session. Await one GC
+   request after binding. Explain that it can affect weak-reference/finalizer
+   timing and pause latency. Do not run it while holding a user breakpoint pause,
+   silently resume the page, or replace completion with a delay.
+3. Confirm only after the next intended application execution actually pauses at
+   the accepted C# origin with valid typed storage. Do not automatically repeat
+   arbitrary user calls; a diagnostic invocation needs an owned fixture or the
+   developer's intended action. No hit remains unconfirmed, not silently accepted.
+4. Tie pending operations to session/script/artifact generations. Navigation,
+   HMR, cancellation and detach invalidate stale responses. Preserve unrelated
+   breakpoints and retain the explicit reload/rebind fallback when this profile
+   is unavailable or fails.
+
+Independent six-strategy replay and eighteen randomized timing controls show
+that GC/native-entry preparation restore the selected installed source pause;
+waiting, no-op CDP traffic and extra calls do not. Native-function breakpoint
+tricks, disabling JIT/baseline tiers and retaining every executed closure are
+diagnostics, not product algorithms. The normal-flag extraction of two unchanged
+generated Core expressions also reproduces the failure; a separate handwritten
+reduction requires an explicit forced-tier/GC-order profile. Do not generalize
+this to all nested functions or claim a proven engine root cause.
+
+Acceptance must preserve the actual sequential result: before-GC pause counts
+0/12/26/25 become 14/12/26/25. This is one demonstrated recovery followed by four
+source/variant checks with 77 post-recovery pauses, not four independent repairs.
+Both twelve-request vectors remain equal before/after under the original TG09
+uncaught-message normalization. Strong fixture/function/Map/typed-array/captured
+identities and a DOM listener survive; a strongly retained WeakMap key does not
+prove unchanged weak reachability. Other browser builds, Node Inspector, ongoing
+async work and arbitrary weak-reference-sensitive application state retain their
+own acceptance gates.

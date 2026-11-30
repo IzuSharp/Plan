@@ -1,7 +1,7 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.5, 2026-11-29. Earlier checkpoints below retain their historical scope.
+Revision 3.6, 2026-11-29. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
 ## Round-three restored baseline and active closure work
@@ -280,6 +280,60 @@ Neither isolated candidate changes the stable compiler above until composition
 and affected independent replay. Remaining BCL, dynamic, wire, ecosystem and
 tooling coverage stays open. All 75 product tasks remain planned candidates with
 implementation_authorized=false and the same dependency topology.
+
+## Round-three checkpoint six: versioned debugger recovery
+
+The reviewed Design increment is 533308dc8b654465bfef2ef54d1d7b6932fb44ce, content tree
+b262d1992c43526206a33ed018bec648331a4fb7. The existing Design PR remains open and unmerged.
+The graph and all normative Plan packets consume that immutable revision.
+This increment publishes the completed debugger study while the independent
+compiler, BCL and public-wire-consumer experiments continue.
+
+TG-R3-10 leaves the original TG09 installed bundle and composed source map
+unchanged. On Linux Chromium 158.0.8127.0 / V8 15.8.62, enabling breakpoints after
+warming still initially misses. Post-binding awaited GC, or a diagnostic native
+function breakpoint, restores actual C# pauses; waiting, no-op protocol calls
+and additional ordinary invocations do not. The product plan uses an explicit,
+versioned GC action for a running debug session, followed by a real mapped pause
+on the next intended application execution. It preserves script generations,
+unrelated breakpoints and the explicit reload/rebind fallback.
+
+The complete replay has sequential before counts 0/12/26/25 and after counts
+14/12/26/25. There are 77 post-recovery pauses across four checks, with only the
+first demonstrating a repair in that context. Both twelve-request vectors are
+unchanged under the existing TG09 uncaught-message normalization. The same
+strong object/function/Map/typed-array/captured identities and DOM listener
+survive; weak reachability, finalizer timing and arbitrary application latency
+are not promised unchanged.
+
+Independent review replays the original harness, decodes all 59,576 source-map
+lines and joins the reported browser revision to official Chromium DEPS and its
+exact V8 source pin. Normal-flag extraction of two original generated Core
+expressions reproduces the failure; strong retention of their executed closures
+prevents it. A different handwritten reduction requires explicit baseline flags
+and GC order. This narrows the mechanism without claiming a universal minimal
+reproducer or a proven engine defect. Full reconstruction and source links are
+in Design toolchain-validation-round3.md and toolchain-debug-sources.md.
+
+The fifth checkpoint's exact remote heads were Design
+7b5dfab070687dbcfd1c09b0ca375a1b04a645aa and Plan
+7f91fa06866eb6e5c8153252b1595564e61f9147. Both document workflows succeeded:
+[Design run 46326629548](https://github.com/IzuSharp/Korda-Design/actions/runs/46326629548)
+and [Plan run 46326828014](https://github.com/IzuSharp/Plan/actions/runs/46326828014).
+Plan's seven selected checks and 54 self-tests completed locally in 25.42 seconds.
+These are document-structure results, not new semantic acceptance.
+
+Stable runtime 500064e2d57b1671274f68ccef30f15101d41a1739ca95f64110aa733475bc83,
+body lowering 36b4cb383f738cb90f54293781da4b450d4059f21441078427464a36db00f7a1
+and the checkpoint-five host remain unchanged. The isolated field/expression
+candidate independently replays 2,507 requests per variant with complete raw
+equality, but four of twelve later constant-cache controls still fail in that
+recorded candidate. Native behavior caches repeatedly used boxed-struct constants
+per lambda invocation; the candidate's per-access read is being repaired. No
+shared-core merge or TimeSpan completion follows from the earlier passing subset.
+The public C10 record consumer has its own active independent review and is not
+claimed as published acceptance here. All 75 tasks remain planned_candidate with
+implementation_authorized=false, and full research acceptance stays open.
 
 ## Final round-two reviewed baseline
 

@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 533308dc8b654465bfef2ef54d1d7b6932fb44ce](https://github.com/IzuSharp/Korda-Design/tree/533308dc8b654465bfef2ef54d1d7b6932fb44ce/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.3.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.

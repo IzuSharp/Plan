@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [7b5dfab070687dbcfd1c09b0ca375a1b04a645aa](https://github.com/IzuSharp/Korda-Design/tree/7b5dfab070687dbcfd1c09b0ca375a1b04a645aa/docs/korda-react), candidate contracts 0.3.0.
+Design baseline: [533308dc8b654465bfef2ef54d1d7b6932fb44ce](https://github.com/IzuSharp/Korda-Design/tree/533308dc8b654465bfef2ef54d1d7b6932fb44ce/docs/korda-react), candidate contracts 0.3.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.3 candidate; use the final graph pin.

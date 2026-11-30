@@ -3,7 +3,7 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.5. Date: 2026-11-29.
+Revision: 3.6. Date: 2026-11-29.
 
 ## Round three: restore, reproduce and close remaining research
 
@@ -109,10 +109,38 @@ corpus replaces, rather than adds to, that subset for coverage totals.
    the now installed native-binding package and executed lifecycle subsets.
 4. Continue SDK/watch/cache/debug integration and package-upgrade boundaries.
    TG09 and N11 now execute general and native-binding installed consumers;
-   warm browser attachment without reload remains a recorded failure. Preserve
-   cold-start and explicit-reload routes and each Kotlin row's exact scope.
+   TG-R3-10 now has an independently reviewed, version-specific post-binding GC
+   recovery without reload. Preserve the original unassisted failure, the
+   normalized runtime-vector boundary, cold-start and explicit-reload routes,
+   and each Kotlin row's exact scope. Other hosts and ongoing async workloads
+   still need their own evidence.
 5. Independently review each connected increment, run applicable document CI,
    publish maintained conclusions and reconcile immutable Design/Plan versions.
+
+
+### Sixth checkpoint: versioned debugger recovery
+
+TG-R3-10 retains TG09's original failed warm attachment and adds independently
+reproduced recovery on the exact reported Linux Chromium/V8 build. Awaiting GC
+after binding restores the first missed source check; subsequent checks cover
+four source/variant positions with 77 post-recovery pauses. The last three
+already hit before their own GC, and the runtime vectors retain TG09's uncaught
+message normalization. Strong retained state and a DOM listener survive the
+experiment, without a guarantee about weak references, finalizers or latency.
+
+Actual installed-artifact timing/location controls, normal-flag extracted JS
+reproduction, closure-retention controls and a separately flagged handwritten
+reduction accompany the exact upstream source study. The product plan uses an
+explicit running-session recovery and later actual source-hit confirmation. It
+does not silently replay application actions or claim a proven engine patch.
+
+The shared compiler remains at the checkpoint-five stable hashes. The newer
+field/expression candidate's 2,507-request replay is separate from twelve newly
+added constant-cache controls, four of which still fail per variant in that
+recorded candidate. Those failures require further repair before shared
+composition and the pending TimeSpan replay. An actual public C10 record
+consumer experiment is also under independent review; it does not yet replace
+E04's published direct-entry evidence. The complete research gate remains open.
 
 ### Second checkpoint: evidence-driven contract and integration closure
 

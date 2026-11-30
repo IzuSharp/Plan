@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `7b5dfab070687dbcfd1c09b0ca375a1b04a645aa`; JS-C07 0.2.0 in Design
+Design revision: `533308dc8b654465bfef2ef54d1d7b6932fb44ce`; JS-C07 0.2.0 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
