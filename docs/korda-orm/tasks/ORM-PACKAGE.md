@@ -14,6 +14,20 @@ IDs, exercise them as private component fixtures and run the public scenario
 through the aggregate archive. The promotion gate checks the exact tested archive
 hash and rejects any public dependency on a private Korda component.
 
+Test the public archive with one matching NuGet import pair,
+`buildTransitive/Korda.Orm.props` and `buildTransitive/Korda.Orm.targets`.
+Verify all three adapter identities and all four profile candidates are registered
+and the analyzer and host each activate once. Invoke the schema tool using
+`dotnet exec` on the DLL under `tools/net11.0/schema/` in that restored
+archive and exercise offline help, validation and generation. Its runtime config,
+deps file and dependencies travel with the tool. Standalone tool installation
+below exercises the private component only.
+
+Keep a pure-core fixture with the same ID and version as the public aggregate
+in a separate feed and cache. Validate the final archive's SHA256 on restore
+and once more at the promotion gate. The pure fixture cannot substitute for the
+public archive at either step.
+
 ## Fixed package boundary
 
 Use the graph-pinned Design architecture, `implementation-spec.md`,
