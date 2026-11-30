@@ -383,7 +383,14 @@ a profile or decide SQL support independently of Frontend/shared rules.
 
 1. Emit the original evaluation groups and their typed frozen tokens in source
    order. Preserve overwritten captures, selected branches and terminal arguments.
-   Evaluate Session/profile at its original operation boundary.
+   Evaluate Session/profile at its original operation boundary. For a caller-owned
+   session or effectful getter, dispatch through Execution's exact
+   `OrmSession.MatchesCompiledProfile(OrmSession?, SqlProfile)` entry point.
+   Create each cached comparison profile from the pure provider factory with
+   the candidate metadata and keep its provider rules. Exercise one getter call
+   on a native hit and frozen replay, a metadata-only miss, null/disposed and
+   pre-cancelled terminals. Before the Execution ABI is present, keep the
+   proved factory/local path and record the missing dependency for this case.
 2. Emit a finite exact-identity dispatch over admitted candidate profiles and the
    already evaluated variant. A hit uses the existing static CompiledQuery/Command
    and generated factory with zero runtime AST/render/layout construction.
