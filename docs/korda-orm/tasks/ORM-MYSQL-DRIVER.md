@@ -199,9 +199,10 @@ The driver's object Value boundary boxes value types; no no-boxing claim is made
 Register the built-in result codecs `cast.int16.checked` and
 `cast.int32.checked`. The first accepts only logical int16 with short/short?, the
 second only int32 with int/int?. The expression/dialect emits CAST AS SIGNED;
-MySQL and MariaDB expose its result as signed Int64. ValidateResult uses Execution's
+MySQL exposes its result as signed Int64. MariaDB 11.8 exposes signed INT or
+BIGINT according to the operand, including signed INT for CAST(32767 AS SIGNED). ValidateResult uses Execution's
 effective read-ID rule, so a member without an attribute consumes the column ID.
-ValidateReaderColumn permits that signed Int64 representation only for these
+ValidateReaderColumn checks the family-specific signed wire representation for these
 explicit IDs, and BindReader returns one cached delegate that applies DBNull
 policy, calls GetInt64, then `checked((short)value)` or `checked((int)value)`.
 Overflow is TYPE-005 retaining OverflowException; required DBNull is MAP-003;
