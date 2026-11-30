@@ -154,7 +154,12 @@ rules and cannot run concurrently against a leased root.
 1. Add `KordaOrmPrepareSchemaInputs` before
    `GenerateMSBuildEditorConfigFileShouldRun`. Identify exactly the enabled Korda
    schema AdditionalFiles assigned to physical generation. Save their original
-   generation metadata and validated input identity in private items.
+   generation metadata and input identity in private items. Capture the declared
+   namespace-based SchemaId and the SHA-256 of the original bytes in SchemaInput.
+   Recheck both in the independent host, validate with SchemaSnapshotCodec, and
+   record its canonical fingerprint in the analyzed-schema result. Test a valid
+   reformatted snapshot whose byte hash differs from its canonical fingerprint.
+   Ordinary consumers do not need to supply precomputed metadata.
 2. For a non-design-time enabled build, stage `KordaOrmGeneration=None` on those
    schema AdditionalFiles and forward it through the existing
    `CompilerVisibleItemMetadata` mechanism. Normal attributed DTO generation and
