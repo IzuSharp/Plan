@@ -1,6 +1,6 @@
 # Task-06 outstanding precompiler work
 
-At [Korda `6931a468`](https://github.com/IzuSharp/Korda/commit/6931a468134acc32b50675935edae7db0d4d6011), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
+At [Korda `b65cb35e`](https://github.com/IzuSharp/Korda/commit/b65cb35e86af4c14f173e4358f7c6c8c13070b78), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
@@ -17,22 +17,22 @@ The unnumbered packet revisions still apply, including A02 parameter presentatio
 
 ## Exact signature inventory
 
-The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **320 bound SQL signatures and 10,798 missing**. Its 348 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,964** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
+The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **330 bound SQL signatures and 10,788 missing**. Its 358 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,954** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
 
-The complete list is reproducible from the [pinned verifier](https://github.com/IzuSharp/Korda/blob/6931a468134acc32b50675935edae7db0d4d6011/eng/orm/catalog/verify.py) and the committed [language catalogue](https://github.com/IzuSharp/Korda/tree/6931a468134acc32b50675935edae7db0d4d6011/src/Orm/Language/Catalog). Run these commands from the product checkout at the snapshot commit.
+The complete list is reproducible from the [pinned verifier](https://github.com/IzuSharp/Korda/blob/b65cb35e86af4c14f173e4358f7c6c8c13070b78/eng/orm/catalog/verify.py) and the committed [language catalogue](https://github.com/IzuSharp/Korda/tree/b65cb35e86af4c14f173e4358f7c6c8c13070b78/src/Orm/Language/Catalog). Run these commands from the product checkout at the snapshot commit.
 
 ```sh
 python3 eng/orm/catalog/verify.py --strict --missing-bindings missing-bindings.json
 sha256sum missing-bindings.json
 ```
 
-At this snapshot the verifier writes the full report and exits 1 for incomplete coverage. Its SHA256 is `46e90796df2a5d809451678b19afdc685c0933e5ea49ab6e82f4b8f3216fdd59`. Each row identifies the assembly, declaring type, method, generic arity, complete parameters, return type and associated operations/families. To recover the four-profile subset, use the four committed profile files. For each profile collect the operation IDs with at least one Native or Emulated availability entry. Intersect the four sets and select every missing signature with any operation in the intersection.
+At this snapshot the verifier writes the full report and exits 1 for incomplete coverage. Its SHA256 is `2fdc45182f0b38befd36fc50604e8afbb80c6d2d0b57453c8859312dff91f83d`. Each row identifies the assembly, declaring type, method, generic arity, complete parameters, return type and associated operations/families. To recover the four-profile subset, use the four committed profile files. For each profile collect the operation IDs with at least one Native or Emulated availability entry. Intersect the four sets and select every missing signature with any operation in the intersection.
 
 The table lists all 58 families with a missing signature. Each pair gives the number missing and the number with a four-profile route **within that family**. Families can share a CLR identity. The totals above count each identity once.
 
 | Family group | Missing / four-profile route |
 | --- | --- |
-| A | A00 89/89, A01 520/518, A02 119/114, A03 47/45, A04 61/61, A05 130/130, A06 77/57, A07 182/182 |
+| A | A00 89/89, A01 520/518, A02 109/104, A03 47/45, A04 61/61, A05 130/130, A06 77/57, A07 182/182 |
 | D | D01 322/161, D02 47/16, D03 156/70, D04 93/60, D05 164/74, D06 141/53, D07 141/131, D08 49/22, D09 40/23 |
 | E | E00 29/29, E01 640/638, E02 113/113, E03 340/322, E04 288/184, E05 478/412, E06 16/16, E07 136/88, E08 92/92, E09 69/59, E10 176/102, E11 155/72, E12 9/4, E13 293/186, E14 85/36, E15 12/1 |
 | M | M01 456/388, M02 137/136, M03 78/70, M04 331/25, M05 31/5, M06 10/10 |
@@ -48,6 +48,8 @@ The separate jOOQ inventory at [3.21.10](https://github.com/jOOQ/jOOQ/commit/3c5
 - D01/D05 candidate `fa2213e2` adds four constant-string DROP entry bindings, ToCommand and two execution terminals. Its private Korda.Orm archive `3d45cd020c3c34aec20e8a54328857588ca46e366d931cdc40fe4297a9787a0d` executed in Linux x64 Native AOT. Direct ADO.NET, compiled code and ordinary sync/async DDL returned -1 on PostgreSQL 18.7 and 0 on SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. Recreating the view and table after each path proved that both commands ran. Dynamic identifiers and opaque commands still use their documented diagnostics. Additional DDL builders, statement options and multi-statement paths remain open. [DDL PR](https://github.com/IzuSharp/Korda/pull/215)
 
 ## Integrated evidence and remaining consumer gates
+
+Ten concrete A02 Value/Literal overloads for SByte, Byte, Int16, UInt16 and UInt32 integrated at `b65cb35e`. Four-profile host tests compared renderer output and capture descriptors. A rewritten Linux SQLite Native AOT consumer exercised compiled and fallback reads at width boundaries. Nullable and BigInteger compiler recipes, mixed generated projections and other A02 forms retain separate evidence requirements. [Product #193](https://github.com/IzuSharp/Korda/pull/193) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46623017382/job/142566946444)
 
 Q01 fixed SELECT degrees 2–22 integrated at `6931a468`. The host compares every degree on four profiles against ordinary SQL, shape and aliases. A private SQLite Native AOT consumer reads a heterogeneous row, preserves reversed named arguments and tests the first failing schema initializer. This covers generated non-null physical columns of one relation. Computed, nullable, variable and multi-relation projections remain open. [Query compiler](https://github.com/IzuSharp/Korda/pull/205) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46620904908/job/142560802494)
 
