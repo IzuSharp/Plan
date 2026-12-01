@@ -356,7 +356,7 @@ CREATE TABLE fk_value(tenant INTEGER,id INTEGER,
 | --- | --- |
 | SQ01 | Same logical slot twice creates p0/p1; Int64 extrema/NULL/text-with-apostrophe-and-NUL/blob round-trip; output direction and unknown codec rejected |
 | SQ02 | INTEGER 0/1 maps Boolean; INTEGER2 fails TYPE-005; TEXT "123" is not silently Int64; wrong initial or later mixed storage fails MAP-002 |
-| SQ03 | Canonical decimal999.99, UUID, date, local/UTC microsecond timestamps round-trip; Decimal(5,2)1000/1.001, wrong kind and extra tick fail before send |
+| SQ03 | Canonical decimal999.99, UUID, date, local/UTC microsecond timestamps round-trip; Decimal(5,2)1000/1.001, wrong kind and extra tick fail before send. Read a rendered `currentInstant()` through the same UTC codec and compare it with a stored instant. |
 | SQ04 | SQL NULL / JSON null / JSON string "null" remain different; malformed/uninitialized JSON and missing converter fail |
 | SQ05 | Explicit rollback/savepoint/rollback-to/release uses SqliteTransaction; borrowed transaction survives session disposal |
 | SQ06 | Pre-cancel sends no command; inspect capabilities false/false; no test claims running native SQL was interrupted by Cancel |
