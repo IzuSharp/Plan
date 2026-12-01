@@ -1,10 +1,93 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.25, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.26, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed managed/native exception publication
+## Current reviewed associated-native-error publication
+
+Design [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react),
+tree `ab143ef389b54021a55e16621b6b3097f04ad760`, publishes the fifteenth reviewed increment after the
+completed environment reset. This Plan revision follows
+`d6bf3d619ecbb6add85e93e5bea0f2a2e32f3b8f`. All normative tasks and the graph
+pin the actual Design commit. All 75 tasks remain `planned_candidate`,
+`implementation_authorized` is false, and the graph retains 74 start edges,
+438 acceptance edges, 506 distinct edges and a 20-node longest path.
+
+Plan 3.25 at the preceding commit passed Document CI
+[46576193150](https://github.com/IzuSharp/Plan/actions/runs/46576193150).
+The new Design publication passed Documentation CI
+[46578664058](https://github.com/IzuSharp/Korda-Design/actions/runs/46578664058).
+Both existing PRs remain open and unmerged. Document checks validate repository
+consistency and do not establish final research or product acceptance.
+
+Design `runtime-associated-native-errors-round4.md` contains the complete new
+fixture, host data factory, four schedules, frozen source ownership, full outcomes
+and reproducible byte identities. One newly compiled fixture reuses the existing
+C07/C06/binding/provider closure and the final managed/native core. Its actual
+three-module C03 has seventeen methods, seven managed bodies, five EH regions,
+two roots, 1,004 expressions and 31 fixture fields. One unchanged final-Verifier
+invocation accepts it, with nineteen proof artifacts and stable admission pins.
+
+The main generated callback invokes original mergeState with a retained faulting
+view. Inner native failure creates an exact opaque System.Exception wrapper.
+A01 rethrows it through native code and reimports the same strongly retained
+wrapper; A02 also rethrows from the outer catch and restores the original raw
+Error directly to the host. A03 consumes the wrapper and returns normally. A04
+creates a distinct DivideByZeroException through the actual fixture Divide body,
+then preserves that replacement through the native callback and outer arithmetic
+filter/catch. The first wrapper and its native cause remain separately observable.
+
+The first consumer and all eight fresh targets pass. Per format: four records,
+eight roots, sixteen callback bodies, 65 managed-body entries, 87 helpers,
+sixteen native invocations, 311 EH events, 210 interop events, eighteen
+foreign-error events and 128 final typed field reads. Ordinary and compact
+outputs match the pre-emission complete source/physical-region plan. Each case
+has one ownKeys trap, no nested callback, the already-committed outer state,
+successful original off and drained execution stacks/subscription roots.
+
+One CLR process executes only the same-PE Divide(3)/Divide(0) subpaths. Two native
+probes execute original-package rethrow/swallow and state observations. These
+reference projections are not whole-program CLR native-call implementations.
+The associated error's live strong reference is deliberate; no GC timing or
+cross-runtime identity result is claimed. Failing returned release is not tested
+by these successful off calls.
+
+All 453 input pins and eleven publication/specification pins remain stable.
+The actual target receipt is
+`a72a2b4704a281cb1007977d37bf34091c3dc0f8a5939b7867e10cc96fca946e`.
+Independent read-only review of all eight raw observations passes 1,612 assertions
+over 495 assets, including exact fields/references, barrier and cleanup ordering,
+source loads, complete pin sets and unchanged observation snapshots. Its receipt is
+`8d5c53b9e7cdc4b20512089e9f2f543404c46b9e6beb5feb52d437b9a21c5862`.
+The native recipe remains
+`222ed28a149323c9a53e0aaa16fb51d1d5b78a25abd0b55fd1ff2cd1725ef94c`;
+the final Verifier remains
+`b08a4a3cae349f41edcd9af960e43e1954ab30c2dbebbfb6ce1e4e6a4d4c9c42`.
+
+The only real preparatory failure is an upstream pin-array reader mismatch before
+candidate creation: zero consumers and targets. Its original bytes and actual
+failure are preserved; only the reader and failure-archive pin inventory are
+corrected. No semantic input, core, event expectation or target action is changed.
+Each target returns twelve verified source files; the separate consumer jsesc
+disk-only row retains its narrower evidence label.
+
+The prior 118-record current-core evidence remains valid under its own exact
+publications. This increment changes no core, contracts, provider or historical
+BCL accounting and does not rerun the old corpus. The 529-key/524-row BCL union
+is unchanged. Formal algorithms, sources, tests and conclusions are persisted;
+raw results, temporary compilers, bindings and generated output are not uploaded.
+
+Continue the prepared pure-managed generic/constructor/original-Tuple composition,
+first obtaining actual metadata, same-PE CLR rows and the frozen Producer's result.
+Then implement only demonstrated missing gates with independently reviewed
+constraint, InterfaceImpl and constructor dataflow controls. In parallel, continue
+actual returned-native-callable failure with truthful native source/typing; never
+alter original off to manufacture a provider result. Broader reference lifetimes,
+all necessary BCL and language branches, strong React Props and generated Full
+Stack transport remain active. A publication checkpoint is not a stopping rule.
+
+## Fourteenth reviewed managed/native exception publication (historical)
 
 Design [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react),
 tree `8797edde66acae1c54963ab65379d28a3ee3dc28`, publishes the fourteenth reviewed technical increment after

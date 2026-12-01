@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`,
+Implement JS-C03/05 version 0.2.0 from Design `6908579f9fddcdab82d9d515a970f8242380910d`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -212,4 +212,12 @@ Retain the original two-phase managed search/unwind mechanism while composing fo
 The two new initializer inputs separately exercise cleanup, replacement and cached failed access. Four native inputs exercise normal merge, same-managed-error round trip and two actual package errors. Their evidence does not cover wrapper reuse after export, host raw-cause restoration, native replacement/finally, arbitrary Error subclasses or realms, primitive thrown values, async EH or concurrent/cyclic/generic initializers. Those remain explicit current-core gates.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round associated native error composition
+
+Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
+Implement the recorded associated-error route without collapsing raw native identity, managed wrapper identity and replacement identity. A live strongly retained wrapper must survive callback export and later import as the same object; a root rethrow restores its raw cause after managed cleanup. A newly created managed arithmetic replacement remains distinct from the retained wrapper and has no manufactured native association. Preserve exact barrier exits before outer search and keep source code location, event-prefix evidence and final drained snapshots explicit.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

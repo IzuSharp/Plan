@@ -3,9 +3,87 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.25. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.26. Date: 2026-11-30 (America/Los_Angeles).
 
-## Fourteenth reviewed clean-environment technical publication
+## Fifteenth reviewed clean-environment technical publication
+
+Design [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react),
+tree `ab143ef389b54021a55e16621b6b3097f04ad760`, records associated native errors through nested generated
+callbacks. This revision follows Plan
+`d6bf3d619ecbb6add85e93e5bea0f2a2e32f3b8f` (3.25). All 77 normative
+Markdown files and the graph pin the actual new Design commit. The 75 task
+states, authorization, graph topology, public declarations and BCL ledger remain
+unchanged. Both existing PRs remain open and unmerged.
+
+| Research question | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Associated wrapper survives a native round trip | The first wrapper is held strongly, exported to its original raw cause, and found as the same wrapper on a second import. | Two actual nested failing native invocations, real generated callback and original provider functions; no collection-timing claim. |
+| Root rethrow restores the host object | A02's host catches the exact creation-point raw Error after generated cleanup and successful off. | Direct strict equality plus actual event prefixes; the pre-final-pop code location and final drained snapshot have distinct evidence roles. |
+| Swallow and replacement remain different | A03 consumes the wrapper and completes normally. A04 retains it while a distinct real managed DivideByZeroException is rethrown and caught arithmetically. | All fields, nominal identities and full event sequences match the pre-execution definitions; application counters do not replace physical filter/rethrow events. |
+| Native state and resource lifetime | Original outer merge commits its new state before the callback. Inner failure preserves it; the returned off succeeds once in every finally. | Explicit finite state/root bookkeeping. Failing off, native cleanup/replacement and broad host profiles remain separate gates. |
+| Frozen-core continuation | One new fixed PE, one Producer import and one independent admission lead to one consumer and eight fresh targets. | No TS Program, binding/core rebuild or historical target replay. Existing publications retain their own identities. |
+
+The four new definitions pass ordinary and compact output. Each format executes
+four records, eight generated roots, sixteen callback bodies and 65 real managed
+body entries. It records 87 helpers, sixteen native invocations, 311 EH events,
+210 interop events and eighteen foreign-error events. There are 128 final typed
+field reads per format, including the four earlier PreparedCallbacks reads. The
+790 comparisons per format total 1,580; the full field, call/context/helper/native
+maps and event arrays are sealed before target execution.
+
+The references have narrower authority: one same-fixed-PE CLR process invokes
+only Divide(3) and Divide(0), while two original-package native processes observe
+raw rethrow/swallow and state-commit behavior. Neither implements a full CLR
+native-call root or a replacement generated callback. The final Verifier remains
+`b08a4a3cae349f41edcd9af960e43e1954ab30c2dbebbfb6ce1e4e6a4d4c9c42`.
+The native recipe remains
+`222ed28a149323c9a53e0aaa16fb51d1d5b78a25abd0b55fd1ff2cd1725ef94c`.
+The preceding non-native and compatibility fingerprints remain distinct.
+
+All 453 input pins and eleven publication/specification pins remain unchanged.
+The actual eight-target receipt is
+`a72a2b4704a281cb1007977d37bf34091c3dc0f8a5939b7867e10cc96fca946e`.
+Independent raw-result reading passes 1,612 assertions across 495 assets without
+executing the author's event model, compiler, references or targets. Its receipt is
+`8d5c53b9e7cdc4b20512089e9f2f543404c46b9e6beb5feb52d437b9a21c5862`.
+Each target's twelve actual returned files and runtime-to-builtin resolution
+edge are checked. Consumer CommonJS disk-only evidence remains separately labeled.
+
+One actual orchestration attempt failed before candidate creation because its
+pin reader treated an array as a dictionary. The original script, command, exit
+and labeled traceback transcription remain preserved. Correcting that reader
+and sealing the failure archive changed no source expectation, core or target;
+the subsequent consumer and eight targets are their first actual executions.
+
+Complete fixture/factory sources, exact inputs, algorithms, hashes and reproduction
+rules are in Design `runtime-associated-native-errors-round4.md`. The preceding
+118-record corpus is not rerun or counted as new evidence. No new BCL member
+credit is added to the historical 529-key/524-row union. Raw results, prototypes
+and binaries remain outside the formal repositories.
+
+### Next connected work after the fifteenth publication
+
+1. Execute the prepared pure-managed combination of two closed generic owners,
+   method-generic factories, original Tuple body closure and a constructor that
+   publishes its receiver before an arithmetic failure. Obtain actual metadata,
+   same-PE CLR behavior and the unchanged current Producer's real result before
+   extending any profile. Review actual InterfaceImpl declarations, class/new()
+   constraints and constructor initialization/readonly receiver admission.
+2. Exercise a real returned-native-callable failure while keeping invocation
+   failure separate from pre-body conversion and successful-call bookkeeping.
+   Use exact native source inputs and preserve their provenance; original Zustand
+   off does not throw. A mature provider's wider callback declaration cannot be
+   narrowed silently to fit the existing finite binding profile.
+3. Continue the complete original-body/BCL, language, reference/lifetime, host,
+   strong React Props and generated Full Stack DTO/transport register. Historical
+   valid implementations remain evidence for their named cores; no old object
+   control preparation is upgraded to executed evidence.
+4. Independently review each connected mechanism, publish maintained Design and
+   Plan, verify applicable CI and continue research. Product implementation,
+   merging, main pushes, deployment and product-package publication remain
+   unstarted and unauthorized.
+
+## Fourteenth reviewed clean-environment technical publication (historical)
 
 Design [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react),
 tree `8797edde66acae1c54963ab65379d28a3ee3dc28`, records initializer cleanup and generated managed/native

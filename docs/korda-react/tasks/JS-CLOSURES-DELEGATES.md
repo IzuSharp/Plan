@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`.
+Implement the proposed 0.4.0 declaration contracts from Design `6908579f9fddcdab82d9d515a970f8242380910d`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -150,3 +150,11 @@ weak-view collection nor general captured-closure lifetime.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round associated native error composition
+
+Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
+Retain actual generated callback and returned-callable identity through the declared native lifetime contract. In A01/A02 the strong FirstWrapper field makes export/reimport identity meaningful without a WeakRef collection assumption. Every schedule calls original off exactly once, clears only its own successful subscription roots, and leaves no pending execution state. Host probes cannot replace generated Observe, and explicit bookkeeping is not a leak or GC-timing proof.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

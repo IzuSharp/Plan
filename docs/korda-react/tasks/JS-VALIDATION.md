@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -145,4 +145,12 @@ Retain the genuine native carrier false admission and prove repair on identical 
 Affected targets reuse 61 pure-managed and 53 native records per format with sealed comparisons and a new compatible dependency closure. Preserve every old runtime counter while explicitly checking the added five restore calls/export events at the original steps. No blanket event/counter omission, signature suffix stripping, fixture/reference rerun or new definition/BCL credit is permitted.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round associated native error composition
+
+Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
+Preserve four distinct source definitions, the exact new PE and one positive independent proof. Compare complete scalar fields, guarded strict-reference witnesses, nominal types, method/context/helper/native maps and predeclared full EH/interop/foreign arrays. Keep the narrow Divide CLR reference, original-native probes and generated targets as separate authorities. Distinguish the four pre-action field reads from the final 128 per format; verify all other snapshot data is unchanged by observation. Retain the real zero-target pin-reader failure and actual returned-source provenance.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C06 v0.2.0 in
+Design revision: `6908579f9fddcdab82d9d515a970f8242380910d`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -232,4 +232,12 @@ Connect a real generated managed caller to the original native function and gene
 The outgoing structural view keeps the exact incoming Validate/GetView association. Select state.unwrap through the explicit type-policy dependency and real bodyless helper declaration; check the registered descriptor/contract and return its retained carrier without revalidation. Distinguish native invocation, argument/result conversion and release bookkeeping failures. The four executed native inputs do not cover associated-wrapper export/reimport, host export, failing release or arbitrary thrown values.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round associated native error composition
+
+Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
+Use the recorded original native functions and exact accepted binding/header closure for nested generated callbacks. The outer native state commits before callback delivery; a failing inner merge must not create another delivery or roll back that commit. Keep actual Reflect.apply failure separate from conversion and release bookkeeping. The successful off cases in this publication do not satisfy the separate failing-returned-callable gate, and an upstream wider callback type cannot be silently narrowed to the current profile.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

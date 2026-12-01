@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C02/03/04/05 version 0.2.0 from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`,
+Implement JS-C02/03/04/05 version 0.2.0 from Design `6908579f9fddcdab82d9d515a970f8242380910d`,
 `runtime-semantics.md` portable dynamic-code route, profile B32 and SV-10.
 Source compilation remains primary. A secondary portable IL lane handles binary
 methods and Reflection.Emit bodies through the same managed types, locations,

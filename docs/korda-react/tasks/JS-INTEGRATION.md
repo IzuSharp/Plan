@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -121,4 +121,12 @@ Join actual C07 admission, real C# projection/header PE, original IL import, ind
 The affected route uses nine fresh admitted publications: eight pure-managed fixed inputs and one explicitly compatible native dependency for the old fixture. Full metadata/API joins and two complete callback-key pairs preserve comparison meaning while the new closure changes. Keep all 75 tasks planned and implementation unauthorized. Continue associated-wrapper export/reimport/host-export, separately defined failing release, generic/reference behavior and generated Full Stack transport before extending acceptance claims.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round associated native error composition
+
+Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
+Integrate the associated-wrapper schedules under the unchanged final managed/native core, public contracts and native recipe, with exact original provider/function identity. Preserve the preceding 118-record publications under their existing receipts without relabeling them as a new execution or adding BCL credit. Continue the independently gated generic constructor/original-body composition, returned-native-callable failure and generated Full Stack transport before final acceptance. A successful finite composition or document CI does not close the full research register.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
