@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -173,3 +173,28 @@ AsTask, extra completion work, GC or allocation credit.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Retain the existing typed Task/result/cancellation mechanism unchanged by this
+Math-only runtime delta. False and Int32 zero remain valid present results,
+including the inherited pending-false Read definition and the direct equal-zero
+Math definition. Preserve actual nominal task/result types, sentinel identity,
+source/caller cancellation categories and token relations in the affected complete
+rows. This adds no source-backed ValueTask, scheduler/context or new
+cancellation-family acceptance and does not authorize an old CLR replay.
+
+Mandatory next batch obligation:
+
+Share typed-result/task/token/host-continuation evidence across methods governed
+by the same mechanism. Retain exact official/differential inputs and cancellation
+categories. Record blocked stages accurately; do not infer execution credit or
+replay unchanged CLR merely because another method is indexed.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [3159b5073778500cd20fb79bf0a609816f1aed95](https://github.com/IzuSharp/Korda-Design/tree/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -279,3 +279,44 @@ fully compared while stating this narrower frame-order evidence level.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Preserve separate native, source/build, admission, publication and behavior
+authorities. Native nine-row evidence has 171 comparisons; each actual leaf format
+passes 63 definition +63 CLR comparisons,96 runtime invariants and 9 body/0 helper
+entries. Each Read format passes fourteen rows totaling 14,494 comparisons against
+each authority,274 invariants and complete observations. Actual 334 body/738
+helper entries confirm the prior prediction; actual EH frame IDs are not a full
+recorded per-call trace. Preserve admission-reader callee-vs-call, ownership and
+nested-profile corrections and behavior-reader I/O-role correction. None is a
+product failure, negative test or target rerun. The Producer author's preparation
+cannot self-certify compiler or admission.
+
+Mandatory next batch obligation:
+
+Independently review batches of at least 1,000 distinct real MethodDefs, first
+local target 2,048 including at least 1,000 IL bodies, with generic
+official/differential/physical-projection pipelines. Retain per-method
+inputs/results and share source/build/admission/format/loader work. Classify
+actual failure stages and shared causes; verified mechanisms automatically extend
+eligible methods. Deduplicate completed work by physical identity + mechanism
+version + stage; reader fixes or inventory rows are not execution coverage.
+
+The first manifest is prepared, not executed: 2,048 distinct MethodDefs, including
+1,895 managed IL bodies. Preserve the 196 unknown joins and full
+physical-identity/context obligations; no author-only index check supplies
+admission or execution credit.
+
+Preserve the compiler-source draft XML-property correction and the final join
+reader exact peer-details-path correction as reviewer history. Neither changed
+product artifacts or reran an experiment; final aggregate counts are assertions,
+not additional methods or executions.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

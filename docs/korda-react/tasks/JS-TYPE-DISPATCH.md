@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -634,3 +634,28 @@ chain. All present headers remain distinct from actual method entry credit.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Keep selected managed-body permission separate from runtime-member mapping and
+bodyless interface-slot authority. The exact partial Math reference type policy
+remains valid while its selected static method becomes body-bearing. A
+runtime-owned allocation restriction must not incorrectly prohibit that ordinary
+static call, and an existing type policy must not authorize every method on the
+type. Preserve the exact existing closed async/interface contexts of the other 37
+mappings and the original state-machine MethodImpl targets.
+
+Mandatory next batch obligation:
+
+Group generic-owner/closed-context/virtual/interface/delegate/provider failures by
+shared mechanism and automatically cover eligible methods after a verified fix.
+Exact declarations do not grant execution permission; unsupported methods remain
+recorded attempts rather than disappearing from the batch ledger.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

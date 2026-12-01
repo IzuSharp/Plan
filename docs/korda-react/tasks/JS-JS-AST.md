@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -253,3 +253,30 @@ remain explicit JS-EMITTER acceptance obligations.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Emit the independently admitted physical Min body through the existing general
+parameter, signed Int32 comparison, conditional/goto and return mechanisms.
+Preserve evaluation order and the same semantic graph in ordinary and compact
+formats. Do not emit a Math-name/token-specific result shortcut, JavaScript
+Math.min, hand-authored replacement IR or a new Read algorithm. Both actual
+emitted module forms pass full independent lexical and descriptor correspondence.
+This bounded passive inspection is not a new JavaScript AST parse; actual
+generated behavior has its own independent authority.
+
+Mandatory next batch obligation:
+
+Emit eligible methods in shared batches through general public-IR nodes and common
+ordinary/compact recipes. Apply mechanism fixes to all eligible methods without
+token/name-specific lowering. Preserve full descriptor correspondence and
+per-method actual stages; share format/recipe checks instead of rebuilding per
+leaf.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

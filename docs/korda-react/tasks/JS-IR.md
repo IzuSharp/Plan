@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -567,3 +567,30 @@ emission; no alternative private CFG becomes the public IR contract.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Keep public C03 0.2 and Contracts 0.4.0 unchanged. Represent the original Min
+parameters, typed Boolean LessOrEqual, exact conditional transfer arms and two
+returns with physical origins and complete ownership. Its caller uses an ordinary
+MethodBody dependency and conservative Read, Write, Throw and TypeInitialization
+effects. The removed helper's own None differs from the old whole call's Read,
+which includes argument evaluation. Actual call 413 and store 414 gain the
+conservative call effects; other retained-body effects stay unchanged. Retain the
+distinct RuntimeAbi type-policy dependency on the Math Type symbol; remove only
+the Min method mapping/dependency authority.
+
+Mandatory next batch obligation:
+
+Group public-IR/effect/CFG gaps by shared mechanism with exact physical origins
+and complete ownership. Calculate call effects from callee and operand evaluation.
+Fix a mechanism for all eligible methods and independently review the batch
+projection/dependency closure, not one hand-picked leaf at a time.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

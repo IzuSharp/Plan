@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -463,3 +463,29 @@ Use complete backing/window snapshots rather than only returned counts.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+The original Read body still derives the prefix length from actual Int32 Min
+arguments and result, then slices/copies and retains its actual remainder. The
+necessary affected matrix must preserve both overlap directions, exact shared
+backing, unchanged and changed byte windows, partial reads and repeated EOF using
+the existing fourteen definitions. No host read-length calculation or prefilled
+expected bytes may replace the actual body. Memory helper and backing code is
+unchanged; this step adds no general Span/array/MemoryManager capability or
+independent invalid-range coverage.
+
+Mandatory next batch obligation:
+
+Group memory/array/span/backing/overlap failures as shared typed-storage
+mechanisms. Reuse applicable official/differential cases at batch scale and extend
+every eligible member after a general fix. Preserve exact windows and aliases;
+inventory rows or helpers are not compiled-body credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

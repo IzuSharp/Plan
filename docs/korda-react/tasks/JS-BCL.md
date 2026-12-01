@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -928,3 +928,39 @@ packets. This increment adds no credit to the maintained 529-key / 524-row union
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Record one selected original CoreLib managed body separately from the remaining 37
+RuntimeImplementation member mappings. Retain each mapping's exact physical
+provider, closed arguments, effects, ABI and current implementation authority.
+Preserve Math's type policy while removing only its helper member. Bind the
+official Math.cs commit/Git blob/content hash and the original installed PE
+independently; the preserved one-newline transfer correction is not an upstream
+source edit or proof of rebuild equivalence. BCL union 529 keys/524 rows and all
+other member-coverage accounting remain unchanged.
+
+Mandatory next batch obligation:
+
+Use the full documented 12,620 declaration/accessor targets, 30,762 MethodDefs and
+380,720 reason edges. Restore exact table/reference/runtime indexes without
+fabricating the absent raw graph. Require batches of at least 1,000 distinct real
+MethodDefs, first local target 2,048 with at least 1,000 IL bodies. Fix shared
+IL/IR/Runtime/generic/dispatch/memory/host mechanisms once and automatically cover
+the eligible set. Share official/differential/independent evidence; no repeated
+full per-simple-method workflow or whitelist expansion. BCL 529/524 and product
+authorization stay unchanged.
+
+The new author-only index now recounts 12,620 targets, with 10,660 physical method
+joins and 196 unknowns; 1,764 non-method declarations stay separate. The
+unexecuted 2,048-method first manifest contains 1,895 IL, 111 abstract, 26
+InternalCall and sixteen runtime-supplied entries across all 34 families. Its
+author readback is not independent acceptance; all workload counts remain zero.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

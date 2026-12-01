@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -561,3 +561,34 @@ runtime member contexts and dependencies from the original calls.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Import the selected original eight-byte, seven-instruction Math body through the
+ordinary pending-method queue and BodyBuilder. Independently preserve signed ble.s
+at offset 2, true target 6, false fallthrough 4, both parameter lineages and both
+returns. Keep physical origins, stack/CFG coverage and no-locals/no-EH/
+no-outgoing-call shape. The owner has no cctor. Unselected overloads and other
+CoreLib bodies remain outside this permission. The original Read MoveNext call at
+IL 250 resolves to that same method; no host Min or synthetic body supplies it.
+
+Mandatory next batch obligation:
+
+Execute automatic batches of at least 1,000 distinct real MethodDefs (first local
+target 2,048 including at least 1,000 IL bodies). Drive ordinary import/projection
+from the machine index; preserve each rejection at its actual stage. Fix shared
+IL/CFG/initialization mechanisms and apply them to all eligible methods, without
+simple-method/token whitelist expansion.
+
+The first manifest is prepared, not executed: 2,048 distinct MethodDefs, including
+1,895 managed IL bodies. Preserve the 196 unknown joins and full
+physical-identity/context obligations; no author-only index check supplies
+admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

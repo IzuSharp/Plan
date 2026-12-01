@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C03/05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -312,3 +312,28 @@ separately admitted public IR and existing owner gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+No exception is expected for the nine selected Int32 Min pairs, but that finite
+result does not justify changing ordinary conservative Throw effects. Keep the
+original Read closed/caller-cancellation/empty-destination order, typed catch,
+sentinel identity, cancellation categories and exact token relationships in all
+affected rows. Native ExceptionType and generated common ExceptionType remain
+separate actual observations. Do not manufacture native boxing/delegate metadata
+or infer an exception trace from aggregate call counts.
+
+Mandatory next batch obligation:
+
+Preserve each method actual exception/guard/EH outcome and failure stage. Apply
+verified general exception/initialization fixes across eligible methods. Keep
+reviewer failures, unsupported imports, admission rejection and target mismatch
+distinct in the batch ledger.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

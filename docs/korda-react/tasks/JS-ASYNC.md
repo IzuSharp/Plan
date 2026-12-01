@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement proposed declaration contracts 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -210,3 +210,30 @@ ordinary run, while retaining separate Read ordinary/compact result gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+The original Read state machine owns its actual Math call at IL 250 and every
+subsequent Slice/CopyTo/remainder update. Replacing that one mapped member with
+its selected managed body must not substitute or re-schedule the business state
+machine. Preserve existing task-before-state-copy, original guard/resume order,
+catch/completion and exact MethodImpl behavior. Imported state-machine bodies and
+their actual entry counts remain separate. Both affected formats now pass fourteen
+complete rows and independent async/EH review. Keep 1,072 body/helper entries
+separate from 49 actual EH activation frame IDs; no full raw per-call trace is
+captured.
+
+Mandatory next batch obligation:
+
+Batch builder/awaiter/state-copy/dispatch failures by shared async mechanism and
+automatically propagate fixes through eligible closures. Keep imported state
+machines, entered bodies and compared outcomes as distinct stages. Reuse completed
+unchanged stages and preserve true new differential obligations.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

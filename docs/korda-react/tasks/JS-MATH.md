@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`, target profile
+Implement JS-C05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -134,3 +134,30 @@ result authority without reclassifying the existing mapping evidence.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Select only the exact Int32 Min MethodDef 060005dd, raw signature 0002080808, and
+original signed <= branch with its two return paths. The complete nine new
+definitions cover reversed extrema, signed negative/zero order, equality at both
+extrema and zero, and reversed negative values. Full native rows have 19
+comparisons each; generated common rows have seven, with physical identity and
+typed-result invariants handled separately. Equal outputs do not identify which
+equal scalar operand returned. Other overloads, unsigned/floating/NaN/ vector
+behavior, JIT body-entry instrumentation and performance remain unclaimed.
+
+Mandatory next batch obligation:
+
+Int32 Min closes the current mechanism probe. Next batch eligible Math methods
+with the wider BCL universe. Group signed/unsigned/floating/overflow/NaN/host
+needs by mechanism and automatically extend verified support. Preserve exact
+definitions/selectors; only a genuinely new underlying mechanism warrants a
+minimal separate probe.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

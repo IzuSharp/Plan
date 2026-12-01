@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`3159b5073778500cd20fb79bf0a609816f1aed95`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`f10b12afe0a182a6996b892bf0b8686486a999d8`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -311,3 +311,30 @@ claims. Larger-scope artifact sizes are not performance or codec improvements.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Require the actual accepted canonical/proof pair, current Protocol/Verifier
+binaries and complete dynamically selected Verifier source artifacts under the new
+private 12-math-min-managed profile. Real bodies select ManagedIl before helper
+routing, while helper headers remain bodyless. Keep all recipe, Runtime, identity
+and declared package/loader bindings exact. No fixed old proof-artifact count may
+omit a source. The actual proof has 27 complete artifacts. Actual
+sizes/tokens/loader closure pass independent review; source-null CJS is disk-only.
+These checks are distinct from behavior and do not measure memory/performance.
+
+Mandatory next batch obligation:
+
+Share source/build/proof/publication/package/loader review across each batch,
+retaining per-method physical authority and stage results. Enumerate complete
+source closure. Reuse unchanged successful stages by physical identity + mechanism
+version + stage; keep real failures and changed source versions without replaying
+unrelated completed experiments.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

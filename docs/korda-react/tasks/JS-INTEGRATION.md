@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [3159b5073778500cd20fb79bf0a609816f1aed95](https://github.com/IzuSharp/Korda-Design/tree/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -246,3 +246,38 @@ product implementation retain their existing independent gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Join the independently admitted five roots/nine bodies/754 IL bytes/274
+instructions. Nine new leaf definitions and fourteen unchanged affected Read
+definitions pass both formats under the same actual publication. Preserve all
+current role-specific gates, input seals, per-stage immutable attempts, actual
+argv and declared/loaded-byte closure. Reuse the fixed original Read CLR; do not
+replay old Dispose-only, provider, other-overload or unrelated suites. No task
+status, dependency edge or product authority changes with this research.
+
+Mandatory next batch obligation:
+
+Next execute full automatic BCL batches, first local target 2,048 distinct
+MethodDefs with at least 1,000 IL bodies and each batch of at least 1,000 distinct
+physical attempts. Share
+compilation/admission/generation/official/differential/independent evidence while
+keeping per-method selector/input/stage records. Count
+attempts/imports/admissions/generated/executed/compared separately. Fix mechanisms
+once for the full eligible set and deduplicate identity/version/stage. Prohibit
+simple-method whitelists and repeated full per-method workflows. No
+task/graph/BCL-union/product-authority changes.
+
+The first manifest is prepared, not executed: 2,048 distinct MethodDefs, including
+1,895 managed IL bodies. Preserve the 196 unknown joins and full
+physical-identity/context obligations; no author-only index check supplies
+admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

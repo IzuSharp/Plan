@@ -1,10 +1,150 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.36, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.37, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current original ReadAsync component research
+## Current original official Math managed-body research
+
+Successor status: **Completed original Math managed-body and affected Read research, independently joined; next BCL batch remains unexecuted**. Native, compiler/build, Runtime,
+runner, admission, publication and complete behavior reviews have passed.
+Actual P1/V1/Consumer/four-target processes pass first time. Final evidence
+join and Design publication are bound separately. Design status:
+**published at the exact reviewed head; Documentation CI succeeded**. The designated article is
+[`math-min-managed-body-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react/math-min-managed-body-round4.md),
+commit `f10b12afe0a182a6996b892bf0b8686486a999d8`, tree `e9ce218a2a8190effa20fd3f9a7bd622d6016921`, Document CI `46724554952`,
+formal review `a76d8e701b557360d7736c566b7cf24382867241749dce20cba68ba59c67df59`, append review `f2ffec725a646d3dec1232cdb04b88419526f98a83d714bcdbea8e61d763938d`.
+
+Published Plan 3.36 baseline is `3d6a2a3b385d6c4a336b110fc9262157b063cbdc`,
+tree `7ec72f4a93783b8d7b44e8b4057ae6c9b77a4629`, successful Document CI
+[46705476695](https://github.com/IzuSharp/Plan/actions/runs/46705476695).
+Its Design is `3159b5073778500cd20fb79bf0a609816f1aed95`. Sixteen owner appendices
+and 61 pin-only documents preserve 77 normative paths / 97 pins, 75 planned
+candidates, false authorization, graph 74/438/506/20 and BCL union 529/524.
+
+### Completed physical mechanism
+
+The new official body is CoreLib Math.Min(Int32,Int32), TypeDef `0200006b`,
+MethodDef `060005dd`, signature `0002080808`, exact PE
+`44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974`,
+MVID `c12b3b25-0721-492f-92ae-ae6f3dce20c4`. Its eight bytes / seven instructions
+contain signed <= and two returns, with no locals/EH/calls/cctor. Original
+Read MoveNext `060000fa` already calls it at IL 250. Direct Math root and retained
+four roots share the same exact module authority. Actual scope is five roots,
+two modules, nine bodies / 754 IL bytes / 274 instructions, 114 TypeIds,
+35 fields, 48 methods, 875 expressions, 282 statements and 1,517 dependencies.
+Public C03 0.2 / Contracts 0.4.0 / typed identity stay unchanged; private profile
+and version are `math-min-managed-01` / `12-math-min-managed`.
+
+Ordinary BodyBuilder/MethodBody routing replaces one helper. Separate helper
+and whole-call effects: old helper None, old complete Math call 413 Read; current
+call 413 Read/Write/Throw/TypeInitialization and its direct store 414 changes from
+Read/Write to the same set. All other retained-body effects stay unchanged.
+Keep exact Math type policy and its separate RuntimeAbi dependency; retain the
+other 37 helper identities/contexts/effects. This does not compile their bodies.
+
+Official Math.cs commit `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, Git blob
+`2e7340a1c4a7d99b86cf76a765c156c320ecc95c`, SHA-256
+`8e5f665f900788f11907c536e924b07ec169e6c57c4fc960e6c5ee88bb4c4819`
+and its one-terminal-newline transfer correction remain preserved. This source
+correspondence proves neither installed-binary rebuilding nor JIT entry tracing.
+
+### Actual evidence and corrections
+
+Nine new native rows pass one compile/one CLR process, all 171 comparisons,
+38 identity/input checks and 19 managed snapshots, with 572 input pins unchanged.
+Native source review `e2b7e1fb1ca67dd89b50194946e95b9edfe405e49879b80967b84895e0e18d75`
+passes 33,159/568; raw review
+`f8209413d8e846e715bcb338382588e7c917267e660450d8746be383656db7dc`
+passes 11,455/594. Runtime source review
+`77d69eb8c4e947fd1a5cb27bf10a168c4d1c7fa0983a6996b4fbbccb434815ca`
+passes 240/35. Compiler source passes 12,051/2,529; actual build closure 7,197/2,630;
+runner source 8,991/2,506. Protocol/Producer/Verifier each compile once; P1/V1
+pass without retry on the same canonical/proof.
+
+Independent physical admission passes 42,586 projection + 32,400 join assertions,
+74,986 total / 2,798 unique assets. Preserve three reviewer-only corrections
+across four projection reads: callee-vs-call effects, Type.Methods owner
+membership, and all nine nested ManagedFrameworkBody profile properties. These
+change no compiler source or P/V output and are not negative coverage.
+
+Each actual leaf format passes nine seven-check common rows: 63 definition + 63
+CLR comparisons, 96 runtime/identity invariants, 9 managed-body entries and 0
+helpers. CLR-only delegate/boxing fields remain CLR-only. Each actual Read
+format passes fourteen rows totaling 14,494 comparisons against each authority,
+plus 274 runtime invariants, retaining Design 25's exact complete definitions,
+article SHA `ae56ced901d030a9caeb687890161aa09c888b4b2a2b9e7da7a447f8e8869e1c`.
+No original Read CLR or old Dispose-only/unrelated suite was replayed.
+
+Actual Read 334 body / 738 helper / 1,072 total entries confirm the prior source
+prediction. Each format has 251 external entries, 768 original-field and 1,023
+window-field observations. Forty-nine real EH activation frame IDs match their
+expected sequences; this is not a separately recorded 1,072-call enter/leave
+trace. Complete snapshots/tasks/cancellation/overlap observations are reviewed.
+
+Consumer/four targets pass once with 2,800/2,813 input pins unchanged. Publication
+review 297,081/337 includes all serialization; behavior review 1,046,470/2,859
+passes after one preserved reader-only output-vs-before-input correction and
+second passive read. There is no target rerun. Publication reader passes first
+time; source-null CJS remains disk-only, and lexical evidence is not a fresh
+JavaScript AST parse. Canonical 5,695,070 bytes has 4,088 identity occurrences /
+125 distinct values; proof has 27 artifacts. Byte counts are not performance.
+
+The compiler-source draft reader initially requested nonexistent
+EnableDefaultCompileItems metadata; it was corrected to the actual
+EnableDefaultItems=false property without altering explicit source membership
+or product code. The final join reader first guessed a generic details.json
+path after its stage/raw joins; its second attempt reads the peer report's
+exact details-attempt-02.json pin. Both original readers and failures remain
+preserved. Neither correction reran a build, P/V or generated target.
+
+Independent compiler/build/runner sources: `a8e90866959aba9b4043bcf2b07d30c433923a7c35143604649d13e0c8e3e220`,
+`a9ca32bff3f5cbfd4d5e30d9ce3633c9f8dbe886bf39e724d3a43da6188f6018`, `91e0614d42cd1efbe9f2a66badc5a8f125a0143db8655d6c5a71b0d944c363f8`. Actual P/V:
+`first actual invocation passed; execution 0a9574fb3f37a594b5b1ccbe4fd052ea093594062a6827a8c7e7e9c70ac4518d`, `first actual invocation passed; execution 9cbf06a015e02f89171429416cd1e64681fe8ec324beae870b6913aa945172f3`; canonical/proof:
+`bba62d2e646cc070181098e3f27559435c1b38faa6ee5c2a888aaf1bd40adc59`, `aaeba170f28ebec9bf915762510ac120adc6e6c9548fe079fc80886b6745782c`; admission: `b85b827d9b0bfb4b1f45201eacc4e56440d438005ff77b763bc78a0177a3b326`.
+Consumer/manifest/recipe: `first actual invocation passed; execution dc1b87bfb080db34951a8d328a149af551aa6165f6613d2effbcb445422acefa`, `0b04b72bfdee91e2fcd5d173b34312813b5d6ca50839165a01061f0eae73ce81`,
+`6d0f68b685da8065b5c41de2651ec5cc2654b2c4182f2210d739b12d3d124f5e`. Leaf ordinary/compact: `first actual invocation passed; execution 76f03462e19817357bf8f734b07b59c853dbb98e28182f0ea0fb8de2af7284c4` /
+`first actual invocation passed; execution 113a3826ed3a3e225d23189977ef6c784c539ea00f8ed2ffa9584d11b0796cb1`; Read ordinary/compact: `first actual invocation passed; execution 5c01d00377c1e2406a3c6c1754e9f022c3e5ef82184b0420b1beedb8d51204ea` /
+`first actual invocation passed; execution 0acfbf255f6c6a03b0adcc02c6267dee10a3f701e067fd7f2e1464554b9c1e13`. Publication/behavior: `fa314012857798ec41c1d932a1db6a9ee5d758e4b223dba8772591c34f6ca00e`,
+`ac5ad27a3d93108a6f8e46cad35e76b36154af819a7f3e6b4c02bcfd2d934382`; final join: `5f77d2e744d20084d3285eed6736b783e072786a960985165e9af948e7a3b9cc`,
+`1,343,551 peer assertions + 45,928 new join assertions = 1,389,479 records; 2,903 unique assets; no additional workload executions`. Producer-author preparation is provenance,
+not independent acceptance; final Plan diff has its own separate reviewer.
+
+### Mandatory next execution: full automatic BCL batches
+
+The user requires batches of at least 1,000 distinct real MethodDefs, normally
+thousands; first local target 2,048, including at least 1,000 actual managed IL
+bodies. Work from documented 12,620 declaration/accessor targets, 30,762 physical
+MethodDefs and 380,720 reason edges. Formal tables describe 206 types / 11,076
+declaration rows / 1,544 accessors. Original raw graph is missing here, so
+30,762/380,720 remain documented-not-recounted. The new author-only index has
+recounted all 12,620 targets: 10,856 method/accessor entries, 10,660 physical
+joins, 196 unknown joins and 1,764 non-method declarations. Deferring 71 known
+original-body records leaves a queue of 10,589 methods. The first manifest
+contains 2,048 distinct MethodDefs in all 34 families: 1,895 IL, 111 abstract,
+26 InternalCall and sixteen runtime-supplied. Index/readback:
+`6ff6630882c8a6bdb7d9a23349244493750671ad6187a91f42b7a637244aa997`; manifest: `a661bcfc0fdda73b21047b6589867cad3fa1fa7ffa74e69564d0680674cba0e2`. Author readback
+55,322 checks / 489 pins is not independent acceptance, and every workload
+counter remains zero. Full physical identity, unknown contexts and actual
+transitive dependency closure remain next-stage obligations.
+
+Every batch must save each root result and continue the remaining queue after
+an individual unsupported or failed member. Share immutable input/source seals
+across the batch.
+
+Group failures by shared IL/IR/Runtime/generic/dispatch/memory/host mechanisms,
+fix each general mechanism once and automatically cover all eligible methods.
+Share compilation/admission/generation, official/differential tests and
+independent evidence per batch; retain exact per-method selector/input/stage
+results. Separately count attempted/imported/admitted/generated/executed/
+compared methods. Prohibit simple-method whitelist expansion and repeated full
+per-method workflows. Only a genuinely new underlying mechanism opens a minimal
+focused experiment. Once that mechanism is resolved, return immediately to the
+batch. Reuse completed work keyed by physical identity + mechanism
+version + stage. This required next execution adds no task, graph/status,
+BCL-union or product authority and is not completed batch support.
+
+## Twenty-fifth original ReadAsync component research (historical)
 
 Generated-result status: **four actual generated stages completed; independent complete behavior, publication/loader and final aggregate reviews passed**. Design-publication
 status: **published at the exact reviewed head; Documentation CI succeeded**. The designated Design article is

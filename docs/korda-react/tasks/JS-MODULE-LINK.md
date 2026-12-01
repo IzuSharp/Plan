@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -315,3 +315,28 @@ public API, an additional task or broad framework body availability.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Unify the original System.Runtime MemberRef/facade route and the new direct Math
+root on the same fixed physical CoreLib module. Verify complete requested and
+loaded assembly identity, PE hashes and MVID before sharing that authority;
+diagnostic names do not choose a provider. Keep the full explicit nested/closed
+identity model and ordinary MethodBody dependency while retaining the separate
+Math type-policy RuntimeAbi edge. Do not clone the CoreLib module or add a
+duplicate Assembly-list requirement merely because Roots names its path.
+
+Mandatory next batch obligation:
+
+Restore all selected reference-to-runtime dependencies including exact forwarding,
+nested owners and closed generic contexts. Distinguish type policy, helper
+RuntimeAbi and managed MethodBody edges. Record unresolved physical dependencies
+at their real stage; do not reconstruct a missing raw graph from aggregate counts.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

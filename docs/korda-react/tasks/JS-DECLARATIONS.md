@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
+Implement proposed declaration contracts 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -181,3 +181,34 @@ Public Contracts/C03 and product ownership remain unchanged.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+Preserve the exact pinned CoreLib assembly/module identity, PE hash, MVID,
+System.Math owner TypeDef 0200006b, MethodDef 060005dd and raw signature
+0002080808. Its public static Int32(Int32,Int32) header is nongeneric and ordinary
+by-value. Retain the original four component roots and their physical metadata
+unchanged, including the already reviewed optional CancellationToken declaration.
+A declaration identity or an IL digest alone does not authorize a framework body;
+the selected managed permission is a separate exact decision.
+
+Mandatory next batch obligation:
+
+Restore the machine index from formal member tables and exact reference-to-runtime
+forwarding. Distinguish declaration/accessor rows from distinct MethodDefs;
+property/field/event/pseudo rows cannot inflate executable-method counts. Pin
+complete signatures and generic contexts. Historical 30,762/380,720 totals remain
+documented-not-recounted while the raw graph is absent.
+
+The first manifest is prepared, not executed: 2,048 distinct MethodDefs, including
+1,895 managed IL bodies. Preserve the 196 unknown joins and full
+physical-identity/context obligations; no author-only index check supplies
+admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

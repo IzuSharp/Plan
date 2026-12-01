@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
+Implement JS-C03/05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -240,3 +240,28 @@ layout support. Byte backing and overlap algorithms remain with JS-MEMORY-SPANS.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original official Math managed-body selection
+
+Design `math-min-managed-body-round4.md` records the actual selected framework
+body, native reference, independent source/build/admission and generated results.
+The required next research direction is automatic BCL batches by shared mechanism;
+the prepared batch index is not admitted or executed coverage.
+
+The selected Math body accepts and returns Int32 values; it introduces no new
+byref or Location permission. For the necessary affected Read execution, keep each
+existing class-field ldflda receiver's immediate nonnull check, single reference
+capture and live exact field storage. Complete inherited field/window observations
+must remain intact after the byte-count call changes execution category. A copied
+_current value still cannot stand in for its field address. No general array,
+escaping-reference or layout support is added.
+
+Mandatory next batch obligation:
+
+Group field/array/byref/value-copy gaps by shared Location/lifetime mechanism.
+Preserve null timing, exact storage, readonly and alias rules. Reuse completed
+evidence by physical identity + mechanism version + stage. Only a new underlying
+storage rule warrants a minimal focused experiment.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
