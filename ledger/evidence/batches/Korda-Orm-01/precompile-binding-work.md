@@ -1,6 +1,6 @@
 # Task-06 parallel signature work
 
-At [Korda 1151c044](https://github.com/IzuSharp/Korda/commit/91782f46e7220f0b9ef0002ba44a67f7ee417d84), the strict verifier reports **356 of 11,118 distinct SQL signatures bound**. Of the **10,740** remaining, **8,906** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,834** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
+At [Korda 91782f46](https://github.com/IzuSharp/Korda/commit/91782f46e7220f0b9ef0002ba44a67f7ee417d84), the strict verifier reports **378 of 11,118 distinct SQL signatures bound**. Of the **10,740** remaining, **8,906** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,834** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
 
 ## Ownership and first slices
 
