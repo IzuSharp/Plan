@@ -51,18 +51,6 @@ The MySQL and MariaDB native driver fixtures now also compare SQL results for Fl
 
 ## Task-05 — drivers, operations and schema acquisition
 
-### PostgreSQL closed codec candidates
-
-Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. Integration is pending for the rows below. The eight generic `pg-type.* / default` entries still require a per-identity closed codec or documented unsupported behavior.
-
-| SQL identity | Tested behavior and remaining boundary | Product candidate |
-| --- | --- | --- |
-| `pg_catalog.cidr`, `pg_catalog.int4range`, `pg_catalog.int8range` | CIDR uses the canonical IPv4/IPv6 network and prefix, a qualified binary wire check and a distinct projected reader ID. Other network types and unregistered conversions fail. Declared int4range and int8range now use their existing exact read codecs. Other range subtypes remain independent. | [CIDR and range reader registration](https://github.com/IzuSharp/Korda/pull/197) |
-| `pg_catalog.inet` | The declared native carrier preserves host bits and prefix length, including zero prefixes and IPv4-mapped IPv6, through parameter and result transport. A CIDR result fails the INET reader. | [INET driver](https://github.com/IzuSharp/Korda/pull/203) |
-| `public.citext`, `public.ltree`, `public.hstore` | PostgreSQL 18.7 executed case-insensitive comparison, ancestry, and hstore absent/null/empty entries. A search-path shadow could not redirect the qualified parameter. Other installation schemas still require explicit codecs. The extension fixture is already integrated. | [Three typed extensions](https://github.com/IzuSharp/Korda/pull/213) · [Pinned fixture](https://github.com/IzuSharp/Korda/pull/209) |
-| Registered native enum | Npgsql bound the declared enum OID. Typed and nullable reads preserved exact case-sensitive labels. The fixture rejected an unknown label, a second SQL enum with the same labels and an ambiguous CLR mapping for an untyped row. | [Enum registration](https://github.com/IzuSharp/Korda/pull/221) |
-| Registered native domain | PostgreSQL reported the declared domain from `pg_typeof` and its base OID in row metadata. The real server enforced an additional CHECK for a qualified parameter. Scalar and list parameters kept their domain, a frozen input ran its validator once before reading the result, and an untyped row retained its physical base identity. | [Domain registration and rendering](https://github.com/IzuSharp/Korda/pull/224) |
-
 All seven nodes have merged deliveries at [`42dbe254`](https://github.com/IzuSharp/Korda/commit/42dbe2542f4d4adcce6e31858e95d987c7324b41). The contemporary cross-profile run selected 49 actions and 15 modules. Two immediate items remain separately identifiable at the audit baseline. [CI run](https://github.com/IzuSharp/Korda/actions/runs/46481694018/job/142072224243)
 
 | Node | Delivered evidence and remaining acceptance |
@@ -74,6 +62,18 @@ All seven nodes have merged deliveries at [`42dbe254`](https://github.com/IzuSha
 | [ORM-MULTIRESULT](../../../../docs/korda-orm/tasks/ORM-MULTIRESULT.md) | Cardinality, early disposal and publication of OUT/INOUT only after completion were exercised on the network profiles. The complete packaged INT-GRID cases and P12 campaign remain. [#112](https://github.com/IzuSharp/Korda/pull/112) |
 | [ORM-RAWSQL](../../../../docs/korda-orm/tasks/ORM-RAWSQL.md) | Original SQL, once-only captures, static registrars, dynamic columns, mixed grids and typed procedure outputs have tests. Default/Off consumption of the exact archive, the full integration matrix and matched Raw campaigns remain. [#106](https://github.com/IzuSharp/Korda/pull/106), [#114](https://github.com/IzuSharp/Korda/pull/114) |
 | [ORM-SCHEMA-TOOL](../../../../docs/korda-orm/tasks/ORM-SCHEMA-TOOL.md) | Four live canonical acquisitions, filesystem failure protection, offline generation and cross-assembly ORMGEN009 were exercised. The packaged tool commands and compiler ownership combinations below remain. [#102](https://github.com/IzuSharp/Korda/pull/102), [#113](https://github.com/IzuSharp/Korda/pull/113) |
+
+### PostgreSQL closed codec candidates
+
+Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. Integration is pending for the rows below. The eight generic `pg-type.* / default` entries still require a per-identity closed codec or documented unsupported behavior.
+
+| SQL identity | Tested behavior and remaining boundary | Product candidate |
+| --- | --- | --- |
+| `pg_catalog.cidr`, `pg_catalog.int4range`, `pg_catalog.int8range` | CIDR uses the canonical IPv4/IPv6 network and prefix, a qualified binary wire check and a distinct projected reader ID. Other network types and unregistered conversions fail. Declared int4range and int8range now use their existing exact read codecs. Other range subtypes remain independent. | [CIDR and range reader registration](https://github.com/IzuSharp/Korda/pull/197) |
+| `pg_catalog.inet` | The declared native carrier preserves host bits and prefix length, including zero prefixes and IPv4-mapped IPv6, through parameter and result transport. A CIDR result fails the INET reader. | [INET driver](https://github.com/IzuSharp/Korda/pull/203) |
+| `public.citext`, `public.ltree`, `public.hstore` | PostgreSQL 18.7 executed case-insensitive comparison, ancestry, and hstore absent/null/empty entries. A search-path shadow could not redirect the qualified parameter. Other installation schemas still require explicit codecs. The extension fixture is already integrated. | [Three typed extensions](https://github.com/IzuSharp/Korda/pull/213) · [Pinned fixture](https://github.com/IzuSharp/Korda/pull/209) |
+| Registered native enum | Npgsql bound the declared enum OID. Typed and nullable reads preserved exact case-sensitive labels. The fixture rejected an unknown label, a second SQL enum with the same labels and an ambiguous CLR mapping for an untyped row. | [Enum registration](https://github.com/IzuSharp/Korda/pull/221) |
+| Registered native domain | PostgreSQL reported the declared domain from `pg_typeof` and its base OID in row metadata. The real server enforced an additional CHECK for a qualified parameter. Scalar and list parameters kept their domain, a frozen input ran its validator once before reading the result, and an untyped row retained its physical base identity. | [Domain registration and rendering](https://github.com/IzuSharp/Korda/pull/224) |
 
 ### Downstream evidence still required
 
