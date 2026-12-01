@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Conditional scalar candidates
+
+The conditional-language candidate shares existing SQL semantics across field arrays, captured values, DECODE and CHOOSE. Real driver tests reproduced and corrected integer result widths on the MySQL-family engines. [Exact product candidate, verification and outstanding signatures](precompile-binding-work.md#conditional-field-lists-and-captured-values)
+
 ## Touched mutation records and conflict metadata
 
 An additional 52 M01 and eight M04 compiler bindings consume existing mutation operations. The four-engine Native AOT candidate verified the two-row INSERT, INSERT from SELECT, conflict metadata and PostgreSQL MERGE. [Exact evidence and outstanding product integration](precompile-binding-work.md#touched-insert-rows-and-merge-assignments)
