@@ -35,8 +35,8 @@ under the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac05144
 | Task-03–05 | [Rendering, execution, generators, dialects, drivers, Batch, Grid, Raw and schema acquisition](../../ledger/evidence/batches/Korda-Orm-01/task-03-05-outstanding.md) |
 | Task-06 | [Compiler work by owner and the exact missing-signature inventory](../../ledger/evidence/batches/Korda-Orm-01/task-06-outstanding.md) · [Parallel signature work by family](../../ledger/evidence/batches/Korda-Orm-01/precompile-binding-work.md) · [Status of all 204 numbered acceptance conditions](../../ledger/evidence/batches/Korda-Orm-01/precompile-acceptance.md) |
 
-Task-04 and Task-05 share one MySQL/MariaDB XOR result-type defect. Task-02
-and Task-04 share the same 43 open dialect catalogue cells. Cross-packet links
+Task-04 and Task-05 share the [MySQL/MariaDB signed XOR driver verification](../../ledger/evidence/batches/Korda-Orm-01/task-03-05-outstanding.md). Task-02
+and Task-04 track the same dialect catalogue cells. Cross-packet links
 refer to the same work. The accepted graph continues to govern start and
 acceptance dependencies.
 
