@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 6 from Korda-Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
+Implement JS-C04 v0.2.0 candidate section 6 from Korda-Design `675415cefa3caf56329db7e64d209f29f6853815`,
 `docs/korda-react/compiler-backend.md`; consume JS-C03/05/06/13. This is C#-aware
 reachability before JS bundler tree shaking, not a replacement npm bundler.
 

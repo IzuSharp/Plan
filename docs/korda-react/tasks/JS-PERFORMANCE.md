@@ -1,6 +1,6 @@
 # JS-PERFORMANCE — Measure attributable compiler, runtime, React and client costs
 
-Design baseline: [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -74,3 +74,15 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+The value-copy result supplies a correctness prerequisite and measured artifact byte sizes, not a performance campaign. Accepted C03 is 4,351,299 bytes; the ordinary fixture module is 1,183,988 bytes; each raw observation is roughly 27.6 MB because complete framed identities and snapshots repeat. Keep serialized publication size and observation-file size separate from peak memory, startup, throughput, allocation or GC results.
+
+Before attributing or removing copy overhead, preserve complete original/returned/detached-field separation and exact boundary/type/location behavior. Static fourteen Load/fourteen Store copy flags plus two CopyExpressions do not count dynamic copies; zero registered Runtime-member entries does not count private copy/location/storage work. Any future paired control must perform equivalent value and identity work and use the existing finite protocol. This document update runs no benchmark and grants no private-copy optimization or product performance acceptance.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

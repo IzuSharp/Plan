@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`86b14ffba01ac969bbe0b71c34c3ff2916b516c4`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`675415cefa3caf56329db7e64d209f29f6853815`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -250,3 +250,15 @@ Each target loads exactly five required ESM files with returned-source SHA equal
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Consume only the exact accepted canonical and its current Verifier proof, then seal the seven actual publication files before either target. The unchanged core's ordinary and compact outputs share the retained recipe identity while preserving their separate module bytes. Each target loads five returned ESM sources, six builtins and twelve resolve edges, including Runtime node:util/types; the consumer domain is 13/5/24 and the Babel closure is eleven packages/165 files. Keep CommonJS null-source observations distinct from returned ESM bytes.
+
+This new input needs no core rebuild, recipe change or prior-suite replay. Preserve full framed identities and complete publication/toolchain joins when future serialization changes are considered. The 4,351,299-byte C03 and 1,183,988-byte ordinary fixture module are file sizes, not latency or allocation results. No abbreviated identity or weakened proof association is justified by those sizes.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

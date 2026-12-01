@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
+Implement JS-C03/05 version 0.2.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -181,3 +181,15 @@ Actual FieldState C03 has four copy-required Loads, four copy-required Stores an
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+The new six-row current-core result executes ordinary Struct argument and return copies plus later detached-local mutation. Preserve separate original, returned and detached storage through actual generated calls. All eight fields must agree with the frozen same-PE reference: the final XOR cancels original, so a matching return alone cannot establish separation.
+
+Actual C03 has fourteen copy-required Loads, fourteen Stores and two explicit CopyExpressions at Run call IL 80 and Pass ret IL 52. Existing byte-backed value carriers copy the ArrayBuffer; typed field locations resolve current parent storage, and a Struct store returns an independent RValue. Generated l10/l2 identify the observed result/detached storage, not a required naming convention. These finite rows do not prove every redundant copy necessary. Keep the existing shallow reference-field, defensive-copy, ref/out/in, boxing and lifetime obligations; private-copy counts and optimization acceptance remain unmeasured.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

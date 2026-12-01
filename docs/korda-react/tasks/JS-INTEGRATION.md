@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -185,3 +185,15 @@ The combined per-format counts are fourteen records, forty-one bodies, 152 typed
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Carry the same unchanged value-copy PE through ordinary CLR reference, current Producer/Verifier, accepted public C03, static consumer and two fresh targets. This increment adds six definitions and nine actual stage commands: fixture and harness compilation once each, metadata reader once, CLR once, Producer/Verifier/consumer once each, and two generated processes. Core builds, old-suite reruns, fixture recompilations and native-reference replays are zero.
+
+Across both generated formats the finite result is twelve roots, 24 bodies, 96 typed reads and 204 comparisons. Keep native 6/48/60, static 14/14/2 copy nodes, generated counters and independent passive review checks in their own domains. Retain exact canonical/proof/manifest, all 869 generated pins and seven publication files, and avoid adding prior field/switch/value rows again. Full async/C10 and broad language/product acceptance remain separate integration gates.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

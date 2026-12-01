@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
+Implement the proposed 0.4.0 declaration contracts from Design `675415cefa3caf56329db7e64d209f29f6853815`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -502,3 +502,15 @@ FieldState saves State into Int32 local 0 before normal protected entry, overwri
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Qualify the actual fixed PE before importing ordinary value boundaries. Run has two physical Pair locals, Pass has one, and the helper return stays on the evaluation stack across trace operations. Run dup/stloc.1 at IL 100/101 stores the detached copy; its writes at 107/116 target local 1 while ResultA/B reads at 159/169 use the retained helper result. Import the call once and preserve its evaluation order rather than reconstructing three source-named locals.
+
+Match ordinary parameter/return signatures, initobj, local loads/stores, address/value receivers, exact FieldDef operands and CopyExpression call/ret origins. Keep InitLocals initialization separate from explicit initobj. Preserve the original over-specific three-local qualification stop and successful same-PE continuation; it was not an admission failure. Do not rewrite the PE or frozen expected rows to suit the importer's shape assumptions.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

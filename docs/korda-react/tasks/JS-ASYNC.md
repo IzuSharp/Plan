@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
+Implement proposed declaration contracts 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -151,3 +151,15 @@ Retain the remaining actual C10 obligations: broader state-machine field shapes 
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Ordinary by-value Struct argument/return and detached-local separation now have actual six-row execution on unchanged core eight. This closes that finite prerequisite beyond the preceding saved-field fixture's four Load/four Store copy flags and zero CopyExpressions. It remains a synchronous two-method nongeneric input with no EH or await; no async state-machine body is executed by these rows.
+
+Continue to preserve exact value snapshots versus writable locations when admitting real state-machine fields, builder/awaiter interfaces, suspension/resumption and pending cleanup. Original C10 generated transport/read/cleanup, context and lifetime transfer, fault identity and repeated disposal require their own exact source/PE/native/generated evidence. Later component reference or successor-core work is not included in this value-copy publication. No client default, task state or full-stack completion changes here.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

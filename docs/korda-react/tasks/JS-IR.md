@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `675415cefa3caf56329db7e64d209f29f6853815`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -508,3 +508,15 @@ One legal canonical with four copy-required Loads, four Stores and zero CopyExpr
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Join the exact physical value path to every public statement, expression and local. The accepted two-method publication has 381 expressions/92 statements: Run 292/70 with 45 canonical locals, Pass 89/22 with 15. Capture locals have one writer and remain distinct from physical local storage. Verify ordinary Value versus writable Location, exact Pair type, full framed field/method keys, origins, copy flags and argument evaluation order.
+
+The argument CopyExpression is Run node 92 from node 84 at call IL 80; the return CopyExpression is Pass node 110 from node 108 at ret IL 52. Both are Value/Read with Pair TypeId 4. Their independent actual-admission join is finite legal-input evidence, not unexecuted malformed-input credit. The driver source gate must bind current canonical/proof/Verifier membership and rehash the actual admission review assets before consumption. Public Contracts/C03 and broader type/lifetime obligations remain unchanged.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
+Implement proposed declaration contracts 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -122,3 +122,15 @@ Retain direct TypeShape and all FieldSignature dependencies for every owner, sig
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Retain exact ordinary by-value signatures for the public Run(Int32,Int32)->Int32 root and private Pass(Pair,Int32)->Pair. The same fixed PE contains a nongeneric Sequential Pair with two mutable Int32 fields, physical field order and the exact ValueType base; CoreLib contributes metadata only. Preserve full module/type/member identities and all direct layout/signature dependencies when value arguments or returns appear. This publication changes no declaration record or metadata capability.
+
+Do not equate source variables with physical locals: optimized Run has two Pair locals and a retained evaluation-stack result, while Pass has one. The separately captured public locals are a different domain. Wider/nested/readonly/generic values, reference fields, constructors, boxing and interface dispatch remain existing acceptance obligations, without new BCL credit.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

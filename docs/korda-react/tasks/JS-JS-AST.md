@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `675415cefa3caf56329db7e64d209f29f6853815`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -193,3 +193,15 @@ Only the actual four Load/four Store copy-required nodes and receiver compositio
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Emit the admitted copy boundaries as real static operations: Load/Store retain their exact copyRequired flags and argument/return CopyExpression becomes r.copy with the exact type. The actual helper result is captured once; detached-field writes must use their local Location rather than aliasing the result carrier. In this emitted input l10 retains the result and l2 holds the detached local; another correct emitter may choose other names.
+
+Both ordinary and compact modules have matching token streams under the reviewed passive lexical normalization, and both execute all six complete rows. That comparison is not a new JavaScript parser result or a general transformation equivalence proof. Preserve typed location rights, store RValue separation and original source evaluation order without eval/Function or a host implementation of the fixture. No new AST algorithm or broader format acceptance is claimed.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

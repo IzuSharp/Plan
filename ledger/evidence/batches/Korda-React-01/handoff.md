@@ -1,10 +1,119 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.32, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.33, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed saved-field and value-receiver publication
+## Current reviewed ordinary value-copy publication
+
+Design [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react),
+tree `1142387003633a2dfd7bd1f8ea4d78dfa7b4cabc`, publishes
+[`value-copy-boundaries-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react/value-copy-boundaries-round4.md)
+as the twenty-second reviewed increment. The preceding published Plan is
+`7621e1c9139767b0c1a3c6a829f2bd663e17e06d` (3.32), with successful document CI
+[46639221520](https://github.com/IzuSharp/Plan/actions/runs/46639221520).
+Design CI is [46643281783](https://github.com/IzuSharp/Korda-Design/actions/runs/46643281783).
+The completed formal review is `f2ecc6b21b5f311572ccee9486db1a722cdf4728924d4448149648c066466b3c`; the final append
+confirmation is `67cc31709f18987b8f531a967b3bf1ce5c04852673da8d55c7e164072cd39f5a`. These are document and evidence gates,
+not product implementation or full research acceptance.
+
+All 77 normative Markdown files and the graph receive the actual Design pin.
+Ten existing task packets receive value-copy obligations; the other 67
+Markdown files are pin-only changes. All 75 tasks remain `planned_candidate`
+and implementation_authorized remains false. The graph remains 74 start,
+438 acceptance and 506 distinct edges, with a longest path of 20 nodes.
+Complete earlier ledger/task bodies, 529/524 BCL credit and ordinary
+buffered-client policy are preserved.
+
+### Completed finite prerequisite
+
+Six new legal inputs execute unchanged core eight using PE
+`aba41bb9252e4470d553d85bb7693bcd4b05aae5d6714cefee07334f1ff19afb`,
+MVID `3e9d5083-9a5b-44d0-b539-76b03e6dc204`. Original, returned and detached
+two-Int32 Pairs remain separately observable after detached mutation. All
+eight fields, return, input values, exception outcome and read count agree.
+The return XOR cancels original, so complete fields are required evidence.
+PassCalls=1 and Trace=1234 are fixture fields, not native body instrumentation.
+
+The original driver stopped after successful fixture/metadata subprocesses
+because it expected three caller locals. The optimized PE has two and retains
+the helper result on the stack. Run IL 100/101 duplicates and stores detached
+local 1; writes at 107/116 use that local, and reads at 159/169 use the retained
+returned capture. Independent physical review qualifies that same PE. The
+separate continuation performs the first harness compilation and first CLR
+reference, giving six roots, 48 reads and 60 checks without recompilation,
+metadata replay or expectation changes. Keep the original gate and receipts.
+
+One Producer and one Verifier admit identical canonical bytes
+`aaf80ee822788affc91af73c8f2e5d7be27499b63d9f35806a847c81efe5d282`,
+with proof `c01420a24d24d555fa8f5e3134560b52fa4130dcfaccc1d78f10453f9ed53c95`.
+The two methods contain 381 expressions, 92 statements, fourteen copy-required
+Loads, fourteen Stores and two CopyExpressions. Argument/return copies have
+physical origins Run call IL 80 and Pass ret IL 52. The physical/C03 join
+retains each origin, exact type, local/capture role, field receiver and
+evaluation order; InitLocals and explicit initobj remain distinct.
+
+Existing static emission uses real r.copy/load/store operations. Generated
+l10 holds the returned value and l2 owns detached local storage. Existing
+ArrayBuffer/DataView storage copies bytes and detaches a Struct store RValue.
+This composes already implemented general mechanisms; no new core source,
+binary, public contract, recipe, generic lane or host replacement is used.
+
+One consumer and two fresh targets pass. Each ordinary/compact process runs
+six roots, twelve managed bodies, 48 typed reads and 102 checks, with zero
+EH/registered Runtime-member/native/callback entries. Twenty complete retained
+execution-projection snapshots show cumulative row continuity and exact
+after-read equality. They exclude storage/object graphs/GC state. Private
+copy/location/storage operations are outside registered-member counters.
+Across formats this is twelve generated roots, 24 bodies, 96 reads and
+204 checks of six definitions; no historic field/switch/value rows are new.
+
+Targets load five exact ESM files, six builtins and twelve resolve edges;
+consumer counts are 13/5/24. Returned ESM bytes and Runtime node:util/types
+resolution agree with disk. The complete Babel closure is eleven packages /
+165 files. All 869 generated input pins and seven pretarget publication files
+remain unchanged. The earlier 430/448/686 seals and per-target 208-path
+closures retain their distinct meanings. There are nine actual stage commands,
+two input/harness compilations and no core build or prior-suite replay.
+
+### Reviews and handoff constraints
+
+Native independent review
+`3fcb8cecea05a30ed4fab1879d4aaa53df860c02bab4b42ec505e4a58c524e1f`
+records 3,601 checks/464 assets. Admission review
+`780f980e555c0e1337966c572d752b28c471de2f86856b905f4da0e59871a189`
+records 5,997/700; generated review
+`ae9162d1301a353675300c6726f570bedf04b9e95516db721b2fd197459b277a`
+records 4,739/902. Native Verifier authorship and driver-source Producer/Runtime
+authorship remain expressly scoped in Design; a reviewer does not gain
+independent credit for its own implementation. Passive checks add no input
+definitions. The formal article has 3,193 checks/924 assets and SHA
+`e82fd85e7582ef725db4932950779f22668b2b25299e731e670c679118dcf18f`.
+
+Preserve the version-two source binding finding and its pre-execution fix,
+the original physical stop, passive-reader corrections and stale native-only
+RESULT checkpoint. None is a false-admission result or reason to replay a
+completed target. The four screened malformed ideas and separate generic
+activity remain stopped. This publication adds no BCL-member credit.
+
+Carry the concrete argument/return/detached-field result into existing
+declaration, Location, IL import, IR, AST/emission, validation and integration
+owners. JS-ASYNC receives a finite prerequisite only: actual builder/awaiter,
+suspension/resumption and original C10 generated transport/read/cleanup remain
+open. Later C10 reference or successor-core work is outside this increment.
+Nested/reference-field/readonly/generic values, boxing, arbitrary byrefs,
+lifetime/escape and broader layout/join obligations remain unchanged.
+
+JS-PERFORMANCE retains a separate future measurement obligation. The
+4,351,299-byte C03, 1,183,988-byte ordinary fixture module and roughly 27.6 MB
+raw observations are serialized artifacts. They do not measure dynamic
+private-copy count, allocation, GC, peak memory, startup or throughput. Keep
+full identity and value separation before considering copy or serialization
+optimizations, and do not run a performance campaign through this document
+update. Product implementation remains unauthorized.
+
+
+## Twenty-first reviewed saved-field and value-receiver publication (historical)
 
 Design [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react),
 tree `10a2dc36f3ae2a860e56bbc0db89a7a38cea7347`, publishes

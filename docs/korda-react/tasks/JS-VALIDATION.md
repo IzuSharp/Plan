@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -209,3 +209,15 @@ The retained eight Switch definitions undergo a separate normal request/import/a
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round ordinary argument and return value copies
+
+Design `value-copy-boundaries-round4.md` records finite current-core execution
+and its remaining source/metadata obligations.
+
+Retain all six frozen source cases and full same-PE observations. Native has six roots, 48 own-field reads and 60 checks; PassCalls is a fixture field. Each generated format has six roots, twelve managed bodies, 48 typed reads and 102 checks. Compare original/result/detached A/B, PassCalls, Trace, return, inputs, exception outcome and read count. Return-only XOR misses separation failures because original cancels algebraically.
+
+Keep all twenty execution-projection snapshots per format, complete cross-row counter continuity, exact body/context identities and afterReads==afterAction. Snapshots exclude object graphs/storage/GC; zero registered Runtime-member entries excludes no private copy/storage cost. Preserve original physical qualification, version-two source binding repair, passive-reader corrections and the stale historical native-only RESULT as distinct records. Review authorship remains explicit, and positive rows do not become negative tests or additional feature definitions.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
