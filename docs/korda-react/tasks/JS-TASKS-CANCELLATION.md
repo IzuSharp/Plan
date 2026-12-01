@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a4967eddcb34071b99845e155bc181843df4473e`.
+Implement the proposed 0.4.0 declaration contracts from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -119,3 +119,11 @@ actual command results, unresolved branch/member inventory and independent peer
 review. Research experiments do not authorize product implementation. Any real
 platform constraint requires a precise failing operation plus tested alternate
 routes; difficulty is not evidence of impossibility.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+Use the concrete native C10/HTTP reference to constrain future Task/ValueTask and cancellation integration. At cancellation, the actual underlying ReadAsync, MoveNextAsync and caller root are all pending after converter/setter effects. The original token survives send, body acquisition, enumeration and read; the root is canceled without a DTO. Within each native process the captured read exception and root exception are identical observations, while exact subtype/message/HResult are not imposed across implementations. Retain the actual builder/GetResult/completion protocol and avoid an unconditional Promise or microtask substitution. Only source-owned controlled-stream registrations are counted; no hidden HttpClient registration/pool cleanup is proved. The existing generated task runtime is not accepted by these native calls.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

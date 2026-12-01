@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `a4967eddcb34071b99845e155bc181843df4473e`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -261,3 +261,11 @@ The returned-callable publication adds explicit source-kind provenance to the na
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+Preserve exact assembly/module identity when joining the retained-reader input to future compiler artifacts. The common native PE is compiled once, copied byte-for-byte to the HTTP runner's dependency directory and physically referenced by two caller sites; the HTTP runner is a separate new PE. Original STJ, HttpClient, Contracts, generator and compiler identities have distinct physical pins. Direct metadata inventories of both PEs include native harness/server and source-generated context code; they are neither a transitive generated closure nor an accepted manifest/proof. The current work emits no JS module or native-binding publication. Future linkage must resolve actual async/C10/body/converter dependencies without treating matching names, source comments or the native oracle as implementation artifacts.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

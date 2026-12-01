@@ -1,6 +1,6 @@
 # JS-WIRE-CODECS — Generate exact typed JSON and binary wire codecs
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design
@@ -301,3 +301,11 @@ batch, two in E05, nine in E06 and ten in E07. Resource counts are observations
 of the retained fixtures, not independent API coverage or required allocations.
 All four profiles have now completed this fresh execution and independent review;
 general converter/schema/streaming/async/worker obligations remain distinct.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The common native input uses original STJ's metadata source generator to emit six real C# context files, then retains one converter/options/JsonTypeInfo scope across its cancel/retry pair. The HTTP harness references the unchanged common PE and original Contracts/provider bytes; it does not recompile or emulate the DTO or codec. This is a native reference for future exact root/type-info/converter closure, not a generated JS codec artifact or new C10 WireContractBundle extraction. Preserve exact original provider, compiler/generator and fixed-PE provenance. Historical Runtime source-map Git blobs remain inherited records; missing recovered raw sources are not described as newly fetched or as an entire-runtime reproducible build.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

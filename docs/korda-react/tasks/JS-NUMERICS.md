@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `a4967eddcb34071b99845e155bc181843df4473e`,
+Implement JS-C01/03/05 version 0.2.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with

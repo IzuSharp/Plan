@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `a4967eddcb34071b99845e155bc181843df4473e`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 

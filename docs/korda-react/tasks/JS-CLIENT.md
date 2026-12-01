@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -202,3 +202,11 @@ JSON and repeating a child after callback; eventual iterator disposal does not
 certify a valid body. Keep this distinct from the local receiver-cache defect and
 from an admitted transport result. No HTTP, Fetch, browser or new C03 request
 executes in this increment.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The retained-read study compiles one real C10ClientInput.ReadAsync and reuses that exact PE in the native HTTP harness. It consumes the existing ValueTask<HttpResponse> SendAsync signature, typed async body enumeration and response DisposeAsync. This source explicitly chooses original STJ DeserializeAsync continuation and a byte-window bridge as a native composition reference. It does not alter this packet's default bounded-buffer ordinary JSON mode or silently substitute serializer continuation for asynchronous transport. Retry is a new caller-selected request with a fresh response/reader and the same retained JSON scope; a consumed request body is not replayed implicitly. Generated service extraction, client code, host binding and Fetch remain open acceptance obligations.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

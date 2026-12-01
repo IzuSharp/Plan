@@ -1,10 +1,127 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.28, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.29, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed returned-native-callable publication
+## Current reviewed retained-reader native C10 and HTTP publication
+
+Design [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react),
+tree `4c674a524fe810de1b0ad6bf750fe2be915aba68`, publishes the eighteenth reviewed increment. This Plan
+revision follows the actual Plan `616e4d5157cdb8064547c2c9e458f1caeb7231f1` (3.28), whose Document
+CI [46595718223](https://github.com/IzuSharp/Plan/actions/runs/46595718223)
+passed. The new Design's Documentation CI
+[46599342888](https://github.com/IzuSharp/Korda-Design/actions/runs/46599342888)
+also passed. These document checks are separate from native/reference results
+and compiler or product acceptance.
+
+All 77 normative Markdown files and the graph pin the actual new Design commit.
+All 75 tasks remain planned_candidate, authorization remains false and the graph
+retains 74 start edges, 438 acceptance edges, 506 distinct edges and a 20-node
+longest path. Both existing PRs remain open and unmerged; the complete historical
+ledgers and library/feature evidence union remain preserved.
+
+Design `full-stack-retained-http-read-round4.md` contains the complete four
+compiled C# inputs, the exact two PEs, original-provider and toolchain pins,
+native algorithms, physical async metadata, raw results, failure chain and
+reproduction boundary. It reconstructs one old E01 Early/mid-cancel/chunk16 row,
+then adds one native C10/two-request HTTP composition using the same common PE.
+The old raw fixture was not recovered, so this reconstructed source/PE keeps its
+new identity. No old 52-row or 41-row campaign is rerun and no old cancellation,
+converter or BCL credit is re-awarded.
+
+There are two actual native-input compilations and two native reference
+processes. The controlled process makes two original-STJ DeserializeAsync calls,
+passes 26 checks and retains 402 stable pins. The HTTP process makes two real
+C10 calls and two loopback TCP HTTP requests, passes 18 checks and retains 416
+stable pins. Its new harness compilation references the fixed common PE without
+recompiling DTO, converter, C10 client or byte bridge. The original STJ metadata
+generator's six emitted C# files are native context sources, not generated JS.
+Korda Producer, Verifier, consumer and generated-target invocations remain zero.
+
+The common PE is
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`;
+the HTTP PE is
+`6d317c169acde3f3a284de4af7716b4bd2341d1e1c0bfd5ea08706afb3c277b3`.
+The actual C10 SendAsync returns ValueTask<HttpResponse>. The client explicitly
+chooses original DeserializeAsync continuation through a native byte-window
+bridge; it does not change the selected default buffered ordinary-JSON service
+mode. Original STJ and HttpClient run against the unchanged Contracts assembly.
+The inherited four-source Runtime map does not imply a new upstream download or
+source-to-entire-runtime reproducible build.
+
+Each native process uses one live converter/options/JsonTypeInfo scope for its
+ordered cancel/retry pair. Before cancellation, instance 1 is partial with Value
+103; its converter and Value setter have run, while Id/Tail and the after
+callback have not. Cancellation returns no DTO and preserves those effects.
+Retry reuses that scope and returns distinct instance 2 with Value 203, Id 7,
+Tail 5. Both calls use the same actual options receiver within their process;
+no object identity is asserted between processes.
+
+The HTTP gate observes three actual pending tasks: underlying ReadAsync,
+MoveNextAsync and the C10 root. The original token survives send/body/enumerator/
+read, and the enumerator retains its response's real content stream. Client
+task state drives cancellation, not a server write or sleep. Within each native
+process the root exception is the captured read exception; exact subtype, text,
+HResult and that relation remain observations rather than cross-runtime
+reference-equality requirements. The two lanes' cancellation messages differ.
+
+The bridge owns one enumerator, which owns its cursor/window. The response owns
+its message/request and raw content lifetime. Enumerator cleanup precedes
+response cleanup, and the first service connection is released afterward. The
+retry has a distinct response/reader, real EOF and the same inner-before-outer
+cleanup; only then does the root return its DTO. Fresh owned arrays back
+published response windows. Explicit cleanup counts do not prove GC, hidden
+framework registrations, connection pools or OS leak freedom.
+
+Actual C10 MoveNext has 855 IL bytes, three physical catch clauses and four
+awaiter slots/call sites for send, deserialize, stream disposal and response
+disposal. The two catch-object preservation regions and outer builder-fault
+catch retain pending result/error state through cleanup; two EDI Capture/Throw
+pairs are real. The byte bridge uses actual value-task builders and typed async
+enumerator calls. Here both cleanup adapters complete synchronously, so pending
+or faulting cleanup remains a separate obligation. Whole-PE totals include
+native observation/server/context code, not accepted generated-body counts.
+
+Separately, two passive-reader compilations and three metadata reads preserve
+one initial exit -6 caused by decoding Module's nil BaseType before IsNil. A
+separate v2 only moves that check; the same common PE then reads successfully,
+and the v2 executable reads the HTTP PE without another build. No target assembly
+is loaded or invoked by that tool. Author review has 573 checks/443 assets; the
+independent physical/raw review has 32,173 passive assertions/479 assets and
+starts no compiler, reference, metadata executable, core or target.
+
+The native result is
+`628ce6bbf824240f6fc0668f0db76878a95367bd6d0af17e0e5b554bb6c8c9cb`;
+independent review is
+`d2feea3aaf5ae94fdca40e78aa90f0fd733ddbd83896c477ff53771e789d0fa0`.
+The five stable pin domains 402/407/407/416/420 overlap and are not summed.
+The source/input records and full observations establish a native reference,
+not a successful generated-client or async compiler admission.
+
+A separate reviewed cleanup deletes 64 old duplicate JSON files, 329,303,563
+content bytes, with 64 retained witnesses rehashed and zero direct intersections
+against 323 current JSON documents. It removes no whole directory/current asset.
+Free space is observed at 10,851,848,192 then 11,181,338,624 bytes (+329,490,432),
+with concurrent-write measurement limits. Cleanup receipt
+`66440b4687af37e1c925f15cb2e63e370910989ddaf93c5f5a59cc07c0c4f639`
+and pre-deletion review
+`b123b433aae84adda8c6a4c33918eedf7de5202e7cf347a66466d4fd41f43813`
+are housekeeping evidence, not compiler/runtime coverage.
+
+Next, complete the separate review and publication of the three pending-cleanup
+inputs with their own sealed expectations and actual receipts; they remain
+outside this publication's completed evidence. Then close the actual async continuation/builder/awaiter,
+pending return/error cleanup, typed dispatch, C10/Memory ownership, incremental
+reader and retained JSON closure requirements, with a real generated transport
+host such as Fetch. The current synchronous profiles do not supply those
+implementations. The paused generic Verifier lane remains untouched and lacks
+its independent proof/constructor-flow/target acceptance. Continue all broader
+language, original-body/BCL, native lifetime, React Props and Full Stack work;
+this native reference does not authorize product implementation or full research
+acceptance.
+
+## Seventeenth reviewed returned-native-callable publication (historical)
 
 Design [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react),
 tree `4a93247aeb0423d20a0a673959241bc8427b7da1`, publishes the seventeenth reviewed increment after the

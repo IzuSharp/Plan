@@ -3,9 +3,155 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.28. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.29. Date: 2026-11-30 (America/Los_Angeles).
 
-## Seventeenth reviewed clean-environment technical publication
+## Eighteenth reviewed clean-environment technical publication
+
+Design [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react),
+tree `4c674a524fe810de1b0ad6bf750fe2be915aba68`, records the retained-reader native C10/HTTP study in
+`full-stack-retained-http-read-round4.md`. This revision follows the actual
+published Plan `616e4d5157cdb8064547c2c9e458f1caeb7231f1` (3.28). All 77 normative Markdown files
+and the implementation graph pin the new Design commit. All 75 tasks remain
+`planned_candidate`, authorization remains false and the graph is unchanged.
+Both existing PRs remain open and unmerged.
+
+### Actual native evidence and its limits
+
+| Stage | Actual reviewed result | Credit and boundary |
+| --- | --- | --- |
+| Controlled-stream reconstruction | One new common-input compilation; one native process makes two original STJ DeserializeAsync calls and passes 26 checks; 402 pins stay stable. | Reconstructs exactly one existing E01 Early/mid-cancel/chunk16 definition. The old raw fixture was not recovered, so the new source/PE has its own identity. No new cancellation, converter or BCL credit. |
+| Native C10/HTTP composition | One new HTTP harness compilation against the unchanged common PE; one native process makes two actual C10 calls and two real loopback HTTP requests; 18 checks pass and 416 pins stay stable. | One new native composition definition. Original HttpClient and STJ execute; no generated client, codec or Fetch implementation is accepted. |
+| Physical metadata | Two passive-reader builds and three metadata reads: the first exits -6, the corrected common-PE read passes, and the same corrected reader then reads the HTTP PE without rebuilding. | The original nil-handle failure remains retained. The reader does not load or invoke a fixture; metadata inventory is not a compiler proof. |
+| Independent review | 32,173 passive assertions and 479 unique rehashed files pass. The reader checks both actual PEs, raw observations, sources, seals and provider joins. | Zero compiler/reference/metadata-executable/Producer/Verifier/consumer/generated-target calls in this review. Author consistency checks remain separately attributed. |
+
+Across the experimental directory there are two native-input compilations and
+two native reference processes. Separately there are two passive-reader builds
+and three reads, one failed and two successful. The first process's two
+DeserializeAsync calls and the second process's two C10/HTTP calls are distinct
+units. Neither the old 52-row controlled-stream corpus nor the 41-row HTTP
+corpus is rerun. Korda Producer, Verifier, consumer and generated-target
+invocations are all zero; no new ordinary/compact target pair is claimed.
+
+The common PE is
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`,
+MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. The HTTP harness PE is
+`6d317c169acde3f3a284de4af7716b4bd2341d1e1c0bfd5ea08706afb3c277b3`,
+MVID `e47d3e70-e36f-46a3-afdd-42827cd4ebb2`. The HTTP process uses an exact copy
+of the original common PE; DTO, converter, C10 client and byte bridge are not
+recompiled. Original STJ's metadata generator emits six C# context files during
+the common compilation. Those are native metadata sources, not generated JS.
+Original STJ, HttpClient, shared Contracts, compiler and source-generator bytes
+remain individually pinned. The maintained Runtime source map is inherited;
+the unrecovered four raw upstream source copies are not represented as newly
+retrieved or as an entire-runtime reproducible build.
+
+Each native process retains its own one converter/options/JsonTypeInfo scope
+across two ordered operations. At the cancellation gate, instance 1 already has
+Value 103, one converter call and one Value setter; Id/Tail and the after
+callback have not run. Cancellation returns no DTO and does not roll back these
+effects. Retry under that same scope returns a distinct instance 2 with
+Value 203, Id 7 and Tail 5. Both converter calls use the same options receiver.
+The two processes do not claim shared reference identity with each other.
+
+The actual public C10 SendAsync signature returns ValueTask<HttpResponse>.
+ReadBodyAsync supplies a typed async enumeration; the native stream bridge
+copies current byte windows and feeds original STJ with the retained type info.
+It implements no replacement reader, codec, converter or DTO schedule. This
+explicit DeserializeAsync continuation reference does not change the selected
+ordinary-service-client buffered JSON mode or silently convert asynchronous
+transport I/O into serializer-continuation scheduling.
+
+At the HTTP gate the original underlying ReadAsync, MoveNextAsync and C10 root
+are all actually incomplete, after the first converter/setter effects. The
+SendAsync/body/enumerator/read token chain retains the original caller token;
+the enumerator uses its response's actual HttpClient content stream. The gate
+uses client tasks, not server writes or sleeps. The observed root cancellation
+exception is the same object as the captured read exception within each
+native process. Exact subtype/message/HResult and that reference observation
+are retained facts, not requirements of reference equality across runtimes.
+
+The bridge owns one enumerator; that enumerator owns its cursor/window and does
+not dispose the raw HTTP stream. The response owns its message and request.
+After cancellation, the enumerator closes before the response; the service is
+released afterward. Retry uses a fresh response/reader and reaches a real EOF.
+Only after both cleanup scopes finish does its root return the successful DTO.
+Each published transport window has a fresh owned array. Explicit owner counts
+do not establish hidden registration, pool, GC or OS leak behavior.
+
+### Exact physical async obligations
+
+| Actual method | MoveNext token | IL bytes | Physical EH clauses |
+| --- | --- | ---: | ---: |
+| C10ClientInput.ReadAsync | 0x060000f6 | 855 | 3 |
+| NativeC10BodyStream.ReadAsync | 0x060000fa | 352 | 1 |
+| NativeC10BodyStream.DisposeAsync | 0x060000f8 | 212 | 1 |
+| NativeEntry.ReadAsync, controlled reference only | 0x060000e7 | 182 | 1 |
+
+The real AsyncStateMachineAttribute/InterfaceImpl/fields preserve the precise
+IAsyncStateMachine and Task/ValueTask builder identities. C10 has four retained
+awaiter fields and four AwaitUnsafeOnCompleted call sites: send, deserialize,
+stream cleanup and response cleanup. Two ExceptionDispatchInfo Capture/Throw
+pairs preserve pending exception state through the awaited cleanup scopes.
+The emitted clauses are two catch-object preservation regions and the outer
+catch-Exception builder-fault region, not three physical finally clauses.
+The native cleanup adapters tested here complete synchronously, so the presence
+of those sites does not establish cleanup that itself suspends or fails.
+
+The common PE's 33 type rows, 251 method rows and seven state machines include
+source-generated context and instrumentation. The HTTP PE's 24 types, 165
+methods and five state machines describe the native harness. Neither whole-PE
+total is a demanded generated-client closure or new accepted body count.
+
+The preserved metadata-reader defect decoded Module's nil BaseType before
+checking IsNil. A separate v2 source changes only that check order; neither
+input PE nor expectation is repaired. Primary result
+`628ce6bbf824240f6fc0668f0db76878a95367bd6d0af17e0e5b554bb6c8c9cb`,
+controlled observation
+`8c3c110fa95bd3f77bf6987b9b99e0816050993fa79ea42cdc2a17fa8d8ab620`,
+HTTP observation
+`574d5f56dfce02b3d28448158e84b84ae0487922b34e2e3256ad032ab96f111a`
+and independent review
+`d2feea3aaf5ae94fdca40e78aa90f0fd733ddbd83896c477ff53771e789d0fa0`
+retain the attributable result. The five pin domains 402/407/407/416/420 overlap
+and are not summed as unique inputs. Review assertion counts are not execution
+or feature counts.
+
+### Scoped research-file cleanup
+
+The separate cleanup removes 64 old duplicate JSON files, 329,303,563 content
+bytes, after rehashing 64 retained witnesses and checking 323 current JSON
+documents with no direct intersection. It removes no whole directory or current
+asset. Observed free space changes from 10,851,848,192 to 11,181,338,624 bytes
+(+329,490,432); concurrent writes make this an observed filesystem delta rather
+than an exclusive per-file allocation claim. Execution receipt
+`66440b4687af37e1c925f15cb2e63e370910989ddaf93c5f5a59cc07c0c4f639`
+and review `b123b433aae84adda8c6a4c33918eedf7de5202e7cf347a66466d4fd41f43813`
+preserve the boundary. This housekeeping adds no compiler/runtime coverage.
+
+### Next connected work after the eighteenth publication
+
+1. Complete the separate review and publication of the pending-cleanup inputs
+   under their own sealed source, expected pending state, release/error schedule
+   and process receipts. Those three definitions remain outside this
+   eighteenth publication's completed evidence.
+2. Implement and independently admit the actual async/Task/ValueTask builder,
+   continuation, by-reference state and canceled/faulted GetResult protocols.
+   Preserve pending return/error state through awaited cleanup and actual
+   interface/virtual dispatch. Existing synchronous EH acceptance does not
+   supply this missing async path.
+3. Close C10 transport bindings, stable Memory/ReadOnlyMemory windows, incremental
+   reader fill/final-state behavior and retained JSON type-info/converter/
+   materializer closure. A native response window is not automatically a parser
+   input block. A real generated host, including the planned Fetch path, still
+   requires its own execution and ownership correspondence.
+4. Keep the generic-lifetime Verifier lane paused at its recorded platform
+   screening boundary. Its missing independent proof, constructor CFG/tracked-this
+   gates and generated executions are not supplied or bypassed by this native
+   work. Continue the broader language, original-body/BCL, lifetime, native host,
+   React Props and Full Stack register without changing historical coverage,
+   task states, graph edges or product authorization.
+
+## Seventeenth reviewed clean-environment technical publication (historical)
 
 Design [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react),
 tree `4a93247aeb0423d20a0a673959241bc8427b7da1`, records the actual authored returned-native-callable

@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -170,3 +170,11 @@ Maintain separate actual units for checked TS project, isolated transpiles/inter
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+Keep the recorded domains separate: two native-input compilations and two native processes; one old E01 cancel/retry pair reconstructed and one new native C10/two-request HTTP definition; separately two passive-reader builds and three reads with one preserved exit -6. The nil-handle correction changes only the reader guard order and reads the same PE. Korda Producer, Verifier, consumer and generated targets are zero. Compare source-derived pending task states, non-null DTO/receiver identity and original-token observations, full model/event sequences, EOF and layered cleanup. Exact exception text/within-native-process identity and read fragmentation remain observations, not cross-runtime requirements. Review assertions and overlapping 402/407/407/416/420 pin domains do not inflate execution coverage. The separate pending-cleanup definitions remain outside this eighteenth publication's completed evidence.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

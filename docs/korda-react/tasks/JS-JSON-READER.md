@@ -1,6 +1,6 @@
 # JS-JSON-READER — Incremental UTF-8 JSON token and checkpoint algorithms
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only, with Browser and Node capabilities tested separately.
@@ -109,3 +109,11 @@ small-number buffer experiment.
 Deliver the source-attributed port, helper registrations, exact member/test map
 and differential corpus. No general JSON schema interpreter is bundled. Register
 the suite through JS-INTEGRATION; use the shared runner and Contracts assembly.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+Original STJ's retained-reader observation requires a partial object's converter/setter effects before cancellation, then a distinct successful DTO under the same retained scope. The native transport's windows and observed Stream capacities do not define JSON token-reader input blocks. Preserve fill-capacity-or-EOF behavior, actual final-input state, unconsumed bytes, offsets and input leases through awaits. The native scalar converter observes a non-final Number token at BytesConsumed 10, TokenStartIndex 9 and depth 1 in these runs; these observations do not add new grammar coverage to historical E01. The byte bridge only copies ranges and supplies no generated reader. Keep the selected buffered/continuation modes explicit and require an actual generated reader/codec/transport join.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -146,3 +146,11 @@ Record the complete authored-source path from actual checked TypeScript and inde
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The new result closes one native C10/HttpClient reference composition while retaining the old E01 reconstruction as inherited behavior. Full compiled C# sources, two actual PEs, original providers, actual pending read/move/root gate, retained converter/options scope and enumerator-before-response cleanup are available for future generated comparison. This does not accept a generated async/client/codec/reader/Fetch chain. Continue actual Task/ValueTask state, pending cleanup result/error, Memory ownership, incremental JSON state, typed dispatch and admitted C10 host integration using those boundaries; the three pending-cleanup definitions are not completed evidence here. The separately paused generic Verifier lane remains untouched. Scoped deletion of 64 old duplicate JSON files preserves 64 witnesses and current assets but adds no technical coverage or product authorization.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `a4967eddcb34071b99845e155bc181843df4473e`.
+Implement proposed declaration contracts 0.4.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -112,3 +112,11 @@ all pass both JS variants against .NET, with zero frames (53 methods/1,414 nodes
 The original race source, requests and differential failure remain unchanged.
 Design language-validation-round3.md §18 distinguishes the historical observation
 from this actively synchronized regression and retains wider scheduler gaps.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The retained-reader native input provides actual fixed-PE AsyncStateMachineAttribute, IAsyncStateMachine edges, builder/awaiter fields, MethodSpecs, IL and EH for C10ClientInput.ReadAsync and its byte bridge. C10 MoveNext has 855 IL bytes, three catch regions and four AwaitUnsafeOnCompleted sites; the stream methods use actual generic and nongeneric value-task builders. Preserve exact symbols, by-reference state updates, retained receivers and all completed/pending await paths when implementing the generated lane. Whole common/HTTP PE inventories include native instrumentation and are not demanded generated-body counts. No Producer, Verifier or generated target runs here. Physical cleanup await sites whose adapters complete synchronously do not establish suspended cleanup.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

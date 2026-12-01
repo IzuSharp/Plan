@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a4967eddcb34071b99845e155bc181843df4473e`.
+Implement the proposed 0.4.0 declaration contracts from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -431,3 +431,11 @@ does not close Span/MemoryMarshal, constrained value calls, managed-reference
 CFG merges, byref parameter/return lifetimes, unsafe reference-byte views, EH
 or async. Keep those actual generated acceptance gates separate; task identity,
 dependencies and product authorization remain unchanged.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The actual C10 bridge retains Memory<byte> destinations and a ReadOnlyMemory<byte> current window across awaits. Its source performs bounded Slice/CopyTo operations and keeps the unconsumed tail in that same window; each transport-published chunk uses a fresh owned array. This native reference constrains owner identity, offsets, lengths, copying and lifetimes for the shared memory implementation. It does not authorize a private byte/span representation in the client or reader, and it proves no generated span/MemoryManager implementation or GC behavior. The native trace's read capacities and socket fragmentation are observed facts rather than prescribed cross-host block sizes. Supply/lease lifetime remains owned by the actual reader and memory contracts.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

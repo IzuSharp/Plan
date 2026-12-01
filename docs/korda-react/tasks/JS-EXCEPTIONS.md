@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `a4967eddcb34071b99845e155bc181843df4473e`,
+Implement JS-C03/05 version 0.2.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -237,3 +237,11 @@ Use the actual returned-native-function failure as a finite integration of the e
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The native C10 method supplies actual asynchronous cleanup lowering: two catch-object regions preserve pending result/error and the outer catch-Exception completes the builder fault; two ExceptionDispatchInfo Capture/Throw pairs are present. Do not relabel these as physical finally clauses or infer async acceptance from the existing synchronous two-pass EH runtime. A successful retry root returns its DTO only after enumerator and response cleanup. The canceled root preserves the original token and observed read-exception identity within that native process. Future generated work must retain error/result state across actual suspension, resumed dispatch and replacement cleanup failure. Current cleanup is synchronous; pending/faulting cleanup inputs are separate and not credited yet.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

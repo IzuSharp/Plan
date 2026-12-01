@@ -1,6 +1,6 @@
 # JS-WIRE-MATERIALIZATION — Generated managed read and write schedules
 
-Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; use the final graph pin.
@@ -353,3 +353,11 @@ Keep the original malformed-success provider result distinct from the rejected
 local receiver-cache candidate and the limited occurrence policy. Its two before/
 three after callbacks and eventual native disposal differ from E03's single-root
 cleanup failure. This is no new C03/generated-JavaScript acceptance.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The reconstructed Early/mid-cancel/chunk16 row keeps its historical E01 credit. Before cancellation, native instance 1 already has Value 103 with constructor/before/Value effects and no Id/Tail/after effects; cancellation returns no DTO and does not roll those effects back. The same converter/options/type-info scope then returns distinct instance 2 with Value 203, Id 7, Tail 5 and the second converter call. Both converter invocations use the same actual options receiver within each process. Preserve this selected continuation/materialization schedule in future generated bodies without confusing it with default buffered JSON. Native STJ execution and partial-object observation do not implement or accept this packet's managed read planner, continuation state or generated materializer.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

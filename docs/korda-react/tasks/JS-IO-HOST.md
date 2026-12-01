@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
-`a4967eddcb34071b99845e155bc181843df4473e`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
+`cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
 this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
 Code First generation and transport interfaces, not these BCL implementations.
 
@@ -97,3 +97,11 @@ review >15% same-semantics regressions; network latency is not compiler overhead
 Record exact symbol/host coverage, actual native-host tests, portable source ports
 and proof for any host restriction. Do not call stub declarations implemented I/O.
 The coordinator owns shared project files, graph and manifest schema.
+
+## Fourth-round retained-reader native C10 and HTTP evidence
+
+Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
+The native reference runs original HttpClient.SendAsync with ResponseHeadersRead against two real loopback TCP requests, then reads its actual ContentLengthReadStream. The token chain and response-reader identity are explicit; actual client pending tasks select cancellation, not a sleep or server write. The body cursor releases its window, while the response owns its HttpResponseMessage/request and content stream. Cleanup ordering and exact source-owned counters are checked; raw stream ownership is not duplicated in the enumerator. Preserve partial-read versus EOF distinctions and cancellation categories in a future admitted host implementation. This native HttpClient result is not generated Fetch/browser execution or evidence of framework-internal registration, pool or OS leak freedom.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
