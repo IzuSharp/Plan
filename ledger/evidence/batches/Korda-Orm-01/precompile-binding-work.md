@@ -2,7 +2,80 @@
 
 At [Korda be851a95](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c), the strict verifier reports **408 of 11,118 distinct SQL signatures bound**. Of the **10,710** remaining, **8,876** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,834** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
 
+## Accepted scalar, predicate and CTE integration
+
+The [actual integration tree at 2b8ae902](https://github.com/IzuSharp/Korda/commit/2b8ae902e8efd14be73ae2d8da646ef2a885c6c9) has **3,658 bound and 7,460 missing** of 11,118 distinct SQL signatures, a net gain of 647 since bd85993f. [#263](https://github.com/IzuSharp/Korda/pull/263) supplied scalar, predicate, conversion and operand work and [#269](https://github.com/IzuSharp/Korda/pull/269) supplied the fixed CTE and name work. The integrated branch contains both exact heads, 810e8aa2 and be023be3. Their verified product jobs are [#263 Verify](https://github.com/IzuSharp/Korda/actions/runs/46691302354/job/142833760336) and [#269 Verify](https://github.com/IzuSharp/Korda/actions/runs/46691313597/job/142833360843). The 647 counts every distinct integrated identity once, including work carried by the two branches.
+
+Of the 7,460 outstanding signatures, 5,741 have at least one operation supported by all four profiles. The other 1,719 have different profile requirements. There are 57 multi-family signatures. The exact missing export at 2b8ae902 has SHA256 `9ea6887d83a8870f5e6f59b6e391373e86be816356d39d22219e6f0e16f38dfe`. Run `python3 eng/orm/catalog/verify.py --strict --missing-bindings missing-bindings.json` from that checkout. The command writes the report and exits 1 while any required bindings remain. Each signature contributes to every applicable family, then receives a single owner using the first applicable four-profile family or the first remaining family in ordinal order.
+
+| Family | Missing | Four-profile | Owned four-profile | Owned other |
+| --- | ---: | ---: | ---: | ---: |
+| A00 | 87 | 87 | 87 | 0 |
+| A01 | 386 | 384 | 384 | 2 |
+| A02 | 85 | 80 | 80 | 5 |
+| A03 | 26 | 26 | 26 | 0 |
+| A04 | 0 | 0 | 0 | 0 |
+| A05 | 120 | 120 | 119 | 0 |
+| A06 | 13 | 7 | 7 | 6 |
+| A07 | 79 | 79 | 79 | 0 |
+| D01 | 319 | 158 | 156 | 161 |
+| D02 | 47 | 16 | 12 | 31 |
+| D03 | 156 | 70 | 61 | 86 |
+| D04 | 93 | 60 | 50 | 33 |
+| D05 | 162 | 72 | 66 | 90 |
+| D06 | 141 | 53 | 46 | 88 |
+| D07 | 141 | 131 | 131 | 10 |
+| D08 | 47 | 20 | 20 | 27 |
+| D09 | 40 | 23 | 23 | 17 |
+| E00 | 27 | 27 | 24 | 0 |
+| E01 | 614 | 612 | 612 | 2 |
+| E02 | 113 | 113 | 113 | 0 |
+| E03 | 340 | 322 | 322 | 18 |
+| E04 | 288 | 184 | 184 | 104 |
+| E05 | 478 | 419 | 419 | 59 |
+| E06 | 16 | 16 | 16 | 0 |
+| E07 | 136 | 88 | 88 | 48 |
+| E08 | 92 | 92 | 90 | 0 |
+| E09 | 69 | 59 | 52 | 10 |
+| E10 | 176 | 102 | 100 | 74 |
+| E11 | 155 | 72 | 72 | 83 |
+| E12 | 9 | 4 | 4 | 5 |
+| E13 | 293 | 186 | 184 | 107 |
+| E14 | 85 | 36 | 36 | 47 |
+| E15 | 12 | 1 | 1 | 11 |
+| M01 | 456 | 388 | 388 | 68 |
+| M02 | 137 | 136 | 133 | 1 |
+| M03 | 78 | 70 | 67 | 8 |
+| M04 | 331 | 25 | 24 | 306 |
+| M05 | 31 | 5 | 5 | 26 |
+| M06 | 10 | 10 | 10 | 0 |
+| N01 | 313 | 313 | 310 | 0 |
+| N02 | 23 | 16 | 16 | 7 |
+| N03 | 23 | 14 | 0 | 8 |
+| N04 | 55 | 48 | 46 | 7 |
+| N05 | 5 | 2 | 2 | 3 |
+| Q01 | 178 | 178 | 178 | 0 |
+| Q02 | 313 | 296 | 295 | 17 |
+| Q03 | 163 | 114 | 112 | 49 |
+| Q04 | 56 | 56 | 56 | 0 |
+| Q05 | 194 | 137 | 137 | 57 |
+| Q06 | 20 | 9 | 9 | 11 |
+| Q07 | 47 | 47 | 47 | 0 |
+| Q08 | 9 | 7 | 7 | 2 |
+| Q09 | 171 | 171 | 167 | 0 |
+| Q10 | 21 | 9 | 9 | 12 |
+| R01 | 21 | 21 | 21 | 0 |
+| R02 | 32 | 22 | 22 | 10 |
+| R03 | 6 | 3 | 3 | 3 |
+| X01 | 13 | 13 | 13 | 0 |
+| X02 | 0 | 0 | 0 | 0 |
+| X03 | 0 | 0 | 0 | 0 |
+| X04 | 0 | 0 | 0 | 0 |
+| X05 | 0 | 0 | 0 | 0 |
+
 ## Current integration and open PRs
+
+The following open-PR census was taken before the accepted #263 and #269 update above.
 
 At 2026-12-02 00:39 UTC+08, [integration bd85993f](https://github.com/IzuSharp/Korda/commit/bd85993f317bbcb8e7164a15a608934ec35d6458) had **3,011 of 11,118** distinct CLR signatures. Across 21 open product PRs, **3,296** additional signatures had a complete set of catalogue operations. **4,811** had no open PR, including **3,630** with a declared four-profile route and **1,181** with other profile or receiver requirements.
 
