@@ -1,10 +1,157 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.33, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.34, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed ordinary value-copy publication
+## Current reviewed original C10 disposal component publication
+
+Design [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react),
+tree `30ec046498848952209bd1a374e9920827cbe420`, publishes
+[`c10-dispose-component-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react/c10-dispose-component-round4.md)
+as the twenty-third reviewed increment. The preceding published Plan is
+`0595fc10e3aebd86c2d010d25d7621b8dee8a659` (3.33), with successful document CI
+[46645434281](https://github.com/IzuSharp/Plan/actions/runs/46645434281).
+Design CI is
+[46665840373](https://github.com/IzuSharp/Korda-Design/actions/runs/46665840373).
+Formal review `98c9bc83b8ac8e28d92884ed800bab74e31d5286a13936fbd8fb020c75dc4fc4` and final append confirmation
+`6003c8e9474bf18c99aec0a7e929e8a8c5f7926188fa9b76d8632fca6b5d2cbf` bind this publication. They are document/evidence gates,
+not product implementation authority or complete research acceptance.
+
+All 77 normative Markdown files and the graph receive the actual Design pin.
+Fourteen existing owner packets receive specific obligations; the other 63
+Markdown files change only their pin. The graph changes only design.commit:
+75 planned candidates, false implementation authorization and 74/438/506/20
+dependency topology remain intact. The maintained BCL union remains 529 keys /
+524 rows. Earlier task and ledger sections keep their historical scope.
+
+### Actual original-PE pipeline and retained failures
+
+The original NativeReference PE is
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`,
+MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. Exact constructor `0x060000c1`,
+DisposeAsync `0x060000c3` and get_CanRead `0x060000c5` are the three roots;
+MoveNext `0x060000f8` and SetStateMachine `0x060000f9` complete the five-body,
+310-IL-byte / 115-instruction component. The actual original catch, MethodImpl,
+await and field updates are imported. No handwritten business state machine,
+new business fixture or host disposal answer replaces those bodies.
+
+Five modes cover synchronous success, pending success, synchronous fault,
+pending fault and direct source throw. A new harness executes the unchanged
+PE once: five constructors, fifteen disposals, 35 original getter calls,
+140 private-field reads, five current seeds and 902 passing comparisons.
+Each case has seven complete snapshots and three sequential disposal calls;
+pending cases complete the second call before releasing the first. ReadAsync,
+HTTP and deserialization are not entered by this component reference.
+
+F01–F06 retain pre-execution source findings: missing exact empty value
+closure, mismatched field-address boundaries, overbroad inherited profile
+labels, abstract header provenance, partial opaque-exception interfaces and
+the real VoidTaskResult DeclaredSize1. F06 reopens the first source gate before
+the first Producer. F07 is the first actual Verifier's exit-5 INTERNAL_EXCEPTION
+on the precise `<Module>` pseudo-TypeDef. F08 is the second actual Verifier's
+exit-3 PROFILE_UNSUPPORTED / UNDECLARED_NOMINAL_DELEGATE from an old interface
+fallback. Narrow reviewed corrections preserve the physical checks. All
+earlier source, binaries, receipts and review versions remain available.
+
+One Producer output is reused unchanged through three Verifier attempts; the
+third accepts it. The first two are normal-input implementation failures,
+not negative-control coverage. Producer/Verifier execution seals contain
+1,236 / 1,243 / 1,274 / 1,307 assets. The accepted 48,302,603-byte canonical is
+`59ee52cd41a6efd8f27e2b621ad9173affef0b02f6a13021f57536848455e6f5`;
+the 7,622-byte proof is
+`70bbfe694c1d0235619f20d6fe763c559c7d06e4be587303f889f90b0cc13f5d`.
+It contains two modules, 73 types, eighteen fields, 22 headers, five original
+bodies, 351 expressions and 115 recursive statements. CoreLib has seventeen
+headers and no imported bodies. All 619 dependency contents are independently
+recomputed. Twelve copy-loads, 23 copy-stores, two explicit copies and three
+ref arguments are static public-model counts.
+
+### Finite runtime contract and actual generated observations
+
+The new isolated private core is `9-c10-dispose` / `c10-dispose-01`; core eight
+stays frozen. Public Contracts 0.4.0 and C03 0.2 remain unchanged. Seven runtime
+value families use full physical instance-field declarations and typed
+FieldwiseValueCopy; twenty runtime-owned reference policies preserve identity.
+The state machine adds its own value declaration. Exact empty readonly
+Sequential/Pack0 VoidTaskResult alone retains physical DeclaredSize1, without
+claiming host byte layout. Nested field copies, original ref locations,
+readonly constructor writes and captured values keep their actual semantics.
+Class-owned field addresses and general Memory/Span operations remain open.
+
+Fifteen exact physical members map to general `korda.async` / `asyncMember`
+roles, with ABI 0.3, Managed boundary, effects and real closed contexts. Runtime
+dispatch uses the actual IAsyncStateMachine owner and MethodImpl pairs. Task
+identity is stored before the suspended state is copied, resumed through its
+retained location and released after completion. Only inline success and
+Task-backed ValueTask with token zero and this ConfigureAwait(false) path are
+covered. Source-backed/token paths fail closed; scheduler, cancellation and
+general ExecutionContext equivalence remain separate obligations.
+
+One first consumer and two first fresh generated processes pass. Consumer
+seals 1,324 inputs and each target 1,337; all execution seals remain unchanged.
+Each format observes five complete rows, 902 definition plus 902 CLR comparisons
+and sixty runtime invariants. Actual entries are five constructors, fifteen
+Dispose, 35 original getters and seventeen MoveNext: 55 external calls and
+72 original body entries. Helpers enter 95 times, distributed 20/21/19/20/15.
+Five emitted bodies include one unentered SetStateMachine; fifteen mapped
+roles include its unentered helper, leaving four bodies and fourteen roles
+actually entered. Typed reads/seeds are 140/5.
+
+Each format has 39 async and 51 EH events, two state-box captures/resumes/releases
+and seventeen exact physical catch activations. All 167 body/helper frame
+positions and three fault identities are independently connected. The before/
+after chain, host operations, cumulative snapshots and final clean Runtime
+state agree across all five cases. Ordinary/compact differ only in Format;
+their other 42 whole top-level values are byte-identical. This is logical
+lifetime evidence, not GC, allocation or process-memory measurement.
+
+The declared emitter closure is eleven Babel packages / 165 content files.
+Both generated targets load five ESM files with matching disk and returned
+source bytes. Consumer loads twelve such ESM files plus one CommonJS jsesc
+file with source=null: only its disk bytes are captured. Raw resolve edges,
+declared closure and actual loads remain separately accounted. Ordinary and
+compact modules have complete normalized token equivalence; runtime fidelity
+retains exact recipe substitutions and only six individually justified
+redundant grouping removals. The identity module is byte-identical to source.
+
+Independent native review is
+`cf9f22eb10da1bf20c81f4e7ef4a046da58eed1a970d6ca2a07d70c68ed4c43e`
+(6,386 checks / 537 assets); admission review is
+`8735b42d69f9b7d362e4031fd02697cdf2e965895dfd52dd15d774abb3fd43d5`
+(13,155 / 1,322); final generated review is
+`3d8d71c0508dc957833d0bd44f585488c53014f1c6f955d697ed6d38922c9d64`
+(65,039 / 1,385 unique assets). The generated reviewers explicitly separate
+the runner author's publication/loader subreview from another reviewer's
+complete result and expectation review. Their passive reader corrections
+are preserved separately from product-attempt history.
+
+### Costs and next acceptance boundaries
+
+Canonical identity string tokens occupy 47,455,215 bytes, 98.245668% of the
+48,302,603-byte canonical. There are 1,747 occurrences / seventy exact values;
+duplicate occurrences beyond the first total 45,895,273 bytes, 95.016149% of
+the file. The largest constructor identity has 225,602 payload bytes and five
+nested UTF-16 hex-frame levels. This is retained byte attribution, with no
+new encoding, compression, memory or time result.
+
+Actual ordinary/compact module totals are 27,540,321 / 27,510,944 bytes;
+runtime/identity/manifest are 91,115 / 784 / 17,589,405. A future private codec
+or representation needs exact ordinal and nested/closed identity preservation,
+deterministic serialization and raw-PE authority. Digests cannot silently
+replace full identity; section sizes cannot be added to overlapping identity
+measurements. No optimization acceptance is implied here.
+
+Retain the actual Dispose component result while keeping original ReadAsync,
+typed Memory/Span copying, HTTP/React/serializer integration, source-backed
+ValueTask, canceled-status distinctions, unrestricted scheduler/context,
+unsafe aliases, finalization and performance outside this increment. Fifteen
+mappings and fourteen exercised roles add no credit to the 529-key / 524-row
+historical member ledger. The generic lane remains paused. Plan preparation
+and publication run no research workload or old experiment. Product work is
+still unstarted and unauthorized.
+
+## Twenty-second reviewed ordinary value-copy publication (historical)
 
 Design [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react),
 tree `1142387003633a2dfd7bd1f8ea4d78dfa7b4cabc`, publishes

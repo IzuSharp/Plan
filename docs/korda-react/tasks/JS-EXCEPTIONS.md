@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C03/05 version 0.2.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -276,3 +276,15 @@ The legal old-eight compatibility replay separately retains typed filter/catch/f
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Preserve the original typed catch at try [14,167), handler [167,192), all leave paths and actual frame/region identity. Three failing first disposals keep one exact InvalidOperationException from source through the original catch and faulted returned task, with no synchronous escape. Per generated format all 51 EH events and seventeen original catch activations are connected to the exact 167 body/helper frame positions; the three fault dispatches select the real region and handler. Pending resume begins with no managed/EH stack retained from suspension.
+
+Maintain exact opaque exception policy separately from complete runtime interface declarations; F05 does not implement the exception's omitted interfaces. Logical clean snapshots cover this component's managed/EH activation state only. Its current complete-projection profile does not inherit all filters, throw/rethrow, native callbacks or older interop paths merely because their source remains in core nine. Those historical results retain their own cores and scopes. General cancellation, cross-runtime exception behavior and ReadAsync cleanup still need separate evidence.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

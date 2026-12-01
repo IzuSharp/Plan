@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `675415cefa3caf56329db7e64d209f29f6853815`.
+Implement the proposed 0.4.0 declaration contracts from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -511,6 +511,18 @@ and its remaining source/metadata obligations.
 Qualify the actual fixed PE before importing ordinary value boundaries. Run has two physical Pair locals, Pass has one, and the helper return stays on the evaluation stack across trace operations. Run dup/stloc.1 at IL 100/101 stores the detached copy; its writes at 107/116 target local 1 while ResultA/B reads at 159/169 use the retained helper result. Import the call once and preserve its evaluation order rather than reconstructing three source-named locals.
 
 Match ordinary parameter/return signatures, initobj, local loads/stores, address/value receivers, exact FieldDef operands and CopyExpression call/ret origins. Keep InitLocals initialization separate from explicit initobj. Preserve the original over-specific three-local qualification stop and successful same-PE continuation; it was not an admission failure. Do not rewrite the PE or frozen expected rows to suit the importer's shape assumptions.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The exact original closure is c1/c3/c5/f8/f9: five bodies, 310 IL bytes and 115 physical instructions, from three constructor/instance/getter roots. Import the original MoveNext branches, actual await/resume and typed catch/leave structure rather than a hand-produced async body. Its sole try is [14,167), handler [167,192); this component has no switch or backward branch. The original MethodSpecs supply real closed builder/state/awaiter arguments, and MethodImpl rows select the actual state-machine bodies.
+
+Independent admission projects every instruction into 351 reachable expressions and 115 recursive statements. Preserve stack captures, dup sharing, readonly constructor stores, struct-owned field addresses, receiver null checks and exact origin tokens/offsets. Five emitted bodies include SetStateMachine with zero actual entries in these cases. Broader old importer source is not inherited profile acceptance; ReadAsync, class-owned ldflda and loop projection require their own later work. F07/F08 are real normal-input Verifier failures, not negative-test coverage.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

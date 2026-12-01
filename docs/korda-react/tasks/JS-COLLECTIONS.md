@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C03/05 round-three declaration candidate version 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C03/05 round-three declaration candidate version 0.4.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `runtime-semantics.md`, B07–B12 in `csharp-target-profile.md` and
 `language-coverage.md` F15. Preserve element copy semantics, comparer/hash behavior,
 enumerator invalidation, deferred execution and exception timing.

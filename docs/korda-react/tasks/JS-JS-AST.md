@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -202,6 +202,18 @@ and its remaining source/metadata obligations.
 Emit the admitted copy boundaries as real static operations: Load/Store retain their exact copyRequired flags and argument/return CopyExpression becomes r.copy with the exact type. The actual helper result is captured once; detached-field writes must use their local Location rather than aliasing the result carrier. In this emitted input l10 retains the result and l2 holds the detached local; another correct emitter may choose other names.
 
 Both ordinary and compact modules have matching token streams under the reviewed passive lexical normalization, and both execute all six complete rows. That comparison is not a new JavaScript parser result or a general transformation equivalence proof. Preserve typed location rights, store RValue separation and original source evaluation order without eval/Function or a host implementation of the fixture. No new AST algorithm or broader format acceptance is claimed.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The actual ordinary/compact outputs execute original constructor, DisposeAsync, getter and synthesized MoveNext operations. Keep value versus Location category, full mixed-field policy, readonly writes, exact by-ref arguments, runtime helper context and MethodImpl-based call selection visible to the typed backend. The original control-flow branches and single catch govern business behavior; a helper may provide a general builder/awaiter/source operation but may not compute the C10 result from its case mode.
+
+Five complete definitions in one Runtime per format enter the original bodies 72 times and mapped helpers 95 times, with two real pending resumptions. The Task-before-state-copy rule and exact context/interface owner must survive emission. Explicit static copy counts do not account for all runtime private operations. Broader filter/finally/native support retained in source is not accepted by this component profile; ReadAsync loops and class-owned addresses are also outside this result. Continue to require a faithful physical-to-public projection before lowering new shapes.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

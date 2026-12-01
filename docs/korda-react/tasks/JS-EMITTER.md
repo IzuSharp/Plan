@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`675415cefa3caf56329db7e64d209f29f6853815`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`0c17e506623f432a5990da1d5de8e8d823bd7fc5`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -259,6 +259,18 @@ and its remaining source/metadata obligations.
 Consume only the exact accepted canonical and its current Verifier proof, then seal the seven actual publication files before either target. The unchanged core's ordinary and compact outputs share the retained recipe identity while preserving their separate module bytes. Each target loads five returned ESM sources, six builtins and twelve resolve edges, including Runtime node:util/types; the consumer domain is 13/5/24 and the Babel closure is eleven packages/165 files. Keep CommonJS null-source observations distinct from returned ESM bytes.
 
 This new input needs no core rebuild, recipe change or prior-suite replay. Preserve full framed identities and complete publication/toolchain joins when future serialization changes are considered. The 4,351,299-byte C03 and 1,183,988-byte ordinary fixture module are file sizes, not latency or allocation results. No abbreviated identity or weakened proof association is justified by those sizes.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The first consumer emits two ordinary modules, two compact modules, runtime, identity and manifest from the independently accepted canonical/proof, without opening a target PE or executing a managed input. Complete ordinary/compact token streams agree under bounded lexical normalization; runtime fidelity is checked after exact recipe substitutions and six individually justified redundant grouping removals. Required grouping remains, and identity.mjs is byte-for-byte the sealed source. Preserve these checks without treating arbitrary token omission as equivalence.
+
+The declared Babel closure is eleven packages / 165 content files. Each target actually loads five ESM files, with both disk and loader-returned source hashes. Consumer loads twelve such ESM files and one CommonJS jsesc file whose loader returns source=null; that file has disk identity only. Keep complete resolve edges, declared dependency inventory and actual loaded bytes distinct. The actual module/runtime/manifest sizes are serialization facts, not execution-speed or memory measurements. No public emitter contract or new code-obfuscation/optimization result is introduced.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

@@ -1,6 +1,6 @@
 # JS-VITE — Integrate emitted modules, source maps and actual React Fast Refresh
 
-Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

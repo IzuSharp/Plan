@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -218,6 +218,18 @@ and its remaining source/metadata obligations.
 Retain all six frozen source cases and full same-PE observations. Native has six roots, 48 own-field reads and 60 checks; PassCalls is a fixture field. Each generated format has six roots, twelve managed bodies, 48 typed reads and 102 checks. Compare original/result/detached A/B, PassCalls, Trace, return, inputs, exception outcome and read count. Return-only XOR misses separation failures because original cancels algebraically.
 
 Keep all twenty execution-projection snapshots per format, complete cross-row counter continuity, exact body/context identities and afterReads==afterAction. Snapshots exclude object graphs/storage/GC; zero registered Runtime-member entries excludes no private copy/storage cost. Preserve original physical qualification, version-two source binding repair, passive-reader corrections and the stale historical native-only RESULT as distinct records. Review authorship remains explicit, and positive rows do not become negative tests or additional feature definitions.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Keep the five mode definitions, three Dispose calls and seven snapshots per case fixed before execution. Same-PE CLR contributes 902 comparisons, 140 field reads and 35 actual original getter calls. Each generated format independently checks 902 definition comparisons, 902 CLR comparisons and sixty runtime invariants. Complete rows, recursive comparison records, backing contents, exception identity, ordered host operations, cumulative snapshots and the cross-row before/after chain are required; totals or return values alone are insufficient.
+
+Separate actual admission failures from reader corrections and negative controls. F01–F06 are source findings; first Verifier INTERNAL_EXCEPTION and second PROFILE_UNSUPPORTED / UNDECLARED_NOMINAL_DELEGATE are normal-input failures, retained before third-attempt acceptance. Producer is not replayed. Keep the independent native/admission/generated reports and reviewer-author boundaries explicit: publication/loader review by the runner author does not independently approve runner semantics. Final generated review has 65,039 passive checks / 1,385 unique assets, which are review counts, not additional workload coverage. Preserve consumer CommonJS source=null and unmeasured allocation/context/cancellation boundaries.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

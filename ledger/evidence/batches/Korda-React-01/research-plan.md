@@ -3,9 +3,266 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.33. Date: 2026-12-01 (America/Los_Angeles).
+Revision: 3.34. Date: 2026-12-01 (America/Los_Angeles).
 
-## Twenty-second reviewed clean-environment technical publication
+## Twenty-third reviewed clean-environment technical publication
+
+Design [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react),
+tree `30ec046498848952209bd1a374e9920827cbe420`, records
+[`c10-dispose-component-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react/c10-dispose-component-round4.md).
+This revision follows actual published Plan `0595fc10e3aebd86c2d010d25d7621b8dee8a659` (3.33).
+The ninth isolated shared research core now imports the existing C10 stream's
+original disposal component and executes five definitions through same-PE CLR,
+normal public C03 admission, one consumer and both static generated formats.
+All 77 normative Markdown files and the graph receive the actual Design pin.
+All 75 tasks remain `planned_candidate`, implementation authorization remains
+false, and the dependency topology remains 74/438/506/20. The maintained BCL
+cross-publication ledger remains 529 keys / 524 rows.
+
+### Original input, exact component and complete CLR observations
+
+The original NativeReference PE remains
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`,
+MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. It is the previously retained
+business input; no replacement state machine or newly compiled business
+fixture supplies this result. The three exact entry roots are the original
+constructor, DisposeAsync and get_CanRead. Their closure contains five bodies:
+
+| Original MethodDef | Body | IL bytes | IL instructions |
+| --- | --- | ---: | ---: |
+| `0x060000c1` | Constructor | 20 | 8 |
+| `0x060000c3` | DisposeAsync kickoff | 55 | 17 |
+| `0x060000c5` | get_CanRead | 10 | 5 |
+| `0x060000f8` | Original synthesized MoveNext | 212 | 80 |
+| `0x060000f9` | Original synthesized SetStateMachine | 13 | 5 |
+| Total | Five bodies | 310 | 115 |
+
+MoveNext contains the original typed System.Exception catch with try
+`[14,167)` and handler `[167,192)`. It has no switch or backward branch. Its
+first disposal sets `_closed`, clears `_current` by the actual local default
+value and class-field store, then calls the source. The actual synthesized
+await, resume, catch and completion paths remain imported IL. The two original
+MethodImpl rows bind MoveNext and SetStateMachine to exact IAsyncStateMachine
+declarations; diagnostic names do not authorize a substitute implementation.
+
+The five fixed modes are sync-success, pending-success, sync-fault,
+pending-fault and direct-throw. Each constructs once, seeds a nonempty current
+value, invokes Dispose three times and takes seven complete snapshots through
+the original getter and typed own-field observations. Pending modes invoke
+the second Dispose before releasing the first source operation. All modes
+finish with a third closed-path call. The source enumerator is acquired once
+and disposed once per definition. At source entry `_closed` is already true
+and `_current` is default; `_ended` remains false and readonly source identity
+is retained. The retained backing bytes are compared after completion.
+
+One new harness compilation and one first CLR reference process use that
+unchanged original PE. They record five constructors, fifteen disposals,
+35 original getter calls, 140 field reads, five explicit seeds and 902 passing
+definition comparisons, distributed 180/181/180/181/180. The source sentinel
+and all three faulted returned ValueTasks retain one exact
+InvalidOperationException identity within each faulting case. Direct source
+throw is caught by the original async body; no first-call exception escapes
+synchronously. These are five component definitions, not the original
+ReadAsync, HTTP or deserializer route.
+
+### Mixed values, physical metadata and exact runtime substitutions
+
+The new private core identity is `9-c10-dispose`, profile `c10-dispose-01`.
+The preceding eighth core and its accepted evidence remain frozen. Public
+Contracts stay candidate 0.4.0 and public C03 stays 0.2; this increment adds no
+public declaration or alternate public intermediate representation.
+
+The exact pinned CoreLib supplies seven runtime value families:
+`ReadOnlyMemory<T>`, CancellationToken, VoidTaskResult, ValueTask,
+AsyncValueTaskMethodBuilder, ConfiguredValueTaskAwaitable and its nested
+ConfiguredValueTaskAwaiter. The original compiler-generated state machine is
+an additional value declaration. Complete physical instance-field order,
+primitive/reference/nested types, readonly flags, layout, exact nested owners,
+generic constraints and optional/default parameter metadata are preserved.
+The catalog has seven CopiedStruct/FieldwiseValueCopy policies and twenty
+runtime-owned reference identity policies. Custom copier/default/equality/hash
+slots remain null. Reference headers are partial runtime-owned surfaces;
+their presence does not establish complete CoreLib layouts or algorithms.
+
+Only exact pinned CoreLib VoidTaskResult, TypeDef `0x0200041f`, admits the
+physical empty readonly Sequential/Pack0/DeclaredSize1 exception. Its raw
+ClassLayout row `0x0f000035`, bytes `0000010000001f04`, is independently joined
+to the declaration. Other values retain the profile's no-declared-size rule.
+Logical empty fields preserve this metadata fact without claiming a host byte
+layout, CLR allocation size or JavaScript buffer size.
+
+Mixed values use typed fieldwise storage with recursive value copies and
+reference identity preservation. The existing all-Int32 buffer path remains
+separate. Original constructor token copying, returned ValueTask copying,
+Struct load/store requirements and ref builder/awaiter/state locations remain
+typed. This component uses struct-owned field addresses; `_current` reset is
+the actual local initobj followed by ordinary class stfld. It does not establish
+class-owned ldflda, arbitrary layout, Unsafe aliases or Memory/Span copying.
+
+Fifteen exact physical CoreLib member contexts map to general runtime roles:
+Stream construction; async enumerator acquisition and source disposal; seven
+AsyncValueTaskMethodBuilder operations; four ValueTask/configured-awaiter
+operations; and GC.SuppressFinalize. Authority and SourceAuthority are
+`korda.async`; the common typed source symbol is `asyncMember`, Managed
+boundary, ABI 0.3. Full member signatures, physical PE provenance, admitted
+closed generic contexts and explicit effects remain part of the mapping.
+MethodImpl selection uses the exact interface owner from real generic
+constraints. Bodyless interface slots retain MetadataImport and Binary=null,
+joined independently to the unique physical zero-RVA MethodDef; no fake IL
+body is assigned to them.
+
+The source algorithms from the retained official runtime revision explain
+the required builder ordering. On suspension, store the Task into the builder
+before copying the state machine; resume its retained typed state location
+and release the box after completion. The runtime accepts inline success and
+Task-backed ValueTask with token zero and the original ConfigureAwait(false)
+path. Source-backed IValueTaskSource and unimplemented tokens fail closed.
+Capturing a context field is not general ExecutionContext or scheduler
+equivalence. Official source informs these substitutions; the physical
+CoreLib bodies and their full transitive implementation are not compiled.
+
+### Preserved source findings and real admission attempts
+
+The complete source and actual-attempt history remains part of the result.
+F01–F06 were preparation findings; F07–F08 were exposed by actual normal-input
+Verifier attempts. Earlier source, binaries, seals and reports remain intact.
+
+| Finding | Evidence and correction boundary |
+| --- | --- |
+| F01 | Exact empty VoidTaskResult was missing from the initial Verifier value closure; add only its physical identity. |
+| F02 | Field-address acceptance differed across layers; preserve the Struct/Location and readonly-owner rules separately from ordinary class stores. |
+| F03 | Inherited capability labels overclaimed the current full physical projection; narrow protocol/proof declarations without granting old native/filter execution credit. |
+| F04 | Abstract interface headers have no IL; independently join their exact physical MethodDefs while retaining Binary=null. |
+| F05 | Complete-interface comparison conflicted with the existing exact opaque exception policy; retain that verified partial surface without claiming exception-interface implementation. |
+| F06 | Actual VoidTaskResult declares Size1; reopen the initial source gate and preserve only the exact metadata exception across all layers. |
+| F07 | First Verifier exits 5 with INTERNAL_EXCEPTION on `<Module>`; validate the precise pseudo-TypeDef shape before omitting it from nominal reflection. |
+| F08 | Second Verifier exits 3 with PROFILE_UNSUPPORTED / UNDECLARED_NOMINAL_DELEGATE; route exact registered physical CoreLib interfaces through their existing full validator. |
+
+One Producer emits the canonical once. Three separate Verifier attempts use
+the same bytes; the third accepts them. Neither failed normal attempt is a
+malformed-input control, and neither triggers a replacement Producer run.
+Execution input seals contain 1,236 / 1,243 / 1,274 / 1,307 assets respectively;
+all are unchanged within their own execution. Later necessary source changes
+join prior pins to retained historical builds rather than rewriting receipts.
+
+Producer output and accepted canonical are byte-identical, 48,302,603 bytes,
+SHA-256 `59ee52cd41a6efd8f27e2b621ad9173affef0b02f6a13021f57536848455e6f5`.
+The 7,622-byte proof is
+`70bbfe694c1d0235619f20d6fe763c559c7d06e4be587303f889f90b0cc13f5d`.
+The accepted model contains two modules, 73 type records, eighteen fields,
+22 method headers, five original bodies, 351 expressions and 115 recursive
+statements. CoreLib contributes seventeen method headers and zero imported
+bodies: fifteen substitutions and two interface slots. All 619 dependency
+contents and both module semantic hashes are independently recomputed.
+
+The physical-to-public projection covers all 115 original instructions and
+all 351 reachable expressions, including evaluation captures, field owners,
+branch polarity, catch/leave structure and exact closed MethodSpecs. Its
+twelve copy-required loads, 23 copy-required stores, two explicit copies and
+three ref arguments are static C03 facts. They are not counts of runtime
+private copies, allocations or observed operations.
+
+### First actual generated formats and complete independent review
+
+One consumer emits the accepted model without opening a target PE or running
+a managed body. Two fresh Node processes each execute the five definitions
+in one Runtime, ordinary and compact. All three processes pass on their first
+attempt. Consumer seals 1,324 inputs; each target seals 1,337; every seal remains
+unchanged during its execution.
+
+| Actual observation per generated format | Result |
+| --- | ---: |
+| Complete definitions | 5 |
+| Definition / same-PE CLR comparisons | 902 / 902 |
+| Additional runtime invariants | 60 |
+| Constructor / Dispose / original getter calls | 5 / 15 / 35 |
+| External entry calls | 55 |
+| Managed body entries | 72 |
+| MoveNext / SetStateMachine entries | 17 / 0 |
+| Helper entries | 95 |
+| Typed field reads / explicit seeds | 140 / 5 |
+| Async events / EH events | 39 / 51 |
+| State-box captures / resumes / releases | 2 / 2 / 2 |
+| Failed comparisons | 0 |
+
+Five bodies are imported and emitted, but four distinct bodies are entered.
+Fifteen helper mappings are admitted, but fourteen distinct roles are entered:
+SetStateMachine remains uncalled in these definitions. Per-mode body entries
+are 14/15/14/15/14 and helper entries are 20/21/19/20/15. The exact 167 managed
+and helper frame positions join all seventeen physical catch activations;
+three fault dispatches retain the original region, handler and exception.
+Both pending continuations record token zero, false captured-context flag,
+Task stored before copy, empty managed/EH stacks before resume and one final
+completion and release.
+
+The complete rows, recursive comparison entries, cumulative counters, host
+operation order and before/after snapshots are independently read. Each
+before matches the preceding after and the final after matches AfterAll.
+Each case's final snapshot and AfterAll have no retained managed/EH/foreign/
+subscription/async box state and have null logical/scheduling contexts. A
+pending case's second Dispose can complete while its first state box remains
+active; that intermediate boundary is not a final-clean-state observation. The two format reports differ
+only in Format; all other 42 complete top-level values are byte-identical.
+These observations do not measure GC, total allocation or process memory.
+
+The consumer publishes two ordinary modules, two compact modules, runtime,
+identity and manifest. Complete ordinary/compact module token streams agree
+under bounded lexical normalization. Runtime-template fidelity includes exact
+recipe substitutions and six individually reviewed redundant grouping pairs;
+required grouping is retained. Identity is copied byte-for-byte. The declared
+Babel closure is eleven packages / 165 files. Each target loads five ESM files
+with matching disk and loader-returned source hashes. The consumer loads
+twelve such ESM files plus one CommonJS jsesc file whose loader source is null;
+its exact disk hash is known, but evaluated-source bytes are not captured.
+Raw resolve edges and the separate declared package closure remain distinct.
+
+Independent native review records 6,386 checks / 537 assets; actual admission
+review 13,155 / 1,322; final generated review 65,039 / 1,385 unique assets. The
+exact reports are respectively
+`cf9f22eb10da1bf20c81f4e7ef4a046da58eed1a970d6ca2a07d70c68ed4c43e`,
+`8735b42d69f9b7d362e4031fd02697cdf2e965895dfd52dd15d774abb3fd43d5`
+and `3d8d71c0508dc957833d0bd44f585488c53014f1c6f955d697ed6d38922c9d64`.
+The generated review separates independent complete behavior from publication
+and loader review. The latter reviewer authored the runner and therefore does
+not approve its own expectation semantics; the behavior reviewer supplies
+that independent evidence. Reviewer-script corrections remain preserved and
+are not product failures or extra workload coverage.
+
+### Measured serialization cost and retained open scope
+
+Passive byte analysis of the accepted canonical attributes 47,455,215 bytes
+(98.245668%) to complete SymbolKey.Canonical JSON string tokens. There are
+1,747 occurrences and seventy distinct values; repeats beyond the first
+contribute 45,895,273 bytes (95.016149% of the file). The constructor key has
+225,602 payload bytes across five nested UTF-16 hex-frame levels and occurs
+sixty times. This records exact identity repetition and recursive encoding
+cost, with no codec replacement, compression or performance experiment.
+Dependency/origin section sizes overlap this identity classification and
+must not be added to it.
+
+Ordinary modules total 27,540,321 bytes; compact modules total 27,510,944;
+runtime is 91,115, identity 784 and manifest 17,589,405. These are actual file
+sizes, not latency, peak/resident memory, allocation or optimization results.
+A later private representation change must preserve full ordinal identity,
+nested owners, closed arguments, deterministic bytes and exact raw-PE joins;
+a digest alone cannot replace exact identity. No such change is accepted here.
+
+This increment neither imports ReadAsync nor executes HTTP, serialization,
+Memory/Span copying, source-backed ValueTask, canceled-state distinctions,
+general contexts/scheduling, finalization or a complete async/BCL framework.
+The component's task/ref/copy/EH joins now have finite actual evidence; broader
+acceptance remains in the existing owner packets. The maintained 529-key /
+524-row union receives zero new credit and the paused generic lane is not
+resumed. No old experiment or malformed candidate is replayed for publication.
+
+Design CI is
+[46665840373](https://github.com/IzuSharp/Korda-Design/actions/runs/46665840373).
+Formal review `98c9bc83b8ac8e28d92884ed800bab74e31d5286a13936fbd8fb020c75dc4fc4` and final append confirmation
+`6003c8e9474bf18c99aec0a7e929e8a8c5f7926188fa9b76d8632fca6b5d2cbf` bind the published text. Document checks validate its
+structure and dependencies; they do not authorize product implementation or
+convert these component observations into full research acceptance.
+
+## Twenty-second reviewed clean-environment technical publication (historical)
 
 Design [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react),
 tree `1142387003633a2dfd7bd1f8ea4d78dfa7b4cabc`, records

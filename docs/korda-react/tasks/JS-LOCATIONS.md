@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C03/05 version 0.2.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -190,6 +190,18 @@ and its remaining source/metadata obligations.
 The new six-row current-core result executes ordinary Struct argument and return copies plus later detached-local mutation. Preserve separate original, returned and detached storage through actual generated calls. All eight fields must agree with the frozen same-PE reference: the final XOR cancels original, so a matching return alone cannot establish separation.
 
 Actual C03 has fourteen copy-required Loads, fourteen Stores and two explicit CopyExpressions at Run call IL 80 and Pass ret IL 52. Existing byte-backed value carriers copy the ArrayBuffer; typed field locations resolve current parent storage, and a Struct store returns an independent RValue. Generated l10/l2 identify the observed result/detached storage, not a required naming convention. These finite rows do not prove every redundant copy necessary. Keep the existing shallow reference-field, defensive-copy, ref/out/in, boxing and lifetime obligations; private-copy counts and optimization acceptance remain unmeasured.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The original component now joins nested mixed values, reference identity and typed ref locations through actual CLR and both generated formats. Runtime fieldwise slots recursively copy value fields while preserving reference fields. Preserve the existing all-Int32 buffer path as its own representation and keep physical layout metadata separate from host storage. Exact VoidTaskResult Size1 remains the narrowly checked empty logical value, without a general explicit-size or address promise.
+
+The accepted C03 has twelve copy-required loads, 23 copy-required stores, two explicit copies and three ref arguments. Those are static requirements, not dynamic private-copy or allocation counts. Original constructor token copies, ValueTask return copies and builder/awaiter/state locations must retain single evaluation and actual ownership. The current reset uses local initobj plus class stfld; class-owned ldflda is not covered. On suspension the builder Task must exist before copying state, and completion releases the retained location. Five complete field/backing observations give finite separation evidence without accepting general Memory/Span, unsafe aliasing or layout semantics.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

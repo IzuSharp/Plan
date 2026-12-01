@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`.
+Implement proposed declaration contracts 0.4.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -131,6 +131,18 @@ and its remaining source/metadata obligations.
 Retain exact ordinary by-value signatures for the public Run(Int32,Int32)->Int32 root and private Pass(Pair,Int32)->Pair. The same fixed PE contains a nongeneric Sequential Pair with two mutable Int32 fields, physical field order and the exact ValueType base; CoreLib contributes metadata only. Preserve full module/type/member identities and all direct layout/signature dependencies when value arguments or returns appear. This publication changes no declaration record or metadata capability.
 
 Do not equate source variables with physical locals: optimized Run has two Pair locals and a retained evaluation-stack result, while Pass has one. The separately captured public locals are a different domain. Wider/nested/readonly/generic values, reference fields, constructors, boxing and interface dispatch remain existing acceptance obligations, without new BCL credit.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Retain the exact original constructor, instance DisposeAsync and get_CanRead entry selection by pinned PE, MVID, MethodDef and full signature. The five-body closure also includes the actual synthesized MoveNext and SetStateMachine. Preserve nested declaring-owner identity, complete physical field order, readonly flags, optional/default parameter metadata, actual generic constraints, MethodImpl pairs and execution attributes. Seven CoreLib value families and the original state-machine value remain distinct from twenty partial runtime-owned reference policies.
+
+Bodyless interface slots retain MetadataImport and Binary=null, independently joined to their unique physical zero-RVA MethodDefs. The precise empty readonly Sequential/Pack0 VoidTaskResult alone retains DeclaredSize1; this is a metadata fact with no host byte-layout claim. Keep the F01/F04/F05/F06 corrections and the exact `<Module>`/interface routing fixes visible. Declared fields, interfaces or methods are not automatic executable coverage, and public Contracts remain unchanged.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

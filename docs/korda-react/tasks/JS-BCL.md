@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -893,3 +893,15 @@ Keep exact original CoreLib MethodDefs and IL hashes for Object..ctor, Tuple.Cre
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Fifteen exact CoreLib MethodDefs with physical signatures and actual closed contexts map to general managed runtime helpers; fourteen distinct roles are entered in the five generated modes. Seven full instance-field value policies and twenty partial reference-identity policies support that closure. Static mappings, header presence, per-call helper counters and semantic member acceptance remain distinct. In particular SetStateMachine is present but unentered, and GC.SuppressFinalize does not establish finalization semantics.
+
+Official runtime source supplies builder/awaiter algorithm references, while the installed CoreLib retains its independent PE/MVID identity. No physical CoreLib bodies or complete transitive implementation closure are compiled to JavaScript. Bodyless interface slots and the exact VoidTaskResult Size1 declaration retain their real metadata semantics. The aggregate historical member ledger remains 529 keys / 524 rows with zero new credit from this component. Task-backed/token-zero disposal does not close IValueTaskSource, ReadAsync, Memory/Span, cancellation, full async/BCL or resumed generic-provider coverage.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

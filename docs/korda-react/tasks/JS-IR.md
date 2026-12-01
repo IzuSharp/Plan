@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `675415cefa3caf56329db7e64d209f29f6853815`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -517,6 +517,18 @@ and its remaining source/metadata obligations.
 Join the exact physical value path to every public statement, expression and local. The accepted two-method publication has 381 expressions/92 statements: Run 292/70 with 45 canonical locals, Pass 89/22 with 15. Capture locals have one writer and remain distinct from physical local storage. Verify ordinary Value versus writable Location, exact Pair type, full framed field/method keys, origins, copy flags and argument evaluation order.
 
 The argument CopyExpression is Run node 92 from node 84 at call IL 80; the return CopyExpression is Pass node 110 from node 108 at ret IL 52. Both are Value/Read with Pair TypeId 4. Their independent actual-admission join is finite legal-input evidence, not unexecuted malformed-input credit. The driver source gate must bind current canonical/proof/Verifier membership and rehash the actual admission review assets before consumption. Public Contracts/C03 and broader type/lifetime obligations remain unchanged.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Preserve the existing public C03 model for the original five-body component: two modules, 73 type records, eighteen fields, 22 method headers, 351 expressions, 115 recursive statements and 619 recomputed dependency contents. CoreLib contributes seventeen headers with no imported bodies. Physical actual IL provenance and bodyless MetadataImport provenance have different truthful representations; neither is fabricated to satisfy the other. The original catch, ref arguments, copies, captures, MethodImpls and helper closed contexts must remain independently reconstructible.
+
+One Producer output is reused across all three normal Verifier attempts and is byte-identical to the accepted 48,302,603-byte canonical. Preserve F01–F08 and distinguish capability declarations from merely retained older source. Canonical identity tokens account for 98.245668% of this file, with 95.016149% attributable to repeated occurrences beyond the first. This is a measured private-encoding problem, not authorization to alter public records or equate hashes with exact keys. Future codec work must preserve ordinal UTF-16 identity, nested owners, closed arguments, deterministic serialization and physical PE joins in every layer.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

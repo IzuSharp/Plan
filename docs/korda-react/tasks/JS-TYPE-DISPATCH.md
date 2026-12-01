@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `675415cefa3caf56329db7e64d209f29f6853815`.
+Implement the proposed 0.4.0 declaration contracts from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -587,3 +587,15 @@ The current profile excludes Struct generic arguments at both descriptor/context
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+Keep original nested state-machine owner identity and all open/closed generic contexts exact across metadata, admitted keys and generated descriptors. Start and AwaitUnsafe use the physical generic constraints to supply the exact IAsyncStateMachine owner; the two MethodImpl pairs determine MoveNext/SetStateMachine dispatch. A diagnostic type or method name cannot substitute for that authority. Runtime calls must match the admitted closed member context, not only the open MethodDef.
+
+The same controlled host carrier implements the explicitly branded source enumerable/enumerator identities; its readonly source reference is checked throughout the five modes. Runtime-owned Task and exception references retain exact private identities. Partial opaque exception headers remain their existing verified scope, separate from complete physical interface declarations. F08 repairs that precise interface-validation route without admitting arbitrary interface/delegate/native targets. Seven value and twenty reference policies, fifteen mappings and fourteen exercised roles remain separate static/dynamic counts; general variance, interface implementations and closed-generic dispatch acceptance are still open.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

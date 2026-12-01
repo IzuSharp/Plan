@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `675415cefa3caf56329db7e64d209f29f6853815`.
+Implement the proposed 0.4.0 declaration contracts from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -137,3 +137,15 @@ The three new native definitions observe six actual pending cleanup ValueTasks, 
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The source-informed runtime substitutes exact physical Task/ValueTask builder and awaiter members through the shared typed asyncMember dispatcher. Their admitted closed contexts, effects, real value fields, task identity and exception identity remain explicit. The five actual modes observe inline success, an already-faulted Task, pending success, pending fault and direct source throw through the original component; each pending Task path has one continuation. Every faulting first call returns a faulted ValueTask with the source sentinel identity; second and third calls use the original closed-path success logic.
+
+Task identity must be shared by the kickoff result and copied builder before suspension, completed once and released with the retained state. The current profile admits Task-backed carriers and token zero; source-backed IValueTaskSource and unimplemented token paths fail closed. A copied CancellationToken declaration and acquired source do not establish cancellation behavior, canceled-versus-faulted distinction, registrations, scheduler fairness or general context flow. Preserve those existing acceptance obligations without recording this finite five-mode component as their completion. GC.SuppressFinalize being called supplies no finalization measurement.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

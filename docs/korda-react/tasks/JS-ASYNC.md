@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `675415cefa3caf56329db7e64d209f29f6853815`.
+Implement proposed declaration contracts 0.4.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -160,6 +160,18 @@ and its remaining source/metadata obligations.
 Ordinary by-value Struct argument/return and detached-local separation now have actual six-row execution on unchanged core eight. This closes that finite prerequisite beyond the preceding saved-field fixture's four Load/four Store copy flags and zero CopyExpressions. It remains a synchronous two-method nongeneric input with no EH or await; no async state-machine body is executed by these rows.
 
 Continue to preserve exact value snapshots versus writable locations when admitting real state-machine fields, builder/awaiter interfaces, suspension/resumption and pending cleanup. Original C10 generated transport/read/cleanup, context and lifetime transfer, fault identity and repeated disposal require their own exact source/PE/native/generated evidence. Later component reference or successor-core work is not included in this value-copy publication. No client default, task state or full-stack completion changes here.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The original C10 DisposeAsync kickoff, MoveNext and SetStateMachine are now imported with their actual metadata. Kickoff and MoveNext are actually entered through the normal generated route; SetStateMachine is imported and emitted with zero dynamic entries. The five modes exercise synchronous completion, two pending continuations and three fault outcomes; original state fields, branch decisions, await and catch logic remain in the imported IL. The seven runtime value families and exact physical builder/awaiter/member contexts are prerequisites, not a rewritten business state machine.
+
+Store the builder Task before copying the state into its retained box; resume the exact typed state location through its actual IAsyncStateMachine MethodImpl and release the retained state after completion. Each generated format records two captures, two resumptions, two releases, seventeen MoveNext entries and 39 async events. SetStateMachine remains statically present with zero entries. Only inline success and Task-backed ValueTask/token-zero ConfigureAwait(false) behavior is covered. The context flag is preserved data; generic scheduler/ExecutionContext, source-backed tokens, cancellation distinctions, ReadAsync and unrestricted async acceptance remain open.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

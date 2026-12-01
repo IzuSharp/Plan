@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [675415cefa3caf56329db7e64d209f29f6853815](https://github.com/IzuSharp/Korda-Design/tree/675415cefa3caf56329db7e64d209f29f6853815/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -194,6 +194,18 @@ and its remaining source/metadata obligations.
 Carry the same unchanged value-copy PE through ordinary CLR reference, current Producer/Verifier, accepted public C03, static consumer and two fresh targets. This increment adds six definitions and nine actual stage commands: fixture and harness compilation once each, metadata reader once, CLR once, Producer/Verifier/consumer once each, and two generated processes. Core builds, old-suite reruns, fixture recompilations and native-reference replays are zero.
 
 Across both generated formats the finite result is twelve roots, 24 bodies, 96 typed reads and 204 comparisons. Keep native 6/48/60, static 14/14/2 copy nodes, generated counters and independent passive review checks in their own domains. Retain exact canonical/proof/manifest, all 869 generated pins and seven publication files, and avoid adding prior field/switch/value rows again. Full async/C10 and broad language/product acceptance remain separate integration gates.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original C10 disposal component
+
+Design `c10-dispose-component-round4.md` records the exact original-PE
+component, completed independent evidence and remaining acceptance boundaries.
+
+The same retained original PE now reaches one new CLR reference, one Producer, three separately retained Verifier attempts, one consumer and first ordinary/compact target processes for the five Dispose definitions. The accepted canonical is unchanged from the first Producer. Exact constructor/instance/getter roots and original synthesized bodies replace no business code. Core nine is isolated; old core eight and earlier acceptance remain frozen. No original ReadAsync, HTTP, serializer, React or whole-BCL path is executed by this component.
+
+Each generated process uses one Runtime across all five cases and records 55 external calls, 72 original body entries and 95 helper entries. The complete field/state/exception observations and the 39 async / 51 EH event chains connect original metadata, typed runtime substitutions and static emitted bodies. Fifteen mapped members include an unentered SetStateMachine role; five emitted bodies include its unentered body. Keep this finite component result separate from later full-stack composition and the unchanged 529-key / 524-row member ledger. No paused generic route or product task is resumed.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
