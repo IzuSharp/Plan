@@ -4,7 +4,9 @@ This ledger reconciles the original implementation PRs with [Korda `a1e051db`](h
 
 ## Task-01
 
-The records reviewed identified no additional standalone Foundation, CI or Oracle implementation defect. They left the following checks with the consumers.
+The independent Foundation consumer now compiles the nullable caller-session dispatch signature. At [Korda 5b640f80](https://github.com/IzuSharp/Korda/commit/5b640f80), the consumer reproduced CS0117 before the declaration was added and compiled afterward. The selected Foundation worker passed all 14 negative compiler cases and executed its Linux x64 Native AOT contracts with dynamic code disabled. The committed change selected only `orm-foundation-tests`, with zero service and package jobs. The CI index and 118 tooling tests passed. [Foundation merge e77ac412](https://github.com/IzuSharp/Korda/pull/182) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46609433818/job/142516403914) · [Execution implementation and emitter tests](https://github.com/IzuSharp/Korda/pull/181)
+
+The offline Oracle at product baseline `a1e051db` independently verified 146 case definitions across 462 profile cells, rejected six mutated fixtures and compared 44 SQLite reference results. The offline runner reports all 462 product-renderer cells and all 462 provider cells unexecuted. Integration owns the product comparisons. Package owns the final public archive verification. The remaining consumer obligations appear below.
 
 | Node | Evidence and remaining acceptance |
 | --- | --- |
