@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `d003889654f7d1ff7260bee585b6fef576c13740`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -541,6 +541,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Keep the existing public C03 and Canonical/Sha256 record shapes. Version private canonical content, bundle/proof identifiers, dependent semantic hashes and source provenance explicitly. The chosen tree scalar is compact ASCII JSON with a version/encoding envelope, frame nodes and exact UTF-16 hex atoms. Text and child APIs are distinct; only declared child positions may decode an existing scalar.
 
 Require complete deterministic serialization and full equality, rather than using a hash or text prefix as identity. Recompute dependent semantic/catalog hashes from the new accepted data. Preserve the physical PE/MVID/token/signature authority and explain any legitimate numeric-ID reordering. The source proof must list all actual Protocol sources, including the codec file; Consumer role/path/hash/count checks must agree. Public schema checks, source gates, independent actual admission and affected execution remain separate evidence layers.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Keep public C03 0.2 unchanged while representing the original cyclic CFG,
+typed receiver captures, live class-field Locations, values and generic calls.
+The independent verifier must establish instruction ownership, coverage,
+reachability, terminator placement, successor boundaries, ordinary stack
+emptiness and physical exceptional-entry shapes. Same-region branches retain
+equal EH paths; protected entry/leave uses its separate checked rule.
+
+Preserve copy semantics in the actual typed nodes. The accepted static inventory
+has 28 LoadExpression.CopyRequired sites, 53 StoreExpression.CopyRequired sites
+and four CopyExpressions; these are static requirements, not measured runtime
+copies. A receiver-reference capture is not a struct-value copy. Retain physical
+Origin links and the exact Runtime catalog dependencies through verification and
+emission; no alternative private CFG becomes the public IR contract.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

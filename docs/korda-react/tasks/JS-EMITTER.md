@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`d003889654f7d1ff7260bee585b6fef576c13740`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`3159b5073778500cd20fb79bf0a609816f1aed95`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -283,6 +283,31 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Bind the new private recipe to exact current Consumer, Runtime template, pure identity source, compiler/proof sources, package lock and executable. The pre-execution F01 finding demonstrates the cross-layer obligation: a new codec source present in Verifier proof must also appear in Consumer's exact trusted source-role list. Add the actual file without weakening role/path/hash/uniqueness/count checks; preserve the earlier source and finding.
 
 Publish the identity module byte-for-byte from its reviewed source and join all module descriptors to the accepted C03/proof. Validate both complete ordinary/compact lexical streams, exact runtime recipe substitutions and narrowly explained formatting differences. Keep declared installed package closure separate from actually loaded ESM/CJS bytes, and retain source=null limits for CommonJS. New publication and loader results need their own actual receipts; preceding output hashes or source-only gates cannot fill that obligation.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Require the actual accepted canonical/proof and exact selected compiler source
+closure: six Protocol sources, thirteen selected Verifier sources and eight
+fixed roles, totaling 27 proof artifacts. An immutable corrected Verifier needs
+matching Consumer whitelist paths, binary/source hashes and a new recipe input;
+an old accepted path cannot stand in for it. Preserve original candidate/source
+and failed admission history.
+
+Join all seven publication files and three recipes to current Consumer, Runtime,
+identity codec, package lock, toolchain and Node pins. Verify complete ordinary/
+compact tokens and actual descriptor inventories. Compare Runtime with its whole
+template after the two exact substitutions; inspect every formatting reduction
+individually instead of assuming the old six pairs or ignoring parentheses.
+Retain all declared package files and actual four-process load/resolve evidence.
+CJS disk-only records, ESM returned-source bytes and new AST parsing are separate
+claims. Larger-scope artifact sizes are not performance or codec improvements.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

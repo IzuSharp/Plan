@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -608,6 +608,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Construct closed runtime type keys and member-context keys from explicit child frames. Preserve lowercase runtime primitive and uppercase physical Primitive as different domains. Actual defining module, nominal key, ordered type arguments, ordered method arguments and exact slot/MethodImpl identities remain distinct; metadata display names do not authorize binding. A text delimiter inside a context key cannot be confused with a structural argument.
 
 Known canonical positions must pass the full bounded decoder and exact spelling checks before interning. Preserve the full scalar alongside its hash. Join the new physical header identities, Consumer descriptors, Runtime registration and admitted helper contexts under the same private version. Identity migration alone adds no generic dictionary, interface dispatch or runtime substitution coverage; the existing component needs its separate new admission and affected execution gates.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Retain exact closed Memory/ReadOnlyMemory Byte, source ValueTask Boolean,
+builder Int32, state-machine and interface identities. Full structural identity,
+physical provider and actual generic arguments select helpers and MethodImpl
+targets; role strings and diagnostic names never grant a new closed context.
+Use the actual IAsyncStateMachine and ICriticalNotifyCompletion constraints.
+
+Preserve nested owner identity and type policy for the twelve value families,
+including Task-valued fields and reference identity inside recursively copied
+values. Runtime-owned source tasks retain exact nominal `Task<bool>` descriptors;
+creating such a host-controlled task does not admit a managed Boolean-builder
+call. Match the same source carrier to both actual enumerable and enumerator
+interfaces, and retain exception assignability through the exact physical base
+chain. All present headers remain distinct from actual method entry credit.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

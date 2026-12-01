@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`,
+Implement JS-C03/05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -285,6 +285,30 @@ component, completed independent evidence and remaining acceptance boundaries.
 Preserve the original typed catch at try [14,167), handler [167,192), all leave paths and actual frame/region identity. Three failing first disposals keep one exact InvalidOperationException from source through the original catch and faulted returned task, with no synchronous escape. Per generated format all 51 EH events and seventeen original catch activations are connected to the exact 167 body/helper frame positions; the three fault dispatches select the real region and handler. Pending resume begins with no managed/EH stack retained from suspension.
 
 Maintain exact opaque exception policy separately from complete runtime interface declarations; F05 does not implement the exception's omitted interfaces. Logical clean snapshots cover this component's managed/EH activation state only. Its current complete-projection profile does not inherit all filters, throw/rethrow, native callbacks or older interop paths merely because their source remains in core nine. Those historical results retain their own cores and scopes. General cancellation, cross-runtime exception behavior and ReadAsync cleanup still need separate evidence.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Keep original closed-state, caller-cancellation and empty-destination order.
+Pre-await failures belong to the original MoveNext catch and fault/cancel its
+returned value; a host guard or outer completion catch must not change where
+they are observed. Preserve exact nominal ObjectDisposedException,
+OperationCanceledException and TaskCanceledException identities, physical base
+chains, ObjectName, sentinel relationships and retained token source.
+
+The otherwise opaque ObjectDisposedException declaration permits only its exact
+mapped static ThrowIf header; do not invent constructors or executable exception
+bodies. Original try/catch offsets, state -2 stores and SetException/SetResult
+calls retain their physical origins. Preserve Canceled separately from Faulted
+and caller cancellation separately from source cancellation. These rows do not
+expand filter/finally, arbitrary native error or general EH support beyond their
+separately admitted public IR and existing owner gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

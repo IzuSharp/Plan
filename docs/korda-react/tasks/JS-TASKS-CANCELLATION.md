@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -146,6 +146,30 @@ component, completed independent evidence and remaining acceptance boundaries.
 The source-informed runtime substitutes exact physical Task/ValueTask builder and awaiter members through the shared typed asyncMember dispatcher. Their admitted closed contexts, effects, real value fields, task identity and exception identity remain explicit. The five actual modes observe inline success, an already-faulted Task, pending success, pending fault and direct source throw through the original component; each pending Task path has one continuation. Every faulting first call returns a faulted ValueTask with the source sentinel identity; second and third calls use the original closed-path success logic.
 
 Task identity must be shared by the kickoff result and copied builder before suspension, completed once and released with the retained state. The current profile admits Task-backed carriers and token zero; source-backed IValueTaskSource and unimplemented token paths fail closed. A copied CancellationToken declaration and acquired source do not establish cancellation behavior, canceled-versus-faulted distinction, registrations, scheduler fairness or general context flow. Preserve those existing acceptance obligations without recording this finite five-mode component as their completion. GC.SuppressFinalize being called supplies no finalization measurement.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Represent nominal `Task<T>`, exact result type, Pending/Succeeded/Faulted/Canceled
+state, result, original exception, cancellation token and continuation/box state
+explicitly. A missing result must remain distinct from false and zero. Generic
+success keeps the result separate from its closed-type success sentinel; pending
+task publication precedes state copying. Complete results according to T.
+
+Preserve caller OperationCanceledException versus source TaskCanceledException,
+their original exception identities and distinct source token references. A
+caller canceled during suspension does not add a resume-time poll; the next
+original call still checks its token. Inline and Task-backed token-zero routes
+have this finite gate. General IValueTaskSource versions, callback registration,
+linked-source cleanup and context/scheduler behavior retain existing obligations.
+AsTask-named host observations and task inventory reads do not grant compiled
+AsTask, extra completion work, GC or allocation credit.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

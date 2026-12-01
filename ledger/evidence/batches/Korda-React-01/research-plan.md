@@ -3,9 +3,314 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.35. Date: 2026-12-01 (America/Los_Angeles).
+Revision: 3.36. Date: 2026-12-01 (America/Los_Angeles).
 
-## Twenty-fourth reviewed clean-environment technical publication
+## Twenty-fifth original ReadAsync component research increment
+
+Generated-result status: **four actual generated stages completed; independent complete behavior, publication/loader and final aggregate reviews passed**.
+Design-publication status: **published at the exact reviewed head; Documentation CI succeeded**.
+The designated article is
+[`c10-readasync-component-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react/c10-readasync-component-round4.md),
+at Design commit `3159b5073778500cd20fb79bf0a609816f1aed95`, tree `f6b51d644685eea41eb0963d52da7905b33b5bab`, with exact-head
+document CI `46703216400`. Formal and append review identities are
+`2916f788bc2b19cba2d2bb4819f9a95355e5085f66e2016ebdb5cfe963008503` and `e692fde665a7f94d28a07cec38452f513f541abbe6fa071833c583fed8c660d2`.
+
+This increment follows Plan 3.35,
+`d540bbc750f62fa6a9a72109e1e7e8a0e6190d94`, tree
+`367a4d5cd78066dfde6aec029fdd57398689ca83`, whose Document CI
+[46681740073](https://github.com/IzuSharp/Plan/actions/runs/46681740073)
+succeeded. Its Design baseline is `d003889654f7d1ff7260bee585b6fef576c13740`.
+Sixteen existing owner packets receive the obligations below; 61 normative
+Markdown files change only the current Design pin. All 77 normative Markdown
+paths, 97 pin occurrences, 75 `planned_candidate` states and false product
+authorization remain intact. The graph changes only `design.commit`; its
+74 start edges, 438 acceptance edges, 506 distinct edges and 20-node longest
+path remain unchanged. The maintained BCL union remains 529 keys / 524 rows.
+
+### Exact original component and public-contract boundary
+
+The original business PE remains
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`,
+MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. Add its original
+`ReadAsync(Memory<byte>, CancellationToken)` entry to the retained constructor,
+Dispose and CanRead roots. Complete PE/MVID/MethodDef/raw-signature identity
+selects `060000c1`, `060000c2`, `060000c3` and `060000c5`. The request has no
+Builds, and the business fixture is not recompiled.
+
+The added Read bodies are kickoff `060000c2` (71 IL bytes / 23 instructions),
+MoveNext `060000fa` (352 / 124), and SetStateMachine `060000fb` (13 / 5).
+Together with the five retained bodies they form eight original bodies,
+746 IL bytes and 267 instructions. Both original SetStateMachine bodies and
+their MethodImpl records belong to the physical closure; import is separate
+from actual entry. The byte-array overload `060000c4`, inherited Stream
+dispatch and the combined HTTP/serializer client remain separate boundaries.
+
+The isolated research profile is `c10-readasync-01`, with private bundle/proof
+`11-c10-readasync`. Public C03 0.2, Contracts 0.4.0 and the complete explicit
+UTF-16 identity codec remain unchanged. This increment does not add product
+declarations, graph nodes or implementation authorization.
+
+### Original field locations and finite cyclic control flow
+
+The real Read MoveNext checks closed state before caller cancellation, and
+cancellation before empty destination. It owns the backward branch from
+IL 223 to IL 63, repeated empty-chunk acquisition, Current access only after
+true, EOF retention, byte-count choice, slicing, copying and completion.
+The host source must not choose the read count, write the original `_current`
+or `_ended` fields, or provide a replacement state machine.
+
+At original class-owned `ldflda` offsets 205, 240, 257 and 286, capture the
+evaluated object reference once through the immediate typed
+`korda.il / receiver.nonnull / 1` operation. A subsequent FieldExpression
+denotes the live exact field on that captured owner. A copied field value
+cannot stand in for its address. Preserve receiver assignability, readonly
+permissions, exact closed owner identity and the conservative effects of
+address formation. This finite path does not authorize escaping Locations.
+
+The independent CFG verifier first reconstructs physical instruction and stack
+boundaries. Every ordinary edge has an empty stack; a catch entry has its
+typed exception, and a finally entry has the physical empty-stack shape.
+Instruction ownership, complete coverage, reachability, terminator positions,
+successor boundaries and equal EH paths remain explicit. A finite work queue
+verifies the actual backedge without unrolling it. Nonempty ordinary joins,
+stack-carried Locations, arbitrary protected-region entry and other opcodes
+remain outside this profile.
+
+The original pending path saves state and the Boolean configured awaiter before
+registration. Resume restores and clears it, then observes its actual result;
+it does not re-run the initial cancellation guard. Original catch
+`[306,331)` and try `[14,306)` retain SetException at IL 324 and SetResult at
+IL 346. Their source state transitions and exact IAsyncStateMachine MethodImpl
+targets govern completion, without an additional host completion catch.
+
+### Physical values, typed task results and cancellation
+
+Five additional physical value families join the previous seven:
+`Memory<T>`, `ValueTask<T>`, `AsyncValueTaskMethodBuilder<T>`,
+`ConfiguredValueTaskAwaitable<T>` and its nested awaiter. All twelve retain
+their real fields, metadata order, layout and readonly flags. Fieldwise value
+copies recurse through nested values and preserve reference identity. The
+exact empty `VoidTaskResult` Size 1 declaration remains metadata rather than
+a claim about host physical layout.
+
+Current managed builder calls close over Int32, source awaitables over Boolean,
+and memory over Byte. Full state-machine and awaiter arguments, constraints,
+closed interface slots and provider identity remain necessary. A controlled
+host source can create a nominal `Task<bool>` through the admitted descriptor
+contract without admitting an extra managed builder call context.
+
+A task keeps its exact nominal `Task<T>` identity and result type. Missing
+result is distinct from valid `false` or `0`. Generic success stores a result
+separately from the closed-type success sentinel. An incomplete builder
+publishes its task into the builder before copying the state machine, so the
+returned ValueTask and saved builder retain the same task. Completion copies
+the result according to T and preserves exception identity.
+
+The finite route is inline result or Task-backed ValueTask with token zero.
+The caller guard's OperationCanceledException retains the caller token. An
+already canceled source `Task<bool>` supplies TaskCanceledException and its
+distinct source token; the outer result remains Canceled rather than Faulted.
+Canceling the caller while a read is suspended does not invent a new check on
+resume, while the next original call still executes its guard. General
+IValueTaskSource versions, registration, scheduler/ExecutionContext behavior
+and cancellation callback algorithms retain their independent gates.
+
+AsTask-named observation fields describe one explicit host status/await
+adapter per call. They do not establish compilation of `ValueTask<T>.AsTask`.
+The task inventory reads existing result/status/error/token/box records; its
+instrumentation retention supplies no heap, GC or allocation measurement.
+
+### Shared backing and exact framework mappings
+
+Memory and ReadOnlyMemory copy their complete Object/index/length headers
+while retaining shared Byte backing. Default null/zero/zero and nondefault
+empty windows remain distinct. Slice validates its selected bounds and
+returns a new header over the same backing. CopyTo snapshots the selected
+source bytes before writing, preserving both forward and backward overlap,
+untouched bytes and later reads through retained slices.
+
+Real CLR byte arrays are the reference backing. The generated adapter's
+branded Byte storage establishes the finite selected Memory contract. It
+does not establish general managed array IR, covariance, Span lifetime,
+Unsafe, MemoryManager, native addresses or pinned storage. The selected
+ArgumentException and ArgumentOutOfRangeException branches do not gain
+separate invalid-input execution credit from positive component cases.
+
+The complete catalog has 38 exact RuntimeImplementation mappings: the retained
+fifteen plus 23 additions for generic builders/awaiters, enumeration, guards,
+Memory operations and Int32 Min. Exact MethodDef, owner, signature, closed
+arguments, effects, ABI, source hash and member-set hash remain joined. The
+physical CoreLib authority is
+`44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974`,
+MVID `c12b3b25-0721-492f-92ae-ae6f3dce20c4`. Retained official source explains
+the algorithms without claiming source/binary rebuild equivalence. These
+mapping routes do not count as compiled CoreLib method bodies, including the
+selected `Math.Min(Int32, Int32)` helper.
+
+### Complete reference definitions and actual native evidence
+
+The fourteen Read definitions are sealed at
+`2993c0c2159fe70c8be2402bc59b98264c44433877e9169f5aed0bd00b1db1b3`.
+The Design input appendix retains the complete original business source,
+exact casebook and four-root request. Its scenarios cover empty destination,
+guard precedence, empty chunks and real looping, partial reads and repeated
+EOF, inline false, pending true/false, ordinary/direct/pending faults with
+retry, caller cancellation before/after suspension, distinct source
+cancellation, and both overlap directions. The preceding thirteen-case
+preparation stayed unexecuted; pending false to outer Int32 zero was added
+before the single native execution.
+
+The first native harness compilation and one original-PE reference process
+passed. The raw reference is
+`747785d1ecebc951f145f89d158f185261376b5011a9e33821adbf02e0ec8eef`:
+14 constructors, 44 Memory ReadAsync calls, one pre-read Dispose, 192 complete
+snapshots, 768 original-field reads, 192 original CanRead calls, 1,023 window
+field reads and 14,494 comparisons. It records 30 source moves, fourteen
+Current accesses and four pending releases. Localized exception text remains
+diagnostic; exact nominal type, sentinel identity/message, ObjectName and
+token relationships retain their comparison roles.
+
+Independent native source review
+`a785df5c7a6e9d5a9909f67615f25f9cb43ef9c398bfa6d2570256e07cfbf018`
+passes 39,739 checks / 584 assets. Independent complete native raw review
+`554f788213ceb615583157ebe380670d92768814437851f7e4d9e5fd080f3801`
+passes 61,206 / 605 without executing the workload. Those are review
+assertions, not additional definitions or reference processes.
+
+### Preserved source gates and actual P1 / V1 / V2 history
+
+Source review found the omitted explicit Compile item for the new CFG verifier;
+the author added that item before compilation. A separate runner/driver
+finding required explicit compiler, build, Runtime/Consumer and runner report
+roles, with each report directly covering its current files. Both gate
+preparation and execution now enforce those joins. Preserved source findings
+are not executed malformed-C03 controls.
+
+All three first component compiler invocations passed. Their independent
+source and build authorities are
+`ae314fe39468fe73bcba83812d31cb53967eb06d06be4d90a390aeec0309ccbb`
+and `132b9b7d3bd15da08fccc3c8b139a3d88652bce965087f3e3f0990c29d415fcf`.
+Two CS1701 warnings and one CS9236 informational diagnostic from Producer
+remain recorded. The first Producer passed with 2,123 unchanged input pins,
+producing the 5,645,217-byte canonical
+`1081b25865ae5ad68f9d7448a21cbabba2a92c24369f0ee3756cb9c42bffa911`.
+
+The first Verifier returned exit 3, `PROFILE_UNSUPPORTED / PARAMETER_PROFILE`,
+with 2,130 pins unchanged. Original Read's by-value CancellationToken parameter
+has Optional/HasDefault flags `0x1010` on Param `080000bd`, and Constant
+`0b000004`, element `0x12`, bytes `00000000`. Physical metadata verification
+had accepted this header, but a later profile condition allowed optional
+parameters only on mapped bodyless methods. This was a real original-input
+Verifier rejection; it is neither positive acceptance nor negative coverage.
+
+An immutable second Verifier corrects only the physically checked by-value
+CancellationToken optional/default shape. Calls still supply their arguments;
+omitted arguments, IsDefaulted calls, arbitrary constants and unchecked
+headers remain outside scope. New Consumer and driver paths select that
+Verifier consistently. Original Protocol/Producer, Runtime, both runners,
+fixture, casebook and first canonical remain unchanged. The independent
+correction source/build gates are
+`cb255af642bc5c75cc035844f1d1c48e41f98b2fbbf15c76955414909331eccf`
+and `589214abf1aec8b3c3832f9faac6dc3fab2d3d77f9603a8498a2432915194972`.
+The Consumer/proof-path gate is
+`ca3fbb478e23fbb2c536cd7aada731378e6624373f7a2351a593a3dcf0a3d74e`;
+the new driver gate is
+`0e5a5de2e1e435020da29db67606bc753f65fa5d19e6e047470e3eb604d9ba33`.
+
+V2 then accepted the same first canonical, exit 0, with 2,258 pins unchanged.
+Its 8,404-byte proof is
+`1edbe91298670c6aafc8a9873476a17e33da59654cd859c56db4c1218527f322`,
+binding 27 exact artifacts. Independent full admission review
+`d97a4a9cd5c91d4e7df35bbf5ace16eb32cc220da092125e986291ab8f36ff1b`
+retains P1/V1/V2 and the same canonical. It binds 2,286 unique assets, 25,925
+final seal/proof checks and 33,747 complete physical-projection checks. The
+accepted inventory is 114 types, 48 methods, 35 fields, eight bodies,
+854 expressions, 270 statements, 720 origins, 125 typed identities /
+4,080 occurrences, 1,518 dependencies, 38 mappings and twelve copied value
+families. Static C03 has 28 `LoadExpression.CopyRequired=true` sites,
+53 `StoreExpression.CopyRequired=true` sites and four `CopyExpression` sites.
+These static inventories are separate from runtime entry or copy counts.
+
+### Generated and publication gates
+
+Consumer result: **first exit 0, 2,288 unchanged input pins, one seven-file publication**. Read ordinary result:
+**first exit 0, 2,301 unchanged pins; 14 rows, 14,494 definition comparisons + 14,494 CLR comparisons + 274 runtime invariants; 251 external, 300 managed-body and 772 helper entries; 768 original-field and 1,023 window-field reads**. Read compact result: **first exit 0, 2,301 unchanged pins; the same reported 14 rows, 14,494 definition + 14,494 CLR + 274 runtime checks, 251 external / 300 body / 772 helper entries and 768 / 1,023 field reads**.
+The one necessary old Dispose ordinary result: **first exit 0, 2,301 unchanged pins; five old rows, 902 definition + 902 CLR + 70 runtime checks, 55 external / 72 body / 95 helper entries, 140 field reads and 35 original getter calls**.
+Manifest and recipe identities are `07fc33f2cc290ffe001f3bc74d4bf37725f7f58451f7ca1cb6e2d389e7edf450` and
+`06cd41a7c92e1fe9ec55a40ae5c9f635737ee64ef1c74c5ea4f86196b976455a`; exact publication/transport size findings are
+**seven publication files total 3,540,619 bytes (core10: 1,726,383); Runtime 113,471 bytes and unchanged identity module 6,036 bytes; canonical 5,645,217 bytes and proof 8,404 bytes are separate transport files; scope growth is not a performance or codec-optimization result**.
+
+These completed executions now have separate complete independent behavior
+and publication/loader reviews, joined by the final exact-byte gate below.
+The behavior reviewer compared all 39 non-Format raw top-level values between
+Read ordinary and compact byte-for-byte, then reconstructed the full rows,
+observations, counters, task records and complete async/EH arrays.
+The actual Consumer, ordinary, compact and affected Dispose execution seals are
+`205447323a196824c7ea99ca12c8c66dcf80c5e2b5f3e990a11d4d1749163588`,
+`4ec3ce9cf6b88edfc8162ef91a607ede023b9cd18c7967b19af0c6c676ab87a1`,
+`8c7edab91b224afa2f9e71f3b69ae2cd18e11083031704bfa187ac1dcb2adc16`
+and `f41fb9783cfe253d09dcf3146b02305defda91360697a78fa5424707bdbf5726`.
+
+The complete publication/loader subreview passed its first new passive reader:
+264,045 checks / 330 assets, with zero workload or JS-parser invocation.
+Both complete ordinary/compact module token streams and literal descriptors
+match. Runtime fidelity required only seven uniquely identified redundant
+parenthesis pairs after the two recipe substitutions; every pair has a
+specific precedence justification, including the typed Task conjunction.
+All eleven Babel packages / 165 files match. Consumer loading binds twelve
+ESM disk-and-returned-source records and one CommonJS disk-only record, five
+builtins and 24 resolution edges. Each target binds five ESM records, six
+builtins and twelve edges. Its standalone token-inspection assertion count
+is not added again to the main subreview count.
+
+Each Read format's fourteen complete rows matched the sealed definitions
+and exact CLR output, retaining all events, source controls, field/window
+observations, results, status and token identities. The necessary affected
+regression reused the five old Dispose definitions and their already reviewed
+CLR output because shared Task machinery changed. On the same current
+ordinary publication it recorded zero entry into the three new Read bodies
+and 23 new helper roles. It introduced no legacy CLR replay, second old
+compact run or unrelated historical suite.
+
+Each Read format's 300 managed-body and 772 helper entries account for 1,072
+numbered frame entries under the independently reviewed Runtime mechanism.
+The independent model derives a complete expected call order and frame
+numbering. Actual activation-enter records expose all 49 physical EH frame
+IDs, each matched to that model; body/helper counter deltas and complete
+before/after context snapshots also match. The raw result does not contain
+separate enter/leave records for every one of the 1,072 calls, so the model's
+full order is expected evidence constrained by observed IDs and counts, not
+a newly captured full per-call trace.
+
+The affected Dispose lane likewise records 72 + 95 = 167 entries and all
+seventeen actual physical EH frame IDs matched to its expected sequence.
+Empty endpoint frame stacks are directly observed. Read's complete 99 async
+and 149 EH events and nineteen terminal typed Task records were compared
+field-for-field and in order; Dispose's complete corresponding inventories
+are 39 async events, 51 EH events and eight typed Tasks. This frame-trace
+qualification does not narrow those actual event/inventory comparisons.
+The separate immutable clarification is
+`3280ce98b0c6e4ef277a67a8eee459e25e35899b4a6cf148dd01845ed6ccd228`.
+
+Complete actual publication/loader, behavior and aggregate review identities
+are `0d62bebb1a9b41406b665533a65711a4bd58aab1b1dfdd582500fbda7e798a31`, `223840336d0dd90cc052d7d3bcc81125a4efc6f639f9f84318c4a62fa3bb70b1` and
+`d0d49a2dc3de8c439ae20bd5708c06e1b3c5a47c95fb5a35004684b795c8ee20`; their accounting is **168,053 independent behavior + 264,045 independent publication checks = 432,098 peer assertion records; 23,800 final joins; 455,898 total assertion records and 2,388 unique assets; these are review records, not additional experiments**.
+Ordinary/compact token equality and complete C03/descriptor inventories remain
+distinct from a new AST parse. Runtime output must match its full template
+after exact recipe substitutions and individually justified formatting
+reductions. Actual ESM source bytes, disk bytes, process roots/import edges
+and the full installed package closure need independent joins. A CommonJS
+loader record with null returned source can support only its disk hash.
+
+The Plan author wrote Protocol/Producer and the original Dispose runner.
+Their correctness uses the separate independent compiler/admission and
+runner/behavior authorities; this author's publication/loader review does
+not self-certify them. Exact file sizes across the larger C11 scope do not
+establish codec optimization, memory, allocation, GC or execution speed.
+All remaining source-backed ValueTask, general arrays/Span, cancellation
+registration/context, complete HTTP/serializer and product gates stay open.
+
+## Twenty-fourth reviewed clean-environment technical publication (historical)
 
 Design [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react),
 tree `8824144c03439ed4f9183f0da110ad4b4503bf41`, records

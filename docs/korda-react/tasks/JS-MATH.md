@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`, target profile
+Implement JS-C05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -111,3 +111,26 @@ the accepted host-specific baseline, after numerical correctness passes.
 Record API coverage, kernel/host mappings, accuracy policy, source/test ports and
 generated provenance. A native Math call's speed does not prove compatibility.
 Shared registry/project/graph changes remain with the coordinator.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Bind the selected Int32 Min mapping to its exact CoreLib MethodDef 060005dd,
+declaring type and raw signature 0002080808. Both inputs and the result retain
+Int32 semantics; no Boolean truthiness or untyped-number coercion may replace
+zero. The original Read body chooses when to call Min and uses its actual
+result for Slice/CopyTo and the retained remainder.
+
+This component's nonnegative byte-window lengths supply only its finite call
+evidence. They do not replace the packet's full Int32 boundary, overload,
+floating-point or vector acceptance cases. The current route is an exact
+RuntimeImplementation mapping, not proof that the official eight-byte CoreLib
+method body was compiled or entered in generated code. Any later direct-body
+route needs its own original-body import, dependency/verification and actual
+result authority without reclassifying the existing mapping evidence.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

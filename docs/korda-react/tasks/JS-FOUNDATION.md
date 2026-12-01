@@ -1,6 +1,6 @@
 # JS-FOUNDATION — Instantiate the frozen contracts and transfer exclusive ownership
 
-Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3159b5073778500cd20fb79bf0a609816f1aed95](https://github.com/IzuSharp/Korda-Design/tree/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design

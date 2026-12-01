@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -439,3 +439,27 @@ The actual C10 bridge retains Memory<byte> destinations and a ReadOnlyMemory<byt
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Preserve complete physical Memory/ReadOnlyMemory Object/index/length headers.
+Copied values share the same exact Byte backing, while default null/zero/zero
+and nondefault empty windows remain distinct. Slice validates bounds before
+creating a new header over that backing. CopyTo reads the selected source bytes
+before writing, so forward and backward overlap, untouched bytes and later
+reads of retained slices agree with the original reference.
+
+The original managed body selects count/prefix/remainder and performs the
+field assignment. The host storage adapter must not choose the Read result or
+update stream state. The finite branded backing is not general array IR,
+covariance, Span lifetime, Unsafe, MemoryManager, pooled retention, native or
+pinned storage. Preserve exact ArgumentException/ArgumentOutOfRangeException
+contracts, but positive component rows do not supply new invalid-range coverage.
+Use complete backing/window snapshots rather than only returned counts.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.

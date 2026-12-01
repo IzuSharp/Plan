@@ -1,10 +1,124 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.35, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.36, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed explicit identity-tree publication
+## Current original ReadAsync component research
+
+Generated-result status: **four actual generated stages completed; independent complete behavior, publication/loader and final aggregate reviews passed**. Design-publication
+status: **published at the exact reviewed head; Documentation CI succeeded**. The designated Design article is
+[`c10-readasync-component-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react/c10-readasync-component-round4.md),
+commit `3159b5073778500cd20fb79bf0a609816f1aed95`, tree `f6b51d644685eea41eb0963d52da7905b33b5bab`, exact-head document CI
+`46703216400`, formal review `2916f788bc2b19cba2d2bb4819f9a95355e5085f66e2016ebdb5cfe963008503` and append review
+`e692fde665a7f94d28a07cec38452f513f541abbe6fa071833c583fed8c660d2`.
+
+The preceding Plan 3.35 is `d540bbc750f62fa6a9a72109e1e7e8a0e6190d94`,
+tree `367a4d5cd78066dfde6aec029fdd57398689ca83`, with successful document CI
+[46681740073](https://github.com/IzuSharp/Plan/actions/runs/46681740073).
+Sixteen existing task packets append obligations; 61 normative Markdown
+files change only the Design pin. The same 77 Markdown paths / 97 pins,
+75 planned candidates, false implementation authorization, 74/438/506/20
+graph topology and BCL 529 keys / 524 rows remain unchanged.
+
+### Frozen original scope and contracts
+
+Retain the original PE `c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`
+and MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. The four exact roots are
+constructor, Memory ReadAsync, DisposeAsync and CanRead. Their original closure
+has eight bodies / 746 IL bytes / 267 instructions, including the two
+SetStateMachine bodies without automatic entry credit. Private profile/version
+are `c10-readasync-01` / `11-c10-readasync`; public C03, Contracts and the
+complete typed identity codec remain unchanged.
+
+Preserve original guard order, the real backedge, typed EH and original state
+completion. Class-field `ldflda` captures a nonnull checked receiver reference
+once at the physical origin and keeps the live field location. Every ordinary
+CFG edge in this finite profile has an empty stack. No host source may choose
+read lengths, update original stream fields or substitute a state machine.
+
+The twelve physical value families retain complete fields/layout/readonly
+metadata and recursive value-copy/reference-identity behavior. Thirty-eight
+exact framework mappings retain their actual full identities and closed
+contexts. Generic task completion distinguishes missing result from `false`
+and `0`, stores the task before copying state, and keeps cancellation category,
+exception identity and caller/source token relationships. Task-backed token-zero
+and inline results are separate from unsupported source-backed ValueTask.
+
+Copied Byte-window headers share backing; Slice retains that backing and
+CopyTo snapshots the selected source before writes in either overlap direction.
+This does not establish general managed arrays, Span, Unsafe or MemoryManager.
+The selected mappings, including Int32 Min, are not compiled CoreLib bodies.
+AsTask-named comparison fields are an explicit host observation adapter.
+
+### Completed native and admission evidence
+
+Fourteen full definitions are sealed at
+`2993c0c2159fe70c8be2402bc59b98264c44433877e9169f5aed0bd00b1db1b3`.
+The first native harness/reference pass records 14,494 comparisons, 44 reads,
+192 snapshots, 768 original-field reads, 192 original getter calls and 1,023
+window-field reads. Full native raw review
+`554f788213ceb615583157ebe380670d92768814437851f7e4d9e5fd080f3801`
+passes 61,206 checks / 605 assets. Its complete definitions and original
+business source are retained in the Design input appendix; no experiment
+runner, compiler, runtime or harness is an article deliverable.
+
+P1 produced the same 5,645,217-byte canonical later accepted by V2:
+`1081b25865ae5ad68f9d7448a21cbabba2a92c24369f0ee3756cb9c42bffa911`.
+V1 genuinely rejected it with exit 3 `PARAMETER_PROFILE`: the physical
+optional/default CancellationToken header was correct, but a later profile
+condition incorrectly excluded a managed body. Preserve that failure, its
+source/binary and unchanged input pins. The narrow physical-type correction
+uses an immutable second Verifier, new Consumer proof paths and new drivers;
+it neither admits omitted arguments nor changes the Producer input.
+
+The V2 proof is
+`1edbe91298670c6aafc8a9873476a17e33da59654cd859c56db4c1218527f322`,
+8,404 bytes and 27 exact artifacts. Independent admission
+`d97a4a9cd5c91d4e7df35bbf5ace16eb32cc220da092125e986291ab8f36ff1b`
+preserves the whole P1/V1/V2 history and reconstructs all eight bodies, 854
+expressions, 270 statements, 48 methods, 35 fields, 114 types, 38 mappings and
+twelve copied value families. The research-plan section retains the complete
+source/build/driver review identities and static-copy counts. Review assertions
+are separate from definitions, body entries and actual process counts.
+
+### Actual generated executions and remaining joins
+
+Consumer: **first exit 0, 2,288 unchanged input pins, one seven-file publication**. Read ordinary: **first exit 0, 2,301 unchanged pins; 14 rows, 14,494 definition comparisons + 14,494 CLR comparisons + 274 runtime invariants; 251 external, 300 managed-body and 772 helper entries; 768 original-field and 1,023 window-field reads**.
+Read compact: **first exit 0, 2,301 unchanged pins; the same reported 14 rows, 14,494 definition + 14,494 CLR + 274 runtime checks, 251 external / 300 body / 772 helper entries and 768 / 1,023 field reads**. One old Dispose affected ordinary
+run: **first exit 0, 2,301 unchanged pins; five old rows, 902 definition + 902 CLR + 70 runtime checks, 55 external / 72 body / 95 helper entries, 140 field reads and 35 original getter calls**. The latter reuses only its five old
+definitions and exact CLR output; its three new Read bodies and 23 new
+helper roles remained unentered. No old CLR or extra compact replay occurred.
+
+The complete independent behavior review now passes 168,053 checks / 2,345
+assets, and the final exact-byte join passes with 2,388 unique assets. All
+39 non-Format Read raw values match byte-for-byte between formats. The actual
+publication/loader subreview passes 264,045 checks / 330 assets, including all
+module tokens, seven exact Runtime grouping reductions and four raw loader
+closures, without invoking a parser or replaying any workload.
+
+Read's 300 + 772 = 1,072 body/helper entries and all 49 actual EH activation
+frame IDs match the independent expected call/frame model and observed
+snapshots. Dispose has 72 + 95 = 167 entries and seventeen such actual IDs.
+The raw result has no separate enter/leave trace for every call; the complete
+call sequence is the independent expected model, not an observed full trace.
+The complete actual 99/149 Read and 39/51 Dispose async/EH arrays, plus all
+nineteen/eight terminal typed Task records, were compared in full.
+
+Actual publication/loader, full behavior and final aggregate reviews are
+`0d62bebb1a9b41406b665533a65711a4bd58aab1b1dfdd582500fbda7e798a31`, `223840336d0dd90cc052d7d3bcc81125a4efc6f639f9f84318c4a62fa3bb70b1` and
+`d0d49a2dc3de8c439ae20bd5708c06e1b3c5a47c95fb5a35004684b795c8ee20`, with accounting **168,053 independent behavior + 264,045 independent publication checks = 432,098 peer assertion records; 23,800 final joins; 455,898 total assertion records and 2,388 unique assets; these are review records, not additional experiments**.
+Exact manifest/recipe are `07fc33f2cc290ffe001f3bc74d4bf37725f7f58451f7ca1cb6e2d389e7edf450` / `06cd41a7c92e1fe9ec55a40ae5c9f635737ee64ef1c74c5ea4f86196b976455a`;
+byte findings are **seven publication files total 3,540,619 bytes (core10: 1,726,383); Runtime 113,471 bytes and unchanged identity module 6,036 bytes; canonical 5,645,217 bytes and proof 8,404 bytes are separate transport files; scope growth is not a performance or codec-optimization result**. Keep full token/descriptor
+comparison distinct from AST parsing, and CJS disk-only loader evidence
+distinct from actual returned ESM source bytes.
+
+Source-backed ValueTask, general memory/arrays, complete context/cancellation
+algorithms, HTTP/serializer composition and product implementation remain
+open. The full independent result gates, final Design publication and Plan
+diff/document CI remain separately attributable; none changes task authority.
+
+## Twenty-fourth reviewed explicit identity-tree publication (historical)
 
 Design [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react),
 tree `8824144c03439ed4f9183f0da110ad4b4503bf41`, publishes

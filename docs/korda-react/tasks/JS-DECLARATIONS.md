@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement proposed declaration contracts 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -155,6 +155,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Preserve exact UTF-16 metadata names as TextAtoms and declaring-type ownership as explicit FrameNode children. Type, NestedType, Field and Method keys keep their existing schemas, generic arity, calling convention, signature and static/instance distinctions. Text resembling F1 or JSON is still literal text. A digest accompanies the complete canonical identity and never replaces it. The public Canonical/Sha256 SymbolKey shape is unchanged.
 
 The finite prototype reconstructs nine metadata recipes and binds five to real physical keys, including the nested Dispose state machine and the long constructor. A future declaration/import acceptance must derive keys from the actual PE and preserve exact physical owner/module identity, rather than relabeling old C03 strings. Different internal sorting/ordinals require an explicit full-identity correspondence. This increment changes no declaration coverage, value layout, optional metadata or public ownership contract.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Preserve all four roots and their exact PE/MVID/MethodDef/raw signatures,
+including the real Optional/HasDefault flags and Constant metadata on the
+by-value CancellationToken parameter of the original ReadAsync body. Metadata
+NullConstant for that default is not a runtime null reference or permission to
+omit arguments. Physical checked type/default identity must survive body-bearing
+and bodyless headers alike; preserve the actual V1 profile rejection and narrow
+V2 correction rather than erasing the original flags.
+
+Retain complete fields, metadata order, readonly/layout information and nested
+owners for all twelve value families. Constructed uses retain explicit arguments;
+they do not acquire fabricated declarations. Keep the original MethodImpl slots,
+exception base chains and exact mapped ObjectDisposedException.ThrowIf header.
+Public Contracts/C03 and product ownership remain unchanged.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

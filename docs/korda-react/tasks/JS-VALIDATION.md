@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3159b5073778500cd20fb79bf0a609816f1aed95](https://github.com/IzuSharp/Korda-Design/tree/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -242,6 +242,40 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Keep the actual prototype evidence separate from the integrated pipeline: first compile plus first CLR/JS codec processes, 505 unchanged input pins, 27 complete rows, nine metadata recipes, five real physical keys, six relations, 289 UTF-16 ordinal pairs and 784 assertions per implementation. Compare complete decoded trees, canonical bytes, public scalar records, shape counts and actual argv/source-to-binary/loader provenance. Do not turn finite source limits into unexecuted malformed-case coverage.
 
 New admission and target results require separate independently reviewed receipts. Preserve the source-only whitelist finding and any real stage failure with their exact boundaries. Reuse the five existing C10 definitions and original CLR reference without adding definitions or replaying CLR. The reviewer who authored the old runner inherits another author's full-source authority and only independently reviews the separately authored new delta. Passive reader fixes do not count as product failures or negative controls.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Keep the complete fourteen Read definitions and one exact original-PE CLR
+reference separate from the generated gates. Each Read format must compare all
+14,494 definition labels and the full corresponding CLR rows, including 44
+reads, all snapshots/windows/backing bytes, guard order, source events,
+pending true/false, retry, cancellation category and token relationships. A
+truthy result-only or final-byte-only comparison is insufficient.
+
+Retain the real first Verifier PARAMETER_PROFILE rejection, immutable source/
+binary correction, unchanged first canonical and actual V2 acceptance. Source
+findings, passive-reader corrections and original-input refusals are not
+executed negative-control cases. Every compiler/build/Runtime/runner report
+must directly cover its current role files. Review full actual loader bytes,
+canonical/proof, operation ledgers and owned state without rerunning inputs.
+Assertion counts are separate from definitions and processes; authors do not
+self-certify their compiler or original runner semantics.
+
+Separate observed body/helper entry counts, complete actual async/EH event
+arrays and task/context snapshots from an independently derived expected call
+sequence. The Read gate records 300 + 772 = 1,072 entries and compares all
+49 observed physical EH frame IDs with that model; the affected Dispose gate
+records 72 + 95 = 167 entries and compares seventeen such IDs. Without a
+separate raw enter/leave record for every call, do not label the full expected
+sequence as an observed full call trace. Keep all actual event and Task fields
+fully compared while stating this narrower frame-order evidence level.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

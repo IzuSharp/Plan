@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `d003889654f7d1ff7260bee585b6fef576c13740`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -226,6 +226,30 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Read known Type/NestedType/Field/Method keys through their declared structural schemas: atoms remain exact strings, owners and signatures remain child frames. Feed printed literals through the existing string-literal emitter, preserving the ASCII canonical string and its outer JSON/JS escaping. Do not parse metadata text merely because it looks framed. The published identity module stays pure and has no prototype diagnostic crypto or harness metadata builder dependency.
 
 Preserve all existing statement, value-copy, field-location, MethodImpl, ref and async/EH lowering semantics while the embedded identities change. Ordinary/compact source comparison uses complete bounded lexical streams and actual literal descriptors when no AST artifact was saved; it must not be advertised as a new AST parse. Fresh actual target execution is separately required for the affected component. This identity increment supplies no new language lowering or code-generation family.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Emit the independently verified original empty-stack cyclic CFG and structured
+EH from public RegionBody. Preserve ordered receiver.nonnull capture and a live
+typed FieldExpression location, original branch/backedge targets and typed
+generic helper arguments. The emitter may not substitute a source-level Read
+algorithm, unroll the actual loop, choose byte counts or duplicate async/EH
+completion. The same semantic graph must feed both output formats.
+
+Keep Int32 and Boolean results distinct, including false/zero versus missing
+task result, and preserve exact closed owner/member identities in descriptors.
+The full emitted ordinary/compact token comparison and literal descriptor/IR
+inventory are required publication evidence. They must not be labeled as a new
+independent AST parse when the reviewer only reads bytes and tokens. Mature
+printer precedence/escaping and the complete actual Runtime template difference
+remain explicit JS-EMITTER acceptance obligations.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

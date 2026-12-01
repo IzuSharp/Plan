@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement proposed declaration contracts 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -184,6 +184,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Preserve actual state-machine, builder and awaiter identities across the explicit tree migration. Open physical member symbols, admitted closed type/method contexts, actual generic IAsyncStateMachine constraint and MethodImpl body selection must still agree. Store Task identity before copying suspended state, resume the retained typed location and release it according to the original control flow; changing canonical keys supplies no alternate async implementation.
 
 The original five imported bodies still include unentered SetStateMachine in the retained cases. Fresh affected execution must independently check actual kickoff/MoveNext entries, captures/resumes/releases and final snapshots. Keep original Task-backed/token-zero ConfigureAwait(false) scope; source-backed tasks, scheduler/context equivalence, cancellation distinctions, result-bearing ReadAsync and the paused generic lane remain open. This identity increment adds no async definition or BCL role credit.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Preserve both original kickoff/MoveNext/SetStateMachine closures and actual
+MethodImpl rows. The eight imported bodies do not imply eight entered bodies;
+SetStateMachine requires separate observed entry credit. The Read body owns its
+guard order, real empty-chunk loop, retained current window and completion.
+
+Before suspension, publish the task into the typed builder before copying the
+state machine, then retain the real state and Boolean configured awaiter. Resume
+enters the exact original MoveNext in a fresh checked frame, restores/clears its
+saved awaiter and observes its outcome without re-running the caller guard.
+The original catch performs SetException and the original success path performs
+SetResult. No host state-machine rewrite or extra completion catch may replace
+them. Validate shared machinery with the one explicitly justified old Dispose
+ordinary run, while retaining separate Read ordinary/compact result gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

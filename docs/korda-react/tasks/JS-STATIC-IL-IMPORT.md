@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
+Implement the proposed 0.4.0 declaration contracts from Design `3159b5073778500cd20fb79bf0a609816f1aed95`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -535,6 +535,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Derive the new identities during a fresh import of the same pinned PE and metadata universe. Explicitly classify owners, signatures, generic arguments and byref terms as structural children, and metadata names/arity/convention tags as text. Remove ambiguous all-string framing entry points so a missed callsite cannot silently wrap an already canonical child as text. The independent Verifier must reconstruct the same identities directly from physical metadata.
 
 The retained C10 roots remain the original constructor, Dispose and CanRead; their closure remains five bodies / 310 IL bytes. Preserve actual MethodDef/raw signatures, bodyless MethodDef provenance, nested owners, real MethodSpecs, MethodImpl and IL projection. Old accepted C03 is a comparison source, not new compiler input. Any reordered public numeric IDs must be compared through full reconstructed identities. This adds no ReadAsync, backward-branch or malformed-input coverage.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Import the original four roots and complete eight-body closure directly from
+the retained PE: 746 IL bytes and 267 physical instructions. Decode the real
+Read MoveNext backedge and class-field address instructions, including their
+original operands, exception regions and offsets. No method-name case, host
+Read implementation, source reconstruction or old-C03 rewriting supplies this
+body evidence. The byte-array overload remains outside the selected closure.
+
+For class-owned ldflda, project an immediate typed receiver.nonnull capture of
+the evaluated owner reference, followed by a live FieldExpression location.
+Physical stack inference and public projection must agree at every instruction.
+Every ordinary block edge is empty-stack in this finite profile; keep the real
+cycle without unrolling or admitting general stack-carrying joins. Derive all
+runtime member contexts and dependencies from the original calls.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

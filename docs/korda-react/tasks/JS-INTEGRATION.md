@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3159b5073778500cd20fb79bf0a609816f1aed95](https://github.com/IzuSharp/Korda-Design/tree/3159b5073778500cd20fb79bf0a609816f1aed95/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -218,6 +218,31 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Treat this as an affected identity/publication validation of the same original C10 component. Preserve original PE/MVID, constructor/Dispose/CanRead selectors, five original bodies / 310 IL bytes, exact BCL member contexts, copied values, MethodImpl dispatch and retained five-mode definition/reference pair. Compile the new isolated components from reviewed sources, import the original PE afresh, verify independently, then publish and execute both formats only after their actual gates.
 
 There are zero new business definitions and zero new CLR reference executions. The existing core9 result remains immutable, and the new result must not inherit its execution label merely because the input is unchanged. Match exact proof, package/Runtime/identity sources, actual loader bytes and observations under the new private version. This adds no HTTP, React, serializer, ReadAsync, general BCL or source-backed-task acceptance, and awards no additional historical member-union credit.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Join the same original four-root/eight-body component through independently
+reviewed source/build, Producer, Verifier, Consumer and both Read formats.
+Preserve the exact original method's guard/loop/copy/completion decisions and
+all physical fields, generic contexts, Task results and shared backing. The
+host source supplies controlled chunks, tasks and tokens plus typed observations;
+it cannot consume expected rows or supply a replacement Read implementation.
+
+Because shared Task machinery changed, run only the necessary five old Dispose
+definitions once on the current ordinary publication, inheriting their exact
+old CLR evidence. Its three new Read bodies and 23 new helper roles must stay
+unentered. Do not automatically replay old compact, unrelated suites or CLR.
+Separate full behavior, publication/loader and final joined reviews, with
+complete row evidence and author boundaries. General arrays/Span, source-backed
+ValueTask, external HTTP, serializer, context/cancellation algorithms and actual
+product implementation retain their existing independent gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

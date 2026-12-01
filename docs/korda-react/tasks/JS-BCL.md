@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -902,6 +902,29 @@ component, completed independent evidence and remaining acceptance boundaries.
 Fifteen exact CoreLib MethodDefs with physical signatures and actual closed contexts map to general managed runtime helpers; fourteen distinct roles are entered in the five generated modes. Seven full instance-field value policies and twenty partial reference-identity policies support that closure. Static mappings, header presence, per-call helper counters and semantic member acceptance remain distinct. In particular SetStateMachine is present but unentered, and GC.SuppressFinalize does not establish finalization semantics.
 
 Official runtime source supplies builder/awaiter algorithm references, while the installed CoreLib retains its independent PE/MVID identity. No physical CoreLib bodies or complete transitive implementation closure are compiled to JavaScript. Bodyless interface slots and the exact VoidTaskResult Size1 declaration retain their real metadata semantics. The aggregate historical member ledger remains 529 keys / 524 rows with zero new credit from this component. Task-backed/token-zero disposal does not close IValueTaskSource, ReadAsync, Memory/Span, cancellation, full async/BCL or resumed generic-provider coverage.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+Record the finite 38-member RuntimeImplementation catalog as exact physical
+providers, retaining the previous fifteen and adding 23 generic task/awaiter,
+enumeration, guard, Memory and Int32 Min mappings. For every mapping join the
+actual owner/MethodDef/signature, closed type/method arguments, effects, ABI,
+current Runtime source authority/path/symbol/hash and member-set dependency.
+Bodyless header authority and a mapped original CoreLib body are distinct.
+
+Preserve all twelve value-family layouts and the selected reference/exception
+declarations. Retained dotnet/runtime source explains algorithms; it is not a
+reproducible rebuild identity for the pinned CoreLib PE. No mapped helper counts
+as a compiled official method body or broad BCL completion. Algorithm ownership
+stays with the existing task/cancellation, memory, math, location and dispatch
+packets. This increment adds no credit to the maintained 529-key / 524-row union.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

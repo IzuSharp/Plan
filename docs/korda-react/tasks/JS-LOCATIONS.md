@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`,
+Implement JS-C03/05 version 0.2.0 from Design `3159b5073778500cd20fb79bf0a609816f1aed95`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -214,6 +214,29 @@ completed codec and affected-component evidence, and remaining acceptance gates.
 Preserve the actual field-symbol plus constructed-owner identity when deriving slot keys: both are explicit children, and the field-role tag remains text. Class-field plans and general field locations must produce the same complete slot identity. This representational change must leave typed location permissions, readonly writes, recursive mixed-value copies and reference identity unchanged.
 
 The affected C10 test retains the original current-value reset, copied constructor token/ValueTasks, Struct-owned addresses and builder/state/awaiter ref locations. Identity size reductions are not evidence of fewer copies, allocations or retained objects. No class-owned ldflda, arbitrary byte layout, Unsafe alias, Memory/Span copy or new location lifetime is added. The same physical metadata exception for empty readonly VoidTaskResult remains exact and logical, not a host-size claim.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round original Memory ReadAsync component
+
+Design `c10-readasync-component-round4.md` records the original component contracts,
+completed reference/admission evidence, actual generated execution and separate
+result-review gates.
+
+At each original class-owned ldflda, evaluate and nonnull-check the owner at
+that instruction, capture its reference exactly once, and keep subsequent field
+loads/stores attached to the same live object storage. Capturing the current
+field value would detach it and cannot implement this location. Preserve exact
+field/constructed-owner identity, readonly checks and conservative effects.
+
+The twelve physical value families use recursive fieldwise copies with shared
+reference fields, including nested configured awaiters and typed builder results.
+Default, argument, local, field, return and explicit-copy sites retain their
+declared types. The exact empty VoidTaskResult Size 1 exception remains metadata
+only. Empty ordinary CFG edges do not grant stack-carried references, alias
+escape across suspension, raw offsets, unsafe addresses or general physical
+layout support. Byte backing and overlap algorithms remain with JS-MEMORY-SPANS.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
