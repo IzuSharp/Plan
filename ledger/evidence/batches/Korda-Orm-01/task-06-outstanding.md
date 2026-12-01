@@ -55,6 +55,9 @@ The [structural DDL batch and 23:10 signature balance](precompile-binding-work.m
 
 The [combined window, array and document candidate](precompile-binding-work.md#combined-document-window-array-and-write-candidates) has 9,256 bound and 1,862 unbound original signatures. Its 277-site installed consumer passed on four engines. The subsequent 9,561-signature candidate includes guarded writes and JSON outcomes, leaves 1,557 original identities to bind, and has its combined checks and official product Verify pending. The linked 9,656-signature XML and guarded-write union adds 95 identities and has 1,462 left on its own staging tree.
 
+The [combined 357-site consumer](precompile-binding-work.md#combined-write-array-window-sqlxml-and-sqljson-consumer) ran on all four database engines with 9,662 original SQL bindings on its exact source. Of the remaining 1,456, 1,180 have a four-profile catalogue path and 276 have other profile availability. Full SDK validation and product PR integration remain open for this candidate. The remote product integration count is tracked separately.
+
+
 The [closed document query and mutation tranche](precompile-binding-work.md#sqljson-query-wrappers-document-mutations-and-their-model-operands) adds 55 original CLR signatures and passed a 25-site Native AOT consumer on four engines. Its captured successor has 9,125 signatures on its own topic, including 34 additional overloads with host parity. Its 34-site installed successor consumer passed on all four engines. Product integration and official Verify remain open. Its remaining 1,993 identities include unimplemented bindings outside the accepted JSON scope.
 
 ## Write model, source and limit coverage
