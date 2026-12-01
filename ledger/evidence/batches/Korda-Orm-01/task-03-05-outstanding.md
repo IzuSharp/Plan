@@ -71,6 +71,8 @@ The MySQL-family Boolean reader integrated at `47f11479500528d9aad4be12c8507427d
 
 The [Boolean candidate](https://github.com/IzuSharp/Korda/pull/234) at `19ee7e1108789865c64d940f78ce5e93baceb8c8` returned a leading SQL NULL, captured false and structural true on both engines. The provider reported signed BIGINT for the all-literal result and used the checked Boolean reader. The [JSON candidate](https://github.com/IzuSharp/Korda/pull/237) at `10b1b64262b990e49192bf0516fd5b431117ea98` returned SQL NULL, JSON null, an object, a JSON string and a 40,000-character Unicode string. The native fixtures verified the JSON wire on MySQL 8.4.11 and a VarChar wire on MariaDB 11.8.10. Both candidates await product integration. Additional result carriers and the generic `relation.values / default` stay open.
 
+The [UUID candidate](https://github.com/IzuSharp/Korda/pull/241) at `89a88b3bdf81feb53ca5cc5f2263004563fc5a42` preserved SQL NULL, a supplied UUID and `Guid.Empty` through a CTE on MySQL 8.4.11 and MariaDB 11.8.10. The Linux x64 Native AOT driver fixtures verified a bounded 36-character varying wire on both engines and rejected an untyped projection of that physical field with `KORM-MAP-002`. Product integration is pending.
+
 ### PostgreSQL closed codec candidates
 
 Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. Integration is pending for the rows below. The eight generic `pg-type.* / default` entries still require a per-identity closed codec or documented unsupported behavior.
