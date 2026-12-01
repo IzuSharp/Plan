@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -91,3 +91,24 @@ cross-component claim; the frozen publication's receipts do not transfer.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Connect the actual Producer, independent public-C03 Verifier, Babel emitter and
+shared Runtime under one final identified core. No stage may merely remove the
+old EH profile prohibition or replace original C# bodies with expected answers.
+Require both final legal EH canonical artifacts, final malformed-input refusals
+and affected prior publications to use the same final Verifier source/binary.
+Preserve the native-content-dependent recipe distinction when comparing outputs.
+
+The original managed-only EH inputs and affected native subscription/callback
+replays remain separate domains. Their success does not establish managed-origin
+native error round trips, general exception transport or generated Full Stack
+serialization. Continue those connected routes through existing contracts and
+the complete language/BCL/npm/host register, keeping frozen earlier cores and
+all historical failure identities intact. This remains bounded research with
+all 75 implementation tasks planned and unauthorized.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

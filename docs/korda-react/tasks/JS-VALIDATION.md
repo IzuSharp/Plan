@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -111,3 +111,26 @@ same-PE CLR body reference, original npm calls and generated targets separate.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Retain fixed PE/native references, prewritten expected inputs, generated output
+and independent read-only review as separate evidence. The original eight inputs
+per format have 59 managed-body entries, 72 host reads and 142 EH events; eighteen
+independent inputs have 107 body entries and 144 host reads. Body entry counts
+exclude host observation and bodyless runtime/native dispatch. Check exact rows,
+filter-before-unwind order, replacement/rethrow identity and all five lifecycle
+arrays before and after host reads.
+
+Record the actual control history: two initial false admissions, their repair,
+a complete 26-control matrix, then a new missing-If false admission, its repair
+and the final 27-control matrix. Reuse identical malicious bytes after repair
+and refresh all affected dependency/catalog hashes. Preserve the .cctor marker
+refusal and five CoreLib-loading internal failures as distinct pretarget stages.
+Only affected prior fixed-PE/publication gates are repeated under the final
+proof/recipe; neither repeated cases nor read-only checks earn new input/BCL
+credit, and the older twenty-one object controls remain unexecuted.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

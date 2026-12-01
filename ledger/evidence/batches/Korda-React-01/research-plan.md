@@ -3,9 +3,75 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.23. Date: 2026-11-30.
+Revision: 3.24. Date: 2026-11-30 (America/Los_Angeles).
 
-## Twelfth reviewed clean-environment technical publication
+## Thirteenth reviewed clean-environment technical publication
+
+Design [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react),
+tree `94dec1173bdca659eb32c687bb86827219f0fe62`, records the current finite generated managed-EH mechanism.
+This Plan revision follows `421fe5d008288138dff9f90cf962f6d6a2d3a48e`.
+All 77 normative Markdown files and the graph pin the new actual Design commit.
+Task status, authorization, public declarations and graph topology are unchanged.
+
+| Research question | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Original IL through the existing public seam | Exact PE clauses become typed protected/filter/catch/finally regions, shared method locals and explicit leave paths; static Babel output executes the original bodies. | A new finite profile and recipe, with unchanged public C03/C05; the frozen core's real refusal is retained. |
+| Search, unwind and exception identity | Dynamic activations support cross-method filter-before-finally order, ignored filter failures, recursive calls, restored catch scopes, same-object rethrow and pending cleanup transfers. | Same-runtime references and observed finite schedules; no GC/leak or arbitrary async/fault coverage. |
+| Original and independent target definitions | Original eight inputs pass each format with 59 body entries, 72 host reads and 142 EH events; eighteen independently authored inputs pass with 107 body entries and 144 host reads. | Retained fixed PEs/CLR references are reused for final replay. Type-miss skips the user Filter method after its compiled filter arm performs the type guard. |
+| Numeric and cctor composition | Int32 unsigned comparison normalization passes eight high-bit/boundary inputs; cctor failure is wrapped before caller filters can inspect it as an arithmetic error. | Exact finite numeric/exception policies; no general exception property surface or new BCL member credit. |
+| Independent semantic refusal | Three actual false admissions are repaired; identical malicious bytes are rejected. The final Verifier refuses all 27 hash-refreshed definitions with no canonical/proof or target execution. | Initial execution covered two attacks; the later 26-control matrix did not include the subsequently discovered deleted-If attack. |
+| Affected current-core gates | Six retained fixed-PE/publication inputs are re-admitted on the final Verifier; affected target records retain their original identities. | Only affected gates are rerun. The five initial CoreLib-loading internal refusals and repaired .cctor marker failure remain explicit. |
+
+The final Verifier is
+`b13d52fecb4fde61a058911eca084c5cc367f2cddf29b739b1d900477becd88c`.
+The final semantic-control and original-eight independent-review receipts are
+`3c0b5b5f5a59f9995b49e5bcf04c1700b6deee776986a8dcf5e5e3988fbbefe3`
+and `a5b743442783ea82798a25c104797e6cad2c1b1e6d92f12e5f7fc9e2ef68f797`.
+The two new fixtures and five non-native affected publications share recipe
+`234776eafc46e1c7b080131927cb0caec949df83c341a412f7a6964308b9649a`;
+foreign-shared has recipe
+`4d6c67ab6dc90d393632be180bc27253d5a045dda9de60c93f97cfede3328ca7`
+because provider/header content is part of that same recipe algorithm.
+
+The six affected publications pass **86 existing records and 248 real body
+entries per format**: 33 owner/null records, 36 callback-fault records and 17
+native-input-failure records. They use 11 target processes per format. The first
+33 compare with retained same-fixed-PE CLR observations; the other 53 compare
+with retained validated host observations. No CLR/npm/reference rerun or new
+definition credit is claimed. All 376 target input pins remain unchanged; the
+affected comparison receipt is
+`7fb00c44609bc543094f9708858f7f7cdb1ffa8ddcd06f6479d3d0817ed343f3`.
+
+Complete source definitions, algorithms, byte identities, malformed inputs,
+intermediate failures and finite limits are in Design
+`runtime-managed-eh-round4.md`. No raw log, prototype, binary or execution receipt
+enters either formal repository, and no product task is marked complete.
+
+### Next connected work after the thirteenth publication
+
+1. Compose the current managed search/unwind mechanism with actual managed-origin
+   native failures and callback/native round trips. Preserve exact exception
+   references, filter barriers, cleanup/release order and original provider
+   behavior. Host-only relay and this managed-only EH corpus do not substitute
+   for that connected route.
+2. Add initializer cleanup/replacement and cached-failure re-entry inputs to the
+   current synchronous core; the published initializer case has one failing
+   access and no cleanup arm. Continue exact generic type-context and constraint
+   operations, original .NET body closure and reference/constructor lifetimes. Retain the real ldtoken
+   refusals, cctor boundaries and unexecuted object controls; broader value,
+   interface, byref, array, fault and async cases require their own current-core
+   implementation and independently reviewed controls.
+3. Continue generated Full Stack DTO/transport, strong React Props and the full
+   language/BCL/npm/host register. Use the existing public contracts and one
+   registry; do not turn the finite EH or seven partial exception identities into
+   general BCL or language acceptance.
+4. Review each connected increment, publish maintained Design/Plan, verify
+   applicable CI and continue research. Keep both PRs open; implementation,
+   merge, main pushes, deployment, product-package publication and raw-artifact
+   uploads remain unauthorized.
+
+
+## Twelfth reviewed clean-environment technical publication (historical)
 
 Design [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react),
 tree `067fbd33277b4753f755616505c29c0cbe7c0ca3`, records two new native-input failure definitions on the

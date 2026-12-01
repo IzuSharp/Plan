@@ -1,10 +1,98 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.23, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.24, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed native-input failure publication
+## Current reviewed generated managed-EH publication
+
+Design [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react),
+tree `94dec1173bdca659eb32c687bb86827219f0fe62`, publishes the thirteenth reviewed technical increment after cleanup.
+This Plan revision follows `421fe5d008288138dff9f90cf962f6d6a2d3a48e`.
+All 77 normative Markdown files and the graph pin the actual Design commit.
+All 75 tasks remain planned candidates, implementation authorization is false,
+and the graph topology and public declarations are unchanged. Both existing PRs
+remain open and unmerged.
+
+The preceding Plan 3.23 is published as
+`421fe5d008288138dff9f90cf962f6d6a2d3a48e`, with the same tree
+`49541bac5a6a3130fae856a23ad630fdea1f5aee` as independently reviewed local
+`702693a6ad98c534b3b8b91da4ec87d96caf0505`. Its remote Document CI run
+[46555743786](https://github.com/IzuSharp/Plan/actions/runs/46555743786)
+succeeded. Design's final publication is verified by successful Document CI run
+[46559974900](https://github.com/IzuSharp/Korda-Design/actions/runs/46559974900).
+These document checks establish repository consistency, not product acceptance.
+
+`runtime-managed-eh-round4.md` connects the unchanged public C03/C05 exception
+regions to a separately identified finite research core. Actual PE clauses and IL
+become typed nested regions; an independent verifier reopens the exact PE, checks
+arm ownership, exception-entry value lineage, filter results, effects, leave exits
+and physical branch completeness. Babel emits ordinary static functions with
+region closures and explicit completions. Runtime search uses dynamic activation
+identity, evaluates filters before unwind, and restores catch and cleanup state.
+The older core's actual EH refusals remain preserved.
+
+The original fixed PE supplies **eight inputs per static format**, with **59 real
+managed-body entries, 72 diagnostic host reads and 142 EH events**. Independently
+authored combinations add **18 inputs per format, 107 body entries and 144 host
+reads**, covering filter failure with its own finally, replacement exceptions,
+recursive activations, nested rethrow, explicit throw, pending return, cctor
+wrapping and eight unsigned-comparison boundary inputs. The final replays reuse
+their retained fixed PE and CLR observations. In the original type-miss input,
+the compiler-generated filter arm executes its isinst guard; the user Filter
+method is not called. Empty lifecycle stacks and local reference comparisons do
+not establish collection, leaks or cross-runtime object identity.
+
+Independent malformed-C03 work exposes three actual false admissions: retargeted
+exception entry locals, InitLocals moved after Try, and a deleted physical If.
+All three original input byte sequences are rejected after repair. The final
+Verifier rejects **27 distinct hash-refreshed controls** before canonical/proof
+publication. Initially only two attacks were run; a 26-control matrix later
+passed before the new missing-If attack exposed the third defect. Keep these
+stages separate. A producer .cctor attribute omission and five CoreLib-loading
+internal refusals are also repaired with their pretarget evidence preserved.
+
+The final Verifier DLL is
+`b13d52fecb4fde61a058911eca084c5cc367f2cddf29b739b1d900477becd88c`.
+The two new fixtures and five non-native affected publications use recipe
+`234776eafc46e1c7b080131927cb0caec949df83c341a412f7a6964308b9649a`;
+the foreign-shared publication uses
+`4d6c67ab6dc90d393632be180bc27253d5a045dda9de60c93f97cfede3328ca7`
+because its actual native-provider/header content is part of the recipe. These
+are two real recipe identities using the same final shared core, not an identity
+mismatch to hide by replacing input or output files.
+
+The six affected publications pass **86 existing records and 248 real body
+entries per format**: 33 owner/null records, 36 callback-fault records and 17
+native-input-failure records. They use 11 target processes per format. The first
+33 compare with retained same-fixed-PE CLR observations; the other 53 compare
+with retained validated host observations. No CLR/npm/reference rerun or new
+definition credit is claimed. All 376 target input pins remain unchanged; the
+affected comparison receipt is
+`7fb00c44609bc543094f9708858f7f7cdb1ffa8ddcd06f6479d3d0817ed343f3`.
+
+The final 27-control receipt is
+`3c0b5b5f5a59f9995b49e5bcf04c1700b6deee776986a8dcf5e5e3988fbbefe3`;
+the independent original-eight read-only review is
+`a5b743442783ea82798a25c104797e6cad2c1b1e6d92f12e5f7fc9e2ef68f797`.
+That review checks all rows against fixed-PE CLR and prior expectations,
+independently reconstructs event ordering and counts, and rehashes 466 actual
+files with 96 returned-source load observations. It executes no target stage.
+Complete source definitions, proof identities, failures, replay receipts and
+remaining limits are maintained in Design; raw artifacts stay outside both
+formal repositories.
+
+No BCL member credit is added and no older corpus is inherited as acceptance of
+the new core. Fault clauses, async EH, general exception constructors/properties,
+arbitrary dispatch and the older twenty-one unexecuted object controls retain
+their separate boundaries. The
+[next connected work](research-plan.md#next-connected-work-after-the-thirteenth-publication)
+continues managed/native exception round trips, exact generic/reference behavior,
+original .NET body closure and generated Full Stack transport. This publication
+does not close full research acceptance or authorize product implementation.
+
+
+## Twelfth reviewed native-input failure publication (historical)
 
 Design [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react),
 tree `067fbd33277b4753f755616505c29c0cbe7c0ca3`, publishes the twelfth reviewed technical increment after cleanup.

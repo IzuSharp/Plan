@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`8fae54066710a2a0c95c644740b014b80e96d718`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`a8bb639bd0babf317ba8eda18673a945e2a17b02`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -200,3 +200,22 @@ remains separately classified.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+The new managed-eh-01-sync-i32 profile and bundle/proof version identify a separate
+current core. Fingerprint actual protocol/verifier sources and binaries, both
+project and build scripts, consumer/runtime sources, installed Babel content and
+native provider/header content. Include every actual production verifier source;
+a stale explicit source list must not hide a new semantic gate.
+
+Final re-admission and emission consume the final Verifier identity even when
+legal canonical bytes do not change. The two EH fixtures and five non-native
+affected publications have one final recipe; foreign-shared has another because
+its provider/header content differs. Preserve both actual identities and verify
+the complete installed module descriptors and returned source bytes. Registration
+and output fingerprints are not inherited from an earlier compiler or proof.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `8fae54066710a2a0c95c644740b014b80e96d718`.
+Implement proposed declaration contracts 0.4.0 from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.

@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `8fae54066710a2a0c95c644740b014b80e96d718`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -143,3 +143,22 @@ references and no recursive call-stack overflow in the walker.
 Return the exhaustive node mapping, control-plan fixtures, source-origin vectors,
 actual output/consumer results and product commit. Coordinate schema changes
 through JS-C03/04 owners; do not fork emitter wire shapes privately.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Represent protected bodies, filters, typed handlers and finally bodies with
+ordinary static JavaScript functions and region closures emitted from verified
+public C03. Keep the one method-local/expression environment and explicit typed
+parameter/result boundaries. Use distinct normal, return and leave completions
+so a method return is not confused with natural filter/finally completion.
+
+Nested Try and branch regions retain their own labels and source arm; static
+control-flow dispatch is generated at compile time and does not execute a runtime
+IL or C03 instruction interpreter. Evaluate the Boolean filter expression in its
+correct owning frame while inner managed activations remain available for later
+unwind. Ordinary and compact formats must preserve the same verified tree and
+actual body/effect order.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

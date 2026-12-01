@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `8fae54066710a2a0c95c644740b014b80e96d718`,
+Implement JS-C03/05 version 0.2.0 from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -174,3 +174,32 @@ P01 has no boundary event. Neither case accepts managed EH or arbitrary transpor
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Use dynamic invocation/activation identity rather than only lexical region IDs.
+Search active protected regions before unwinding; run filters in their owning
+frame and apply a barrier so an exception inside a filter cannot restart search
+through the original pending stack. A managed filter failure rejects that filter
+while preserving the original exception. Restore nested active catch scopes so
+rethrow retains the correct original reference.
+
+Maintain stacked pending normal/return/leave/exception transfers through finally.
+A replacement exception abandons the pending transfer; nested successful cleanup
+restores its parent. Permit leave within an enclosing finally when only an inner
+region is exited, but do not allow escaping the active cleanup/filter arm.
+Preserve cctor wrapping before caller first-pass search can observe the inner
+arithmetic exception.
+The executed initializer input has one failing access and no initializer cleanup.
+Add cleanup/replacement and cached-failure re-entry inputs before extending that
+acceptance claim.
+
+The original eight and independently authored eighteen inputs execute both static
+formats. F-type-miss still enters the compiler-generated filter arm and fails its
+isinst guard; user FilterCalls is zero. Empty frame/activation/barrier/handler/
+pending arrays and local reference comparisons do not establish arbitrary EH,
+async/fault semantics, forced collection or leak freedom.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

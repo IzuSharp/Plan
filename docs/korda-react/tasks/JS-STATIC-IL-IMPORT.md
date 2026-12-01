@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `8fae54066710a2a0c95c644740b014b80e96d718`.
+Implement the proposed 0.4.0 declaration contracts from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -442,3 +442,24 @@ or EH region is imported by this fixture, so it does not close EH import gates.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Import actual MethodBody.ExceptionHandlingClauses and original IL through the
+existing public C03 nodes. Group only equal protected intervals; preserve ordered
+clauses, nearest enclosing arm, original branch targets and exact MethodDef/IL
+origins. Filter/catch entry stack values originate from their declared exception
+local. endfilter/endfinally use arm-local synthetic completion labels; leave
+clears the stack and records the exact inner-to-outer exit path. Preserve the
+actual InitLocals initialization before executable statements.
+
+Retain the repaired .cctor import defect: reflection's IsConstructor predicate
+does not identify the static constructor, so ConstructorInfo and staticness must
+produce the exact StaticConstructor marker. Require the actual initializer and
+exception policy dependencies. CoreLib method bodies, including Object..ctor,
+remain real imported bodies with exact pinned PE/MVID/token checks. Fault and
+async EH are explicit profile exclusions, not silently dropped clauses.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

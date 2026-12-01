@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `8fae54066710a2a0c95c644740b014b80e96d718`,
+Implement JS-C01/03/05 version 0.2.0 from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -245,3 +245,22 @@ general checked-opcode, floating-point or BCL coverage.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Preserve Throw effects on signed Int32 division even under Unchecked arithmetic;
+zero divisor and MinValue divided by -1 remain distinct exact managed exception
+identities during search/filter/unwind. Derive exceptions from actual runtime
+operands, not fixture answers or case names.
+
+Roslyn's filter normalization also requires cgt.un. For Int32 operands, normalize
+unsigned greater-than through the shared typed operations by flipping each sign
+bit before signed comparison. Keep reference-versus-null cgt.un as reference
+inequality; these are separate type-directed rules. Eight independently supplied
+unsigned high-bit/boundary inputs exercise the ordinary rule in both formats.
+This does not add arbitrary checked opcodes, floating point, wider integer or
+new BCL member coverage.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

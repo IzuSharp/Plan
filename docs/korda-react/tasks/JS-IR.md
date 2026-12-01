@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `8fae54066710a2a0c95c644740b014b80e96d718`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -459,3 +459,23 @@ policies remain unchanged. General EH/control-flow effects need their own gates.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Keep the existing public RegionBody, ExceptionRegion, CatchClause, FilterPlan,
+ThrowStatement and GotoStatement contracts unchanged. Independently verify actual
+PE interval ownership, parent/handler identity, typed exception locals, scoped
+expression uses, Boolean filter results, effects, physical branch successors and
+precise leave exits. Root-stored method expressions do not permit cross-arm use.
+
+Preserve three actual malformed-C03 false admissions and their same-byte repairs:
+a clause pointed at a fresh exception local while entry code read the old one;
+InitLocals ran after Try; an entire physical If was removed. Admission must check
+entry-value lineage, initialization placement/completeness and reverse physical
+branch coverage. All 27 final hash-refreshed definitions are semantic refusals
+without canonical/proof or target execution. This finite verifier is not a proof
+of every arbitrary CLR-to-JavaScript expression translation.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

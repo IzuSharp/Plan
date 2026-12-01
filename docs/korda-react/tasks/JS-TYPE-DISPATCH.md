@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `8fae54066710a2a0c95c644740b014b80e96d718`.
+Implement the proposed 0.4.0 declaration contracts from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -538,3 +538,23 @@ Clone, serialization, base construction or state-property execution is accepted.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated managed-EH mechanism
+
+Design `runtime-managed-eh-round4.md` records the current finite generated mechanism.
+Admit only exact pinned CoreLib Exception, SystemException, ArithmeticException,
+DivideByZeroException, OverflowException, NullReferenceException and
+TypeInitializationException identities when actually required. Validate their
+original base/flags and explicit partial-declaration boundary. ManagedObject,
+Identity copy and IdentityObservable policy do not imply exception constructor,
+property, layout, interface or serialization completeness.
+
+Use the existing scoped nominal registry and substituted base relation for typed
+catches/isinst, preserving original object references. Keep owner-scoped static
+initialization and cached failure behavior separate from ordinary constructor
+failure. The cctor first-pass boundary must produce TypeInitializationException
+before caller filters run; a partial exception catalog cannot replace that
+execution mechanism or become a second permanent type registry.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
