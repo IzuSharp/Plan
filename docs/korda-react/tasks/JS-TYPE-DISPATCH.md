@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`.
+Implement the proposed 0.4.0 declaration contracts from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -555,6 +555,16 @@ initialization and cached failure behavior separate from ordinary constructor
 failure. The cctor first-pass boundary must produce TypeInitializationException
 before caller filters run; a partial exception catalog cannot replace that
 execution mechanism or become a second permanent type registry.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Attach the explicit wrap/restore helper dependency pair only to the exact admitted CoreLib System.Exception policy when native headers are active. Keep the other partial exception policies distinct. Native diagnostic names, prototype resemblance or a retained TypeId do not grant managed nominal identity. The state-view policy separately names its exact unwrap dependency.
+
+Managed error transport uses the registered descriptor and original object. Native Error/TypeError transport uses the finite pinned Node brand/prototype policy and private raw-cause association; it adds no constructor, property, reflection, serialization, broad subclass, realm or browser acceptance. Associated-wrapper reuse must retain a live wrapper for identity observations and cannot promise weak-reference collection timing.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

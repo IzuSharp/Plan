@@ -1,10 +1,144 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.24, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.25, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed generated managed-EH publication
+## Current reviewed managed/native exception publication
+
+Design [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react),
+tree `8797edde66acae1c54963ab65379d28a3ee3dc28`, publishes the fourteenth reviewed technical increment after
+cleanup. This Plan revision follows
+`ff7ec7f132e51a859851ea158e15f0f58c683327`.
+All 77 normative Markdown files and the graph pin the actual Design commit.
+All 75 tasks remain planned candidates, implementation authorization is false,
+and the graph topology and public declarations are unchanged. Both existing PRs
+remain open and unmerged.
+
+The preceding Plan 3.24 is published as
+`ff7ec7f132e51a859851ea158e15f0f58c683327`; its Document CI run
+[46561415873](https://github.com/IzuSharp/Plan/actions/runs/46561415873) succeeded.
+Design's new publication is verified by Document CI run
+[46575282333](https://github.com/IzuSharp/Korda-Design/actions/runs/46575282333).
+Document checks establish repository consistency, not product acceptance.
+
+`runtime-managed-native-eh-round4.md` first adds two fixed-PE initializer inputs
+to the frozen managed-EH core. Ordinary and compact formats each execute two
+roots, 22 managed bodies, 34 explicit host reads and 66 EH events. Repeated access
+uses cached failure after cleanup; a replacement exception from initializer
+finally is wrapped before caller search. These six total new definitions comprise
+these two inputs and the four separate native-boundary definitions below. The
+initializer records are already in the later 114 affected records. The current
+core therefore has 118 unique records including the four new native records;
+the six new definitions are not added to 114 again.
+
+A new source-only research core preserves public C03/C05/C06/C07 declarations and
+the preceding two-phase EH mechanism. One real TypeScript Program checks narrow
+subscribe and `(DemoState) => void` merge aliases. The independent C07 consumer
+admits eleven types and four signatures from 85 Program sources and 88 actual
+read inputs. The separately generated runtime alias pins and imports the original
+emitted provider; it is explicitly distinct from the actual TS emit. Each target
+checks its subscribe and mergeState functions against the original references.
+
+Real header methods declare three exact helpers: state.unwrap,
+native.error.wrap and native.error.restore. The outgoing structural view retains
+the true incoming Validate/GetView association, with inverse execution selected
+through the state's explicit RuntimeTypePolicy dependency. Unwrap never touches
+the raw carrier again. This preserves N01's fault inside original Object.assign
+after the real native call begins. The exact System.Exception policy declares
+wrap/restore, and native/returned-callable consumers carry those helper/type
+dependencies independently of the caller's catch clauses.
+
+Four native-boundary definitions pass eight fresh generated processes. Per format
+they execute eight generated roots, 42 managed bodies, ten callback bodies,
+52 runtime helper calls and twelve native invocations. Their 196 EH events,
+136 interop events and seven foreign-error events preserve cleanup/barrier order.
+The managed callback's Original, Filtered and Caught fields reference the same
+actual managed error. The two native failures become exact opaque System.Exception
+wrappers; a misleading native name cannot enter ArithmeticException handling.
+The retained native cause remains a separate private association. The Node
+v24.22.3 host policy uses node:util/types.isNativeError before current-realm
+Error/TypeError prototype checks and reads no native error diagnostics to grant
+type identity. It makes no browser, arbitrary-realm or arbitrary-value claim.
+
+The same-fixed-PE CLR reference invokes only two callback bodies in one process.
+Four original-package native processes establish their own package observations.
+Neither lane is presented as a whole managed/native CLR reference. The actual
+generated result receipt is
+`ec424c06d81a03fce5fa14ab7a58a88fc3a7ea9f11475e98208052c8373248c4`;
+all 946 comparisons, 431 input pins and eleven publication pins pass. The runtime
+and consumer require no repair or target rerun after these expectations are sealed.
+
+Independent C03 admission exposes one real false admission: changing the state
+carrier to primitive Number while refreshing C06/C03/ABI/catalog hashes. Requiring
+a resolved closed plain ObjectType repairs it. All 27 original malformed input
+byte sequences then refuse, and the valid canonical bytes remain unchanged.
+The final Verifier is
+`b08a4a3cae349f41edcd9af960e43e1954ab30c2dbebbfb6ce1e4e6a4d4c9c42`;
+its final native-control receipt is
+`0567a1e862c2abdea573d18522cff7e749c1de99633af39c8e5f6ce2da1eb25d`.
+The old Producer's real new-input refusal and the earlier malformed-input
+preparation failure retain separate identities and counts.
+
+The 27 preceding EH controls are separately replayed after only the declared
+wire/profile/empty-ABI migration. Every other malformed semantic payload is
+preserved, and the final rejection rules match the old final Verifier. The
+unchanged old wire input tests only ENVELOPE_VERSION. All nine fresh affected
+legal publications receive final proofs; all 615 old-core files and the file set
+remain unchanged. No admission or read-only review is counted as target execution.
+
+The affected replay passes **114 existing records and 436 real managed-body
+entries per format**, using 22 fresh target processes per format. Eight pure
+publications provide 61 records and 390 bodies; the separate compatibility
+publication provides 53 records and 46 bodies. The latter preserves the old
+36 callback-fault and seventeen native-input-failure records, including all
+54 elementary actions. The complete replay uses 44 target processes and nine
+consumer invocations. The affected replay compiles no fixture and starts no fresh
+CLR/npm reference process. Every generated target uses its new accepted
+publication, and no repeated record earns new definition credit. The two
+initializer records are already inside these 114; the current-core union with
+the four new native records is 118 unique records, not 114 plus six.
+
+Pure-managed foreign-error arrays and native/helper counters remain empty. The
+compatible native replay preserves the original semantic rows, complete old
+counter entries and interop events while requiring exactly five additional
+native.error.restore calls and five callback-error-export events per format at
+the predeclared old failure steps. Native wrap, reverse unwrap and the newly
+declared merge binding are never invoked by these old schedules. The pretarget
+contract's C01 prose classification is explicitly corrected from TypeError to
+the retained raw Error/NATIVE_STATE_OBJECT_REQUIRED; exact exception fields,
+inputs, numeric expectations and comparison requirements are unchanged.
+
+The pure and compatible execution receipts are respectively
+`ac8db74b9ba82b62300dbbd40f8676c54d5e6079d5e922eb7d62cc24a38c76f7`
+and `d37453a4a5f8ed0d63909ab941439b35eb8670942007f9e64c2c998bb039db04`.
+All input and publication pins remain stable. Retained CLR and validated host
+observations are compared under explicit per-lane contracts; they are not newly
+executed reference lanes. A separate read-only aggregate confirms 5,986 checks
+and rehashes 561 unique input pins plus 91 publication/specification pins. It
+executes no target and retains receipt
+`dfacb79d76a1c47153639769b5553753921b3a3d9673e57806415197cc3ee99a`.
+
+The compatibility binding is one new compiled dependency with the old logical
+assembly, namespace, subscribe/delegate/helper API and interop-rebuild-01 scope.
+Its five old types, sixteen old methods and three actual fixture MemberRefs are
+joined against real old/new PE metadata. The old fixture is not rebuilt. Its new
+header, ABI and checked dual-alias native module are explicit closure changes.
+Only two sealed complete callback-key pairs change in the retained comparison;
+the original subscribe binding, five conversion keys and managed identities
+remain exact. The host still updates the original provider store, with the alias
+and original dependency each joined to its own manifest pin and function identity.
+
+No BCL member credit or unrun older suite is inherited by the new core. Associated
+wrapper export/reimport and host export exist in the implementation but remain
+unexecuted by these four native inputs. The
+[next connected work](research-plan.md#next-connected-work-after-the-fourteenth-publication)
+continues those exact routes before extending release-failure, broader native
+error, generic/reference, initializer or Full Stack claims. Product implementation
+and full research acceptance remain open.
+
+
+## Thirteenth reviewed generated managed-EH publication (historical)
 
 Design [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react),
 tree `94dec1173bdca659eb32c687bb86827219f0fe62`, publishes the thirteenth reviewed technical increment after cleanup.

@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`a8bb639bd0babf317ba8eda18673a945e2a17b02`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -216,6 +216,16 @@ affected publications have one final recipe; foreign-shared has another because
 its provider/header content differs. Preserve both actual identities and verify
 the complete installed module descriptors and returned source bytes. Registration
 and output fingerprints are not inherited from an earlier compiler or proof.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+The new research envelope/profile records the native exception host policy, including Linux Node, node:util/types.isNativeError and the pinned actual executable. Preserve builtin resolution/load evidence separately from returned file-source bytes; builtins do not have a fabricated standalone source-file witness. Fingerprint the real provider alias, original-provider dependency, package files, C06 header, C07 facts and final verifier artifacts.
+
+New native, pure-managed affected and compatible native publications can have different real recipes under the same frozen core. Preserve those identities. For compatible old observations seal the two complete old/new callback-key pairs from actual ABIs and real metadata; do not truncate an ABI hash or normalize arbitrary keys. Old conversion/subscribe keys and managed identities remain exact.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

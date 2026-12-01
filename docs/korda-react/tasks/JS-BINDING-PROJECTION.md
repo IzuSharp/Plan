@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `a8bb639bd0babf317ba8eda18673a945e2a17b02`; JS-C07 wire 0.3 in Design
+Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -347,3 +347,13 @@ adds no property-typing, arbitrary structural-conversion or TS-assignability pas
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Declare the reverse state conversion with its real direction, exact managed/native types and unchanged incoming Validate/GetView references. Require the unique corresponding incoming conversion. The separate state.unwrap helper is a real bodyless View_DemoState-to-Object method, explicitly required by the state policy and runtime catalog. Never substitute an inverse helper into the public incoming-reference fields.
+
+Generate real Object-to-Exception wrap and Exception-to-Object restore methods with their exact C05 signatures/effects/dependencies. The runtime-owned exception remains opaque. Preserve the distinction between registered view identity and raw carrier validation: revisiting a revoked Proxy during unwrap would incorrectly move N01's package failure into conversion. The executed cases add no count/label property read/write or arbitrary structural conversion coverage.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

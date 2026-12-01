@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`a8bb639bd0babf317ba8eda18673a945e2a17b02`, `docs/korda-react/compiler-backend.md` and
+`e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.

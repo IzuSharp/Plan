@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -109,6 +109,16 @@ serialization. Continue those connected routes through existing contracts and
 the complete language/BCL/npm/host register, keeping frozen earlier cores and
 all historical failure identities intact. This remains bounded research with
 all 75 implementation tasks planned and unauthorized.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Join actual C07 admission, real C# projection/header PE, original IL import, independent C03 verification, Babel emission and the shared runtime. The current four native definitions exercise a generated managed protected region through original Zustand merge and generated callback cleanup, followed by correct outer search and exact error identity. Keep the original package functions and host store unchanged; separately identify the generated alias module.
+
+The affected route uses nine fresh admitted publications: eight pure-managed fixed inputs and one explicitly compatible native dependency for the old fixture. Full metadata/API joins and two complete callback-key pairs preserve comparison meaning while the new closure changes. Keep all 75 tasks planned and implementation unauthorized. Continue associated-wrapper export/reimport/host-export, separately defined failing release, generic/reference behavior and generated Full Stack transport before extending acceptance claims.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

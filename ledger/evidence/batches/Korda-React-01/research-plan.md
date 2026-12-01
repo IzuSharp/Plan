@@ -3,9 +3,125 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.24. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.25. Date: 2026-11-30 (America/Los_Angeles).
 
-## Thirteenth reviewed clean-environment technical publication
+## Fourteenth reviewed clean-environment technical publication
+
+Design [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react),
+tree `8797edde66acae1c54963ab65379d28a3ee3dc28`, records initializer cleanup and generated managed/native
+exception round trips. This Plan revision follows
+`ff7ec7f132e51a859851ea158e15f0f58c683327`.
+All 77 normative Markdown files and the graph pin the new actual Design commit.
+The 75 task states, authorization, public declarations and graph topology are
+unchanged. Both existing PRs remain open and unmerged.
+
+| Research question | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Initializer cleanup and repeated failure | Two new fixed-PE inputs pass the frozen managed-EH core in both static formats, with 22 managed bodies and 66 EH events per format. | Actual finally cleanup, replacement and cached failure; no concurrent, cyclic or generic-initializer claim. |
+| Generated managed caller through original npm functions | Four new definitions pass both formats: ordinary merge, a callback's same managed error, revoked-proxy TypeError and retained native Error. | Eight fresh target processes, 42 managed bodies per format; original Zustand subscribe/setState/off functions execute unchanged. |
+| Typed reverse view and native exception helpers | Real bodyless UnwrapState, WrapForeignError and RestoreForeignError methods are declared through existing C05/C06 and joined to actual header metadata. | Reverse conversion reads only its registered association; opaque exact CoreLib System.Exception wrapping does not implement general exception APIs. |
+| Checked TypeScript and independent admission | One actual TS Program reads 85 source files plus three resolution inputs and produces eleven types and four signatures. The independent C07 consumer and all 27 final native C03 controls pass their respective gates. | A genuine non-object state-carrier false admission was repaired using the same malicious input bytes; four separate C07 controls remain separately counted. |
+| Retained EH and affected current-core evidence | The 27 old EH controls retain their malformed semantic payload after explicit envelope/profile/empty-ABI adaptation and refuse at their original rules. Nine fresh affected publications are admitted by the final Verifier. | One unchanged old wire input is only a protocol fence. Compatibility replaces the binding/header/native-module closure, preserving the old fixture and input definitions. |
+
+There are **six new definitions**, two initializer and four native-boundary
+inputs. The two initializer inputs also appear in the later affected replay;
+that second execution earns no additional definition credit. They are included
+in the 114 affected records; adding the four new native records gives a
+current-core union of 118 unique records. The four native
+definitions have one CLR process with two callback-only calls and four original
+npm reference processes. These are separate projections, not a fabricated
+whole-program CLR execution of native InternalCall declarations.
+
+The native targets perform eight generated roots per format, ten callback
+bodies, 52 runtime helper calls and twelve native invocations. Their 196 EH,
+136 interop and seven foreign-error events preserve callback cleanup before
+outer search. The managed error remains the same object across Original,
+Filtered and Caught. Native error names do not confer managed nominal identity.
+The runtime uses the actual pinned Linux Node executable, node:util/types brand
+checking and direct current-realm Error/TypeError prototypes. Browser hosts,
+arbitrary thrown values, Error subclasses and other realms are not accepted.
+
+The final Verifier is
+`b08a4a3cae349f41edcd9af960e43e1954ab30c2dbebbfb6ce1e4e6a4d4c9c42`.
+The native-target and final native-control receipts are
+`ec424c06d81a03fce5fa14ab7a58a88fc3a7ea9f11475e98208052c8373248c4`
+and `0567a1e862c2abdea573d18522cff7e749c1de99633af39c8e5f6ce2da1eb25d`.
+The actual migrated-EH control receipt is
+`764f801b161281a5bd6981087ddd242c4f01d6e8975b9c9af9391f8debccb0e8`.
+No malformed input executes a generated target, and the earlier failures remain
+preserved with their actual source/binary identities.
+
+The affected replay passes **114 existing records and 436 real managed-body
+entries per format**, using 22 fresh target processes per format. Eight pure
+publications provide 61 records and 390 bodies; the separate compatibility
+publication provides 53 records and 46 bodies. The latter preserves the old
+36 callback-fault and seventeen native-input-failure records, including all
+54 elementary actions. The complete replay uses 44 target processes and nine
+consumer invocations. The affected replay compiles no fixture and starts no fresh
+CLR/npm reference process. Every generated target uses its new accepted
+publication, and no repeated record earns new definition credit. The two
+initializer records are already inside these 114; the current-core union with
+the four new native records is 118 unique records, not 114 plus six.
+
+Pure-managed foreign-error arrays and native/helper counters remain empty. The
+compatible native replay preserves the original semantic rows, complete old
+counter entries and interop events while requiring exactly five additional
+native.error.restore calls and five callback-error-export events per format at
+the predeclared old failure steps. Native wrap, reverse unwrap and the newly
+declared merge binding are never invoked by these old schedules. The pretarget
+contract's C01 prose classification is explicitly corrected from TypeError to
+the retained raw Error/NATIVE_STATE_OBJECT_REQUIRED; exact exception fields,
+inputs, numeric expectations and comparison requirements are unchanged.
+
+The pure and compatible execution receipts are respectively
+`ac8db74b9ba82b62300dbbd40f8676c54d5e6079d5e922eb7d62cc24a38c76f7`
+and `d37453a4a5f8ed0d63909ab941439b35eb8670942007f9e64c2c998bb039db04`.
+All input and publication pins remain stable. Retained CLR and validated host
+observations are compared under explicit per-lane contracts; they are not newly
+executed reference lanes. A separate read-only aggregate confirms 5,986 checks
+and rehashes 561 unique input pins plus 91 publication/specification pins. It
+executes no target and retains receipt
+`dfacb79d76a1c47153639769b5553753921b3a3d9673e57806415197cc3ee99a`.
+
+The compatibility dependency is deliberately new. Its actual metadata probe
+preserves five old defined types and sixteen old declared methods, and resolves
+three frozen fixture MemberRefs to actual new MethodDefs in a separate load
+context. Two complete callback-key pairs are sealed before execution; all five
+old conversion keys and the subscribe binding key remain exactly equal. No
+suffix stripping or fuzzy symbol matching hides the changed ABI hash.
+
+Complete sources, exact identities, algorithms, intermediate failures and limits
+are maintained in Design `runtime-managed-native-eh-round4.md`. Public contracts
+remain unchanged; no BCL member is added to the historical 529-key/524-row union.
+Raw outputs, prototype source, binaries and execution receipts remain outside
+both formal repositories.
+
+### Next connected work after the fourteenth publication
+
+1. Exercise associated-native-wrapper export, reimport and host export on the
+   current frozen core. Let a generated callback itself call original mergeState
+   with a faulting registered view; retain the first wrapper strongly, then check
+   callback rethrow, outer reimport identity, host raw-cause restoration, callback
+   swallowing and managed replacement. New source definitions and expected traces
+   must be sealed before execution; weak associations do not promise collection
+   timing or cross-runtime identity.
+2. Add returned-native-callable failure and native catch/finally/replacement only
+   through separately identified actual native input definitions. The original
+   Zustand release does not throw. Keep pre-body conversion, real native
+   invocation and release-bookkeeping failures distinct. Unsupported thrown-value
+   and browser-host policies require their own implementation and current gates.
+3. Continue exact generic type-context and constraint operations, original .NET
+   body closure, reference/constructor lifetimes and generated Full Stack
+   DTO/transport. Strong React Props and the complete language/BCL/npm/host
+   register remain the target. Broader state property access, partial/updater/
+   selector shapes, async EH and initializer variants are separate open gates.
+4. Review each connected increment, publish maintained Design/Plan, verify
+   applicable CI and continue research. Keep both PRs open; implementation,
+   merge, main pushes, deployment, product-package publication and raw-artifact
+   uploads remain unauthorized.
+
+
+## Thirteenth reviewed clean-environment technical publication (historical)
 
 Design [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react),
 tree `94dec1173bdca659eb32c687bb86827219f0fe62`, records the current finite generated managed-EH mechanism.

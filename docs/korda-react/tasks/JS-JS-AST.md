@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -159,6 +159,16 @@ IL or C03 instruction interpreter. Evaluate the Boolean filter expression in its
 correct owning frame while inner managed activations remain available for later
 unwind. Ordinary and compact formats must preserve the same verified tree and
 actual body/effect order.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Emit conversion, callback and native-binding definitions from the verified public model with exact helper symbols and the owning ABI. Preserve ordinary static managed functions and existing region closures; the new boundary hooks do not introduce an IL/C03 interpreter or special-case fixture results.
+
+The outgoing conversion resolves its inverse only from the explicit policy/catalog association. ForeignEntry receives the exact wrap/restore owner, and actual native invocations preserve their own argument/result conversion boundaries. Ordinary and compact output must agree on all original managed bodies, callback entries, runtime helpers, native calls and separate foreign-error events.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

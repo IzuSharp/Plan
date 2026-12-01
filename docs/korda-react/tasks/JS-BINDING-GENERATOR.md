@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `a8bb639bd0babf317ba8eda18673a945e2a17b02`; JS-C07 v0.3.0 in
+Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`, with JS-C08 Props projection rules.
 
 
@@ -276,3 +276,13 @@ replace the public strongly typed call surface.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Re-admit the actual supplied C07 snapshot before projection and compile the real declared helpers and merge method. C06 headers read actual new PE MethodDef/type rows; no pseudo token, fabricated Exception member or invented helper signature is accepted. Policy helpers are generated declarations, not claimed npm exports.
+
+Compatibility with an old fixed fixture requires an explicitly new binding dependency publication. Preserve its full logical assembly/API/scope and resolve actual old fixture MemberRefs against the new PE in a separate load context. Record new PE/MVID/header/ABI/native-module identities and actual old/new MethodDef mappings. The reviewed compatibility probe joins five old types, sixteen old methods and three MemberRefs; changing that dependency does not mean the whole old closure is unchanged.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

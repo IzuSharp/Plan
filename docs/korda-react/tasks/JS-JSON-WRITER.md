@@ -1,6 +1,6 @@
 # JS-JSON-WRITER — Exact JSON scalar encoding and incremental token output
 
-Design baseline: [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only; Browser and Node output adapters remain distinct.

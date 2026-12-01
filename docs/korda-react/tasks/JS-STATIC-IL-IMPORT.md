@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`.
+Implement the proposed 0.4.0 declaration contracts from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -460,6 +460,16 @@ produce the exact StaticConstructor marker. Require the actual initializer and
 exception policy dependencies. CoreLib method bodies, including Object..ctor,
 remain real imported bodies with exact pinned PE/MVID/token checks. Fault and
 async EH are explicit profile exclusions, not silently dropped clauses.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Resolve actual native call operands from the frozen fixture PE to the supplied binding dependency's real member definition. The independent verifier reopens the IL call token and requires the same full managed symbol as the selected binding. Include state and exact Exception TypeShape/RuntimeAbi dependencies and real helper Signature/RuntimeAbi dependencies even when the caller happens not to catch Exception. Returned native callables require the same explicit wrapper closure.
+
+Preserve unchanged fixture bytes, complete managed symbols and original body instructions when substituting the explicitly compatible binding dependency. Physical header parameter origins and MethodDef rows belong to the new publication and must be recorded rather than copied from the old PE. Authored direct calls to boundary helpers remain refused.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

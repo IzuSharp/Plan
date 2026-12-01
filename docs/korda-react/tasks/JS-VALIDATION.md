@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [a8bb639bd0babf317ba8eda18673a945e2a17b02](https://github.com/IzuSharp/Korda-Design/tree/a8bb639bd0babf317ba8eda18673a945e2a17b02/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e22aed1af1632d97bcf486242f2b9f6c4aee9fb8](https://github.com/IzuSharp/Korda-Design/tree/e22aed1af1632d97bcf486242f2b9f6c4aee9fb8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -131,6 +131,18 @@ refusal and five CoreLib-loading internal failures as distinct pretarget stages.
 Only affected prior fixed-PE/publication gates are repeated under the final
 proof/recipe; neither repeated cases nor read-only checks earn new input/BCL
 credit, and the older twenty-one object controls remain unexecuted.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Count six new definitions once: two initializer inputs on the frozen EH core and four managed/native inputs on the new core. CLR callback-only references, original npm references and generated whole-route targets have distinct authority and process counts. The new native targets pass eight processes with 42 managed bodies per format; they are not four whole-program CLR equivalences.
+
+Retain the genuine native carrier false admission and prove repair on identical malicious bytes. Replay the older 27 EH controls only after an explicit envelope/profile/empty-ABI adaptation whose legal base matches fresh Producer bytes; unchanged old wire input checks only the protocol fence. Separate new control definitions, historical semantic payload and actual admission invocations.
+
+Affected targets reuse 61 pure-managed and 53 native records per format with sealed comparisons and a new compatible dependency closure. Preserve every old runtime counter while explicitly checking the added five restore calls/export events at the original steps. No blanket event/counter omission, signature suffix stripping, fixture/reference rerun or new definition/BCL credit is permitted.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

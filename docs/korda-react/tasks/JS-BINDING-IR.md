@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `a8bb639bd0babf317ba8eda18673a945e2a17b02`; JS-C07 v0.3.0 in
+Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -251,3 +251,13 @@ Do not equate this finite graph with full TS projection or TS7 execution.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Carry the new dual-alias selection in the existing public C07 graph, retaining module/export/type/signature/source identities and the exact merge parameter type. The independent consumer resolves closed state, listener, release and merge signatures and recomputes content/public-shape identities. Four actual semantic C07 controls and the 27 C03 native controls are distinct input sets and stages.
+
+A state type ID shared by conversion records does not establish a valid structural carrier. Resolve the actual closed native type and require the selected plain object shape; the repaired primitive-Number false admission demonstrates why ID agreement alone is insufficient. This carrier gate is not managed property access or complete TS structural assignability.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

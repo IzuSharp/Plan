@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `a8bb639bd0babf317ba8eda18673a945e2a17b02`,
+Implement JS-C03/05 version 0.2.0 from Design `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -200,6 +200,16 @@ formats. F-type-miss still enters the compiler-generated filter arm and fails it
 isinst guard; user FilterCalls is zero. Empty frame/activation/barrier/handler/
 pending arrays and local reference comparisons do not establish arbitrary EH,
 async/fault semantics, forced collection or leak freedom.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Retain the original two-phase managed search/unwind mechanism while composing foreign boundaries. A callback completes its managed cleanup before ForeignEntry exports the error. Pop the actual ForeignCall barrier before importing that failure and starting outer managed search. Registered managed exceptions preserve their exact object and descriptor. Supported native errors use the explicitly selected opaque CoreLib System.Exception policy and a private raw-cause association, never a name-based nominal mapping or fabricated InnerException.
+
+The two new initializer inputs separately exercise cleanup, replacement and cached failed access. Four native inputs exercise normal merge, same-managed-error round trip and two actual package errors. Their evidence does not cover wrapper reuse after export, host raw-cause restoration, native replacement/finally, arbitrary Error subclasses or realms, primitive thrown values, async EH or concurrent/cyclic/generic initializers. Those remain explicit current-core gates.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

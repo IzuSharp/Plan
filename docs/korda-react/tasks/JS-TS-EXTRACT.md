@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `a8bb639bd0babf317ba8eda18673a945e2a17b02`; JS-C07 v0.3.0,
+Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C07 v0.3.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -187,3 +187,13 @@ before serializing EffectiveShape; the initial empty-shape counterexample
 accepted an invalid C# initializer while TS2345 and the actual library rejected
 it. Retain the eleven-root/41-type graph and the 194 actual input hashes without
 claiming arbitrary open generic or middleware coverage.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Use the actual TypeScript Checker to validate the selected PlainSubscribe and narrow MergeState aliases against the original provider functions. Retain both the exact merge parameter BindingTypeId and its resolved closed state carrier; a matching display name or flattened root table is insufficient. The actual Program has 85 source files and 88 read inputs, producing eleven types and four signatures.
+
+Actual TS emit and a separately generated runtime alias have different provenance. The executed alias imports the pinned original emitted provider and exposes the same function references; it is not relabeled as TS emitter output. Preserve exact source/config/package identities and the independent C07 consumer gate. Partial state, updater callbacks, selectors and open generic declarations remain outside this finite selection.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

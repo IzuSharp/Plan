@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `a8bb639bd0babf317ba8eda18673a945e2a17b02`; JS-C06 v0.2.0 in
+Design revision: `e22aed1af1632d97bcf486242f2b9f6c4aee9fb8`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -223,3 +223,13 @@ from entered bodies. P01's host catch proves no managed/native transport.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
+
+## Fourth-round managed/native exception composition
+
+Design `runtime-managed-native-eh-round4.md` records the current finite research route.
+Connect a real generated managed caller to the original native function and generated callback. The current finite merge binding accepts one typed DemoState and no subscription lifetime; subscribe retains its outgoing callback lifetime. Determine the live managed invocation owner at the actual Reflect.apply boundary, excluding suspended frames below a pre-body ForeignEntry conversion. Only that invocation's own failure may acquire native-to-managed error normalization.
+
+The outgoing structural view keeps the exact incoming Validate/GetView association. Select state.unwrap through the explicit type-policy dependency and real bodyless helper declaration; check the registered descriptor/contract and return its retained carrier without revalidation. Distinguish native invocation, argument/result conversion and release bookkeeping failures. The four executed native inputs do not cover associated-wrapper export/reimport, host export, failing release or arbitrary thrown values.
+
+This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
