@@ -4,6 +4,8 @@ At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce728660
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
+The [304-signature DDL candidate](precompile-binding-work.md#ddl-views-sequence-options-and-immutable-inspections) passed the frontend and four native engines. Its topic is ahead of the consolidated PR, and its 4,507 remaining signatures are still open. Count it in the open-PR balance only after a product PR carries the candidate.
+
 The [temporal and aggregate worklist](precompile-binding-work.md#structural-temporal-and-numerical-aggregates) records #270, the 60-site repeat of #266 and the unassigned remainder across all 32 open heads at the December 1 22:57 CST snapshot. All four precompiler nodes remain open.
 
 The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker and [GitHub Verify](https://github.com/IzuSharp/Korda/actions/runs/46675585928/job/142745479235) passed. Product #271 integrated at `d9648d0e62fc7508e4d101443f500fb6da437a08`.
