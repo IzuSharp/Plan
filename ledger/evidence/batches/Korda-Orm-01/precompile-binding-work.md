@@ -1,8 +1,14 @@
 # Task-06 parallel signature work
 
-The [integrated Korda tree at 4a550943](https://github.com/IzuSharp/Korda/commit/4a5509431e5e25b4212725e882a1098cd9067985) has **5,205 of 11,118 public SQL signatures bound**. Of the **5,913** missing signatures, 4,358 have an operation declared Native or Emulated in all four profile catalogues. The other 1,555 need applicable-profile work or its negative evidence. The pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Integrated evidence and family queue](#accepted-scalar-predicate-and-cte-integration)
+The integrated branch at [879f4725](https://github.com/IzuSharp/Korda/commit/879f4725c4507fd1518fc5820f5a2a6a039b365d) has **5,443 of 11,118 public SQL signatures bound**. Of the **5,675** missing identities, **4,226** have at least one operation declared Native or Emulated across the four profile catalogues. The other **1,449** require applicable-profile work or its negative evidence. The pinned jOOQ inventory contains 11,832 required-planned declaration rows. [Integrated family and owner totals](#accepted-conditional-models-constraints-and-mutation-prefixes)
 
 
+
+## Positional row fields in nested queries
+
+[The RowField candidate](https://github.com/IzuSharp/Korda/commit/682c26964c533dcfe575d714385a68cf0f38b534) supplies 23 A01 identities. The 22 generic overloads preserve the CLR positional type and ordered physical descriptors of a required nested DTO member. The runtime-degree overload consumes a closed sequence of fields inside `EXISTS` and `NOT EXISTS`. The ordinary renderer now dispatches a nested row expression to its positional JSON writer inside these subqueries. The frontend compares ordinary and compiled SQL, template identities, occurrence order and nested layouts at every degree on each profile. Unknown row arrays retain their runtime path, and a nested value offered to the scalar-only `SelectDynamic` API retains its diagnostic.
+
+The private `Korda.Orm` archive had SHA256 `c364a5d4ed9cad074bb793b3a0d51917434061f8826226ef7d8cae694f48ba6b`. An independently restored Linux x64 Native AOT consumer with dynamic code disabled ran on SQLite 3.45.3, PostgreSQL 18.7, MySQL 8.4.11 and MariaDB 11.8.10. All three compiled sites produced eight profile templates. The consumer verified a mapped `Row<int,string,int?>` with a SQL NULL cell, both existence outcomes, and getter order against ordinary execution. [The consolidated staging topic](https://github.com/IzuSharp/Korda/commit/2d5038be7735a98b65731b79f0d08dfa73c0810c) contains these 23 and the preceding 215 frozen INSERT and MERGE identities. Product integration and Verify remain open for both sets.
 
 ## Caller-owned transactions and structurally fixed session commands
 
@@ -88,23 +94,29 @@ The private `Korda.Orm` archive with SHA256 `0698ec833159eacf1e7d54d98bb2767e1a9
 
 Of the 5,913 outstanding SQL signatures at 4a550943, 4,358 have a four-profile route and 1,555 have other profile requirements. There are 52 multi-family signatures. The exact export SHA256 is `ad8494c73e309bff3dbd711d34183e4e12ac9dcd2fb34d37ba1b61f87a7cb475`. Run `python3 eng/orm/catalog/verify.py --strict --missing-bindings missing-bindings.json` on that commit. Its expected exit 1 preserves every outstanding signature in the file. The ownership columns assign each distinct missing identity to the alphabetically first eligible four-profile family, or the first associated family when no four-profile path exists.
 
+## Accepted conditional models, constraints and mutation prefixes
+
+[Korda #276](https://github.com/IzuSharp/Korda/pull/276) merged into `korda-orm` at [879f4725](https://github.com/IzuSharp/Korda/commit/879f4725c4507fd1518fc5820f5a2a6a039b365d). The [successful Verify](https://github.com/IzuSharp/Korda/actions/runs/46701376989/job/142893133046) covered head `02dec9ee` after a retry of the pinned MariaDB archive download. The delta from 4a550943 is **238 distinct SQL identities**, including 102 D07, 51 Q05, 47 M04, 18 A07, 16 A01, three Q02 and one shared by M01 through M04. The private four-engine Native AOT archive, frontend controls and original seven compiled sites remain linked in the [delivery receipt](#conditional-models-foreign-keys-and-with-mutations).
+
+The strict exporter on the actual merge commit reports 5,443 bound, 5,675 missing, 4,226 missing with a four-profile route and 1,449 other. Fifty-one missing identities span multiple families. The reproducible export SHA256 is `5fa4b0742b00e6aee9cd7fe1d0093a9d5c3c5b835f09dd8c6730097dc7b7b338`. Run `python3 eng/orm/catalog/verify.py --strict --missing-bindings /tmp/korda-missing.json` at 879f4725. The command exits with status 1 while required bindings remain. The two owner columns count each missing identity once.
+
 | Family | Missing | Four-profile | Owned four-profile | Owned other |
 | --- | ---: | ---: | ---: | ---: |
 | A00 | 87 | 87 | 87 | 0 |
-| A01 | 133 | 133 | 133 | 0 |
+| A01 | 117 | 117 | 117 | 0 |
 | A02 | 70 | 65 | 65 | 5 |
 | A03 | 1 | 1 | 1 | 0 |
 | A04 | 0 | 0 | 0 | 0 |
 | A05 | 116 | 116 | 115 | 0 |
 | A06 | 13 | 7 | 7 | 6 |
-| A07 | 79 | 79 | 79 | 0 |
+| A07 | 61 | 61 | 61 | 0 |
 | D01 | 292 | 131 | 131 | 161 |
 | D02 | 47 | 16 | 12 | 31 |
 | D03 | 154 | 68 | 61 | 86 |
 | D04 | 93 | 60 | 50 | 33 |
 | D05 | 162 | 72 | 66 | 90 |
 | D06 | 141 | 53 | 46 | 88 |
-| D07 | 135 | 125 | 125 | 10 |
+| D07 | 33 | 31 | 31 | 2 |
 | D08 | 47 | 20 | 20 | 27 |
 | D09 | 40 | 23 | 23 | 17 |
 | E00 | 27 | 27 | 24 | 0 |
@@ -123,10 +135,10 @@ Of the 5,913 outstanding SQL signatures at 4a550943, 4,358 have a four-profile r
 | E13 | 293 | 186 | 184 | 107 |
 | E14 | 85 | 36 | 36 | 47 |
 | E15 | 12 | 1 | 1 | 11 |
-| M01 | 456 | 388 | 388 | 68 |
-| M02 | 137 | 136 | 133 | 1 |
-| M03 | 78 | 70 | 67 | 8 |
-| M04 | 331 | 25 | 24 | 306 |
+| M01 | 455 | 387 | 387 | 68 |
+| M02 | 136 | 135 | 133 | 1 |
+| M03 | 77 | 69 | 67 | 8 |
+| M04 | 283 | 24 | 24 | 259 |
 | M05 | 31 | 5 | 5 | 26 |
 | M06 | 10 | 10 | 10 | 0 |
 | N01 | 312 | 312 | 310 | 0 |
@@ -135,10 +147,10 @@ Of the 5,913 outstanding SQL signatures at 4a550943, 4,358 have a four-profile r
 | N04 | 55 | 48 | 46 | 7 |
 | N05 | 5 | 2 | 2 | 3 |
 | Q01 | 177 | 177 | 177 | 0 |
-| Q02 | 313 | 296 | 295 | 17 |
+| Q02 | 310 | 293 | 292 | 17 |
 | Q03 | 163 | 114 | 112 | 49 |
 | Q04 | 56 | 56 | 56 | 0 |
-| Q05 | 87 | 30 | 30 | 57 |
+| Q05 | 36 | 30 | 30 | 6 |
 | Q06 | 20 | 9 | 9 | 11 |
 | Q07 | 47 | 47 | 47 | 0 |
 | Q08 | 9 | 7 | 7 | 2 |
@@ -154,6 +166,8 @@ Of the 5,913 outstanding SQL signatures at 4a550943, 4,358 have a four-profile r
 | X05 | 0 | 0 | 0 | 0 |
 
 ## Current integration and open PRs
+
+At 02:42 CST on December 2, the five open product PRs (#268, #270, #272, #274 and #275) contained **2,695** further distinct SQL signatures above 879f4725. [Korda #275 at 5517a217](https://github.com/IzuSharp/Korda/commit/5517a217fddbf63044c7652d363d854b3c288970) held the full union of **8,138 bound**. Of the **2,980** outside those reviews, 2,215 have a four-profile path and 765 have other profile requirements. The separately pushed [frozen writes and positional row topic](https://github.com/IzuSharp/Korda/commit/2d5038be7735a98b65731b79f0d08dfa73c0810c) covers 238 of these. Other staging topics retain their own receipts and await consolidated review.
 
 At 02:13 CST on December 2 the six open ORM product PRs (#268, #270, #272, #274, #275 and #276) collectively carried 2,081 further distinct SQL identities above 4a550943. [Korda #275 at 34e50a02](https://github.com/IzuSharp/Korda/commit/34e50a020ae877de20b76f73ca4057f86b866cf2) carried their full union of 7,286. Another 3,832 remained outside those open PRs. The pushed successor topics above have separate native receipts and await consolidated product integration. The earlier inventories below retain their original timestamps.
 
