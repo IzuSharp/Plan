@@ -2,6 +2,8 @@
 
 At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
+The [517-signature join and mutation successor](precompile-binding-work.md#declared-join-paths-model-inspections-and-mutation-actions) passed all four databases from one 159-site Native AOT executable and the complete CLR/archived binding check. At 02:00 CST this staging candidate was outside the open-PR union.
+
 At 01:36 CST on December 2, the integrated branch had **3,658** distinct bindings, and **3,628** more were present across the eight open product PRs. The [consolidated PR](https://github.com/IzuSharp/Korda/pull/275) contains every one of these additional identities. **3,832** of the required 11,118 remain outside any open PR, including 2,869 with a four-profile path and 963 with other profile requirements. All four Task-06 nodes remain open. [Candidate and receipt details](precompile-binding-work.md#consolidated-row-cte-and-ddl-candidate)
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
