@@ -4,6 +4,14 @@ The integrated branch at [879f4725](https://github.com/IzuSharp/Korda/commit/879
 
 
 
+## Conditional INSERT and MERGE predicates
+
+The staged compiler adds 24 M01 and 22 M04 SQL signatures for closed mutation predicates. INSERT conflict and update filters accept declared fragments, fixed SQL text with a finite sequence of typed fields or conditions, and EXISTS or NOT EXISTS over a fixed subquery or relation. MERGE can use these inputs in the match expression, AND or OR, and applicable action conditions. All 46 overloads were compared with ordinary assembly execution for four profiles. The tests assert SQL and template identity on accepted profiles and the ordinary rejection code on unsupported ones. Opaque profiles and arbitrary fragments remain dynamic. Out-of-range holes and forbidden reads of the target in a NOT MATCHED BY TARGET predicate are rejected during compilation. [Exact product candidate](https://github.com/IzuSharp/Korda/commit/71861074551a35c2950c1ebbf2d030240e47f01f) · [Exhaustive overload tests](https://github.com/IzuSharp/Korda/blob/71861074551a35c2950c1ebbf2d030240e47f01f/tests/Orm/Precompile/Frontend/MutationPredicateCases.cs)
+
+The isolated private `Korda.Orm` archive has SHA256 `244a4a82264b2d0962022fdc1db3bd9dbc8da9ea9a119d152de33ea3a19009f1`. One Linux x64 Native AOT executable ran both Auto and Off with dynamic code disabled on SQLite 3.45.3, PostgreSQL 18.7, MySQL 8.4.11 and MariaDB 11.8.10. PostgreSQL and SQLite updated zero rows while the EXISTS source was empty, then one row after inserting into that source. PostgreSQL MERGE updated the score to 30. SQLite ended at 20, while MySQL and MariaDB kept the original 10 and reported their ordinary conflict-predicate and MERGE restrictions. Both compiled sites matched the expected profile sets, two templates for the conditional upsert and one for MERGE.
+
+The strict export at this commit has **8,508 bound and 2,610 missing**. Of the missing identities, 1,985 have a four-profile catalogue route and 625 need a different profile or a documented restriction. The missing export has SHA256 `36aa822b5deb480aa32f577a8587ab1be98c6e71d46f8242869cc7f1c6eaf112`. It leaves 21 M01 and 20 M04 identities on this candidate. Product integration, GitHub Verify and the other Task-06 acceptance dependencies are pending.
+
 ## Window functions, specifications and navigation values
 
 The [closed-window source](https://github.com/IzuSharp/Korda/commit/0bce00c2) adds 155 distinct SQL method identities to the [8,507-binding candidate](https://github.com/IzuSharp/Korda/commit/4f0d7de5eb1210f123305fc15a88447b5f54c566). Its inventory is 8,662 bound and 2,456 absent out of 11,118. The four-profile Roslyn fixture compares the ordinary renderer and compiled template across 122 cases, covers each added CLR declaration, verifies the rewritten C#, and distinguishes an arbitrary window factory from a statically invalid ranking frame.
