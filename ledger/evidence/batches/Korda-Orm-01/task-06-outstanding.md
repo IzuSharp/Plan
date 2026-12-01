@@ -6,6 +6,8 @@ The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR id
 
 The [temporal and aggregate worklist](precompile-binding-work.md#structural-temporal-and-numerical-aggregates) records #270, the 60-site repeat of #266 and the unassigned remainder across all 32 open heads at the December 1 22:57 CST snapshot. All four precompiler nodes remain open.
 
+The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker passed locally. Product Verify and integration remain outstanding.
+
 ## Work by owner
 
 | Node | Work that can proceed on this baseline | Evidence or dependency needed for closure |
