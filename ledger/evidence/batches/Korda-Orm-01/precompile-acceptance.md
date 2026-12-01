@@ -33,6 +33,8 @@ The packet numbers the first 18 rows and then continues at 20. There is no PCOV-
 | 20 | Partial | The inventory detects missing entries. Remove and restore a real Where/function binding, run the mapped Native AOT path under Auto with ORMPC002, and prove Require rejection and restored coverage. [Catalog tests](https://github.com/IzuSharp/Korda/pull/134) |
 | 21, 22 | Partial | Existing diagnostics distinguish selected misses. Check duplicate and wrong-signature ORMPC026 and hard invalid-SQL/generated-code errors (21). Exercise absent optimization candidate, invalid actual profile and unsupported explicit target as three distinct outcomes (22). [Host diagnostics](https://github.com/IzuSharp/Korda/pull/156) |
 
+The MySQL-family SQL Boolean reader integrated at `47f11479`. One four-engine Native AOT archive exercised all nine TRUE/FALSE/NULL XOR operand pairs on each compiled and Off path, observing zero and 18 runtime allocations. This resolves the physical reader defect for the A04 Boolean fixtures. Per-signature compiler coverage and full release archive verification have separate entries. [Product receipt](https://github.com/IzuSharp/Korda/pull/226) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46630095845/job/142593855475)
+
 ## Frontend (PCF)
 
 | Rows | Status | Evidence and outstanding checks |
