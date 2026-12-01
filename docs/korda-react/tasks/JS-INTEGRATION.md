@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -127,6 +127,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
 Integrate the associated-wrapper schedules under the unchanged final managed/native core, public contracts and native recipe, with exact original provider/function identity. Preserve the preceding 118-record publications under their existing receipts without relabeling them as a new execution or adding BCL credit. Continue the independently gated generic constructor/original-body composition, returned-native-callable failure and generated Full Stack transport before final acceptance. A successful finite composition or document CI does not close the full research register.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Require a genuine independently accepted successor publication before ordinary and compact formats each execute all five roots in order with retained static state. Compare complete scalars, non-null identity witnesses, error identities, closed owners, partial publication and cleanup, plus actual method/context counts. The generic lane is paused without a proof; nineteen produced bodies are not accepted generated records. Keep the ongoing returned-native-callable source/lifetime study and the unexecuted retained HTTP-reader cancellation/retry proposal as separate work, while preserving earlier publications and all product-authorization boundaries.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

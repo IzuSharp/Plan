@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `6908579f9fddcdab82d9d515a970f8242380910d`.
+Implement the proposed 0.4.0 declaration contracts from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -155,6 +155,14 @@ product implementation authorization remain unchanged.
 
 Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
 Retain actual generated callback and returned-callable identity through the declared native lifetime contract. In A01/A02 the strong FirstWrapper field makes export/reimport identity meaningful without a WeakRef collection assumption. Every schedule calls original off exactly once, clears only its own successful subscription roots, and leaves no pending execution state. Host probes cannot replace generated Observe, and explicit bookkeeping is not a leak or GC-timing proof.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Preserve allocation identity, closed generic context and retained references across the ordered roots. Constructor failure may leave an explicitly published partial object that a later same-owner operation observes; the other closed owner must remain unchanged. Do not treat thrown construction as successful caller assignment or erase the partial publication. The current five inputs add no delegate or callback execution and do not establish broader reference, capture, byref or collection lifetime behavior.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

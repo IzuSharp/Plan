@@ -3,9 +3,104 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.26. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.27. Date: 2026-11-30 (America/Los_Angeles).
 
-## Fifteenth reviewed clean-environment technical publication
+## Sixteenth reviewed clean-environment technical publication
+
+Design [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react),
+tree `f42b060922963148fd414f17d2888286b774eebb`, records the actual closed-generic lifetime inputs and
+Producer boundaries. This revision follows Plan
+`a1b2daea259ba9ad0b2b891ebf7112fdfb56db9c` (3.26). All 77 normative
+Markdown files and the graph pin the actual new Design commit. The 75 task
+states, product authorization, graph topology and public declarations remain
+unchanged. Both existing PRs remain open and unmerged.
+
+| Research stage | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Fixed source and pure-managed reference | One fixture compilation and one separate reference/metadata-tool compilation succeed. One CLR process executes five ordered roots; 179 checks and 145 typed field reads pass. | This is full same-PE CLR behavior for the five new pure-managed definitions. Internal body calls are not instrumented. |
+| Physical closure | Actual PE metadata identifies fourteen fixture and five original CoreLib method definitions, 27 closed contexts and 54 static call edges. Tuple declares five direct interfaces; ITupleInternal separately declares ITuple. | These are physical declaration/reachability facts, not generated invocation counts or interface-dispatch acceptance. |
+| Frozen Producer | One import exits 2 at the implemented-interface profile boundary for the original Tuple type. | No canonical, independent proof or generated target is produced. |
+| Successor Producer | Two builds and two imports use the unchanged PE. The first import refuses distinct-reference ceq operands; the second produces two modules, nineteen managed bodies and 1,801 expressions. | Metadata-only interfaces, finite class/new() checks and a general Object reference-equality projection are demonstrated by Producer output. Independent acceptance is still absent. |
+| Successor Verifier | Two actual build attempts exit 0 and 1. The first is a copied-old semantic baseline under Protocol 5; the new metadata-checking draft fails compilation with CS0119. | Zero admissions and no valid new proof. Constructor CFG, ordered tracked-this and exact readonly receiver admission remain unimplemented. |
+| Backend and independent review | Two Node syntax checks pass. A separate passive PE/CLR/C03 review passes 1,499 assertions across 458 assets; formal review passes 736 checks across 479 assets. | The model, consumer, generated targets and runtime probes have not run. Source and document review counts are not execution coverage. |
+
+The five roots share one retained closed-owner history: Alpha success, Beta
+success, Alpha divide-by-zero, Beta overflow and another Alpha success. On the
+fault rows, the caller filter sees the published Box and completed Pair before
+the constructor finally increments its count. Catch later observes that cleanup;
+the failed allocation remains available to the next same-owner row. The other
+closed owner remains unchanged. Eighteen integer and eleven reference fields per
+row preserve scalar values, nominal types and strict cross-row identities.
+
+The fixed PE remains
+`dac26ec35bfcd49b5f5e6dd0bbe8a958e6d8203348c669559f705ac02a470f31`.
+The input-stage receipt is
+`f44d2909f60753f19b24c09f7a1ba054e5a844517055558b11ae21acf99420cf`;
+the final produced C03 is
+`82ee764b281c23e37187d4b1e773834f92a7fd50e72b85df5dd9331cd59aa821`.
+All 438 sealed original input pins remain stable through the later imports.
+The passive review is
+`e3df59359888f7acbddf975767552abf02ff5886ff8482844a1579179275c21f`;
+the separate formal review is
+`0f3441496165a273fe7ce47ca6cbd6c6b329d6a03ccd9cfd34818a255f21f6c9`.
+The passive reader's first decimal-F1 parsing mistake is preserved and corrected
+only in that reader; no source expectation, PE, compiler or canonical changes.
+
+The successor preserves actual InterfaceImpl row order and inherited declaration
+closure through existing public C03. Its five interface declarations have no
+demanded method bodies or runtime layout. Interface values, casts and dispatch
+are not enabled. Each class/new() requirement is checked for every supplied
+argument, including unused method parameters, before open-definition
+normalization. Forwarded parameters must declare the required constraints.
+Physical constructor facts cannot be inferred from absence in the demanded
+Methods subset. The reference-equality repair uses existing Reference
+ConvertExpression nodes; no fixture-specific Tuple or type-name branch is added.
+
+Two execution-service screenings interrupted the generic Verifier work,
+including a narrowed legitimate implementation/positive-admission attempt. That
+lane remains paused. These interruptions are not technical acceptance or failed
+semantic tests, and the work is not transferred elsewhere to bypass the pause.
+The auxiliary control PE compiled once, but its metadata reader did not compile;
+no control input, reflection oracle, admission or target was executed. The old
+semantic Verifier binary cannot substitute for the missing successor proof.
+
+The proposed 122 managed entries and forty original-provider entries per format
+remain predictions. There is no accepted new JavaScript record and no new BCL
+member credit. Original Object/Tuple bodies retain their historical evidence;
+the newly decoded System.Tuple.Create factory is not automatically a selected
+Tuple<T1,T2> member. The historical 529-key/524-row union is unchanged. Complete
+source, physical identities, actual refusals and limits are in Design
+`runtime-generic-lifetime-round4.md`; temporary inputs, binaries and raw results
+remain outside the formal repositories.
+
+### Next connected work after the sixteenth publication
+
+1. Preserve the paused generic lane and its exact fixed input. Its missing
+   independent PE/constraint checks and constructor CFG/readonly dataflow are
+   still obligations, followed by a genuine proof and two ordered five-root
+   generated executions. Existing runtime self-receiver protection and syntax
+   checks do not satisfy that admission gate. No blocked operation is resumed
+   through another process.
+2. Continue the separate returned-native-callable failure study. Its independent
+   authored provider distinguishes actual invocation failure, retained
+   subscription roots and same-handle successful retry. Exact TypeScript alias,
+   emitted modules, C07/C06 headers and provider source-kind joins are in progress,
+   including the optional reverse-view helper dependency. Original Zustand off
+   remains unchanged and does not supply this failure. Full input/admission and
+   generated execution evidence are not yet claimed.
+3. Prepare one retained Full Stack HTTP-reader cancellation/retry pair: cancel a
+   real pending read after the first stateful conversion, then reuse the same
+   converter/options/type-info scope for a successful request. This is an
+   unexecuted proposal. Actual async/C10/reader/transport support and source
+   recovery are prerequisites; the current synchronous core does not implement
+   that path.
+4. Continue the complete language, original-body/BCL, reference/lifetime, native
+   host, strong React Props and generated Full Stack register. Historical results
+   remain evidence for their named implementations. Independently review and
+   publish each bounded result while product implementation, merge, main push,
+   deployment and product-package publication remain unauthorized.
+
+## Fifteenth reviewed clean-environment technical publication (historical)
 
 Design [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react),
 tree `ab143ef389b54021a55e16621b6b3097f04ad760`, records associated native errors through nested generated

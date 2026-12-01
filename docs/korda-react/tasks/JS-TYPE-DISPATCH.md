@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `6908579f9fddcdab82d9d515a970f8242380910d`.
+Implement the proposed 0.4.0 declaration contracts from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -567,4 +567,12 @@ Attach the explicit wrap/restore helper dependency pair only to the exact admitt
 Managed error transport uses the registered descriptor and original object. Native Error/TypeError transport uses the finite pinned Node brand/prototype policy and private raw-cause association; it adds no constructor, property, reflection, serialization, broad subclass, realm or browser acceptance. Associated-wrapper reuse must retain a live wrapper for identity observations and cannot promise weak-reference collection timing.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Validate every constructed type and MethodSpec argument, including an unused formal argument, against its exact owner and ordinal. Forwarding must entail declared class/new() requirements. Independent validation must reopen the pinned physical PE for public instance parameterless constructor and abstract/interface facts; omission from demanded Methods is not evidence of constructor absence. Keep closed Alpha/Beta descriptor and static-owner identity separate. A positive demanded runtime constructor witness is a narrower guard, not complete static metadata proof or new T() execution.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

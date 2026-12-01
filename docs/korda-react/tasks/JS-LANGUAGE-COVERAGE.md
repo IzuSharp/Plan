@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement the JS-C01/02/03/04/05/13 version 0.2.0 acceptance corpus from Design
-`6908579f9fddcdab82d9d515a970f8242380910d`, `language-coverage.md`, `csharp-target-profile.md` and
+`bb19d5ff016daa30f85f4da117b68b5aac191618`, `language-coverage.md`, `csharp-target-profile.md` and
 `semantic-validation.md`. The independently audited baseline contains all
 193 official historical feature entries and 24 base-language/release supplements,
 plus 20 implementation families and B01–B34 library families. These are planning

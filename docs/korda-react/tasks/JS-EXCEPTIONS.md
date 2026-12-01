@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `6908579f9fddcdab82d9d515a970f8242380910d`,
+Implement JS-C03/05 version 0.2.0 from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -218,6 +218,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
 Implement the recorded associated-error route without collapsing raw native identity, managed wrapper identity and replacement identity. A live strongly retained wrapper must survive callback export and later import as the same object; a root rethrow restores its raw cause after managed cleanup. A newly created managed arithmetic replacement remains distinct from the retained wrapper and has no manufactured native association. Preserve exact barrier exits before outer search and keep source code location, event-prefix evidence and final drained snapshots explicit.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Compose exact constructor initialization and readonly dataflow with real EH arms. Caller filter search must precede callee finally cleanup; catch observes the completed cleanup and the same non-null error. Track the same this allocation only through executed aliases, accept base/delegating initialization only after its successful edge, and require initialization before each reachable normal return. Failed constructors may preserve their explicit published object. Existing EH structure and runtime self-receiver guards do not replace the still-unimplemented static constructor CFG admission.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

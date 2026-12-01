@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `6908579f9fddcdab82d9d515a970f8242380910d`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -885,3 +885,11 @@ expected values/errors, the first reader failure and both publication identities
 The maintained union remains 529 / 524; no whole-core or whole-family acceptance
 is inferred. Task state, dependencies, the current Design pin and implementation
 authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Keep exact original CoreLib MethodDefs and IL hashes for Object..ctor, Tuple.Create, Tuple<T1,T2>..ctor and its two getters. Actual metadata-only interfaces must not force undemanded interface bodies or substitute hand-written Tuple implementations. The nongeneric System.Tuple factory is distinct from selected generic Tuple member rows. Decoded closure and full CLR reference do not establish generated provider execution; forty proposed provider entries per format remain predictions. The historical 529-key/524-row union receives no additional credit.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

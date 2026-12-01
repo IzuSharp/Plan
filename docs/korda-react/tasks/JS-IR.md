@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `6908579f9fddcdab82d9d515a970f8242380910d`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `bb19d5ff016daa30f85f4da117b68b5aac191618`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -478,4 +478,12 @@ without canonical/proof or target execution. This finite verifier is not a proof
 of every arbitrary CLR-to-JavaScript expression translation.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Use existing DefinedShape Interface and TypeDefinition.Interfaces for metadata-only declarations, keeping owned definitions distinct from NotApplicable references. Preserve exact formal owner/ordinal/constraint flags and type-shape dependencies. No interface fields, layout or executable methods are manufactured. Two different admitted reference operands may project to Object through explicit Reference ConvertExpression nodes while retaining source and effect information. The unchanged public schema does not imply implemented interface values, casts, dispatch or successor proof.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

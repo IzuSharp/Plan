@@ -1,10 +1,103 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.26, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.27, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed associated-native-error publication
+## Current reviewed generic lifetime input publication
+
+Design [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react),
+tree `f42b060922963148fd414f17d2888286b774eebb`, publishes the sixteenth reviewed increment after the
+completed environment reset. This Plan revision follows
+`a1b2daea259ba9ad0b2b891ebf7112fdfb56db9c`. All 77 normative Markdown
+files and the graph pin the actual Design commit. All 75 tasks remain
+`planned_candidate`; `implementation_authorized` is false. The graph retains
+74 start edges, 438 acceptance edges, 506 distinct edges and a 20-node longest
+path. Both PRs remain open and unmerged.
+
+Plan 3.26 passed Document CI
+[46581522758](https://github.com/IzuSharp/Plan/actions/runs/46581522758).
+The new Design publication passed Documentation CI
+[46585936402](https://github.com/IzuSharp/Korda-Design/actions/runs/46585936402).
+Document checks establish maintained repository consistency; they do not supply
+missing compiler acceptance, generated execution or product authorization.
+
+Design `runtime-generic-lifetime-round4.md` preserves the complete fixture,
+five ordered definitions, actual PE/IL/EH/GenericParam/InterfaceImpl facts and
+all actual stage boundaries. One new fixture and one separate reference/metadata
+tool compile successfully. One same-PE CLR process runs the five roots, passes
+179 checks and reads 145 typed fields. The 438 original input pins and the
+fixture/expectation bytes remain unchanged. The full pure-managed CLR reference
+observes two independent closed static owners, original Tuple factory/constructor/
+getter bodies, object aliases, constructor partial publication, filter-before-
+finally order and retained failed allocations across later roots.
+
+The frozen Producer's one request exits 2 at the real Tuple implemented-interface
+profile gate. A successor Producer retains actual declared interface edges
+and class/new() metadata through existing public C03, without interface value
+support or demanded interface bodies. Its first import then exits 2 at the real
+ceq operand-type limitation. A general reference-equality projection fixes that
+boundary, and its second import produces two modules, nineteen managed bodies
+and 1,801 expressions on the same fixed PE. There are two successful Producer
+builds and two successor imports; the prior frozen-core refusal is a separate
+request. The canonical SHA is
+`82ee764b281c23e37187d4b1e773834f92a7fd50e72b85df5dd9331cd59aa821`.
+The actual final Producer is
+`57f37e7e8dbba41f4dde75bc946cf8c775faad13e11fe0a9b68e6dd26e30efbe`.
+
+Independent admission remains incomplete. The Verifier's first build, retaining
+old semantics under Protocol 5, exits 0; the new metadata-checking draft build
+exits 1 with CS0119. There are zero admissions, no valid new proof, zero consumer
+emissions and zero generated targets. Constructor CFG initialization, ordered
+tracked-this and exact readonly receiver dataflow are not implemented. The
+existing runtime readonly self-receiver guard does not prove those static rules.
+Two actual syntax checks establish only prepared backend syntax. The predicted
+122 managed-body entries and forty original-provider entries per format are
+not measurements.
+
+Two execution-service screenings paused the generic Verifier lane, including
+its later narrowed legitimate source/positive-admission work. The pause is
+preserved rather than presented as a technical test result or routed around
+through another agent/process. One auxiliary control PE compilation and a
+separate ambiguous-Entry reader compilation failure do not constitute an oracle,
+a C03 control or execution coverage. No existing negative control is promoted
+to newly executed evidence.
+
+The independent passive reader passes 1,499 assertions across 458 assets,
+including actual raw PE methods, the six-node declared interface graph, genuine
+public constructor declarations, five CLR rows and C03 identity. Its receipt is
+`e3df59359888f7acbddf975767552abf02ff5886ff8482844a1579179275c21f`.
+The initial F1 radix mistake is retained as a reader failure; only that reader
+was corrected. A separate formal review passes 736 checks across 479 assets,
+with receipt
+`0f3441496165a273fe7ce47ca6cbd6c6b329d6a03ccd9cfd34818a255f21f6c9`.
+Neither review starts a compiler, reference, Verifier or target. Review asset
+counts are distinct from CLR assertions and generated-record counts.
+
+The original five CoreLib method definitions retain their raw body identities.
+Tuple.Create's newly decoded factory closure does not add a selected BCL row or
+prove its generated behavior. No member is added to the historical 529-key/
+524-row union. Earlier valid object, owner/null, EH, native and associated-error
+publications retain their original identities and are not replayed or relabeled
+by this increment. All public contract bytes remain unchanged.
+
+The separate returned-native-callable study is in progress. Its authored native
+fixture supplies an honest failing release and idempotent retry; the original
+Zustand off is unchanged. Source review separates native registration removal
+from explicit runtime-root release and from any GC claim. Fresh checked TS
+alias/emit, exact source-kind provenance, bodyless binding/header and the
+subscribe-only optional-helper seam must close through their own current
+admission and actual targets before a completed result is recorded.
+
+The retained HTTP-reader cancellation/retry pair is still a proposal: one real
+pending response is cancelled after its first stateful conversion, then a
+successful request reuses the same converter/options/type-info scope. Actual
+async managed bodies, C10 binding, reader ownership and transport execution are
+required; the present synchronous profile does not supply them. Continue this
+and the full language/BCL/host/React/Full Stack register without changing task
+states, authorization, dependency topology or historical ledger bodies.
+
+## Fifteenth reviewed associated-native-error publication (historical)
 
 Design [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react),
 tree `ab143ef389b54021a55e16621b6b3097f04ad760`, publishes the fifteenth reviewed increment after the

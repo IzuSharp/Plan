@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [6908579f9fddcdab82d9d515a970f8242380910d](https://github.com/IzuSharp/Korda-Design/tree/6908579f9fddcdab82d9d515a970f8242380910d/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -151,6 +151,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
 Preserve four distinct source definitions, the exact new PE and one positive independent proof. Compare complete scalar fields, guarded strict-reference witnesses, nominal types, method/context/helper/native maps and predeclared full EH/interop/foreign arrays. Keep the narrow Divide CLR reference, original-native probes and generated targets as separate authorities. Distinguish the four pre-action field reads from the final 128 per format; verify all other snapshot data is unchanged by observation. Retain the real zero-target pin-reader failure and actual returned-source provenance.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Retain the exact five definitions, fixed PE and one full CLR process with 179 checks and 145 field reads. Distinguish the frozen interface refusal, two successor Producer imports, successful old-semantics Verifier baseline build and failed new draft build. There are zero generic admissions, no valid successor proof, zero consumer emissions and zero generated targets. Preserve both execution-service screening pauses without routing blocked work elsewhere or crediting them as semantic tests. Passive and formal review counts remain separate from execution; the auxiliary control PE/failed reader and historical prepared controls add no negative coverage.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

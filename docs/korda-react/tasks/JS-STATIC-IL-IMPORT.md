@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `6908579f9fddcdab82d9d515a970f8242380910d`.
+Implement the proposed 0.4.0 declaration contracts from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -472,4 +472,12 @@ Resolve actual native call operands from the frozen fixture PE to the supplied b
 Preserve unchanged fixture bytes, complete managed symbols and original body instructions when substituting the explicitly compatible binding dependency. Physical header parameter origins and MethodDef rows belong to the new publication and must be recorded rather than copied from the old PE. Authored direct calls to boundary helpers remain refused.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round generic lifetime import boundary
+
+Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
+Preserve actual declared InterfaceImpl rows in PE order and recursively close inherited interface declarations with the real owner context. Do not replace those rows with a transitive reflection list or erase them to pass the finite profile. The same-PE study retains the predecessor interface refusal and the successor ceq refusal before producing nineteen real bodies. General reference equality must handle erased object upcasts with existing typed reference conversions, without recognizing fixture names or replacing original provider IL. Producer output still requires independent admission.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
