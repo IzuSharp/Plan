@@ -1,6 +1,6 @@
 # Task-06 parallel signature work
 
-At [Korda 6931a468](https://github.com/IzuSharp/Korda/commit/6931a468134acc32b50675935edae7db0d4d6011), the strict verifier reports **320 of 11,118 distinct SQL signatures bound**. Of the **10,798** remaining, **8,964** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,834** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
+At [Korda b65cb35e](https://github.com/IzuSharp/Korda/commit/b65cb35e86af4c14f173e4358f7c6c8c13070b78), the strict verifier reports **330 of 11,118 distinct SQL signatures bound**. Of the **10,788** remaining, **8,954** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,834** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
 
 ## Ownership and first slices
 
@@ -8,7 +8,7 @@ The partition assigns each missing identity once. Across the input, 59 missing i
 
 | Families | Four profiles | Other routes | Parallel implementation and verification |
 | --- | ---: | ---: | --- |
-| A00–A07 | 1,195 | 29 | The Types/Expressions and compiler capture owner is delivering the 10 fixed-width and 14 lifted/BigInteger Value/Literal identities. Next is A04 scalar Boolean construction and AND, OR, NOT and XOR. Exercise three-valued logic and side-effect order. [Fixed widths](https://github.com/IzuSharp/Korda/pull/193) · [Lifted and BigInteger](https://github.com/IzuSharp/Korda/pull/196) |
+| A00–A07 | 1,185 | 29 | The Types/Expressions and compiler capture owner integrated ten fixed-width Value/Literal identities at `b65cb35e`. Fourteen lifted/BigInteger identities and the first A04 Boolean predicates and folds are in review. Exercise three-valued logic and side-effect order. [Fixed widths](https://github.com/IzuSharp/Korda/pull/193) · [Lifted and BigInteger](https://github.com/IzuSharp/Korda/pull/196) |
 | E00–E10 | 2,039 | 322 | The scalar compiler owner handles overloads sharing an operand and result rule. The first 152 E01/E03 overloads merged at `1b451606`. The dialect/driver owner supplies independent engine evidence. Candidate `58646496` adds 26 non-null NumericFields identities for promoted Int32/Int64, Float64 and decimal. The host compared all 32 covered overloads, including six existing ones. Lifted operands and divide/modulo require their own overload and result checks. [Arithmetic compiler](https://github.com/IzuSharp/Korda/pull/211) [Compiler](https://github.com/IzuSharp/Korda/pull/189) · [Wire result](https://github.com/IzuSharp/Korda/pull/198) |
 | N01 | 2,911 | 0 | The Nested/Frontend owner starts degree-two row construction plus equality and inequality in WHERE. Run hit and fallback with two independently captured columns, SQL NULL and operand-order controls. The underlying family includes 48 row.constructor and 830 row.compare associations. Advance comparison degrees, row ranges and membership behind the proved constructor. Associations can overlap. |
 | Q01–Q10 | 1,192 | 240 | The Query/Frontend owner integrated `6931a468`, binding the 21 fixed schema SELECT degrees 2–22. Four-profile checks compare ordinary CLR SQL, aliases, members and template identity. The installed SQLite native consumer reads the two-column string/Int64 row in declared order even with reversed named arguments. [Query integration](https://github.com/IzuSharp/Korda/pull/205) Reuse the flat shape and typed emission delivered for RETURNING. Continue with a proved FROM and query scopes, followed by query.seek and CTE headers as their underlying semantics become available. |
@@ -16,7 +16,7 @@ The partition assigns each missing identity once. Across the input, 59 missing i
 | E11–E15 and N02–N05 | 361 | 278 | AdvancedTypes/Nested and provider owners pair descriptor/capture evidence with actual readers. Start the PostgreSQL declaration Value and explicit Param cases using cidr and closed ranges, carrying the exact CodecId. Retain explicit profile negatives. Stage document and nested table projections by shape and conversion contract. [PostgreSQL declarations](https://github.com/IzuSharp/Korda/pull/197) |
 | D01–D09 | 572 | 543 | Candidate `fa2213e2` implements four constant-name DROP builders on tables and views and the generic ToCommand completion. Its native sync/async calls keep the provider’s original nonquery integer on all four engines. Continue with relation-bound and multi-step DDL builders. [DDL compiler](https://github.com/IzuSharp/Korda/pull/215) Keep schema keys, foreign keys and relation-bound expressions with their own typed adapters and per-profile refusal cases. |
 | R01–R03 and X01–X05 | 67 | 13 | The next routines/declared-SQL owner starts the typed declared command/result wrappers with static SQL and ordered typed holes. Keep procedure transport and OUT/INOUT checks with the Raw/driver owner. Retain the unsupported and source-boundary dispositions. |
-| **Total** | **8,964** | **1,834** | **10,798 distinct missing CLR identities** |
+| **Total** | **8,954** | **1,834** | **10,788 distinct missing CLR identities** |
 
 ## Dispatch and integration
 
@@ -27,7 +27,7 @@ The partition assigns each missing identity once. Across the input, 59 missing i
 
 ## Reproduce the worklist
 
-Run the product verifier at the named commit. It returns 1 after writing the missing-signature report for this incomplete baseline. The report SHA256 is `46e90796df2a5d809451678b19afdc685c0933e5ea49ab6e82f4b8f3216fdd59`. The script below emits one JSON line per missing signature, preserving the full CLR identity and all associated families/operations. Redirect it to a temporary file when selecting a tranche.
+Run the product verifier at the named commit. It returns 1 after writing the missing-signature report for this incomplete baseline. The report SHA256 is `2fdc45182f0b38befd36fc50604e8afbb80c6d2d0b57453c8859312dff91f83d`. The script below emits one JSON line per missing signature, preserving the full CLR identity and all associated families/operations. Redirect it to a temporary file when selecting a tranche.
 
 ```sh
 python3 eng/orm/catalog/verify.py --strict --missing-bindings /tmp/korda-missing.json
