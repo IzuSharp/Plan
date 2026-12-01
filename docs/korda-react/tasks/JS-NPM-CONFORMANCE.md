@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
+Design revision: `8fae54066710a2a0c95c644740b014b80e96d718`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -452,6 +452,18 @@ leaves B active. Runtime callback bodies come from C03, not the native reference
 Generated order evidence combines exact provider execution, deterministic body
 effects and field/counter observations; there is no general instruction trace or
 acceptance of selector/rest/optional/property-content/whole-package behavior.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+Use the unchanged original Zustand provider and retain the actual setState and
+subscribe references. A raw nullable-carrier reference has no adapter guard and
+must normally deliver C01 null pairs. Revoked-Proxy merge fails before delivery in
+both reference and generated hosts. Recovery and post-off silence must use real
+original calls; generated lanes must never load the raw reference listener.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.

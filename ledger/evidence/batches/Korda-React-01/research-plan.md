@@ -3,9 +3,55 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.22. Date: 2026-11-30.
+Revision: 3.23. Date: 2026-11-30.
 
-## Eleventh reviewed clean-environment technical publication
+## Twelfth reviewed clean-environment technical publication
+
+Design [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react),
+tree `067fbd33277b4753f755616505c29c0cbe7c0ca3`, records two new native-input failure definitions on the
+unchanged accepted callback-fault publication. This Plan revision follows
+`3cb80cd9ede7aa0d5f356a93b2081bff1f2d9740`; its independently reviewed 3.22
+predecessor and remote CI are complete. The 77 normative Markdown files and graph
+pin the new actual Design commit. Task states, authorization, graph topology and
+public declarations remain unchanged.
+
+| Research question | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Callback conversion versus body entry | Current null fails at the first conversion; the following current object converts before previous null fails. Neither enters ObserveA. A third update runs the actual body on the same subscription. | Four callback-entry attempts per format are not four callback bodies; exactly two recovery bodies execute across the two cases. |
+| Original provider failure | A revoked Proxy with explicit replace=false throws TypeError in original Object.assign before state assignment or listener delivery. The elementary runtime snapshots are identical. | Host-origin failure has no managed boundary crossing. Its engine message is an observation, not a preselected acceptance string. |
+| Cleanup and continued use | Both cases recover, invoke the original off through generated ReleaseA, clear only their own roots and have no callback after release. All four ForeignEntry and sixteen ForeignCall segments per format leave correctly. | Explicit bookkeeping and subsequent behavior, not forced collection, arbitrary release failure or general lifetime acceptance. |
+| Counts and reference lanes | Each format passes seventeen steps and twelve actual managed-body calls. Raw npm references have eleven API calls/four deliveries; one CLR process validates the successful fixed-PE callback body. | Separate domains; 115 host field reads are not bodies. Native returnedUndefined is inapplicable on a throw. |
+| Independent review and provenance | 652 execution pins and 699 read assets remain unchanged; all forty generated and ten raw-native returned-source loads match. Independent step and event reconstruction agrees. | No new compiler stage, fixture compilation, malformed-C03 control or historical suite rerun. |
+
+Complete source definitions, all seventeen steps, exact byte identities, observed
+errors and reproduction rules are in Design `runtime-native-input-failures-round4.md`.
+The actual execution receipt is
+`7669ef679d6465085c0a994759b499cc7ab5ebbf85b6c8f4d8277e69b03c92de`;
+the independent read-only result is
+`71b7d05d3d65a2eb4a57acb6ac8ea0e58fe56d3ad3b432d1778116dfd19f7d04`.
+No new BCL credit is claimed, and no target code or raw result enters either repository.
+
+### Next connected work after the twelfth publication
+
+1. Connect the existing public C03/C05 exception regions and two-pass algorithm to
+   a separately identified current core. Require actual cross-method filter-before-
+   finally order, typed misses, ignored filter failures, same-object rethrow and
+   normal leave. Preserve the frozen core's real refusal and independently verify
+   new arms, scoped labels, effects and cleanup exits; do not remove a profile guard
+   without implementing the missing stages.
+2. Test the new common mechanism with independently authored combinations and
+   hash-refreshed malformed inputs. Run only affected old fixed-PE/publication gates
+   when a compiler/runtime/recipe changes. Old corpus identities are not acceptance
+   of a rebuilt extension. All earlier failure records remain explicit.
+3. Continue managed-origin native failures, exact exception/reference identity,
+   generic type-context and constraints, original .NET body closure and generated
+   Full Stack transport. Strong React Props and the complete language/BCL/npm/host
+   register retain their original targets.
+4. Publish reviewed Design/Plan increments, verify CI and continue connected research.
+   Keep both PRs open; product implementation, merge, main pushes, deployment,
+   product-package publication and raw-artifact uploads remain unauthorized.
+
+## Eleventh reviewed clean-environment technical publication (historical)
 
 Design [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react),
 tree `7c4c8a817e407502023b5cd247060956c8e748ba`, records four new managed callback-fault definitions on the frozen

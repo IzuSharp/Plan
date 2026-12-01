@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -96,6 +96,18 @@ Only eight generated update-group endpoints compare with CLR fields because F04
 does not observe between B and A. Count 245 typed host reads separately; use
 initial/final totals to avoid double-counting F04's nested finally. Preserve
 failure/unknown counts and source pins before independent result comparison.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+Compare the seventeen exact C01/P01 steps with target snapshots taken before
+diagnostic field reads. Each format has ten roots plus two callback bodies and
+115 separate field reads. A throwing native row's unassigned result slot cannot
+prove a successful undefined return: interpret completion first. Keep the one
+same-PE CLR body reference, original npm calls and generated targets separate.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.

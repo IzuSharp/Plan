@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`; JS-C06 v0.2.0 in
+Design revision: `8fae54066710a2a0c95c644740b014b80e96d718`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -207,6 +207,19 @@ the root and RuntimeInvoke frames both exist; subscribe observes 1 and host
 callback/conversion entries observe 0. No callback fault implicitly unsubscribes.
 Host setState initiates this route; native/conversion failures and a managed-origin
 EH round trip remain unaccepted until separately executed.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+Separate native input failure from adapter rejection and callback-body failure.
+C01 commits replacement state before current/previous carrier conversion rejects;
+P01 fails inside original Object.assign before state assignment or callback entry.
+Preserve parameter-conversion order, the successful original registration and
+per-handle release roots. Count callback attempts before conversion separately
+from entered bodies. P01's host catch proves no managed/native transport.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.

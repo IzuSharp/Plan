@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`; JS-C07 wire 0.3 in Design
+Design revision: `8fae54066710a2a0c95c644740b014b80e96d718`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -335,3 +335,15 @@ object carrier; property reads/writes and number/string validation remain open.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+Execute native-to-managed parameter conversions in source parameter order and
+finish both before invoking the managed delegate. C01 separately fails current
+null and then previous null; one successful first-parameter view does not authorize
+body entry after the second conversion fails. This finite object-carrier policy
+adds no property-typing, arbitrary structural-conversion or TS-assignability pass.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

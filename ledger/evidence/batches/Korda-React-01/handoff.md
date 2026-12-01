@@ -1,10 +1,63 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.22, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.23, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed generated callback-fault publication
+## Current reviewed native-input failure publication
+
+Design [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react),
+tree `067fbd33277b4753f755616505c29c0cbe7c0ca3`, publishes the twelfth reviewed technical increment after cleanup.
+This Plan revision follows `3cb80cd9ede7aa0d5f356a93b2081bff1f2d9740`.
+All 77 normative Markdown files and the graph pin this actual Design commit.
+All 75 tasks remain planned candidates, implementation authorization is false,
+and the graph topology and public declarations are unchanged.
+
+The preceding Plan 3.22 was independently reviewed across all 80 changed files.
+Its published commit `3cb80cd9ede7aa0d5f356a93b2081bff1f2d9740` has the identical
+tree `45b20dea8ff7d8326bf0eb927a7121be822e5e99` and parent as local reviewed
+`4fab9727bf111fa58dd5fcf6703eb8d65b3dd73d`. The existing seven local checks and
+54 self-tests were verified against their exact logs; remote Document CI run
+[46553933812](https://github.com/IzuSharp/Plan/actions/runs/46553933812) succeeded.
+Both existing PRs remain open and unmerged.
+
+`runtime-native-input-failures-round4.md` executes the two prepared definitions
+on the unchanged fixed fixture PE, accepted public C03/proof and static publication.
+Each ordinary/compact format passes **17 records, ten roots plus two callback
+bodies = twelve actual managed-body calls**, seven original setState attempts,
+four callback-entry attempts and two original subscribe/off calls each.
+C01's current-null and previous-null conversion failures occur before the managed
+body, after the native state assignment. P01's revoked Proxy instead throws before
+assignment or dispatch. Both recover on the original registration, release their
+own roots and remain quiet after release.
+
+Per format, four ForeignEntry and sixteen ForeignCall entries leave correctly.
+Four non-managed boundary-throw events describe two C01 plain Errors; P01's
+separate host TypeError has no runtime boundary event or counter change. The
+115 diagnostic static reads are counted separately, after target snapshots.
+Original raw-carrier reference, one same-PE CLR body reference and actual generated
+execution retain separate domains. The native reference's returnedUndefined field
+is inapplicable on its throwing row; completion and the actual error decide.
+
+The new execution receipt is
+`7669ef679d6465085c0a994759b499cc7ab5ebbf85b6c8f4d8277e69b03c92de`;
+the independent read-only review is
+`71b7d05d3d65a2eb4a57acb6ac8ea0e58fe56d3ad3b432d1778116dfd19f7d04`.
+All 652 execution pins and 699 independently read assets remain unchanged.
+Forty generated and ten raw-native ESM source observations match the actual bytes.
+The original five preparation sources are retained; missing preparation pin
+records were completed before these runs. No Producer, Verifier, consumer or
+fixture compilation is repeated, and no shared-core repair is needed.
+
+No BCL member is added to the historical 529-key/524-row union. Earlier suites and
+the twenty-one unexecuted object controls retain their own identities. The
+[next connected work](research-plan.md#next-connected-work-after-the-twelfth-publication)
+extends a separately identified core with true managed search/filter/finally,
+then continues native round trips, exact generic/reference behavior, generated
+Full Stack transport and the complete remaining register. Publication is not
+complete research acceptance or product implementation authority.
+
+## Eleventh reviewed generated callback-fault publication (historical)
 
 Design [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react),
 tree `7c4c8a817e407502023b5cd247060956c8e748ba`, publishes the eleventh reviewed technical increment after cleanup.

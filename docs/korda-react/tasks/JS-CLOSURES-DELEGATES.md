@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`.
+Implement the proposed 0.4.0 declaration contracts from Design `8fae54066710a2a0c95c644740b014b80e96d718`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -135,6 +135,18 @@ without re-registration, independent sibling continuation and generated release
 inside host finally all execute. Per-handle bookkeeping is compared after each
 elementary action. Captures, instance targets, reentrancy, async lifetimes, forced
 GC and global leak claims remain separate obligations.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+A rejected callback argument leaves the original subscription alive without
+executing its managed body. Successful later conversion enters that same body;
+only successful original off releases its own retained roots. Keep entry-attempt,
+body-call, handle and helper counts distinct. These observations establish neither
+weak-view collection nor general captured-closure lifetime.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.

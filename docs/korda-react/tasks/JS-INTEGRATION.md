@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [8fae54066710a2a0c95c644740b014b80e96d718](https://github.com/IzuSharp/Korda-Design/tree/8fae54066710a2a0c95c644740b014b80e96d718/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -79,3 +79,15 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+Reuse a matching accepted fixture/C03/proof/publication for new input-only cases
+without claiming another compiler run. C01/P01 add two definitions, not a replay
+of earlier suites or BCL-member credit. A subsequent EH core changes identities
+and must independently import, verify, emit and execute affected gates before any
+cross-component claim; the frozen publication's receipts do not transfer.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

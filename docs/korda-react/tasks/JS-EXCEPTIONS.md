@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`,
+Implement JS-C03/05 version 0.2.0 from Design `8fae54066710a2a0c95c644740b014b80e96d718`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -159,6 +159,18 @@ host finally preserve actual object references; F01's separate faults are distin
 There is no observer at internal creation, no cross-runtime identity or stack
 equality claim, and no imported managed EH clause. Do not accept managed
 catch/filter/finally or arbitrary native thrown values from this host-only relay.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
+
+## Fourth-round native-input failure evidence
+
+Design `runtime-native-input-failures-round4.md` records the new finite execution evidence.
+C01 plain adapter Errors and P01's host-origin TypeError are distinct from actual
+ManagedError arithmetic faults. Four C01 boundary-throw events represent two error
+objects, not four faults. The frozen internal event recorder stores classification,
+not an error reference; only retained host catches establish observed identity.
+P01 has no boundary event. Neither case accepts managed EH or arbitrary transport.
 
 This adds research evidence and implementation obligations only. Task status and
 product implementation authorization remain unchanged.
