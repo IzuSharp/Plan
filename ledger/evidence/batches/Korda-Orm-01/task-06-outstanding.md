@@ -50,6 +50,9 @@ The [temporal and aggregate worklist](precompile-binding-work.md#structural-temp
 
 The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker and [GitHub Verify](https://github.com/IzuSharp/Korda/actions/runs/46675585928/job/142745479235) passed. Product #271 integrated at `d9648d0e62fc7508e4d101443f500fb6da437a08`.
 
+
+The [closed document query and mutation tranche](precompile-binding-work.md#sqljson-query-wrappers-document-mutations-and-their-model-operands) adds 55 original CLR signatures and passed a 25-site Native AOT consumer on four engines. Its captured successor has 9,125 signatures on its own topic, including 34 additional overloads with host parity. Its 34-site installed successor consumer passed on all four engines. Product integration and official Verify remain open. Its remaining 1,993 identities include unimplemented bindings outside the accepted JSON scope.
+
 ## Write model, source and limit coverage
 
 The candidate adds 23 UPDATE and 21 DELETE identities. The strict catalogue leaves 21 M02 and 14 M03 signatures. [Product candidate, evidence and remaining forms](precompile-binding-work.md#update-and-delete-model-access-sources-and-limits)
