@@ -1,6 +1,6 @@
 # JS-ACCEPTANCE — Reconcile complete coverage, independent review and product evidence
 
-Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -80,3 +80,13 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Reconcile target entries, method/accessor entries, resolved physical methods, known deferrals, attempted discovery roots, actual imports, verified roots, static publications and finite behavior methods separately. Current counts are 10,589 pipeline roots, 97 imported roots, 43 verified/published roots and two finite behavior methods; The five bodyless GC helper declarations are secondary dependencies of instance closures and add no distinct roots or official-body credit. The first-12 selector partition is not the all-43 qualification; overlapping initializer/receiver/runtime tags are not added as disjoint counts. Maintain all actual failures and unknown joins/contexts with complete family totals. Inherited assertions are not added to a new reviewer count. The historical MethodDef/dependency totals remain documented_not_recounted unless their original raw inventory is actually checked. A fully attempted queue is not full BCL behavior support; preserve the historical mixed union and all 75 planned-candidate states.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

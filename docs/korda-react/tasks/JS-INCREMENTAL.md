@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate section 7 and the JS-C12 build seam from Korda-Design
-`f10b12afe0a182a6996b892bf0b8686486a999d8`, `docs/korda-react/compiler-backend.md` and
+`1eac505f63a06b8e2c9e88fd025021d0a8a071af`, `docs/korda-react/compiler-backend.md` and
 `compiler-ir.md`. Consume JS-C02/03/05/06/12/13/14. Frontend, lowered fragment,
 print and downstream bundler cache inputs remain distinct; a timestamp-only
 cache is not the selected design.
@@ -214,3 +214,13 @@ URLs and compare namespace semantic/recipe receipts. Do not include a whole-bund
 hash in every module, which would invalidate unrelated outputs. These obligations
 extend the recorded incremental keys without rerunning closed TG-R3 process and
 package suites or claiming the entire cache implementation is now executed.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+The changed-stage cache/reuse adapter remains unimplemented and unused; this campaign reuses exact unchanged authorities only. The following are future implementation and acceptance obligations. Key reusable evidence by complete physical input and context, stage-specific source/binary/profile/runtime authorities, dependency observations and schema/algorithm revisions. Keep unchanged compiler semantics distinct from changed orchestration. An exact immutable prior gate may be inherited without replay; a changed mechanism requires recomputing all affected dependency slices and downstream evidence. Record affected, provably unaffected and unknown cases separately. Do not treat matching method names, IL-only hashes, an unchanged root row or an author-generated cache entry as an independent reuse certificate. Unknown invalidation cannot silently become an unaffected result.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

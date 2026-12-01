@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -277,6 +277,16 @@ ordinary/compact recipes. Apply mechanism fixes to all eligible methods without
 token/name-specific lowering. Preserve full descriptor correspondence and
 per-method actual stages; share format/recipe checks instead of rebuilding per
 leaf.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Lower every independently admitted physical body through the shared semantic operations into ordinary and compact JavaScript. Preserve evaluation order, type/context identity, control flow and declared effects in both formats. Static token or module checks establish publication correspondence only; actual generated entries and complete observations establish finite behavior. Never insert a method-name/token-specific result shortcut, host replacement algorithm or expected-value expression to satisfy a batch. A repaired lowering mechanism applies automatically to every accepted scope that uses it.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

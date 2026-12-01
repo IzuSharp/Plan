@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`, target profile
+Implement JS-C05 version 0.2.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -158,6 +158,16 @@ with the wider BCL universe. Group signed/unsigned/floating/overflow/NaN/host
 needs by mechanism and automatically extend verified support. Preserve exact
 definitions/selectors; only a genuinely new underlying mechanism warrants a
 minimal separate probe.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Preserve the completed original Int32 Math.Min body and affected Read evidence at their exact published authorities. Future Math members enter the same automatic BCL root queue and shared numeric/runtime mechanism classification as other families. Do not resume a complete independent research workflow for each simple Math method. Create a separate minimal experiment only for a genuinely new underlying issue, retain its first failure, then return immediately to batch validation of every applicable method. No old Math or Read execution is repeated solely to populate a new batch.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

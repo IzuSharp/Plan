@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -317,6 +317,16 @@ Preserve the compiler-source draft XML-property correction and the final join
 reader exact peer-details-path correction as reviewer history. Neither changed
 product artifacts or reran an experiment; final aggregate counts are assertions,
 not additional methods or executions.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Generalize source/build gates, physical projection, raw receipts, complete typed observation, official-source fixture adaptation and differential comparison across selected members. Each authority retains a distinct author/reviewer role; coordinator author preparation cannot self-certify its source or raw results. Compare complete property sets and exact JSON kinds, including null, false and zero. Preserve actual rows before consulting Expected and retain the durable journal; source order is not an invented timestamp trace. The current two behavior methods have two calls/four fields per mode, with native 80 and generated 78 definition/78 CLR/26 runtime comparisons; native's two extra checks are delegate identity. Official and adapted-official executions are both zero. A cataloged upstream fixture supplies neither execution category.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

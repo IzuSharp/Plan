@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement the proposed 0.4.0 declaration contracts from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -195,6 +195,16 @@ Share typed-result/task/token/host-continuation evidence across methods governed
 by the same mechanism. Retain exact official/differential inputs and cancellation
 categories. Record blocked stages accurately; do not infer execution credit or
 replay unchanged CLR merely because another method is indexed.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Record CancellationToken.None and ValueTask.CompletedTask only in the exact finite default-return behavior domain established by independent native/generated evidence. Preserve their complete logical fields, physical return types and separate per-format body-entry/read counts. The ordinary-body selector remains generic; a special intrinsic fallback certificate records the applicable CLR/JIT authority without turning all ordinary members into a certificate whitelist. These observations prove no cancellation propagation, registration, scheduling, continuation, IValueTaskSource, equality, completion lifecycle or additional task member. Expand future support through the shared task/cancellation mechanisms and automatic batch validation.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

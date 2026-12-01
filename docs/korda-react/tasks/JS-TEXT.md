@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 candidate contracts version 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`, target profile
+Implement JS-C05 candidate contracts version 0.4.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
@@ -177,3 +177,13 @@ Original duplicate-key formatting callbacks retain both their normal and throwin
 behavior. These are scoped dependencies within E16's 434 requests, not complete
 IFormattable/culture acceptance or a fresh shared-provider run. The Design E16 source,
 signature and validation records identify the original bodies and exact boundaries.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Address ldstr, managed string identity, UTF-16 storage, indexing and text-dependent operations through common import/runtime mechanisms. The complete dependency frontier determines which BCL roots become applicable when those mechanisms are implemented. Preserve exact constants, nullability, identity and exception behavior across native and both emitted formats. Do not introduce a string-method whitelist, a JavaScript string substitution with different semantics or an optimistic text-family coverage count from successful metadata import. Existing text evidence is reused only under its exact mechanism and input authority.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

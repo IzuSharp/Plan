@@ -1,6 +1,6 @@
 # JS-BUILD — Integrate reproducible MSBuild and local compiler service stages
 
-Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -288,3 +288,13 @@ replacement/state restoration and Browser acceptance remain separate requirement
 The interface workstream owns its binding-specific positive/mutation evidence;
 this task records delivery integration and host lifecycle only. Task status,
 implementation ownership and the original dependency graph remain unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Use reusable bounded workers and shared immutable inputs for automatic batches while preserving fresh per-root mutable state and independent stage outcomes. Freeze exact argv, environment overrides, source/build/publication roles and before/after input pins. Preserve first attempts, terminal receipts and an uncommitted crash suffix; resume only the uncommitted suffix after validation instead of replaying committed work. Separate source preparation, actual build, import, verification, publication and target execution gates. Reusing exact C13 compiled outputs is explicit reuse, not a new build claim. These research commands do not become document CI or authorize a product build campaign.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

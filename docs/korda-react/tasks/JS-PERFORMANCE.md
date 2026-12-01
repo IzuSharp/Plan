@@ -1,6 +1,6 @@
 # JS-PERFORMANCE — Measure attributable compiler, runtime, React and client costs
 
-Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -110,3 +110,13 @@ The constructor scalar has 2,578 ASCII bytes and a 3,010-byte actual outer JSON 
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Attribute queue preparation, shared input/metadata loading, per-root import, verification, publication, independent review and target execution separately. Batching and worker reuse should amortize common overhead without sharing mutable root state or weakening evidence checks. Retain configured limits, actual counts, failure rates and any measured time/memory domains; a faster passive collector or larger attempted batch is not evidence of generated runtime speed, product throughput or memory-layout quality. Do not repeat completed targets solely to manufacture timing or capacity numbers.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

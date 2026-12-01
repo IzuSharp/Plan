@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -961,6 +961,16 @@ joins and 196 unknowns; 1,764 non-method declarations stay separate. The
 unexecuted 2,048-method first manifest contains 1,895 IL, 111 abstract, 26
 InternalCall and sixteen runtime-supplied entries across all 34 families. Its
 author readback is not independent acceptance; all workload counts remain zero.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+The current 10,589-root discovery queue records 97 imported roots, 43 independently admitted and statically published roots, and two finite behavior methods. Keep those domains distinct. Uniform qualification of all 43 publications finds 29 instance / 14 static roots and the same two default-struct candidates; the new 31 add zero such candidates. Use the existing complete inventory to derive exact physical MethodDef roots and contexts, then import every eligible unattempted root through the same mechanism. Predicted failures organize reports; they never filter actual attempts. Preserve unresolved joins, known body deferrals, unknown generic contexts and actual failures. After a common mechanism is repaired, automatically select every affected member from the dependency frontier. Do not introduce method-name/token admission lists or count declarations and bodyless RuntimeImplementation helpers as compiled official bodies. The historical mixed union receives no inferred credit.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

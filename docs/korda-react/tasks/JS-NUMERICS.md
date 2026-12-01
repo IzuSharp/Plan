@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C01/03/05 version 0.2.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -264,3 +264,13 @@ new BCL member coverage.
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Classify and repair widths, signedness, checked conversions, constants, arithmetic and floating-point representations as common numerical mechanisms. Exact type and constant metadata must survive import, verification, lowering and observation. Do not reinterpret unsupported types or conversions as Int32 merely to admit more roots. Use mechanism-level edge and differential cases, then expand to all affected physical methods through the complete dependency frontier. Already completed Int32 Math.Min evidence remains inherited and does not establish unsigned, wider, floating, NaN, vector or additional overload behavior.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

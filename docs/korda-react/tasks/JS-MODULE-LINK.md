@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -337,6 +337,16 @@ Restore all selected reference-to-runtime dependencies including exact forwardin
 nested owners and closed generic contexts. Distinguish type policy, helper
 RuntimeAbi and managed MethodBody edges. Record unresolved physical dependencies
 at their real stage; do not reconstruct a missing raw graph from aggregate counts.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Use the complete physical assembly/module/PE/MVID/MethodDef/signature/context tuple throughout roots, membership, scopes, admission and publication. Globally unique scope names include the discovery plan and batch identity; local ordinal names cannot collide across plans. Exclude previously frozen membership by exact whole-row and physical-context equality, and reject silent duplicate or new contexts. Share immutable provider authority without cloning a module merely because many roots name it. Actual module load/resolve evidence remains separate from static publication and native managed-assembly snapshots.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

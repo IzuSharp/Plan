@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement the proposed 0.4.0 declaration contracts from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -589,6 +589,16 @@ The first manifest is prepared, not executed: 2,048 distinct MethodDefs, includi
 1,895 managed IL bodies. Preserve the 196 unknown joins and full
 physical-identity/context obligations; no author-only index check supplies
 admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Drive the fixed framework provider from data-defined physical roots through the ordinary pending-method queue and BodyBuilder. Share immutable PE/metadata inputs while keeping each root's mutable graph, limits, diagnostics and outcome isolated. Retain exact signatures, body headers, IL, locals, exception regions, physical origins and dependency chains. Classify actual failures by unsupported IL, numeric representation, generic context, dispatch, memory, initializer and host mechanisms. Preserve the raw first blocker and the limits of the observed closure; discovering one blocker does not prove the absence of later ones. A mechanism fix must expand automatically to all matching roots and their affected dependencies.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

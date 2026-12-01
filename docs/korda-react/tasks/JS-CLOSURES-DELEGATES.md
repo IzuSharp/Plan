@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement the proposed 0.4.0 declaration contracts from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -174,3 +174,13 @@ The returned-callable definitions preserve the same managed nominal handle and t
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Organize delegate construction, target identity, invocation lists and closed generic contexts as reusable semantic mechanisms across all affected BCL roots. Preserve original emitted synthesis and exact method/receiver identity instead of admitting individual delegate members by name. The native validation harness's typed delegate is an observation adapter, not evidence that generated BCL delegate construction or invocation has been implemented. Reuse the existing delegate fixtures only under their exact authority and rerun affected coverage when the corresponding mechanism changes.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

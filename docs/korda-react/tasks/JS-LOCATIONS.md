@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C03/05 version 0.2.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -262,6 +262,16 @@ Group field/array/byref/value-copy gaps by shared Location/lifetime mechanism.
 Preserve null timing, exact storage, readonly and alias rules. Reuse completed
 evidence by physical identity + mechanism version + stage. Only a new underlying
 storage rule warrants a minimal focused experiment.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Generate complete logical value observations from the admitted field schema, including nested value fields and exact declared types. Preserve null references, Boolean false and numeric zero as different present values; never use truthiness to stand for absence. The batch default getters exercise full logical default fields and actual field reads, not raw CLR layout, address aliasing, escaping references or copy/write behavior. Group byref, address, boxing and storage-copy failures by shared Location mechanism, then automatically validate all applicable roots after that mechanism is repaired.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

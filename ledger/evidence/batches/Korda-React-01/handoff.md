@@ -1,10 +1,118 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.37, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.38, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current original official Math managed-body research
+## Current automatic BCL batch and reusable-mechanism research
+
+Status: **Completed full-queue discovery and two-method finite native/generated validation, independently reviewed; unresolved mechanism frontier remains open**. Design increment 27 is
+**published at the exact independently reviewed head; Documentation CI succeeded** at `1eac505f63a06b8e2c9e88fd025021d0a8a071af`, tree `13ec4ff493724a327fa4d8799b6c3f2ddcb5fad1`, Documentation
+CI `46752618853`. Read
+[`bcl-batch-compile-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react/bcl-batch-compile-round4.md)
+before continuing. Formal review `919a40087203cf05fdde082ae5768821cc01c2d12bd03b868e9b4e1defe2bc60` and append
+confirmation `a3368b51e90d6ce8367c43de4a68f005dd1b5760b134f2ec0b928ab29fd5cffa` bind its actual publication.
+
+Plan 3.37 remains the preserved baseline: commit
+`223357fb4d978d14485b6818ceac5254edc0ca42`, tree
+`2618cf8a0ac363299d915a7883e6235742ac78b4`, successful Document CI
+[46727032916](https://github.com/IzuSharp/Plan/actions/runs/46727032916).
+Its completed original Math.Min/affected-Read evidence is inherited without
+repeating those targets. The earlier sections below retain their original scope.
+
+### What was actually attempted
+
+The current target inventory resolves 10,660 physical methods from 10,856
+method/accessor targets; 196 joins remain unresolved. Known body deferrals are
+71, leaving 10,589 discovery roots across all 34 families. The retained first
+2,048 and four new disjoint batches of 2,048 / 2,048 / 2,048 / 2,397 exhaust that
+queue once, with no repeated fill and no invented generic contexts. Non-method
+target entries remain separate. Historical 30,762 MethodDefs / 380,720 relations
+are `documented_not_recounted` where their raw sources are unavailable.
+
+Actual joined outcomes: 10589 pipeline attempts,
+8711 actual Producer import attempts,
+97 imported roots, 43 admitted roots and
+43 static publications. These counters do not mean that all
+those API behaviors work. Unknown contexts, observed stage failures and blocked
+runtime contracts retain complete separate accounting. New discovery results
+are independently reviewed at `7e97a34fab7f3343abe85184bf30c26ba060babe7771ed71021897de608c883f`, with new static
+publication reviewed at `01fcd5c53d05eb325fea32c1997131d0f775e6c45d5d6ea969631315e899a2d9`; the original first
+batch raw authority is `676ec90ddede75f02581295560e2a406ce55e09a21cf8a7e58bb8de7eacb4b7e`.
+
+The data-driven coordinator has its own independent source gate
+`44a548053b0073baaf38236f8f1be5efeb059b38041dd508d6e85f9c745deb26` and revision. It reuses the unchanged reviewed
+C13 P/V binaries, ordinary Consumer, immutable inputs and first-batch authority.
+Its author's preparation is not an independent gate. Full physical/context
+membership, globally unique scope, exact request/runtime/profile, immutable
+stage receipts and crash-suffix recovery remain mandatory. Its seven new controls
+cover membership/context/partition/global-scope/duplicate-state invariants. A
+changed-stage cache/reuse adapter is not implemented and was not used; exact
+unchanged evidence reuse is a separate completed operation.
+
+### What was actually executed and compared
+
+Only 2 default getters have new finite differential behavior
+evidence: CancellationToken.None and ValueTask.CompletedTask. The native
+reference performs 2 calls / 4 field reads /
+6 metadata nodes / 80 comparisons.
+Each emitted format performs 2 calls /
+2 body entries / zero helper entries /
+4 field reads and passes
+78 definition + 78 CLR +
+26 runtime checks. Native's two extra comparisons verify
+delegate identity; complete common values and key sets agree in both formats.
+Null references, Boolean false and numeric zero were all observed explicitly.
+
+Each generated process actually loads 7 file modules
+plus 6 builtins through
+16 resolution edges, with exact source hashes and no
+rewrite. Independent source `07f8a0b844bb9fb35e51b37520f654d076a12427c0d68b6f941b9bdf630c15f5`, build
+`f8a5cee1fec4e3ccd713369bbb1ed7e0010bd393c29077e71b827213682d56b8`, native `78b2f6a721e61d30c85d041b7515e21046ac62b93f9f8760b3cf42d0088edc96` and join
+`89a18c0252278f9488ec82c99f3226f9453643fd5d5bc99fafe71ad01f7003db` supply the distinct authorities. The join does not
+recount inherited native assertions. Official tests: 0; adapted
+official cases: 0. Cataloging official tests does not execute them.
+
+The first-12 validation selection's two blocked Debug members and three runtime
+contract roots describe that original subset. A uniform scan of all 43
+publications instead contains 29 instance / 14 static roots; the same two
+default-struct candidates remain, with zero added by the new 31 publications.
+Four Debug and four Environment roots have real owner `.cctor`/`BeforeFieldInit`
+metadata without owner-initializer execution evidence. Three barrier roots and
+one GC.KeepAlive root retain unresolved memory-ordering/lifetime semantics.
+Five bodyless GC helper declarations are secondary instance-closure dependencies,
+not additional roots or official imported bodies. Qualification tags overlap.
+The scan grants no new behavior support. The two finite default values prove no
+task/cancellation lifecycle, equality, receiver dispatch, raw layout or additional
+overloads.
+
+### How the next worker must proceed
+
+Continue with the complete mechanism failure frontier. Select common IL/IR,
+generic, numeric, dispatch, memory, initializer or host/runtime mechanisms, then
+automatically expand each repaired mechanism to every affected BCL member. Work
+in batches of at least 1,000 eligible unattempted roots when available, normally
+2,048; a genuine smaller remainder is explicit. Every selected root receives an
+actual attempt even when its predicted class suggests failure.
+
+Use a separate minimal experiment only for a new underlying issue. Preserve the
+first failure and return to batch validation immediately after fixing the
+mechanism. Key reusable evidence by exact physical/context/stage authority and
+observed dependencies; distinguish affected, provably unaffected and unknown.
+Reuse unchanged accepted evidence, and rerun only the actually affected stages
+under their necessary gates. Never replace shared mechanisms with hand-added
+per-method admission rules or lower independent/raw/official/differential
+requirements to improve throughput.
+
+Plan 3.38 adds 23 existing-owner appendices and updates
+54 other normative Markdown pins. It preserves exactly
+80 existing formal paths, 77 normative Markdown / 97 references, 75 planned
+candidates, false implementation authorization, graph 74/438/506/20 and BCL mixed
+union 529/524. Product work remains unstarted and unauthorized. Raw evidence and
+temporary tools stay on the execution machine; the two documentation PRs retain
+their existing branches and review boundaries.
+
+## Twenty-sixth original official Math managed-body research (historical)
 
 Successor status: **Completed original Math managed-body and affected Read research, independently joined; next BCL batch remains unexecuted**. Native, compiler/build, Runtime,
 runner, admission, publication and complete behavior reviews have passed.

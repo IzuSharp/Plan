@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -591,6 +591,16 @@ Group public-IR/effect/CFG gaps by shared mechanism with exact physical origins
 and complete ownership. Calculate call effects from callee and operand evaluation.
 Fix a mechanism for all eligible methods and independently review the batch
 projection/dependency closure, not one hand-picked leaf at a time.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Preserve public C03 0.2 and Contracts 0.4.0. Batch admission must independently reconstruct the complete physical-to-canonical projection, exact roots, ownership, types, control flow, effects and dependency relations for every accepted scope. Producer body import, Verifier admission and emitted-module publication remain distinct outcomes. An admitted empty body or self-call is insufficient when CLR execution supplies lifetime, memory-ordering or intrinsic semantics. Route such unresolved contracts to their shared mechanism owner and retain their blocked behavior status. Keep private compiler mechanism revision distinct from a new orchestration revision that reuses the same compiled P/V binaries.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

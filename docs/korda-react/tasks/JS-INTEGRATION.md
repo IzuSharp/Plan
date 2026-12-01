@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [f10b12afe0a182a6996b892bf0b8686486a999d8](https://github.com/IzuSharp/Korda-Design/tree/f10b12afe0a182a6996b892bf0b8686486a999d8/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -278,6 +278,16 @@ The first manifest is prepared, not executed: 2,048 distinct MethodDefs, includi
 1,895 managed IL bodies. Preserve the 196 unknown joins and full
 physical-identity/context obligations; no author-only index check supplies
 admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Make the default research unit a mechanism plus an automatic batch of at least 1,000 eligible unattempted roots when available, ordinarily 2,048. A genuine smaller remainder is reported as such; never repeat roots or invent contexts to fill a batch. The complete existing inventory supplies disjoint work, including roots predicted to fail. After a common mechanism passes source/build/independent gates, expand to every applicable root and reuse unaffected evidence under exact authority. Only a genuinely new underlying problem warrants a minimal separate experiment; return to bulk validation immediately afterward. Maintain full failure-frontier and independent acceptance requirements throughout.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

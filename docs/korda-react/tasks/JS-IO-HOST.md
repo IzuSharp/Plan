@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
-`f10b12afe0a182a6996b892bf0b8686486a999d8`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
+`1eac505f63a06b8e2c9e88fd025021d0a8a071af`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
 this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
 Code First generation and transport interfaces, not these BCL implementations.
 
@@ -115,3 +115,13 @@ Three fresh native processes issue six real loopback HTTP requests through uncha
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Keep portable managed algorithms separate from runtime-provided or host-dependent effects. Native/internal calls, process services, diagnostics, barriers and lifetime contracts require their actual runtime/host authority and applicable profile; static import never supplies those semantics. Bind source claims to the actual installed VM provenance, including a verified VMR-to-split-source correspondence where their commit namespaces differ. A source catalog, fallback certificate or native assembly snapshot does not prove a host operation executed. Group these gaps into mechanisms and keep unsupported roots explicitly blocked rather than substituting successful no-op stubs.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.

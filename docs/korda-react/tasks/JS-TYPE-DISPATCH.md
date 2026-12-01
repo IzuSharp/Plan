@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement the proposed 0.4.0 declaration contracts from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -656,6 +656,16 @@ Group generic-owner/closed-context/virtual/interface/delegate/provider failures 
 shared mechanism and automatically cover eligible methods after a verified fix.
 Exact declarations do not grant execution permission; unsupported methods remain
 recorded attempts rather than disappearing from the batch ledger.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Use complete physical owner/method identity plus exact declaring-type and method instantiations for selection, equality, caching and dispatch. Unknown instantiation remains unknown; neither an empty context nor a guessed representative type may fill it silently. Group generic constraints, abstract/interface slots, value/reference receiver rules and virtual dispatch as shared mechanisms. A supported mechanism must resolve every applicable member automatically under the same rules. Instance behavior remains blocked until a valid receiver construction and initialization recipe exists; a parameterless static default getter proves no receiver or virtual-dispatch behavior.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

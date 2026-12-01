@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement proposed declaration contracts 0.4.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -209,6 +209,16 @@ The first manifest is prepared, not executed: 2,048 distinct MethodDefs, includi
 1,895 managed IL bodies. Preserve the 196 unknown joins and full
 physical-identity/context obligations; no author-only index check supplies
 admission or execution credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Keep physical declaration identity, logical value-field schema and executable constructor/type-initializer closure separate. Normalizing an owner or producing its default field storage does not prove that its initializer executed correctly. Generic ordinary-body selection must inspect applicable metadata and supported mechanisms rather than require a bespoke per-member source certificate. Runtime-supplied, intrinsic and internal-call semantics retain their distinct authority requirements. The all-43 qualification includes four Debug and four Environment roots whose owner .cctor/BeforeFieldInit metadata is present but initializer execution is unobserved. Keep this boundary explicit; do not erase a guard or promote static publication into initializer evidence.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

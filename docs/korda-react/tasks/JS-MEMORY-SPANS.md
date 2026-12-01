@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`.
+Implement the proposed 0.4.0 declaration contracts from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -486,6 +486,16 @@ Group memory/array/span/backing/overlap failures as shared typed-storage
 mechanisms. Reuse applicable official/differential cases at batch scale and extend
 every eligible member after a general fix. Preserve exact windows and aliases;
 inventory rows or helpers are not compiled-body credit.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Treat managed addresses, byref-like values, pointer operations, volatile prefixes, memory ordering and lifetime requirements as separate shared mechanisms with explicit target assumptions. In particular, original barrier self-calls and GC.KeepAlive's apparent empty IL do not supply their CLR contracts by themselves. They remain behavior-blocked until the required runtime/host semantics and independent tests exist. Do not open these families by removing an unsupported-operation guard. The two logical default-value observations introduce no general Span, native-memory, concurrent ordering or GC-liveness acceptance.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

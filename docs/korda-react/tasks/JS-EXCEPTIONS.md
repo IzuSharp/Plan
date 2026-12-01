@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f10b12afe0a182a6996b892bf0b8686486a999d8`,
+Implement JS-C03/05 version 0.2.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -334,6 +334,16 @@ Preserve each method actual exception/guard/EH outcome and failure stage. Apply
 verified general exception/initialization fixes across eligible methods. Keep
 reviewer failures, unsupported imports, admission rejection and target mismatch
 distinct in the batch ledger.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Keep each actual stage failure, diagnostic, first failed dependency and available closure evidence before any repair. An import exception is an observed compiler frontier, not a successful negative language-behavior test. Group initializer execution, handler/filter/finally and cross-boundary exception requirements as shared mechanisms and automatically reschedule their affected roots. Do not convert absent expected exceptions, an unexecuted owner initializer or a truncated closure into a pass. Passive reader corrections retain their own failure history and do not authorize replaying the original target workload.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

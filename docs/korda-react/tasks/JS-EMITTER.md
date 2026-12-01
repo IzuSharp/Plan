@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`f10b12afe0a182a6996b892bf0b8686486a999d8`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`1eac505f63a06b8e2c9e88fd025021d0a8a071af`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -335,6 +335,16 @@ retaining per-method physical authority and stage results. Enumerate complete
 source closure. Reuse unchanged successful stages by physical identity + mechanism
 version + stage; keep real failures and changed source versions without replaying
 unrelated completed experiments.
+
+This appends research evidence and existing-owner obligations only. Public
+declarations, task status, dependency edges and product authorization are unchanged.
+
+## Fourth-round automatic BCL batches and reusable mechanisms
+
+Design `bcl-batch-compile-round4.md` records the exact batch authorities and
+finite observations for these existing-owner obligations.
+
+Publish only independently admitted canonical/proof pairs with exact source, binary, runtime, identity and loader bindings. The general coordinator may reuse unchanged C13 P/V binaries and the existing Consumer under explicit inherited authorities; it must not relabel them as a freshly built compiler. Preserve complete dynamic artifact joins and both format/token proofs for each new accepted scope. Static publication counts and bytes are separate from behavior method/case counts and product performance. Output manifests must remain immutable and attributable to their exact physical root and global scope.
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.

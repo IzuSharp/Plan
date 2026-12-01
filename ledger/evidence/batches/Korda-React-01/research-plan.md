@@ -3,9 +3,190 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.37. Date: 2026-12-01 (America/Los_Angeles).
+Revision: 3.38. Date: 2026-12-01 (America/Los_Angeles).
 
-## Twenty-sixth original official Math managed-body research increment
+## Twenty-seventh automatic BCL batch research increment
+
+Evidence status: **Completed full-queue discovery and two-method finite native/generated validation, independently reviewed; unresolved mechanism frontier remains open**. Design status: **published at the exact independently reviewed head; Documentation CI succeeded**.
+The maintained article is
+[`bcl-batch-compile-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react/bcl-batch-compile-round4.md),
+commit `1eac505f63a06b8e2c9e88fd025021d0a8a071af`, tree `13ec4ff493724a327fa4d8799b6c3f2ddcb5fad1`, Documentation CI
+`46752618853`. Independent formal review `919a40087203cf05fdde082ae5768821cc01c2d12bd03b868e9b4e1defe2bc60`
+and final append confirmation `a3368b51e90d6ce8367c43de4a68f005dd1b5760b134f2ec0b928ab29fd5cffa` bind the published
+document. Raw files, binaries, temporary scripts and process output stay on the
+execution machine.
+
+### Complete discovery queue and distinct result domains
+
+The existing inventory contains 12,620 target entries: 10,856 method/accessor
+targets and 1,764 non-method entries. The method/accessor join resolves 10,660
+physical MethodDefs and leaves 196 unresolved joins. Excluding 71 explicitly
+recorded known body deferrals yields 10,589 physical discovery roots. Preserve
+all 34 family totals and the unknown context state; do not manufacture closed
+instantiations or pad a batch with repeated methods. The supplied historical
+30,762 MethodDefs and 380,720 dependency relations remain
+`documented_not_recounted` where their original raw inventory is unavailable.
+
+The frozen first 2,048-root batch is inherited exactly. The other 8,541 roots
+are four disjoint new batches of 2,048, 2,048, 2,048 and 2,397, chosen by the
+complete physical tuple, context and original row membership. Every selected
+root receives an actual pipeline attempt, including predicted failures. A
+pipeline attempt that rejects an unknown context is not an actual Producer
+body-import attempt. No first-batch target or old Math/Read suite is replayed.
+
+| Actual batch | Physical root attempts | Missing root contexts | Actual import attempts | Imported roots | Verifier admissions | Static publications |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Preserved first batch | 2,048 | 585 | 1,463 | 26 | 12 | 12 |
+| Discovery batch 1 | 2,048 | 469 | 1,579 | 22 | 8 | 8 |
+| Discovery batch 2 | 2,048 | 422 | 1,626 | 23 | 12 | 12 |
+| Discovery batch 3 | 2,048 | 340 | 1,708 | 23 | 10 | 10 |
+| Discovery batch 4 | 2,397 | 62 | 2,335 | 3 | 1 | 1 |
+| Complete eligible queue | **10,589** | **1,878** | **8,711** | **97** | **43** | **43** |
+
+The joined totals are 10589 distinct root pipeline attempts,
+8711 actual Producer import attempts,
+97 successfully imported roots, 43
+Verifier-admitted roots and 43 Consumer publications. These
+are root-stage counts, not all transitive MethodDefs, native calls or validated
+API families. Complete failures and unresolved categories remain in the
+mechanism frontier:
+
+| Whole-queue Producer first-failure category | Roots |
+| --- | ---: |
+| IR_TYPE_VALUE | 6,618 |
+| GENERIC_CONTEXT | 1,903 |
+| MANAGED_MEMORY | 984 |
+| DISPATCH | 569 |
+| UNKNOWN | 205 |
+| IL_CONTROL_FLOW | 134 |
+| HOST_CAPABILITY | 70 |
+| RUNTIME_PROTOCOL | 9 |
+| Total refused or context-blocked roots | **10,492** |
+
+These include 1,878 absent root contexts and 8,614 actual import refusals.
+Verifier separately refuses 54 of 97 provisional roots; all 43 admitted roots
+receive static publication. No compilation-stage target execution is inferred.
+
+The current earliest-failure cohorts include 2,572 value constructor/initializer
+roots, 2,531 scalar/enum/primitive-owner roots and 1,592 string/literal roots.
+Missing root contexts form a separate 1,878-root cohort. These are observed
+first-frontier member sets, not complete transitive impact or promised passing
+counts. All 205 UNKNOWN Producer categories remain UNKNOWN, and incomplete
+dependency traces stay explicit.
+
+### Reusable mechanism and evidence boundaries
+
+The common provider imports original fixed-framework bodies through the ordinary
+pending-method queue and BodyBuilder. It shares immutable PE/metadata authority
+and reusable workers while preserving fresh per-root mutable graphs, limits,
+diagnostics, receipts and outputs. The independent Verifier projection and
+ordinary Consumer retain their complete physical/canonical/publication joins.
+Public C03 0.2 and Contracts 0.4.0 remain unchanged. The fixed compiler mechanism
+is `c13-fixed-framework-batch-01`; the additional data-driven orchestration is
+`c13-generic-discovery-coordinator-01`, using the same reviewed C13 compiled
+outputs. This is explicit compiler-evidence reuse, not another core build.
+
+Whole physical tuple and context equality govern membership and exclusion.
+Scope names include the plan and batch identity. Exact request/profile/runtime
+and source/build/publication pins, before/after seals, immutable first attempts,
+terminal receipts and the preserved uncommitted crash suffix govern recovery.
+Existing completed recovery controls are inherited. The seven new coordinator
+controls cover membership, context, partition, global scope and duplicate-state
+invariants. They do not validate a changed-stage cache/reuse adapter: that adapter
+is not implemented and was not used. Reusing exact unchanged authorities in this
+campaign remains distinct from the future affected-stage reuse obligations below.
+
+The coordinator author's preparation supplies provenance only. Its independent
+source authority is `44a548053b0073baaf38236f8f1be5efeb059b38041dd508d6e85f9c745deb26`; the new discovery raw
+authority is `7e97a34fab7f3343abe85184bf30c26ba060babe7771ed71021897de608c883f`, with separate static-publication
+authority `01fcd5c53d05eb325fea32c1997131d0f775e6c45d5d6ea969631315e899a2d9`. The unchanged first
+batch authority is `676ec90ddede75f02581295560e2a406ce55e09a21cf8a7e58bb8de7eacb4b7e`. Original compiler source/build,
+inventory, execution/recovery and static publication roles retain their separate
+exact gates in the Design article. A passed integrity gate with unresolved
+runtime-contract findings does not become a behavior or product acceptance gate.
+
+### Actual finite native and generated observations
+
+The generic selector and observation schema produce 2 executable
+default-return methods and 2 authored case definitions. The actual
+methods are CancellationToken.None and ValueTask.CompletedTask. Complete results
+include the source reference, object reference, signed token and captured-context
+Boolean, with null, zero and false preserved as different values. The original
+validation selector examined the first 12 publications: its two blocked Debug
+members and three runtime-contract roots describe that local set only.
+
+The subsequent uniform qualification of all 43 publications contains 29 instance
+roots and 14 static roots. The existing default-struct signature profile still
+has exactly two candidates; the new 31 publications add zero candidates. Among
+the static roots, four Debug and four Environment members have actual owner
+`.cctor` and `BeforeFieldInit` metadata, without observed owner-initializer
+execution. Three barrier roots and one GC.KeepAlive root retain unresolved
+memory-ordering/lifetime contract boundaries. Receiver, initializer and runtime
+qualification tags overlap and must not be added as disjoint root counts.
+Five bodyless GC RuntimeImplementation helper declarations occur as secondary
+dependencies in instance-root closures: they add neither distinct root methods
+nor imported official bodies. This static scan executes no new target and
+does not enlarge the two-method finite behavior scope.
+
+The actual native reference makes 2 typed delegate calls, reads
+4 complete fields and records 6 declared/
+boxed/null metadata nodes. It passes 80 comparisons. Each
+ordinary/compact process makes 2 calls, enters
+2 original generated bodies, enters no Runtime helper
+and performs 4 observation reads. Each format passes
+78 definition comparisons, 78 CLR
+comparisons and 26 runtime invariants. Native's two additional
+comparisons are typed delegate identities: the same complete common structure
+has 18 exact-property-set checks, eight array-length checks and 52 primitive-value
+checks, rather than missing object checks in generated execution.
+
+Each actual generated load closure contains 7 file
+modules, 6 builtins and 16
+resolve edges. Disk and returned-source hashes agree; no target source is
+rewritten and no original PE is loaded by generated execution. The native
+20 managed-assembly snapshot is not a JIT, inlining or
+native body-entry trace. Actual rows are flushed before Expected comparisons;
+reviewed source order and exact journal/final equality are not invented runtime
+timestamps.
+
+Independent validation source `07f8a0b844bb9fb35e51b37520f654d076a12427c0d68b6f941b9bdf630c15f5`, build
+`f8a5cee1fec4e3ccd713369bbb1ed7e0010bd393c29077e71b827213682d56b8`, native raw `78b2f6a721e61d30c85d041b7515e21046ac62b93f9f8760b3cf42d0088edc96` and
+generated join `89a18c0252278f9488ec82c99f3226f9453643fd5d5bc99fafe71ad01f7003db` retain distinct roles. The join
+inherits the native gate without recounting its assertions. Official tests
+executed: 0. Adapted official cases executed: 0.
+The newly cataloged upstream fixtures are source inventory only. This evidence
+does not prove cancellation/ValueTask lifecycle, equality, receiver dispatch,
+barrier ordering, GC lifetime, raw value layout or additional members.
+
+### Required next research cycle
+
+Make a shared mechanism plus a large automatic batch the normal unit of research.
+Use at least 1,000 eligible unattempted roots when available, ordinarily 2,048;
+report a genuine smaller remainder without repeats or fabricated contexts.
+Repair common IL, IR, numeric, generic, type-dispatch, memory, initializer and
+host/runtime gaps, then automatically expand to every affected member. A
+predicted failure may prioritize a mechanism but never substitute for an actual
+attempt. Only a genuinely new underlying problem warrants a minimal separate
+experiment; return immediately to the batch workflow after resolving it.
+
+Use complete stage-specific fingerprints and observed dependency slices to
+separate affected, provably unaffected and unknown reuse. Preserve first failures
+and prior accepted authorities; do not replay completed unchanged experiments
+merely to increase counters. Generalize independent projection, raw checks,
+official-source adaptation, native/generated observations and complete differential
+comparison under the same standards. Finite behavior acceptance remains separate
+from import, publication and total queue exhaustion.
+
+This increment appends obligations to 23 existing owners;
+54 other normative documents only change the Design pin.
+The exact 80-file delta retains 77 normative Markdown paths and 97 normative
+references, all 75 `planned_candidate` nodes, `implementation_authorized:false`,
+graph 74 start / 438 acceptance / 506 combined edges / 20-node longest path,
+and the historical mixed BCL union of 529 keys / 524 rows. It creates no task,
+dependency, product source change, main merge, deployment or implementation
+authorization.
+
+## Twenty-sixth original official Math managed-body research increment (historical)
 
 Successor status: **Completed original Math managed-body and affected Read research, independently joined; next BCL batch remains unexecuted**. Independent native, compiler,
 build, Runtime/Consumer, runner, physical admission, publication and complete
