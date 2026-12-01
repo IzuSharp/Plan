@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Typed INSERT and MERGE model consumption
+
+The compiler consumer at 3c69c146 exercised the ordinary INSERT row builders on all four engines and checked immutable MERGE match and action semantics against the shared model. The product integration is pending. [Exact identities, remaining work and native evidence](precompile-binding-work.md#ordered-insert-rows-and-immutable-merge-actions)
+
 ## Keyed MERGE query source and constraint facets
 
 The product staging topic at 17327e64 fixes relation scoping in keyed MERGE with a SELECT source and preserves the ordinary allocation order on a cancelled PostgreSQL command. PostgreSQL 18.7 independently verified inserted and updated values. SQLite, MySQL and MariaDB retained their exact dialect diagnostics. The four-engine private consumer also checked the constraint model. The combined product integration is pending. [Exact candidate and archive evidence](precompile-binding-work.md#keyed-and-standard-merge-execution-and-check-or-key-metadata)

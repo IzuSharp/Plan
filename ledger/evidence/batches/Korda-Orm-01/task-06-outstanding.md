@@ -14,6 +14,10 @@ The [temporal and aggregate worklist](precompile-binding-work.md#structural-temp
 
 The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker and [GitHub Verify](https://github.com/IzuSharp/Korda/actions/runs/46675585928/job/142745479235) passed. Product #271 integrated at `d9648d0e62fc7508e4d101443f500fb6da437a08`.
 
+## Ordered INSERT and MERGE action rewrites
+
+The candidate adds 209 distinct M01/M04 signatures outside #275. Its private four-engine consumer and degree 1–22 host controls passed. The consolidated product review remains open. [Exact identities, remaining work and native evidence](precompile-binding-work.md#ordered-insert-rows-and-immutable-merge-actions)
+
 ## Closed MERGE execution and constraint facets
 
 The private Auto/Off Native AOT consumer at 17327e64 exercised PostgreSQL writes, three provider rejection paths, cancellation and the foreign-key result on four engines. The topic adds 200 SQL identities beyond #276, including 199 absent from #275 and the subsequent join topic. The consolidated product PR and its Verify are pending. [Exact candidate and archive evidence](precompile-binding-work.md#keyed-and-standard-merge-execution-and-check-or-key-metadata)
