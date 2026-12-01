@@ -2,6 +2,8 @@
 
 At [Korda `597187bf`](https://github.com/IzuSharp/Korda/commit/597187bf8430cce55357b4331d4696baef67a4f8), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
+The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
+
 ## Work by owner
 
 | Node | Work that can proceed on this baseline | Evidence or dependency needed for closure |
