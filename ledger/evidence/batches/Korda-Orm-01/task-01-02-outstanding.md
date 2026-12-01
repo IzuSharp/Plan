@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Write model, source and limit coverage
+
+The candidate adds 23 UPDATE and 21 DELETE identities. The strict catalogue leaves 21 M02 and 14 M03 signatures. [Product candidate, evidence and remaining forms](precompile-binding-work.md#update-and-delete-model-access-sources-and-limits)
+
 ## Guarded updates and deletes
 
 The candidate adds 91 UPDATE and 42 DELETE compiler signatures, with four-profile controls for guarded writes and fixed row assignments. [Exact candidate, verification and remaining scope](precompile-binding-work.md#guarded-update-and-delete-compilation)
