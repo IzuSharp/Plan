@@ -126,6 +126,14 @@ error into successful runtime fallback.
    execute that code at build time. Record the first unsupported source construct
    and the reason the whole query cannot use the requested route.
 
+For PCF-17 fixed-degree M05 RETURNING, first bind the exact overload, then use
+each proved receiver variant's shared insert/update/delete root to select its
+reviewed operation and availability. Exercise reduced and named static calls,
+an upcast with a known origin and an opaque mutation parameter (ORMPC003).
+A legal receiver shape missing its reviewed binding follows ORMPC002. A required
+unsupported target follows ORMPC009. An opportunistic candidate records its
+own rejection. Preserve the source evaluation order and result-column degree.
+
 ### 2. Resolve portable schema and type facts
 
 6. Resolve generated table/field/alias members through their declarative stable

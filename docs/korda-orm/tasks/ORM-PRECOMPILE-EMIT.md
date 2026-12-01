@@ -281,7 +281,7 @@ empty-schema checks were executed.
 | EMIT-28 | Two provider catalogs: exact closed writer/mapping instance from each, no cache contamination |
 | EMIT-29 | Default/uninitialized capture or descriptor mismatch: BIND-001/002 before CreateCommand |
 | EMIT-30 | Writer failure during Add plus failing Dispose: original failure/stack retained, cleanup attached best-effort |
-| EMIT-31 | DML returning and nonquery DDL: correct result/nonrow endpoint; DDL sentinel preserved |
+| EMIT-31 | DML returning and nonquery DDL: correct result/nonrow endpoint; DDL sentinel preserved. For fixed-degree M05 RETURNING, compare the compiled template and frozen replay against the selected mutation's ordinary renderer, row shape, order and cardinality on a supported profile. |
 | EMIT-32 | Compiled stream early break/repeat/overlap: existing EXEC-004/005 rules and exactly-once cleanup |
 | EMIT-33 | Source rename/delete and output-name collision: stable unique ownership; stale source is not compiled |
 | EMIT-34 | Source-defined enum/domain/DTO and nullable/array identity: no application assembly load, runtime descriptor restored with exact typeof(T) |
