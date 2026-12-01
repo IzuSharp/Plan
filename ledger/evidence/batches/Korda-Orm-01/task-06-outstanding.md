@@ -2,6 +2,8 @@
 
 At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
+At 01:36 CST on December 2, the integrated branch had **3,658** distinct bindings, and **3,628** more were present across the eight open product PRs. The [consolidated PR](https://github.com/IzuSharp/Korda/pull/275) contains every one of these additional identities. **3,832** of the required 11,118 remain outside any open PR, including 2,869 with a four-profile path and 963 with other profile requirements. All four Task-06 nodes remain open. [Candidate and receipt details](precompile-binding-work.md#consolidated-row-cte-and-ddl-candidate)
+
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
 The [259-signature structural join candidate](precompile-binding-work.md#structural-joins-and-relational-division) passed exact frontend identity and four-engine Native AOT checks. Its topic remains outside the open product PR count until a product PR carries the commit. Declared-key and path-based join lowering remains open.
