@@ -4,6 +4,8 @@ At [Korda `1151c044`](https://github.com/IzuSharp/Korda/commit/1151c04416ea182cd
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
+Candidate [Korda #222](https://github.com/IzuSharp/Korda/pull/222) (`46599ac953fef5de02316e7d4227fccf00143f38`) covers 22 fixed SELECT DISTINCT identities. Four-profile frontend checks cover scalar and fixed schema projections from source and reference assets. The installed Require-mode SQLite consumer checks duplicate elimination, captures, and a mixed text/Int64 row. The integrated signature count above excludes this candidate pending product Verify and merge.
+
 ## Work by owner
 
 | Node | Work that can proceed on this baseline | Evidence or dependency needed for closure |
