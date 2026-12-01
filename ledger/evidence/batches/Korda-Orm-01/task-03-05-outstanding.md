@@ -17,6 +17,8 @@ The six nodes have merged deliveries. The renderer, execution and generator inte
 
 RENDER-20 also needs complete 62-family comparisons of runtime and compiled SQL, layout, results and fingerprints. Exercise generated list arities, removed/repeated slots, frame constraints and rule identity through real compiled sites. Execution's EX40 requires the frontend and emitter to optimize only provably single-use regions while preserving ordinary bound-command reuse and ownership. The final archive tests cover A02 driver ranges and wire representations, Q03 and typed statements, Raw/procedure output, Batch and Grid lifetimes, and generated mapping under all applicable profiles. Later Task-05 checks below already cover specific live paths in those families.
 
+The private [N05 declaration consumer](https://github.com/IzuSharp/Korda/pull/268) reproduced ORMGEN006 on the two SDK integer ranges and typed hstore. At `c59ff399da48c7d660ec06dc4a309a7fcf770110`, the Generator recognizes those exact provider carriers and retains ordinary mapping for an unrelated application DTO. The standalone PostgreSQL 18.7 Native AOT driver covered int4range/int8range physical widths, empty, SQL NULL, unbounded values and a wrong-width rejection. The installed package exercised both Value overloads for seven closed declarations. Qualified dynamic enum/domain declarations and remaining ADVPC cases stay open. [Compiler and archive evidence](precompile-binding-work.md)
+
 ## Task-04 — dialect implementations and profile acceptance
 
 All four dialects have real-engine evidence. Task-02's ORM-LANGUAGE-EXPANSION owns the shared catalogue and expansion writers. Dialect owners own their profile-specific lowering and tests, and driver owners supply the indicated wire/codec evidence.
