@@ -41,6 +41,8 @@ The Task-02 fixed identifier, declared schema and CTE inputs now have a checked 
 
 [Korda #273](https://github.com/IzuSharp/Korda/pull/273) exercised closed record fields, schema identifiers, nested CTEs and column declarations on all four real engines. One installed Korda.Orm Linux x64 Native AOT consumer returned the same CTE value (-41), field ordinal (2), descriptor name (Boolean) and generated-column flag (true) in Auto and Off. Runtime-owned expressions and open column generators still need separate coverage. The product candidate awaits Verify and integration.
 
+The earlier MariaDB narrow signed CAST result now reads as the declared Int64 on the combined [product candidate d6ae837d](https://github.com/IzuSharp/Korda/commit/d6ae837de2e090bf7132dd3893e14a9ba42aae2d). The original five-site source ran on all four native engines against one private package. It returned the same values and getter sequence in Auto and Off. The candidate still awaits product integration. [Archive and four-engine receipt](https://github.com/IzuSharp/Korda/pull/269#issuecomment-7315943221)
+
 ### Reconcile the full source and profile inventories
 
 The pinned [family files](https://github.com/IzuSharp/Korda/tree/a1e051db626dbd7493527ca60ad7235768e1ea7a/src/Orm/Language/Catalog/operations) cover 62 families, 2,966 operations and 15,326 upstream declaration rows. All **11,832** rows with disposition `required-planned` already name at least one C# method. For each row, check the declared jOOQ overload, its CLR carrier/overload mapping, semantic implementation, profile behavior and compiler binding against the corresponding family contract. The compiler has its own denominator of **11,118 distinct CLR signatures**. Either inventory can map multiple rows to one operation.
