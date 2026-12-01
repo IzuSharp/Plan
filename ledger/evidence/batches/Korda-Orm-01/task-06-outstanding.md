@@ -4,6 +4,8 @@ At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce728660
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
+The [259-signature structural join candidate](precompile-binding-work.md#structural-joins-and-relational-division) passed exact frontend identity and four-engine Native AOT checks. Its topic remains outside the open product PR count until a product PR carries the commit. Declared-key and path-based join lowering remains open.
+
 The [304-signature DDL candidate](precompile-binding-work.md#ddl-views-sequence-options-and-immutable-inspections) passed the frontend and four native engines. Its topic is ahead of the consolidated PR, and its 4,507 remaining signatures are still open. Count it in the open-PR balance only after a product PR carries the candidate.
 
 The [temporal and aggregate worklist](precompile-binding-work.md#structural-temporal-and-numerical-aggregates) records #270, the 60-site repeat of #266 and the unassigned remainder across all 32 open heads at the December 1 22:57 CST snapshot. All four precompiler nodes remain open.
