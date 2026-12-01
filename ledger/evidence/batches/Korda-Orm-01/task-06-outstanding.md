@@ -28,6 +28,14 @@ The [three query collection overloads](https://github.com/IzuSharp/Korda/commit/
 
 The [expanded DDL candidate](precompile-binding-work.md#structural-ddl-builders) adds 302 CLR signatures and includes the four-engine correction for the relation-allocation mismatch reproduced on the first archive. The consolidated candidate repeats this check alongside the other compile-time workflows. Its outstanding work includes 4,811 catalogue signatures outside every open PR and final integration.
 
+### Nested projections and provider result widths
+
+The [51-site row-model candidate](https://github.com/IzuSharp/Korda/commit/911e06a7c7ba3628f1d646f53c05c5e4060bba99) has the same Git tree on the accepted 556-signature merge as the locally verified result. Its 206 additional identities passed all four engines in one Linux Native AOT archive (SHA256 `31f75c2f31cb870fc1cb07242fd78d78cd3ab82f9b6afd7641de05ad0ba83a36`). They await product integration.
+
+The [nested candidate](https://github.com/IzuSharp/Korda/commit/49f637a12a8818f449bef03862fd5383bfabc553) includes those 206 and 90 further signatures. On its exact tree the four-profile frontend, strict coverage inventory and nested generator suite passed. A generated positional row now preserves the declared nullable reference annotation. Actual SQL NULL was accepted for `Row<int, string?>` and rejected with `KORM-NESTED-003` for `Row<int, string>`. A single archived Linux Native AOT consumer with 71 sites and eight templates per site (SHA256 `b8e6ebc67d0fcf6755f01e507bddfd9bdb8de5473c1317590b8f0e48b482ff60`) passed PostgreSQL 18.7, SQLite 3.45.3 and MySQL 8.4.11. MariaDB 11.8.10 reported `KORM-MAP-002` on the second physical column of the required nested result.
+
+MySqlConnector 3.0.0 returned signed INT for the unprepared Int64 parameter 53 on MariaDB. The prepared form and the Int64 extrema returned signed BIGINT. Physical INT, signed BIGINT, unsigned BIGINT and text columns retained distinct wire representations. The [producer and nested descriptor change](https://github.com/IzuSharp/Korda/commit/195f8f828394376638600e2134133ffb9cb93614) applies the signed INT/BIGINT reader to MariaDB Int64 result parameters and carries the selected conversion into nested physical columns. The full four-engine repeat and product PR integration remain open. The [subsequent query ordering and set-operation candidate](https://github.com/IzuSharp/Korda/commit/7e76fde14c8540a4b3a6e5d0dbc2ea089ec95cbb) adds 130 candidate identities with validation in progress. Neither increment contributes to integrated totals yet.
+
 ## Work by owner
 
 | Node | Work that can proceed on this baseline | Evidence or dependency needed for closure |
