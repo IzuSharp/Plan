@@ -1,10 +1,8 @@
 # Task-06 outstanding precompiler work
 
-At [Korda `1151c044`](https://github.com/IzuSharp/Korda/commit/1151c04416ea182cd736d0431319a2284ec23310), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
+At [Korda `91782f46`](https://github.com/IzuSharp/Korda/commit/91782f46e7220f0b9ef0002ba44a67f7ee417d84), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
-
-Candidate [Korda #222](https://github.com/IzuSharp/Korda/pull/222) (`46599ac953fef5de02316e7d4227fccf00143f38`) covers 22 fixed SELECT DISTINCT identities. Four-profile frontend checks cover scalar and fixed schema projections from source and reference assets. The installed Require-mode SQLite consumer checks duplicate elimination, captures, and a mixed text/Int64 row. The integrated signature count above excludes this candidate pending product Verify and merge.
 
 ## Work by owner
 
@@ -19,16 +17,16 @@ The unnumbered packet revisions still apply, including A02 parameter presentatio
 
 ## Exact signature inventory
 
-The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **356 bound SQL signatures and 10,762 missing**. Its 384 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,928** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
+The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **378 bound SQL signatures and 10,740 missing**. Its 406 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,906** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
 
-The complete list is reproducible from the [pinned verifier](https://github.com/IzuSharp/Korda/blob/1151c04416ea182cd736d0431319a2284ec23310/eng/orm/catalog/verify.py) and the committed [language catalogue](https://github.com/IzuSharp/Korda/tree/1151c04416ea182cd736d0431319a2284ec23310/src/Orm/Language/Catalog). Run these commands from the product checkout at the snapshot commit.
+The complete list is reproducible from the [pinned verifier](https://github.com/IzuSharp/Korda/blob/91782f46e7220f0b9ef0002ba44a67f7ee417d84/eng/orm/catalog/verify.py) and the committed [language catalogue](https://github.com/IzuSharp/Korda/tree/91782f46e7220f0b9ef0002ba44a67f7ee417d84/src/Orm/Language/Catalog). Run these commands from the product checkout at the snapshot commit.
 
 ```sh
 python3 eng/orm/catalog/verify.py --strict --missing-bindings missing-bindings.json
 sha256sum missing-bindings.json
 ```
 
-At this snapshot the verifier writes the full report and exits 1 for incomplete coverage. Its SHA256 is `5b1720627bb54cb49c266f29da51e5a783193a576e2f08faff279a5b3296d974`. Each row identifies the assembly, declaring type, method, generic arity, complete parameters, return type and associated operations/families. To recover the four-profile subset, use the four committed profile files. For each profile collect the operation IDs with at least one Native or Emulated availability entry. Intersect the four sets and select every missing signature with any operation in the intersection.
+At this snapshot the verifier writes the full report and exits 1 for incomplete coverage. Its SHA256 is `60dfee0a01c469cdd3596ea9536aaf04446802b5469e3ce478bce560378dcad2`. Each row identifies the assembly, declaring type, method, generic arity, complete parameters, return type and associated operations/families. To recover the four-profile subset, use the four committed profile files. For each profile collect the operation IDs with at least one Native or Emulated availability entry. Intersect the four sets and select every missing signature with any operation in the intersection.
 
 The table lists all 58 families with a missing signature. Each pair gives the number missing and the number with a four-profile route **within that family**. Families can share a CLR identity. The totals above count each identity once.
 
@@ -39,7 +37,7 @@ The table lists all 58 families with a missing signature. Each pair gives the nu
 | E | E00 29/29, E01 614/612, E02 113/113, E03 340/322, E04 288/184, E05 478/412, E06 16/16, E07 136/88, E08 92/92, E09 69/59, E10 176/102, E11 155/72, E12 9/4, E13 293/186, E14 85/36, E15 12/1 |
 | M | M01 456/388, M02 137/136, M03 78/70, M04 331/25, M05 31/5, M06 10/10 |
 | N | N01 2914/2914, N02 23/16, N03 23/14, N04 55/48, N05 5/2 |
-| Q | Q01 200/200, Q02 313/296, Q03 163/114, Q04 56/56, Q05 439/290, Q06 20/9, Q07 47/47, Q08 9/7, Q09 171/171, Q10 21/9 |
+| Q | Q01 178/178, Q02 313/296, Q03 163/114, Q04 56/56, Q05 439/290, Q06 20/9, Q07 47/47, Q08 9/7, Q09 171/171, Q10 21/9 |
 | R and X | R01 21/21, R02 32/22, R03 6/3, X01 21/21 |
 
 The separate jOOQ inventory at [3.21.10](https://github.com/jOOQ/jOOQ/commit/3c58109e7ab69772de75e640852935ee7e284177) counted 15,326 Java signatures, including 11,832 with the source disposition `required-planned`. See the [language node record](task-01-02-outstanding.md) for its mappings and the conditions needed to accept them.
@@ -59,6 +57,8 @@ The separate jOOQ inventory at [3.21.10](https://github.com/jOOQ/jOOQ/commit/3c5
 - D01/D05 candidate `fa2213e2` adds four constant-string DROP entry bindings, ToCommand and two execution terminals. Its private Korda.Orm archive `3d45cd020c3c34aec20e8a54328857588ca46e366d931cdc40fe4297a9787a0d` executed in Linux x64 Native AOT. Direct ADO.NET, compiled code and ordinary sync/async DDL returned -1 on PostgreSQL 18.7 and 0 on SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. Recreating the view and table after each path proved that both commands ran. Dynamic identifiers and opaque commands still use their documented diagnostics. Additional DDL builders, statement options and multi-statement paths remain open. [DDL PR](https://github.com/IzuSharp/Korda/pull/215)
 
 ## Integrated evidence and remaining consumer gates
+
+Q01 integration [Korda #222](https://github.com/IzuSharp/Korda/pull/222) at `91782f46` adds all 22 fixed SELECT DISTINCT degrees. Four-profile frontend checks cover scalar and fixed schema projections using both source and reference assets. The installed Require-mode SQLite consumer checks duplicate elimination, captures and mixed text/Int64 rows. [Verify](https://github.com/IzuSharp/Korda/actions/runs/46628736547/job/142592380792)
 
 E01 integration `1151c044` adds 26 concrete NumericFields identities. The 32-case host matrix includes the six existing Int32 binary signatures. It compares four-profile SQL, promoted type, operand provenance and rewritten C#, including the exact SQLite decimal rejection under Require. The installed SQLite Auto → Off → Auto and Require → Off → Require native runs exercised nested Int64 subtraction above 32-bit range and Float64 multiplication with named argument effects. Lifted arithmetic, zero-divisor results and the remaining numeric signatures stay open. [Arithmetic PR](https://github.com/IzuSharp/Korda/pull/211) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46623974118/job/142573440030)
 
