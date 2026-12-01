@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Keyed MERGE query source and constraint facets
+
+The product staging topic at 17327e64 fixes relation scoping in keyed MERGE with a SELECT source and preserves the ordinary allocation order on a cancelled PostgreSQL command. PostgreSQL 18.7 independently verified inserted and updated values. SQLite, MySQL and MariaDB retained their exact dialect diagnostics. The four-engine private consumer also checked the constraint model. The combined product integration is pending. [Exact candidate and archive evidence](precompile-binding-work.md#keyed-and-standard-merge-execution-and-check-or-key-metadata)
+
 ## Task-01
 
 The independent Foundation consumer now compiles the nullable caller-session dispatch signature. At [Korda 5b640f80](https://github.com/IzuSharp/Korda/commit/5b640f80), the consumer reproduced CS0117 before the declaration was added and compiled afterward. The selected Foundation worker passed all 14 negative compiler cases and executed its Linux x64 Native AOT contracts with dynamic code disabled. The committed change selected only `orm-foundation-tests`, with zero service and package jobs. The CI index and 118 tooling tests passed. [Foundation merge e77ac412](https://github.com/IzuSharp/Korda/pull/182) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46609433818/job/142516403914) · [Execution implementation and emitter tests](https://github.com/IzuSharp/Korda/pull/181)
