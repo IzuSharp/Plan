@@ -26,6 +26,10 @@ The [temporal and aggregate worklist](precompile-binding-work.md#structural-temp
 
 The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker and [GitHub Verify](https://github.com/IzuSharp/Korda/actions/runs/46675585928/job/142745479235) passed. Product #271 integrated at `d9648d0e62fc7508e4d101443f500fb6da437a08`.
 
+## Touched row assignment compilation
+
+The staged compiler supports 60 additional M01/M04 identities over the 215 frozen write and 23 positional row identities. The four-engine consumer verified touched updates, scalar-query input and SQL NULL behavior against ordinary execution. The strict staging total is 8,434. [Product commit, catalogue delta and private Native AOT controls](precompile-binding-work.md#touched-insert-rows-and-merge-assignments)
+
 ## Captured INSERT and MERGE row inputs
 
 The [215-signature product candidate](https://github.com/IzuSharp/Korda/commit/0a92e3ed1b99d4bec182e1471c767c300005fa15) passed frontend, coverage and private Native AOT checks on four databases. Its raw CLR and record inputs preserve lexical evaluation, checked conversion timing and frozen parameter replay. Integration and whole-node acceptance remain open. [Exact catalogue delta and four-engine results](precompile-binding-work.md#frozen-insert-and-merge-values-across-four-providers)
