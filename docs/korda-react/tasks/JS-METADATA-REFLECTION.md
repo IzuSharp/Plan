@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
+Implement the proposed 0.4.0 declaration contracts from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.

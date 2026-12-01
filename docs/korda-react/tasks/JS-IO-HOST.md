@@ -5,7 +5,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 ## Fixed outcome and dependencies
 
 Implement JS-C05 host facades for B19/B24/B25/B28/B30/B31/B33 from Design
-`cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
+`c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`, declaration contracts 0.4.0. JS-C09 owns native browser/Node bindings;
 this task owns .NET API behavior over those host services. JS-CLIENT/JS-SERVER own
 Code First generation and transport interfaces, not these BCL implementations.
 
@@ -102,6 +102,16 @@ The coordinator owns shared project files, graph and manifest schema.
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The native reference runs original HttpClient.SendAsync with ResponseHeadersRead against two real loopback TCP requests, then reads its actual ContentLengthReadStream. The token chain and response-reader identity are explicit; actual client pending tasks select cancellation, not a sleep or server write. The body cursor releases its window, while the response owns its HttpResponseMessage/request and content stream. Cleanup ordering and exact source-owned counters are checked; raw stream ownership is not duplicated in the enumerator. Preserve partial-read versus EOF distinctions and cancellation categories in a future admitted host implementation. This native HttpClient result is not generated Fetch/browser execution or evidence of framework-internal registration, pool or OS leak freedom.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+Three fresh native processes issue six real loopback HTTP requests through unchanged original transport adapters and the fixed C10 PE. Each first call has two authored pending cleanup gates while the original enumerator, message/request/raw stream and response owners complete successfully in their recorded order. Distinguish the authored gate from the original owner's DisposeAsync and its one actual consumption. Retry owns distinct response resources. No generated Fetch/HttpClient facade, browser transport or hidden pool/OS-resource guarantee is accepted.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

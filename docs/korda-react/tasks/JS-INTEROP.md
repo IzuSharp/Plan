@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`; JS-C06 v0.2.0 in
+Design revision: `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -249,3 +249,13 @@ Returned native invocation now has actual RF00/RF01 evidence through real typed 
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+On unchanged core 6, SourceKind and exact dependency roles select the existing authored or Zustand profile gates; N01 is rejected when those disagree. N04 and N06 retain distinct exact static-import resolution and selected-output identity checks. Every semantic negative has a real Producer refusal and a separately supplied independent Verifier candidate with no proof publication. No new conversion/helper, returned-callable execution, runtime error mapping or native target credit is added.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

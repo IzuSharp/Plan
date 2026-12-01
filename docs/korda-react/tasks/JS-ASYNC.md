@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
+Implement proposed declaration contracts 0.4.0 from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -117,6 +117,16 @@ from this actively synchronized regression and retains wider scheduler gaps.
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The retained-reader native input provides actual fixed-PE AsyncStateMachineAttribute, IAsyncStateMachine edges, builder/awaiter fields, MethodSpecs, IL and EH for C10ClientInput.ReadAsync and its byte bridge. C10 MoveNext has 855 IL bytes, three catch regions and four AwaitUnsafeOnCompleted sites; the stream methods use actual generic and nongeneric value-task builders. Preserve exact symbols, by-reference state updates, retained receivers and all completed/pending await paths when implementing the generated lane. Whole common/HTTP PE inventories include native instrumentation and are not demanded generated-body counts. No Producer, Verifier or generated target runs here. Physical cleanup await sites whose adapters complete synchronously do not establish suspended cleanup.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+PC01–03 add a real native reference for suspension in two cleanup layers after a canceled read. The actual IValueTaskSource status/registration witnesses leave the C10 root incomplete at each gate. Future generated lowering must retain the exact pending exception and ownership state across both await continuations, including inner and outer replacement. The fixed bridge and C10 state machines are real PE inputs; physical catch/ExceptionDispatchInfo lowering and native completion do not establish generated async acceptance.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

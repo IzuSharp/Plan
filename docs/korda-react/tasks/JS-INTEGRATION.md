@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -151,6 +151,16 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The new result closes one native C10/HttpClient reference composition while retaining the old E01 reconstruction as inherited behavior. Full compiled C# sources, two actual PEs, original providers, actual pending read/move/root gate, retained converter/options scope and enumerator-before-response cleanup are available for future generated comparison. This does not accept a generated async/client/codec/reader/Fetch chain. Continue actual Task/ValueTask state, pending cleanup result/error, Memory ownership, incremental JSON state, typed dispatch and admitted C10 host integration using those boundaries; the three pending-cleanup definitions are not completed evidence here. The separately paused generic Verifier lane remains untouched. Scoped deletion of 64 old duplicate JSON files preserves 64 witnesses and current assets but adds no technical coverage or product authorization.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+The nineteenth publication joins two separately attributed research domains: PC01–03 native pending cleanup over the unchanged fixed C10/provider closure, and seven finite authored-source controls over frozen core 6. They add no generated Full Stack or switch acceptance, no BCL keys/rows and no public-contract change. Keep the pending async/interface/reader/codec/transport integration obligations with their existing owners and the bounded-buffer ordinary-client default. The separately paused generic Verifier lane is not resumed or bypassed. Product tasks, authorization and graph remain unchanged.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

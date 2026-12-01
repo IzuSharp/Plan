@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -175,6 +175,16 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 Keep the recorded domains separate: two native-input compilations and two native processes; one old E01 cancel/retry pair reconstructed and one new native C10/two-request HTTP definition; separately two passive-reader builds and three reads with one preserved exit -6. The nil-handle correction changes only the reader guard order and reads the same PE. Korda Producer, Verifier, consumer and generated targets are zero. Compare source-derived pending task states, non-null DTO/receiver identity and original-token observations, full model/event sequences, EOF and layered cleanup. Exact exception text/within-native-process identity and read fragmentation remain observations, not cross-runtime requirements. Review assertions and overlapping 402/407/407/416/420 pin domains do not inflate execution coverage. The separate pending-cleanup definitions remain outside this eighteenth publication's completed evidence.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+Keep the three new native cleanup definitions separate from seven frozen-core source-control definitions. The former use one harness compilation, three processes, six C10/HTTP calls, six actual pending ValueTasks and three retained-scope retries; the latter use six Producer, six independent Verifier and two consumer processes, with zero generated targets in either domain. Preserve the original preseal symlink failure, the independent reader's exact-path correction and source-review syntax correction without claiming workload reruns. Distinguish five semantic hash-refreshed refusals from one deliberately stale recursive physical leaf; verify complete raw checkpoints and exact exception/reference identity, not only success booleans.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

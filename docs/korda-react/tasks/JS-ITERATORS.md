@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
+Implement proposed declaration contracts 0.4.0 from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -73,6 +73,16 @@ are their shared primitive contract.
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The new native C10 reference uses one real IAsyncEnumerator<ReadOnlyMemory<byte>> per response, one active MoveNext at the pending gate and one ordered disposal. The bridge retains the current window and requests another move only after consuming it. Cancellation completes the active move before cursor disposal; response disposal follows. These are ordinary native enumerator/interface calls, not proof that a generated async-iterator state machine or IValueTaskSource protocol has been implemented. Preserve exact Current/window/MoveNext/Dispose identity and pending-cleanup obligations in future generated integration. The present adapters return completed ValueTasks from cleanup, and the separate pending-cleanup definitions remain outside this publication's completed evidence.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+The native pending-cleanup study retains actual async-enumerator disposal beneath the fixed byte bridge, followed by outer C10 response cleanup. An inner gate suspends through the bridge while the root remains incomplete. Replacement exceptions must not skip the outer owner or duplicate inner disposal. The three same-scope retries retain correct disposal order. These native ownership observations are new reference obligations, not generated iterator execution or a new iterator algorithm.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

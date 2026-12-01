@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`; JS-C07 wire 0.3 in Design
+Design revision: `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -365,3 +365,13 @@ The returned-callable study compiles a real binding PE once from accepted public
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+The source controls retain the exact real bodyless C06/managed binding and do not rebuild or widen its API. Selected-source, selected-output and authored-source relationships must stay joined through actual C07 inputs and physical emission receipts. The positive compiler-copy calibration and five semantic refusals do not create new projection shapes or allow path-name substitution for metadata identity. No TypeScript/C# compilation or generated runtime target is rerun in this study.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

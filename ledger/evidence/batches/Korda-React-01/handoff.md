@@ -1,10 +1,113 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.29, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.30, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed retained-reader native C10 and HTTP publication
+## Current reviewed pending-cleanup and finite source-control publication
+
+Design [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react),
+tree `eb98be1f43289122fda680329003f7ef55e06525`, publishes the nineteenth reviewed increment. This revision
+follows actual Plan `567a5f733b1a2ade1d3b8d373a5cfe8468c95352` (3.29), with successful CI
+[46600960832](https://github.com/IzuSharp/Plan/actions/runs/46600960832).
+Design CI [46608703928](https://github.com/IzuSharp/Korda-Design/actions/runs/46608703928)
+also passes. Document publication is separate from technical acceptance.
+
+All 77 normative Markdown files and the graph pin the new immutable Design.
+All 75 tasks remain planned_candidate, authorization remains false and the graph
+retains 74 start edges, 438 acceptance edges, 506 distinct edges and a 20-node
+longest path. Both existing PRs remain open. Complete older ledgers and the
+historical 529-key/524-row BCL union remain preserved.
+
+### New native cleanup definitions
+
+`full-stack-pending-cleanup-round4.md` records three new PC01–03 native
+definitions. One new harness compilation and three native processes perform six
+calls to the unchanged C10 PE and six real loopback HTTP requests. Each first
+operation actually suspends at both inner and outer authored cleanup gates;
+each process then retries in the same converter/options/type-info scope. Thus
+there are six actual pending cleanup ValueTasks and three same-scope retries.
+The new harness is `cee964b2c50ce1b09a1086fdae0bd87fc3127707870857012fcb5eda713f6ce0`;
+the inherited C10 PE is `c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`.
+The common input is not recompiled. The unchanged whole native HTTP adapter
+source is compiled beside the new harness, but its previous Main is not called.
+
+PC01 preserves the exact read cancellation error/token after both gates succeed.
+PC02 replaces cancellation with the prepared inner IOException. PC03 replaces
+that inner result with a distinct prepared outer IOException. The original
+owners complete successfully and are consumed once before the authored gate
+GetResult returns or throws. The inner await passes through the fixed bridge;
+the outer await is in the fixed C10 client. Retained ownership observation covers
+enumerator and response/message/request/stream cleanup in their actual order.
+
+The partial first DTO retains Value 103, Id/Tail zero and its existing
+converter/before-callback effects through both waits. Retry returns a distinct
+DTO with Value 203, Id 7 and Tail 5 using the same converter/options/type info.
+There are 33 authored events per case, already included in the combined 62-event
+trace. The observed one status query per gate is not a portable universal await
+requirement. Unused retry gate objects are never published or awaited and add
+no pending coverage. No GC, pool-return or hidden registration claim is made.
+
+The native lane passes 114 checks and 1,728 author passive comparisons. Its
+438 input pins, four binary pins and 416 logical-to-real path associations stay
+stable. Independent review passes 24,718 passive assertions over 483 assets.
+The preseal driver failure from three symlink path representations and the
+independent reader's overly broad directory normalization remain retained;
+the corrections preserve input bytes and expectations, with no target rerun.
+There are no new metadata executable, Producer, Verifier, consumer or generated
+target invocations in this native lane. The previous E01 and C10/HTTP studies
+are inherited, not repeated or re-awarded.
+
+### Separate frozen-core source controls
+
+`runtime-returned-native-failures-round4.md` §12 adds seven finite source-control
+definitions on unchanged core 6: P00 positive calibration, five semantic
+negatives and N05 recursive physical freshness. Six actual Producer processes,
+six independent Verifier processes and two consumer processes complete. There
+are no compiles, TypeScript Programs/transpiles, references or generated targets.
+
+P00 accepts a byte-identical regular compiler copy through an explicitly joined
+receipt and emits seven recursive native provenance files. N01/N02/N03/N04/N06
+exercise source-kind roles, selected C07 source/content, a second uniquely keyed
+association to the same authored source, exact static-import resolution, and
+selected-output identity. Each Producer exits 2 before publication. Independently
+constructed, normally hash-refreshed candidates each reach a specific Verifier
+semantic refusal with exit 4, without a proof or canonical publication. These
+are not new actual Checker extractions or a duplicate-key campaign.
+
+After genuine P00 acceptance, N05 changes only the isolated recursive compiler
+leaf by one declared comment, leaving its accepted expected hash intentionally
+stale. The same actual canonical/proof, 20 proof-artifact pins and six top-level
+native/header pins remain valid. The consumer independently rejects that exact
+leaf before creating output. The drifted copy remains retained, so P00 cannot
+be described as currently replayable against it. All 58 original frozen assets
+and tools were unchanged throughout the actual experiment. The later authorized
+article append preserves the exact prior Design Git bytes and complete original
+article prefix; the experimental seal is unchanged. Independent review passes
+665 checks over 327 files
+without rerunning the experiment; its pre-execution syntax correction is separate.
+
+The source controls do not establish every possible provenance relation or
+general compiler/source equivalence. The recursive leaf check is distinct from
+semantic hash refresh and from actual runtime module loading.
+
+### Next work and fixed boundaries
+
+Continue the existing async/task/iterator, exception, C10 transport and
+validation owners toward actual generated suspension and cleanup. Retained
+codec/reader/window obligations from the preceding publication remain open.
+The selected ordinary service-client JSON mode stays bounded buffer followed by
+synchronous materialization. The native explicit async continuation reference
+does not silently change the default.
+
+Keep source-kind/header/graph/recipe validation with its existing binding,
+interop and module owners. Concurrent switch research carries no generated
+credit in this nineteenth increment. The separately paused generic Verifier
+lane remains paused; none of these studies bypasses it. No new public
+declaration, implementation authorization, dependency edge, task completion,
+BCL union or end-to-end Full Stack acceptance is introduced.
+
+## Eighteenth reviewed retained-reader native C10 and HTTP publication (historical)
 
 Design [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react),
 tree `4c674a524fe810de1b0ad6bf750fe2be915aba68`, publishes the eighteenth reviewed increment. This Plan

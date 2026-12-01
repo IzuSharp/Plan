@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`; JS-C07 v0.3.0 in
+Design revision: `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -269,3 +269,13 @@ The new source-kind gate joins the exact selected public BindingModule.Id and Im
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+N02/N03 refresh the affected C07 graph hash domains, C06/C03 ABI values, physical header pin and the exact owner's PublicAbi dependency before independent rejection. Preserve selected BindingModule/ResolvedInput/content identity and the finite unique authored-source association. N03 has unique keys and must not be misreported as duplicate-key coverage. Constructed invalid graphs are explicitly distinct from actual admitted Checker facts; no public C07 schema is extended.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

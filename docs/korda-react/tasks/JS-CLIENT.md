@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -207,6 +207,16 @@ executes in this increment.
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The retained-read study compiles one real C10ClientInput.ReadAsync and reuses that exact PE in the native HTTP harness. It consumes the existing ValueTask<HttpResponse> SendAsync signature, typed async body enumeration and response DisposeAsync. This source explicitly chooses original STJ DeserializeAsync continuation and a byte-window bridge as a native composition reference. It does not alter this packet's default bounded-buffer ordinary JSON mode or silently substitute serializer continuation for asynchronous transport. Retry is a new caller-selected request with a fresh response/reader and the same retained JSON scope; a consumed request body is not replayed implicitly. Generated service extraction, client code, host binding and Fetch remain open acceptance obligations.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+PC01–03 extend the native reference at the existing C10 ReadAsync call: cancellation can remain pending across inner byte-bridge cleanup and outer response cleanup, and later cleanup can replace the earlier exception. Each retry uses the retained converter/options/type-info scope and returns a distinct complete DTO. Keep ordinary service-client JSON bounded-buffer then synchronous materialization as already selected; the explicit native async reference does not change that default or count as a generated client/codec implementation.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

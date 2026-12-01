@@ -3,9 +3,152 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.29. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.30. Date: 2026-12-01 (America/Los_Angeles).
 
-## Eighteenth reviewed clean-environment technical publication
+## Nineteenth reviewed clean-environment technical publication
+
+Design [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react),
+tree `eb98be1f43289122fda680329003f7ef55e06525`, records the new native pending-cleanup study in
+`full-stack-pending-cleanup-round4.md` and appends the finite authored-source
+controls to `runtime-returned-native-failures-round4.md` §12. This revision
+follows actual published Plan `567a5f733b1a2ade1d3b8d373a5cfe8468c95352` (3.29). All 77 normative
+Markdown files and the implementation graph pin this Design commit; all 75
+tasks remain `planned_candidate`, authorization remains false, and the graph
+and complete previous ledgers remain intact. Both existing PRs remain open.
+
+### New native pending-cleanup evidence
+
+PC01–03 are three new native definitions using the preceding fixed C10 input
+PE. One new harness compilation and three fresh native processes execute six
+C10 calls, six real loopback HTTP requests, six actual first-operation pending
+cleanup ValueTasks and three retries within their respective retained scopes.
+The fixed C10 PE, DTO, converter and context are not recompiled. The unchanged
+whole HTTP adapter source is compiled beside the new harness with an explicit
+new entry point; its old Main is not invoked. There is no new metadata-reader
+build or executable read, TypeScript run, Korda Producer/Verifier/consumer call,
+generated target, or BCL member credit in this native study.
+
+| Definition | Inner cleanup | Outer cleanup | Actual first-operation result |
+| --- | --- | --- | --- |
+| PC01 | Released normally after actual suspension | Released normally after actual suspension | Canceled root; the exact underlying read TaskCanceledException and original caller token remain observable. |
+| PC02 | Released with the prepared inner IOException | Released normally after actual suspension | Faulted root with the exact inner exception object. |
+| PC03 | Released with the prepared inner IOException | Released with a distinct prepared outer IOException | Faulted root with the exact outer exception object replacing the inner result. |
+
+Each actual `IValueTaskSource` gate observes Pending, registers its continuation
+and leaves the root incomplete before release. Its recorded GetStatus,
+Pending observation, registration, release and GetResult each occur once.
+This is the observed run, not a universal promise that every await implementation
+queries status once. The original owner's DisposeAsync completes successfully
+and is consumed once before the authored gate returns or throws. The inner gate
+is awaited through the fixed byte bridge; the outer gate is awaited through
+the fixed C10 client. The unchanged original enumerator, response, message,
+request and stream owners retain their layered cleanup order. Retry cleanup
+completes without publishing or awaiting the unused retry gate objects.
+
+At the read-cancellation checkpoint, instance 1 has Value 103, Id/Tail zero,
+one converter call and one before callback, with no after callback. Those effects
+remain through both cleanup suspensions; cancellation does not roll them back.
+Every retry returns a distinct instance 2 with Value 203, Id 7 and Tail 5, using
+the same actual converter, options and type-info objects as its preceding call.
+Exception and scope identities are per process, not identities across the three
+processes. There are 33 authored events per case; each combined 62-event trace
+already contains those 33 events and must not be added to them again.
+
+The new native PE is
+`cee964b2c50ce1b09a1086fdae0bd87fc3127707870857012fcb5eda713f6ce0`,
+MVID `e5fa76b6-533e-47b9-8a67-36273c65b5e2`. It calls the unchanged common PE
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`,
+MVID `2cb24410-f19a-4757-96e4-2ba8601bb8d3`. Passive physical inspection ties the
+two real C10 call instructions to that member reference and preserves the
+actual `IValueTaskSource` implementation, owner-before-gate GetResult order,
+fixed bridge and client await sites. Physical catch/ExceptionDispatchInfo
+lowering is not relabelled as physical finally clauses or as generated coverage.
+
+All 114 native checks and 1,728 author passive comparisons pass. The 438
+canonical input pins, four binary pins and 416 logical-to-real path associations
+remain stable; each process reports 32 loaded assemblies. Independent review
+passes 24,718 passive assertions over 483 assets, with zero workload executions.
+The first author driver fails before sealing or compiling because it compares
+three historical logical symlink paths with resolved paths. A new driver records
+the logical path, literal link target, real path and identical bytes explicitly;
+source, cases and comparison semantics stay unchanged. The first independent
+reader also retains its own overly broad attempt-directory normalization error,
+then limits normalization to this study's exact two attempt roots. Neither
+correction reruns a native target or changes expectations.
+
+### Finite authored-source admission and recursive freshness
+
+This separate study uses the frozen `native-callable-core-01` source and actual
+executables. It adds seven source-control definitions: one positive calibration,
+five semantic negative controls and one post-admission physical freshness
+control. Six Producer processes, six independent Verifier processes and two
+consumer processes execute, for 14 stages. There are zero new compilations,
+TypeScript Programs/transpiles, references or generated targets. All 58 frozen
+assets and executable identities were unchanged throughout the actual experiment.
+The later authorized article append retains the exact prior Design Git bytes
+and the complete original article prefix; the experimental seal is unchanged.
+
+| Control | Controlled relationship | First actual independent Verifier or consumer result |
+| --- | --- | --- |
+| P00 | A byte-identical regular copy of the actual TypeScript compiler entry is joined through a new emit receipt. | Producer output and independent proof pass; consumer emits and recursively records seven native provenance files. No application is loaded. |
+| N01 | Authored source kind is changed to ZustandNpm while retaining authored dependency roles. | `NATIVE_PROVIDER_DEPENDENCIES`. |
+| N02 | Selected C07 module/input content is redirected to the real authored source while the selected-source pin is retained. | `NATIVE_AUTHORED_C07_SOURCE_HASH`. |
+| N03 | A distinct input key introduces a second association with the same actual authored source and bytes. | `NATIVE_AUTHORED_PROVIDER_C07_INPUT`; this is not a duplicate-key test. |
+| N04 | The relative static-import specifier resolves to the selected module, while the recorded target remains the authored module. | `NATIVE_AUTHORED_STATIC_IMPORT_RESOLUTION`. |
+| N06 | The receipt's selected output names a byte-identical copy different from the provider's selected module path. | `NATIVE_AUTHORED_SELECTED_OUTPUT`; only this first failed association receives credit. |
+| N05 | After real P00 acceptance and emission, one declared comment changes only the isolated compiler copy reached recursively through its receipt. | Consumer exits with `NATIVE_PROVIDER_OR_HEADER_PIN` naming that exact leaf, before creating its output directory. |
+
+For all five semantic negatives, the actual Producer refuses with exit 2 before
+publication. Each independent Verifier receives its separately constructed
+candidate, not fictitious output from the failed Producer, and exits 4 without
+canonical/proof publication. Changed ordinary hash domains are refreshed where
+required: C07 graph content/public shape, C06/C03 ABI, physical header/receipt
+pins and the exact owner's PublicAbi dependency. These constructed negative
+graphs are not represented as new actual Checker extractions. The positive
+canonical and proof are genuine outputs; no earlier calibration or experiment
+failure is hidden.
+
+N05 deliberately keeps the accepted expected hash unchanged. Its canonical,
+proof, all 20 proof-artifact pins and six top-level native/header pins remain
+valid, while exactly one of the 30 local inputs changes. The original compiler
+installation is untouched. The isolated leaf remains drifted for inspection;
+P00 is a historical successful publication and cannot be described as a current
+replayable closure against that modified leaf. The independent source review
+passes 665 passive checks over 327 files, with no experiment rerun. Its retained
+pre-execution reader syntax correction carries no source-control execution credit.
+
+### Reviewed receipts and next obligations
+
+| Evidence domain | Retained receipt | SHA-256 |
+| --- | --- | --- |
+| PC01–03 native result | `full-stack-c10-cleanup-next-01/RESULT.json` | `fcbf82aba8da62e99776ab64cb3266875457dafc4ebd5ae6a0bc008077cc8910` |
+| PC independent review | `reviews/full-stack-c10-cleanup-local-inventory/review.json` | `19a437973ea6270b1539cf673722b876fe63a252ca2e27955c1361aa630e3d73` |
+| Source controls | `native-callable-source-controls-01/RESULT.json` | `88d0b702d563bcffe9201428981b88585b012f60cc58718a371f37ca533f3e0c` |
+| Source independent review | `reviews/native-callable-source-controls-input-failure-review/review.json` | `bf98d4498eea8efeb80e254e5ca473800b2e147c33c00c2bd0a5f03e55a7f5b7` |
+
+Design Documentation CI [46608703928](https://github.com/IzuSharp/Korda-Design/actions/runs/46608703928)
+and preceding Plan CI [46600960832](https://github.com/IzuSharp/Plan/actions/runs/46600960832)
+are actual successful publication gates, separate from the experiments above.
+The complete inputs, argv, source fences, loaded providers, failure records and
+reproduction boundaries belong to the two pinned Design articles.
+
+The next generated obligations remain real async state-machine and interface
+closure, suspension across cleanup, cancellation/exception identity, C10 byte
+enumeration and transport ownership, retained codec context and independent
+source/recipe validation. Ordinary service-client JSON still uses bounded
+buffering followed by synchronous materialization. The explicit native async
+reference does not change that default. Existing JS-JSON-READER,
+JS-WIRE-CODECS, JS-WIRE-MATERIALIZATION and JS-MEMORY-SPANS obligations remain
+inherited; this increment awards them no new algorithm or BCL credit.
+
+The finite source controls do not exhaust compiler/version equivalence, arbitrary
+import graphs, traversal forms or general Checker authority. No source study
+restarts the separately paused generic Verifier work. Concurrent switch research
+is outside this publication; no switch generated result is imported into these
+counts. The historical 529 exact BCL keys/524 rows, complete feature evidence,
+75 task states, authorization and dependency edges remain unchanged.
+
+## Eighteenth reviewed clean-environment technical publication (historical)
 
 Design [cdb49b7b4f3d64d1865b65079ca787b9f7ec814b](https://github.com/IzuSharp/Korda-Design/tree/cdb49b7b4f3d64d1865b65079ca787b9f7ec814b/docs/korda-react),
 tree `4c674a524fe810de1b0ad6bf750fe2be915aba68`, records the retained-reader native C10/HTTP study in

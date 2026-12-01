@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -266,6 +266,16 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 Preserve exact assembly/module identity when joining the retained-reader input to future compiler artifacts. The common native PE is compiled once, copied byte-for-byte to the HTTP runner's dependency directory and physically referenced by two caller sites; the HTTP runner is a separate new PE. Original STJ, HttpClient, Contracts, generator and compiler identities have distinct physical pins. Direct metadata inventories of both PEs include native harness/server and source-generated context code; they are neither a transitive generated closure nor an accepted manifest/proof. The current work emits no JS module or native-binding publication. Future linkage must resolve actual async/C10/body/converter dependencies without treating matching names, source comments or the native oracle as implementation artifacts.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+P00 genuinely accepts and emits seven recursively pinned native provenance files after moving only a byte-identical compiler entry into an explicitly joined receipt. N05 then changes that isolated leaf without refreshing its accepted hash. The same actual proof, all 20 proof artifacts and six top-level native/header pins still pass, but consumer recursive freshness rejects the exact leaf before output creation. The drift remains retained; P00 is historical, not currently replayable against that leaf. This differs from semantic hash refresh and from returned runtime-module loads.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

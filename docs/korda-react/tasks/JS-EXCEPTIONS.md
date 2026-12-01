@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`,
+Implement JS-C03/05 version 0.2.0 from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -242,6 +242,16 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `full-stack-retained-http-read-round4.md` records this native input and its concrete generated obligations.
 The native C10 method supplies actual asynchronous cleanup lowering: two catch-object regions preserve pending result/error and the outer catch-Exception completes the builder fault; two ExceptionDispatchInfo Capture/Throw pairs are present. Do not relabel these as physical finally clauses or infer async acceptance from the existing synchronous two-pass EH runtime. A successful retry root returns its DTO only after enumerator and response cleanup. The canceled root preserves the original token and observed read-exception identity within that native process. Future generated work must retain error/result state across actual suspension, resumed dispatch and replacement cleanup failure. Current cleanup is synchronous; pending/faulting cleanup inputs are separate and not credited yet.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round pending-cleanup and finite source-control evidence
+
+Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failures-round4.md` §12
+record separate native and frozen-core admission evidence.
+
+PC01 preserves the same underlying TaskCanceledException and caller token after two successful pending cleanups; PC02 selects the exact inner IOException; PC03 replaces it with a distinct exact outer IOException. Partial DTO/converter effects remain visible. Carry the pending outcome across actual async cleanup boundaries and rethrow identities through the fixed physical catch/ExceptionDispatchInfo lowering. This is native evidence; no additional generated EH result or changes to existing public exception contracts are claimed.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
