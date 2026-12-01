@@ -7,16 +7,19 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 962282510ecb0123532a889b9d3d37c0a5b993a8](https://github.com/IzuSharp/Korda-Design/tree/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
 
-The clean-environment continuation remains active. The inherited publications
-retain their compiler and provider identities. New public-C03 import, exact BCL
-closure, open C07 alias scopes and independently loaded ESM evidence have their
-own bounded records; they do not declare full research acceptance. The 75 task
-states and implementation authorization flags are unchanged.
+The rapid feasibility adjudication is complete: select shared official BCL
+algorithms, a JS platform implementation and the same static IL/IR route for
+libraries and ordinary C# assemblies. Read the pinned Design's
+`platform-bcl-feasibility-round4.md` and the current handoff before older records.
+This research campaign is stopped at the user's requested architecture decision;
+it does not require completing all 75 task studies or every BCL target first.
+The inherited publications retain their compiler/provider identities and bounded
+evidence. The 75 task states and implementation authorization flags are unchanged.
 
 ## Read the plan
 
@@ -59,7 +62,11 @@ mandatory full C# synthesizer. JS-STATIC-IL-IMPORT owns static decoding/freezing
 JS-PORTABLE-IL owns the separately rooted dynamic loading/execution domain. Ordinary
 compiled methods execute directly as JavaScript without a mandatory IL interpreter.
 
-JS-BCL owns exact member admission, dependency resolution and aggregate coverage.
+JS-BCL owns component/provider selection, generated exact member routes,
+dependency resolution and aggregate coverage. Shared source components and type
+families supply ordinary algorithms; explicit platform contracts supply runtime
+intrinsics and host services. Exact identity checks remain mandatory, but an
+ordinary method does not need its own handwritten compiler admission rule.
 Sequence/hash/ordered/persistent/concurrent collections, LINQ, Unicode, encoding,
 calendar, culture collation and Regex parser/execution have independent algorithm owners. A selected
 signature or a registered helper is not a behavioral pass. Required dependency

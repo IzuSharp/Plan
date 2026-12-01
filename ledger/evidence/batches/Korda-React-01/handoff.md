@@ -1,8 +1,84 @@
 # Korda-React-01 maintained handoff
 
-Status: round-three research active; full research acceptance remains open.
-Revision 3.38, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
-Product implementation is unstarted and remains unauthorized.
+## Current handoff: feasibility decided; research stopped
+
+Revision **3.39**, 2026-12-01 (America/Los_Angeles). **Select the hybrid platform
+BCL architecture.** Official shared managed algorithms, JS platform implementations
+and the same static IL/IR pipeline for library and ordinary application code form
+a technically credible scalable route. The user's stopping condition for this
+architecture investigation is satisfied; full product implementation is not.
+
+Read the final
+[Design adjudication](https://github.com/IzuSharp/Korda-Design/blob/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react/platform-bcl-feasibility-round4.md)
+at `962282510ecb0123532a889b9d3d37c0a5b993a8`, then the current
+[research plan](research-plan.md). The graph and all 75 packets bind that same
+Design revision. They remain `planned_candidate` with implementation authority
+false. Existing [Design PR 25](https://github.com/IzuSharp/Korda-Design/pull/25)
+and [Plan PR 42](https://github.com/IzuSharp/Plan/pull/42) are the publication/review
+surfaces; neither is a product acceptance or a merge instruction.
+
+Design [Documentation CI 46774387988](https://github.com/IzuSharp/Korda-Design/actions/runs/46774387988)
+succeeded on that exact Design revision. Plan's publication checks are reported
+on its live PR; CI validates document structure and dependencies only.
+
+### What now has real evidence
+
+- Kotlin 2.4.21 at `9180ce6a7a7d3627f88b424717583f28ddca052d`: common/platform
+  source structure, 2,048 equal JVM/JS inputs and six adapted official tests.
+- dotnet/runtime 11.0.0 at `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: all 80
+  official LINQ Compile inputs build with unchanged algorithms into 1,462
+  MethodDefs / 1,436 IL bodies. Each of two CLR modes passes 55,298 comparisons
+  over the same 2,048 datasets. This full component was not executed in JS.
+- The unchanged C13 Producer refuses concrete primitive/string/array/value/provider
+  cases by profile. Its low batch rate cannot by itself refute the wider design;
+  removing checks without implementing semantics is not a remedy.
+- WebSharper source `2c2eb34d471747863c89b28f028bb514b538bbde`, compiler
+  11.0.0.781-preview.2: 345 official cases contain 328 passes and 17 known
+  differences; four of the latter are compile-fenced. Direct official Stack
+  source compilation fails, and two of four new async composites disagree.
+- The decisive ordinary SDK-reference DLL plus official Stack source executes
+  through one actual static IL-to-JS compiler: ten roots, 4,104 complete CLR/JS
+  observations equal, zero skips/missing/failures. Independent review confirms
+  a type-family provider, real imported algorithms and a generic runtime, with
+  37 distinct physical MethodDefs / 55 closed contexts. No Stack algorithm is
+  hidden in the runtime. Value copy/reference sharing, generic statics, type
+  identity, defaults/out locations, arrays, UTF-16 and seven errors are observed.
+
+The vertical probe is independent of C13/C03. Its per-root Node runs do not prove
+cross-output module linking; closed specialization does not prove generic sharing;
+external error observations do not prove catch/filter/finally lowering. Full
+async/Task, interface/virtual dispatch, Span/Memory, reflection, platform CoreLib,
+host semantics and measured performance remain implementation obligations.
+Earlier research keeps its actual component/compiler scope and is not upgraded
+to a unified integration pass. The existing mixed BCL union is unchanged.
+
+### Decisions a future owner must preserve
+
+Use official source components and JS partial/platform implementations; reuse
+compatible IL through the same compiler. Generate ordinary routes from component
+metadata while preserving exact logical identity, full signature and physical
+body provenance. Keep intrinsic/host contracts explicit. Reuse Roslyn Emit,
+canonical IR, verification and the existing backend; do not turn the temporary
+probe into a parallel production compiler. Implement shared mechanisms rather
+than treating ten thousand targets as ten thousand hand ports.
+
+If product work is separately authorized, the next useful gate is a canonical
+compiler/runtime integration of these providers with a whole component and
+ordinary consumers. Include the concrete await-order/cancellation failures and
+full value/ref/dispatch/closure accounting. No exact effort, completion percentage
+or future pass count has been established.
+
+**Stop here.** Do not resume exhaustive BCL research, all 75 task studies,
+React/npm or Full Stack merely because an older paragraph says to continue.
+This turn changes maintained Design/Plan documents only. No product commits,
+main merge, deployment or package release is authorized. Temporary tools,
+copied source, binaries and raw outputs stay outside the formal repositories;
+the Design record retains necessary facts, hashes and test/reproduction definitions.
+
+## Historical revision 3.38
+
+Earlier checkpoints below retain their historical scope and exact publication
+identities. Their continuation instructions are superseded by the stop above.
 
 ## Current automatic BCL batch and reusable-mechanism research
 

@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `1eac505f63a06b8e2c9e88fd025021d0a8a071af`; JS-C08/C09 v0.2.0,
+Design revision: `962282510ecb0123532a889b9d3d37c0a5b993a8`; JS-C08/C09 v0.2.0,
 `docs/korda-react/react-props.md`, `interop-bindings.md`, `typescript-sources.md`.
 
 

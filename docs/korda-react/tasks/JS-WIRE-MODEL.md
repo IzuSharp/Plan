@@ -1,6 +1,6 @@
 # JS-WIRE-MODEL — Extract a canonical Code First contract before consumer compilation
 
-Design baseline: [1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [962282510ecb0123532a889b9d3d37c0a5b993a8](https://github.com/IzuSharp/Korda-Design/tree/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design

@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 candidate contracts version 0.4.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`, target profile
+Implement JS-C05 candidate contracts version 0.4.0 from Design `962282510ecb0123532a889b9d3d37c0a5b993a8`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns

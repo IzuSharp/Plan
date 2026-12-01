@@ -1,9 +1,74 @@
 # Korda-React-01 research and delivery plan
 
-Status: round-three research active; remaining semantic and implementation gates open.
-Round-one delivery remains a preserved historical checkpoint. Product
-implementation is unstarted and remains unauthorized.
-Revision: 3.38. Date: 2026-12-01 (America/Los_Angeles).
+## Controlling outcome: scalable platform BCL route selected
+
+Revision **3.39**, 2026-12-01 (America/Los_Angeles). **The rapid feasibility
+campaign is complete and stopped.** A credible scalable architecture exists:
+official shared managed algorithms, a JS platform implementation of runtime
+contracts, and one static IL/IR route for libraries and ordinary C# assemblies.
+This is an architecture decision, not complete BCL or product acceptance.
+
+The final technical record is
+[`platform-bcl-feasibility-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react/platform-bcl-feasibility-round4.md)
+at Design `962282510ecb0123532a889b9d3d37c0a5b993a8`. It records fixed upstream revisions, exact
+counts, dependency observations, independent review, test definitions, executed
+artifact hashes, reproduction entry points and remaining limitations.
+
+Design [Documentation CI 46774387988](https://github.com/IzuSharp/Korda-Design/actions/runs/46774387988)
+succeeded at that exact commit. Documentation checks do not accept product behavior.
+
+### Decisive evidence and its limits
+
+| Evidence | Actual result | Boundary |
+|---|---|---|
+| Kotlin/JS common/platform architecture | 2,048 JVM/JS inputs equal; six adapted official binary-search tests pass on both | Kotlin precedent, not CLR semantic coverage |
+| Complete official LINQ source selection | 80 inputs; 1,462 MethodDefs / 1,436 IL bodies compile; two CLR modes each pass 55,298 assertions over 2,048 datasets | Complete component source reuse; no JS execution of this full candidate |
+| Unchanged C13 gates | Type 8/24, layout 1/7, signature 3/14 accepted; 14 CLR observations succeed | Overlapping boundary probes, not a full compiler run |
+| Mature WebSharper comparison | Official 345 cases: 328 equal and 17 known differences; direct Stack source rejected; two of four new async composites differ | No drop-in full-contract replacement demonstrated |
+| Shared-source/ordinary-assembly/static-JS bridge | Ten roots; 4,104 full CLR/JS observations equal; zero missing, skipped or different | New bounded probe, not existing C13/C03 integration |
+
+The final bridge compiles 37 distinct physical MethodDefs in 55 closed contexts:
+24/40 from official Stack/Enumerator and 13/15 from ordinary fixtures. A single
+type-family mapping redirects SDK references; dependency members are matched
+automatically. The runtime has no Stack algorithms. Mutable value copies retain
+internal reference aliases; defaults/out locations, resizing, generic static
+state, constructed identities, UTF-16 and seven exception roots are observed.
+The 4,104 calls are inputs, not 4,104 implemented methods. Independent review
+passed this bounded architecture-existence claim.
+
+### Implementation consequences
+
+Preserve Roslyn Emit, static IL, canonical IR, verification and the backend.
+Select source components and platform contracts before CoreCLR internals enter
+the reachable closure; generate ordinary member routes from provider artifacts.
+Do not make individual manual BCL ports or the C13 framework-only batch profile
+the scaling strategy. Retain the full 12,620-entry inventory, its 10,856
+method/accessor targets, unresolved joins and capability obligations. Do not add
+these heterogeneous experiments to the historical 529-key / 524-row BCL union.
+
+The remaining substantial work is common type/value/ref/dispatch semantics,
+parametric generics, source/provider identity, async/EH/Task integration, host
+contracts and performance. Previous mechanism research retains its original
+scope; the new probe does not retrospectively integrate it. No completion
+percentage, delivery date or future passing-method count is supported.
+
+### Stop and future implementation gate
+
+The current user instruction supersedes exhaustive continuation below. Do not
+continue per-member studies, all 75 task studies, React/npm or Full Stack for
+this decision. All 75 nodes remain `planned_candidate`; implementation authority
+remains false. Main merges, product commits and deployment are not authorized.
+
+When implementation is separately authorized, first integrate component/type-family
+providers and common runtime semantics with the canonical compiler. Validate a
+whole component plus ordinary consumers with actual dependency/branch accounting,
+including the retained completed-await and cancellation counterexamples. This
+does not authorize another architecture research campaign now.
+
+## Historical revision 3.38
+
+The following records retain their original findings and publication identities.
+Their active/next-work wording is historical and does not override the stop above.
 
 ## Twenty-seventh automatic BCL batch research increment
 

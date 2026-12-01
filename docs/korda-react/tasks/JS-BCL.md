@@ -9,12 +9,20 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `962282510ecb0123532a889b9d3d37c0a5b993a8`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
 implemented by their explicit semantic/shard owners; this is not a serial task
 to implement every BCL family in one directory.
+
+The controlling `platform-bcl-feasibility-round4.md` decision selects official
+shared-source components plus JS platform implementations and compatible IL.
+Generate ordinary member routes from component/type-family provider artifacts;
+retain separate logical managed identities and physical body provenance. Exact
+intrinsic/host contracts remain explicit. The original framework-only C13 batch
+profile is not the target library architecture, and per-member manifests do not
+require handwritten per-member implementation or compiler admission rules.
 
 Start after JS-FOUNDATION with actual frozen symbol/manifest/fixture contracts.
 Acceptance dependencies: JS-FRONTEND, JS-DECLARATIONS, JS-LOCATIONS, JS-NUMERICS,

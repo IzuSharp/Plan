@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `1eac505f63a06b8e2c9e88fd025021d0a8a071af`,
+Implement JS-C03/05 version 0.2.0 from Design `962282510ecb0123532a889b9d3d37c0a5b993a8`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary

@@ -6,10 +6,19 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at 1eac505f63a06b8e2c9e88fd025021d0a8a071af](https://github.com/IzuSharp/Korda-Design/tree/1eac505f63a06b8e2c9e88fd025021d0a8a071af/docs/korda-react),
+[IzuSharp/Korda-Design at 962282510ecb0123532a889b9d3d37c0a5b993a8](https://github.com/IzuSharp/Korda-Design/tree/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react),
 JS-C01–JS-C15 declaration candidate version 0.4.0; C07/C10 wire schemas 0.3 and C03 wire schema 0.2 retain their independent versions. Current operating-system scope is Linux only;
 other OS ports are not pending acceptance requirements. Do not substitute moving main or infer a product pass
 from these documents.
+
+The controlling route decision is the pinned Design's
+`platform-bcl-feasibility-round4.md`: shared official algorithms, JS platform
+contracts and one static IL/IR pipeline. The rapid feasibility campaign has
+stopped. The next separately authorized implementation should join component
+providers and ordinary assemblies to the canonical compiler/runtime, then test
+whole dependency slices. Do not resume the exhaustive research campaign or treat
+the temporary vertical probe as a second production compiler. Historical
+continuation wording does not override this decision.
 
 ## 1. Before any future product execution
 
