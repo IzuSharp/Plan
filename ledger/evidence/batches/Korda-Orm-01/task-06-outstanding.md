@@ -1,5 +1,7 @@
 # Task-06 outstanding precompiler work
 
+The integrated branch has **5,205 bound and 5,913 missing** at [4a550943](https://github.com/IzuSharp/Korda/commit/4a5509431e5e25b4212725e882a1098cd9067985). The #273 integration includes #266 and its exact consumer evidence. The open ORM PRs together carried another 2,081 distinct SQL identities at 02:13 CST. COVERAGE, FRONTEND, EMIT and BUILD remain open against their packet acceptance dependencies. [Family counts, four-profile split, Verify and SDK receipt](precompile-binding-work.md#accepted-scalar-predicate-and-cte-integration)
+
 At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
 The [517-signature join and mutation successor](precompile-binding-work.md#declared-join-paths-model-inspections-and-mutation-actions) passed all four databases from one 159-site Native AOT executable and the complete CLR/archived binding check. At 02:00 CST this staging candidate was outside the open-PR union.
