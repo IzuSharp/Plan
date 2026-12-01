@@ -1,10 +1,138 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.34, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.35, 2026-12-01 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed original C10 disposal component publication
+## Current reviewed explicit identity-tree publication
+
+Design [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react),
+tree `8824144c03439ed4f9183f0da110ad4b4503bf41`, publishes
+[`identity-tree-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react/identity-tree-round4.md)
+as the twenty-fourth reviewed increment. The preceding Plan is
+`08fc60ec25e02aed49898a99b51dbb49231016c8` (3.34), tree
+`ae5a820f30a4ef7827d9171110b940d75ef0b505`, successful document CI
+[46668723099](https://github.com/IzuSharp/Plan/actions/runs/46668723099).
+The exact Design head passes Documentation CI
+[46678645651](https://github.com/IzuSharp/Korda-Design/actions/runs/46678645651).
+Independent formal review
+`28232e84fcb249b51a4564360fb531b73979a08f3164369109ac890fba6a0ca4`
+passes 1,048 assertions over 157 assets; the final seven-check append confirmation
+is `7d3d937d44eef7d1c5628b3ac28780c327b53f6425015b51446a937816fd000b`.
+These completed document gates do not authorize product work.
+
+All 77 normative Markdown files retain their existing paths. Twelve owner
+packets append identity-specific obligations; 65 files change only the
+current Design pin. The graph changes only design.commit. All 75 planned
+candidates, false implementation authorization and 74/438/506/20 topology
+remain intact. The maintained BCL ledger stays 529 keys / 524 rows.
+
+### Completed codec and source evidence
+
+The exact private scalar is compact ASCII JSON `[1,"u16hex",node]`.
+TextAtom stores unchanged UTF-16 code units once; FrameNode stores explicit
+ordered structural children. Module keys contain six text atoms, symbol
+references two child frames. Ordinary names that resemble `F1:` or JSON
+remain text. Only declared child positions call the complete bounded decoder;
+no prefix guessing, normalization, hash-only identity or old-C03 rewriting
+supplies metadata authority.
+
+The separately authored first prototype compile/CLR/JS executions pass 27
+vectors with 784 assertions per implementation and 505 unchanged input pins.
+Nine metadata recipes include five real physical keys. All six relationships,
+17-by-17 UTF-16 ordinal pairs and full decoded trees agree. The long
+constructor scalar changes from 225,602 units to 2,578 ASCII bytes while
+retaining 58 nodes, sixteen frames, 42 atoms and 552 text units. Independent
+raw review is `47c625a02f4ef904bcc35642b7a1947795e661736638fc5c12521fa4d0593d32`.
+
+The isolated tenth core uses private bundle/proof `10-identity-tree` with
+unchanged `c10-dispose-01` profile and public Contracts 0.4.0 / C03 0.2.
+Protocol/Producer/Verifier rebuild exact metadata identities independently;
+runtime descriptors, slots and method contexts retain explicit full child
+keys. Source findings and fixes remain recorded before execution. In
+particular, Consumer's proof whitelist now includes exactly the new sixth
+Protocol source, IdentityCodec.cs, with all original trust checks intact.
+
+The integrated source gates are `3f542d3bde9b8b0b51ee2c30f8d4fe15b73a0c7bd79d97ec9f0b59b33d0ef5ef` for the compiler,
+`37673e692ccc2572940aa9e94e6a7a1a880be8cb74b4bdcb1a9b500b7e22cf3a`
+for Runtime/Consumer/driver, and
+`00983820d0bc53affdf838db03cb2a7a97b09ccd7d2ad87dde8af45af8ab3815`
+for root's new runner delta. The old runner's full semantics retain their
+separate independent `06dfeb8e4ad356e18fc1e7967979b6fa3d0dc3576235f2c8d959abb6745739df` authority; its author does not self-certify
+them through this increment. Full immutable source-gate identities are
+recorded in the research plan and Design article.
+
+### Actual affected pipeline gates
+
+Retain the original C10 PE, MVID, three entry roots and five original bodies /
+310 IL bytes. Reuse the same five Dispose definitions and the completed
+same-PE CLR reference. There are zero new business definitions and zero new
+CLR reference executions. This is an affected identity/linking/publication
+validation, not another accepted input family or added BCL coverage.
+
+New Producer and Verifier each pass on the first invocation, preserving
+1,070 and 1,077 input pins. Independent admission review
+`3dbb9646745c6fc07bfad515486448d9c9f2f18cd8b896bc9ba1fd26fed502ad`
+binds all seventy full identities, 1,747 occurrences, fifteen helper contexts
+and the unchanged physical graph. Independent actual compiler build closure
+is `f362388975b7821c7629d256fe04e52a6eb36946c6b4993fe49e7c3ae8c29c3d`;
+its two Producer warnings and one informational diagnostic are retained.
+
+Consumer and both target formats also pass on their first invocation. Each
+format completes five rows, 902 definition comparisons, 902 CLR comparisons
+and sixty runtime invariants. The 55 external entries, 72 managed-body
+entries, 95 helper entries, 140 typed field reads and 35 original getter
+calls match the retained definition. Fourteen helper roles are entered;
+SetStateMachine is imported but unentered. The 39 async and 51 EH events,
+two box captures/resumes/releases and all final snapshots agree; all 42
+non-Format raw values match between the two formats. There are no new
+business-input definitions, CLR references, stage failures or retries.
+
+Independent generated gate
+`dd93e3e2873348594f6676db1aa770790ac87815fa1206f392f94671a2ec57cd`
+joins 158,999 behavior/publication/serialization assertions plus 5,652
+aggregate records over 1,714 unique assets. These are passive review
+records, not workload counts. The separately authored behavior authority is
+`1e4828acc774bce728fc70e66bf2c48e5e87b7f6d904d66f305ad187ebe7e132`,
+and publication/loader authority is
+`25b4dfc33f85f71a41b02e7b02d42cf9fcb4fef2fbeed95131c54a2a43a4606c`.
+The latter excludes this reviewer's authored old runner semantics. Consumer
+loads twelve exact ESM disk/returned-source byte pairs and one CommonJS
+disk-only file with source=null; each target loads five exact ESM pairs.
+The eleven-package / 165-file declared closure remains separate. Full
+lexical and literal comparisons are recorded without claiming a new AST parse.
+The exact Design publication, successful CI and independent formal/append
+gates are complete and pinned above.
+
+### Exact bytes and next work
+
+The actual new canonical has 2,338,627 bytes, compared with 48,302,603 before:
+a reduction of 45,963,976 bytes, or 95.158383%. Independent serialization
+review `0cf528440298197f35cda34877538e8a965dc40abcee872cd87a67a874513f7a`
+reconstructs all token spans and exact full-string old/new correspondences.
+The 1,747 canonical occurrences and seventy distinct values are unchanged.
+Their actual quoted tokens occupy 1,491,200 bytes; 1,439,403 bytes belong to
+occurrences beyond the first. The largest scalar's 2,578 bytes become 3,010
+outer JSON token bytes, with 430 escape bytes plus two quotes. Keep these
+overlapping measures separate. Generated-file and publication measurements:
+ordinary modules total 561,594 bytes and compact modules total 532,217.
+The seven publication files, which include both formats, change from
+72,732,569 to 1,726,383 bytes, saving 71,006,186 bytes / 97.626396%.
+Runtime is 91,382 bytes, identity is 6,036, manifest is 535,154, and the
+separate proof is 7,893. The research plan retains the complete old/new
+per-file table; the two-format aggregate is not a one-format download size.
+
+These are file and token sizes, not runtime, memory, allocation, collection
+or compression results. Retain Task-backed/token-zero async scope and the
+existing exact copy/ref/MethodImpl rules. ReadAsync, Memory/Span byte storage,
+class-owned field addresses, full BCL algorithms, general context/scheduling,
+source-backed tasks and the paused generic lane remain separate. New physical
+mapping and affected result gates do not expand the historical member ledger.
+Only maintained prose, contracts, exact definitions and concise results enter
+formal documentation; scratch experiment code, complete harnesses, raw logs,
+binaries and receipts remain outside both repositories.
+
+## Twenty-third reviewed original C10 disposal component publication (historical)
 
 Design [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react),
 tree `30ec046498848952209bd1a374e9920827cbe420`, publishes

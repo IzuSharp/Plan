@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
+Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -596,6 +596,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 Keep original nested state-machine owner identity and all open/closed generic contexts exact across metadata, admitted keys and generated descriptors. Start and AwaitUnsafe use the physical generic constraints to supply the exact IAsyncStateMachine owner; the two MethodImpl pairs determine MoveNext/SetStateMachine dispatch. A diagnostic type or method name cannot substitute for that authority. Runtime calls must match the admitted closed member context, not only the open MethodDef.
 
 The same controlled host carrier implements the explicitly branded source enumerable/enumerator identities; its readonly source reference is checked throughout the five modes. Runtime-owned Task and exception references retain exact private identities. Partial opaque exception headers remain their existing verified scope, separate from complete physical interface declarations. F08 repairs that precise interface-validation route without admitting arbitrary interface/delegate/native targets. Seven value and twenty reference policies, fifteen mappings and fourteen exercised roles remain separate static/dynamic counts; general variance, interface implementations and closed-generic dispatch acceptance are still open.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Construct closed runtime type keys and member-context keys from explicit child frames. Preserve lowercase runtime primitive and uppercase physical Primitive as different domains. Actual defining module, nominal key, ordered type arguments, ordered method arguments and exact slot/MethodImpl identities remain distinct; metadata display names do not authorize binding. A text delimiter inside a context key cannot be confused with a structural argument.
+
+Known canonical positions must pass the full bounded decoder and exact spelling checks before interning. Preserve the full scalar alongside its hash. Join the new physical header identities, Consumer descriptors, Runtime registration and admitted helper contexts under the same private version. Identity migration alone adds no generic dictionary, interface dispatch or runtime substitution coverage; the existing component needs its separate new admission and affected execution gates.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

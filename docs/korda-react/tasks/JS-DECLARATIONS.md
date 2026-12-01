@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
+Implement proposed declaration contracts 0.4.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -143,6 +143,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 Retain the exact original constructor, instance DisposeAsync and get_CanRead entry selection by pinned PE, MVID, MethodDef and full signature. The five-body closure also includes the actual synthesized MoveNext and SetStateMachine. Preserve nested declaring-owner identity, complete physical field order, readonly flags, optional/default parameter metadata, actual generic constraints, MethodImpl pairs and execution attributes. Seven CoreLib value families and the original state-machine value remain distinct from twenty partial runtime-owned reference policies.
 
 Bodyless interface slots retain MetadataImport and Binary=null, independently joined to their unique physical zero-RVA MethodDefs. The precise empty readonly Sequential/Pack0 VoidTaskResult alone retains DeclaredSize1; this is a metadata fact with no host byte-layout claim. Keep the F01/F04/F05/F06 corrections and the exact `<Module>`/interface routing fixes visible. Declared fields, interfaces or methods are not automatic executable coverage, and public Contracts remain unchanged.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Preserve exact UTF-16 metadata names as TextAtoms and declaring-type ownership as explicit FrameNode children. Type, NestedType, Field and Method keys keep their existing schemas, generic arity, calling convention, signature and static/instance distinctions. Text resembling F1 or JSON is still literal text. A digest accompanies the complete canonical identity and never replaces it. The public Canonical/Sha256 SymbolKey shape is unchanged.
+
+The finite prototype reconstructs nine metadata recipes and binds five to real physical keys, including the nested Dispose state machine and the long constructor. A future declaration/import acceptance must derive keys from the actual PE and preserve exact physical owner/module identity, rather than relabeling old C03 strings. Different internal sorting/ordinals require an explicit full-identity correspondence. This increment changes no declaration coverage, value layout, optional metadata or public ownership contract.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

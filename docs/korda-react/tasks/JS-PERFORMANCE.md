@@ -1,6 +1,6 @@
 # JS-PERFORMANCE — Measure attributable compiler, runtime, React and client costs
 
-Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -95,6 +95,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The accepted canonical is 48,302,603 bytes. Passive raw-byte analysis assigns 47,455,215 bytes (98.245668%) to complete Canonical identity string tokens: 1,747 occurrences and seventy unique exact values. Repeated occurrences beyond the first contribute 45,895,273 bytes (95.016149%). The largest constructor identity is 225,602 payload bytes, recoded through five UTF-16 hex-frame levels and repeated sixty times. Dependency/origin section totals overlap this classification; do not add them.
 
 Actual ordinary/compact modules total 27,540,321 / 27,510,944 bytes; runtime, identity and manifest are 91,115 / 784 / 17,589,405. This is file-size attribution, with no benchmark, compression/re-encoding result, process memory or private-copy/allocation measurement. Future private identity representation work must preserve exact ordinal strings, nested owners, closed generic contexts, deterministic output and raw-PE authority across all layers. A digest-only equality shortcut is not equivalent. This evidence does not authorize a performance campaign, change frozen inputs or meet existing timing/GC budgets.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Record serialized file bytes separately from runtime performance. The actual accepted canonical changes from 48,302,603 to 2,338,627 bytes, a reduction of 45,963,976 bytes / 95.158383%, under an explicitly new private version and source/semantic hashes. All 1,747 canonical occurrences and seventy full identities preserve their exact old/new correspondence. Actual canonical quoted tokens occupy 1,491,200 bytes; 1,439,403 bytes are occurrences beyond the first. Those counts overlap and cannot be added.
+
+The constructor scalar has 2,578 ASCII bytes and a 3,010-byte actual outer JSON token: two quotes plus 430 escape bytes; sixty occurrences total 180,600 bytes. Distinguish this actual escaping from heap size. Generated files and manifest/runtime/identity/package totals require separate exact file pins and measured byte tables. No time, memory, allocation, GC, throughput, latency or compression result follows from the scalar/transport reductions, and no product performance acceptance is implied.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

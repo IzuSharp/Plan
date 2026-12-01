@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
+Implement JS-C03/05 version 0.2.0 from Design `d003889654f7d1ff7260bee585b6fef576c13740`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -202,6 +202,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The original component now joins nested mixed values, reference identity and typed ref locations through actual CLR and both generated formats. Runtime fieldwise slots recursively copy value fields while preserving reference fields. Preserve the existing all-Int32 buffer path as its own representation and keep physical layout metadata separate from host storage. Exact VoidTaskResult Size1 remains the narrowly checked empty logical value, without a general explicit-size or address promise.
 
 The accepted C03 has twelve copy-required loads, 23 copy-required stores, two explicit copies and three ref arguments. Those are static requirements, not dynamic private-copy or allocation counts. Original constructor token copies, ValueTask return copies and builder/awaiter/state locations must retain single evaluation and actual ownership. The current reset uses local initobj plus class stfld; class-owned ldflda is not covered. On suspension the builder Task must exist before copying state, and completion releases the retained location. Five complete field/backing observations give finite separation evidence without accepting general Memory/Span, unsafe aliasing or layout semantics.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Preserve the actual field-symbol plus constructed-owner identity when deriving slot keys: both are explicit children, and the field-role tag remains text. Class-field plans and general field locations must produce the same complete slot identity. This representational change must leave typed location permissions, readonly writes, recursive mixed-value copies and reference identity unchanged.
+
+The affected C10 test retains the original current-value reset, copied constructor token/ValueTasks, Struct-owned addresses and builder/state/awaiter ref locations. Identity size reductions are not evidence of fewer copies, allocations or retained objects. No class-owned ldflda, arbitrary byte layout, Unsafe alias, Memory/Span copy or new location lifetime is added. The same physical metadata exception for empty readonly VoidTaskResult remains exact and logical, not a host-size claim.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

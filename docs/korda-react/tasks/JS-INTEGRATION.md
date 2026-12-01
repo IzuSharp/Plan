@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -206,6 +206,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The same retained original PE now reaches one new CLR reference, one Producer, three separately retained Verifier attempts, one consumer and first ordinary/compact target processes for the five Dispose definitions. The accepted canonical is unchanged from the first Producer. Exact constructor/instance/getter roots and original synthesized bodies replace no business code. Core nine is isolated; old core eight and earlier acceptance remain frozen. No original ReadAsync, HTTP, serializer, React or whole-BCL path is executed by this component.
 
 Each generated process uses one Runtime across all five cases and records 55 external calls, 72 original body entries and 95 helper entries. The complete field/state/exception observations and the 39 async / 51 EH event chains connect original metadata, typed runtime substitutions and static emitted bodies. Fifteen mapped members include an unentered SetStateMachine role; five emitted bodies include its unentered body. Keep this finite component result separate from later full-stack composition and the unchanged 529-key / 524-row member ledger. No paused generic route or product task is resumed.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Treat this as an affected identity/publication validation of the same original C10 component. Preserve original PE/MVID, constructor/Dispose/CanRead selectors, five original bodies / 310 IL bytes, exact BCL member contexts, copied values, MethodImpl dispatch and retained five-mode definition/reference pair. Compile the new isolated components from reviewed sources, import the original PE afresh, verify independently, then publish and execute both formats only after their actual gates.
+
+There are zero new business definitions and zero new CLR reference executions. The existing core9 result remains immutable, and the new result must not inherit its execution label merely because the input is unchanged. Match exact proof, package/Runtime/identity sources, actual loader bytes and observations under the new private version. This adds no HTTP, React, serializer, ReadAsync, general BCL or source-backed-task acceptance, and awards no additional historical member-union credit.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

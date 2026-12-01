@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`0c17e506623f432a5990da1d5de8e8d823bd7fc5`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`d003889654f7d1ff7260bee585b6fef576c13740`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -271,6 +271,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The first consumer emits two ordinary modules, two compact modules, runtime, identity and manifest from the independently accepted canonical/proof, without opening a target PE or executing a managed input. Complete ordinary/compact token streams agree under bounded lexical normalization; runtime fidelity is checked after exact recipe substitutions and six individually justified redundant grouping removals. Required grouping remains, and identity.mjs is byte-for-byte the sealed source. Preserve these checks without treating arbitrary token omission as equivalence.
 
 The declared Babel closure is eleven packages / 165 content files. Each target actually loads five ESM files, with both disk and loader-returned source hashes. Consumer loads twelve such ESM files and one CommonJS jsesc file whose loader returns source=null; that file has disk identity only. Keep complete resolve edges, declared dependency inventory and actual loaded bytes distinct. The actual module/runtime/manifest sizes are serialization facts, not execution-speed or memory measurements. No public emitter contract or new code-obfuscation/optimization result is introduced.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Bind the new private recipe to exact current Consumer, Runtime template, pure identity source, compiler/proof sources, package lock and executable. The pre-execution F01 finding demonstrates the cross-layer obligation: a new codec source present in Verifier proof must also appear in Consumer's exact trusted source-role list. Add the actual file without weakening role/path/hash/uniqueness/count checks; preserve the earlier source and finding.
+
+Publish the identity module byte-for-byte from its reviewed source and join all module descriptors to the accepted C03/proof. Validate both complete ordinary/compact lexical streams, exact runtime recipe substitutions and narrowly explained formatting differences. Keep declared installed package closure separate from actually loaded ESM/CJS bytes, and retain source=null limits for CommonJS. New publication and loader results need their own actual receipts; preceding output hashes or source-only gates cannot fill that obligation.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

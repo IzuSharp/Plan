@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [0c17e506623f432a5990da1d5de8e8d823bd7fc5](https://github.com/IzuSharp/Korda-Design/tree/0c17e506623f432a5990da1d5de8e8d823bd7fc5/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [d003889654f7d1ff7260bee585b6fef576c13740](https://github.com/IzuSharp/Korda-Design/tree/d003889654f7d1ff7260bee585b6fef576c13740/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -230,6 +230,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 Keep the five mode definitions, three Dispose calls and seven snapshots per case fixed before execution. Same-PE CLR contributes 902 comparisons, 140 field reads and 35 actual original getter calls. Each generated format independently checks 902 definition comparisons, 902 CLR comparisons and sixty runtime invariants. Complete rows, recursive comparison records, backing contents, exception identity, ordered host operations, cumulative snapshots and the cross-row before/after chain are required; totals or return values alone are insufficient.
 
 Separate actual admission failures from reader corrections and negative controls. F01–F06 are source findings; first Verifier INTERNAL_EXCEPTION and second PROFILE_UNSUPPORTED / UNDECLARED_NOMINAL_DELEGATE are normal-input failures, retained before third-attempt acceptance. Producer is not replayed. Keep the independent native/admission/generated reports and reviewer-author boundaries explicit: publication/loader review by the runner author does not independently approve runner semantics. Final generated review has 65,039 passive checks / 1,385 unique assets, which are review counts, not additional workload coverage. Preserve consumer CommonJS source=null and unmeasured allocation/context/cancellation boundaries.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Keep the actual prototype evidence separate from the integrated pipeline: first compile plus first CLR/JS codec processes, 505 unchanged input pins, 27 complete rows, nine metadata recipes, five real physical keys, six relations, 289 UTF-16 ordinal pairs and 784 assertions per implementation. Compare complete decoded trees, canonical bytes, public scalar records, shape counts and actual argv/source-to-binary/loader provenance. Do not turn finite source limits into unexecuted malformed-case coverage.
+
+New admission and target results require separate independently reviewed receipts. Preserve the source-only whitelist finding and any real stage failure with their exact boundaries. Reuse the five existing C10 definitions and original CLR reference without adding definitions or replaying CLR. The reviewer who authored the old runner inherits another author's full-source authority and only independently reviews the separately authored new delta. Passive reader fixes do not count as product failures or negative controls.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

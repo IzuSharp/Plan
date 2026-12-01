@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `d003889654f7d1ff7260bee585b6fef576c13740`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -529,6 +529,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 Preserve the existing public C03 model for the original five-body component: two modules, 73 type records, eighteen fields, 22 method headers, 351 expressions, 115 recursive statements and 619 recomputed dependency contents. CoreLib contributes seventeen headers with no imported bodies. Physical actual IL provenance and bodyless MetadataImport provenance have different truthful representations; neither is fabricated to satisfy the other. The original catch, ref arguments, copies, captures, MethodImpls and helper closed contexts must remain independently reconstructible.
 
 One Producer output is reused across all three normal Verifier attempts and is byte-identical to the accepted 48,302,603-byte canonical. Preserve F01–F08 and distinguish capability declarations from merely retained older source. Canonical identity tokens account for 98.245668% of this file, with 95.016149% attributable to repeated occurrences beyond the first. This is a measured private-encoding problem, not authorization to alter public records or equate hashes with exact keys. Future codec work must preserve ordinal UTF-16 identity, nested owners, closed arguments, deterministic serialization and physical PE joins in every layer.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Keep the existing public C03 and Canonical/Sha256 record shapes. Version private canonical content, bundle/proof identifiers, dependent semantic hashes and source provenance explicitly. The chosen tree scalar is compact ASCII JSON with a version/encoding envelope, frame nodes and exact UTF-16 hex atoms. Text and child APIs are distinct; only declared child positions may decode an existing scalar.
+
+Require complete deterministic serialization and full equality, rather than using a hash or text prefix as identity. Recompute dependent semantic/catalog hashes from the new accepted data. Preserve the physical PE/MVID/token/signature authority and explain any legitimate numeric-ID reordering. The source proof must list all actual Protocol sources, including the codec file; Consumer role/path/hash/count checks must agree. Public schema checks, source gates, independent actual admission and affected execution remain separate evidence layers.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

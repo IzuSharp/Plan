@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `d003889654f7d1ff7260bee585b6fef576c13740`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -214,6 +214,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The actual ordinary/compact outputs execute original constructor, DisposeAsync, getter and synthesized MoveNext operations. Keep value versus Location category, full mixed-field policy, readonly writes, exact by-ref arguments, runtime helper context and MethodImpl-based call selection visible to the typed backend. The original control-flow branches and single catch govern business behavior; a helper may provide a general builder/awaiter/source operation but may not compute the C10 result from its case mode.
 
 Five complete definitions in one Runtime per format enter the original bodies 72 times and mapped helpers 95 times, with two real pending resumptions. The Task-before-state-copy rule and exact context/interface owner must survive emission. Explicit static copy counts do not account for all runtime private operations. Broader filter/finally/native support retained in source is not accepted by this component profile; ReadAsync loops and class-owned addresses are also outside this result. Continue to require a faithful physical-to-public projection before lowering new shapes.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Read known Type/NestedType/Field/Method keys through their declared structural schemas: atoms remain exact strings, owners and signatures remain child frames. Feed printed literals through the existing string-literal emitter, preserving the ASCII canonical string and its outer JSON/JS escaping. Do not parse metadata text merely because it looks framed. The published identity module stays pure and has no prototype diagnostic crypto or harness metadata builder dependency.
+
+Preserve all existing statement, value-copy, field-location, MethodImpl, ref and async/EH lowering semantics while the embedded identities change. Ordinary/compact source comparison uses complete bounded lexical streams and actual literal descriptors when no AST artifact was saved; it must not be advertised as a new AST parse. Fresh actual target execution is separately required for the affected component. This identity increment supplies no new language lowering or code-generation family.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.

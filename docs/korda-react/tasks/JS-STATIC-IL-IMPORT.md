@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `0c17e506623f432a5990da1d5de8e8d823bd7fc5`.
+Implement the proposed 0.4.0 declaration contracts from Design `d003889654f7d1ff7260bee585b6fef576c13740`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -523,6 +523,18 @@ component, completed independent evidence and remaining acceptance boundaries.
 The exact original closure is c1/c3/c5/f8/f9: five bodies, 310 IL bytes and 115 physical instructions, from three constructor/instance/getter roots. Import the original MoveNext branches, actual await/resume and typed catch/leave structure rather than a hand-produced async body. Its sole try is [14,167), handler [167,192); this component has no switch or backward branch. The original MethodSpecs supply real closed builder/state/awaiter arguments, and MethodImpl rows select the actual state-machine bodies.
 
 Independent admission projects every instruction into 351 reachable expressions and 115 recursive statements. Preserve stack captures, dup sharing, readonly constructor stores, struct-owned field addresses, receiver null checks and exact origin tokens/offsets. Five emitted bodies include SetStateMachine with zero actual entries in these cases. Broader old importer source is not inherited profile acceptance; ReadAsync, class-owned ldflda and loop projection require their own later work. F07/F08 are real normal-input Verifier failures, not negative-test coverage.
+
+This appends research evidence and existing acceptance obligations only. Public
+declarations, task status, dependency edges and product authorization remain unchanged.
+
+## Fourth-round explicit identity-tree representation
+
+Design `identity-tree-round4.md` records exact structural identities,
+completed codec and affected-component evidence, and remaining acceptance gates.
+
+Derive the new identities during a fresh import of the same pinned PE and metadata universe. Explicitly classify owners, signatures, generic arguments and byref terms as structural children, and metadata names/arity/convention tags as text. Remove ambiguous all-string framing entry points so a missed callsite cannot silently wrap an already canonical child as text. The independent Verifier must reconstruct the same identities directly from physical metadata.
+
+The retained C10 roots remain the original constructor, Dispose and CanRead; their closure remains five bodies / 310 IL bytes. Preserve actual MethodDef/raw signatures, bodyless MethodDef provenance, nested owners, real MethodSpecs, MethodImpl and IL projection. Old accepted C03 is a comparison source, not new compiler input. Any reordered public numeric IDs must be compared through full reconstructed identities. This adds no ReadAsync, backward-branch or malformed-input coverage.
 
 This appends research evidence and existing acceptance obligations only. Public
 declarations, task status, dependency edges and product authorization remain unchanged.
