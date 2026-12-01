@@ -30,6 +30,10 @@ The [temporal and aggregate worklist](precompile-binding-work.md#structural-temp
 
 The [structural DDL batch and 23:10 signature balance](precompile-binding-work.md#structural-ddl-builders) track #272. [Korda #271](https://github.com/IzuSharp/Korda/pull/271) supplies the PCB-22 output validation candidate. Three malformed output shapes reported ORMPC018 through actual MSBuild and preserved all original and external fixture files, the last accepted Compile list, generation pointer, inventory, hashes and timestamps. The selected failures worker and [GitHub Verify](https://github.com/IzuSharp/Korda/actions/runs/46675585928/job/142745479235) passed. Product #271 integrated at `d9648d0e62fc7508e4d101443f500fb6da437a08`.
 
+## Guarded updates and deletes
+
+The candidate adds 91 UPDATE and 42 DELETE compiler signatures, with four-profile controls for guarded writes and fixed row assignments. [Exact candidate, verification and remaining scope](precompile-binding-work.md#guarded-update-and-delete-compilation)
+
 ## Conditional mutation predicates
 
 The candidate compiles 24 INSERT and 22 MERGE predicate signatures and keeps their profile and target-scope restrictions. [Product commit, four-profile verification and remaining M01/M04 scope](precompile-binding-work.md#conditional-insert-and-merge-predicates)
