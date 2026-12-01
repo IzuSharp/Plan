@@ -18,6 +18,22 @@ The partition assigns each missing identity once. Across the input, 59 missing i
 | R01–R03 and X01–X05 | 60 | 13 | [Korda #232](https://github.com/IzuSharp/Korda/pull/232) integrated at `fdc32882` after [Verify](https://github.com/IzuSharp/Korda/actions/runs/46638999159/job/142637437843). It supports the first X01 field-based command, with an exact profile, static text and ordered Int32 fields. [Korda #240](https://github.com/IzuSharp/Korda/pull/240) integrated at `2bdd7460` after [Verify](https://github.com/IzuSharp/Korda/actions/runs/46639007369/job/142637644574). Its two template-part identities cover expanded typed field witnesses and zero holes, with all four native driver comparisons. The declared query/result wrappers and remaining part shapes are open. Keep procedure transport and OUT/INOUT checks with the Raw/driver owner. Retain the unsupported and source-boundary dispositions. |
 | **Total** | **8,876** | **1,834** | **10,710 distinct missing CLR identities** |
 
+## Scalar type, pattern and conditional compilation
+
+Candidate `8a6ee802d212f907f634e63d9e6bba821f2f5965` extends the existing Boolean and scalar-cast stack. The new tranche adds 208 distinct SQL method identities. The candidate catalogue reports 710 bound and 10,408 open of 11,118. The integration snapshot above still governs acceptance. [Product and package evidence](https://github.com/IzuSharp/Korda/pull/263)
+
+| Family | New identities | Verified behavior |
+| --- | ---: | --- |
+| A01 | 33 | Known descriptor tests and constant length, precision, scale and nullability. Invalid facets and application-owned descriptors retain their diagnostics. |
+| A02 | 4 | Nullable Int64 and Decimal Value/Literal constructors. Four Int32/Double constructors shared with the numeric candidate are excluded. |
+| A03 | 4 | Inspect or replace a CAST field or type while preserving the original argument evaluation and validation. |
+| A06 | 64 | Character predicates, fixed quantified forms, model replacements and structural escape folding. Four-profile SQL includes capability rejections and the NULL result. Shared ANY/ALL wrappers are counted in the row-query tranche. |
+| A07 | 103 | 34 fixed conditional calls and 69 staged CASE, CHOOSE and DECODE identities. Reordered named arguments, captures from unused SQL branches and empty scalar subqueries retain their C# and SQL behavior. |
+
+The private Korda.Orm archive SHA256 is `b9ea7593a413228515e4879c791c72e65676fffb6ffab071a6c246281aeea38f`. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 ran the same Linux x64 Native AOT executable with dynamic code disabled. Five sites generated eight profile templates each. The engines returned the expected values for the decimal-scale predicate, staged CASE, quantified LIKE, nullable NULLIF and replaced CAST operand. C# callbacks retained their order. The compiled path allocated zero runtime parameter slots and the ordinary path allocated ten. [Compiler and exact archive](https://github.com/IzuSharp/Korda/pull/263)
+
+A second private archive at `d427719c` isolated a MariaDB result conversion for `CAST(3 AS SIGNED)` requested as Int64. The PostgreSQL, SQLite and MySQL cases succeeded. The numeric and driver owners share a bounded MariaDB signed Int64 reader for arithmetic and integer-literal casts. Both MySQL-family managed runs passed the narrow, maximum and derived CAST cases on that fix. Recheck the original archive case on the integrated compiler and driver. Keep the 26 A03 query result coercions, runtime parameter handles, binary patterns, remaining conditional models and application-defined metadata on the worklist. [Original consumer and follow-up](https://github.com/IzuSharp/Korda/pull/263)
+
 ## Fixed numeric, bitwise and character functions
 
 [Korda #266](https://github.com/IzuSharp/Korda/pull/266) adds 446 distinct CLR identities in one candidate. They comprise 442 fixed E01/E02/E03 overloads and four A02 Value/Literal methods for nullable Int32 and Double. The strict compiler report at `830e3e5361ddec285c7a8333275962a0b9085390` counts 850 of 11,118, leaving 10,268 on that candidate. The host resolved all 11,118 signatures against real assemblies and compared 656 source spellings on four profiles, including physical parameter order, result type and capability refusals. The producer now returns a signed MySQL-family WIDTH_BUCKET value for the checked Int32 reader. Both native driver suites cover values, NULL and overflow.

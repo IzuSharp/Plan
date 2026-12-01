@@ -35,6 +35,8 @@ Product integration `8c843bebc5f88b444725528ffdcc0ff26821718f` extends the ordin
 
 SQLite CurrentInstant integrated at `149e8d91`. The scalar and provider fixtures verified canonical UTC text, whole-second precision and typed comparisons with stored instants. The remaining profile cells are listed in the [Task-04 catalogue](task-03-05-outstanding.md). [Product](https://github.com/IzuSharp/Korda/pull/188) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46625204009/job/142617374750)
 
+The A06 candidate also restores ordinary rendering for character LIKE predicates with a structural escape. The corresponding compiler tests check the same positive templates and profile-specific rejections across all four catalogues. Binary patterns and parameter-handle lifetimes require separate checks. [Ordinary and compiled character predicates](https://github.com/IzuSharp/Korda/pull/263) · [Signature and package evidence](precompile-binding-work.md#scalar-type-pattern-and-conditional-compilation)
+
 ### Reconcile the full source and profile inventories
 
 The pinned [family files](https://github.com/IzuSharp/Korda/tree/a1e051db626dbd7493527ca60ad7235768e1ea7a/src/Orm/Language/Catalog/operations) cover 62 families, 2,966 operations and 15,326 upstream declaration rows. All **11,832** rows with disposition `required-planned` already name at least one C# method. For each row, check the declared jOOQ overload, its CLR carrier/overload mapping, semantic implementation, profile behavior and compiler binding against the corresponding family contract. The compiler has its own denominator of **11,118 distinct CLR signatures**. Either inventory can map multiple rows to one operation.
