@@ -73,6 +73,8 @@ The [Boolean candidate](https://github.com/IzuSharp/Korda/pull/234) at `19ee7e11
 
 The [UUID candidate](https://github.com/IzuSharp/Korda/pull/241) at `89a88b3bdf81feb53ca5cc5f2263004563fc5a42` preserved SQL NULL, a supplied UUID and `Guid.Empty` through a CTE on MySQL 8.4.11 and MariaDB 11.8.10. The Linux x64 Native AOT driver fixtures verified a bounded 36-character varying wire on both engines and rejected an untyped projection of that physical field with `KORM-MAP-002`. Product integration is pending.
 
+The [temporal VALUES candidate](https://github.com/IzuSharp/Korda/pull/248) at `82c257970a3e1a326717a99f4351a8c870d51e8f` preserved UTC instants at microsecond precision and signed elapsed durations on MySQL 8.4.11 and MariaDB 11.8.10. The Native AOT suites checked a first-row SQL NULL, the earliest supported instant, zero and a negative duration larger than 48 hours through a CTE. In literal-only rows the engines reported DATETIME and signed BIGINT. The fixture exposed a missing MariaDB UTC timestamp literal encoder and verified the lower range rejection after its repair. Product integration is pending.
+
 ### PostgreSQL closed codec candidates
 
 Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. Integration is pending for the rows below. The eight generic `pg-type.* / default` entries still require a per-identity closed codec or documented unsupported behavior.
