@@ -42,6 +42,18 @@ The table lists all 58 families with a missing signature. Each pair gives the nu
 
 The separate jOOQ inventory at [3.21.10](https://github.com/jOOQ/jOOQ/commit/3c58109e7ab69772de75e640852935ee7e284177) counted 15,326 Java signatures, including 11,832 with the source disposition `required-planned`. See the [language node record](task-01-02-outstanding.md) for its mappings and the conditions needed to accept them.
 
+## Integration and open pull requests
+
+The 2026-12-01 22:13 UTC+08 snapshot uses the 11,118 catalogue identities at [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c). Of the 44 open product pull requests targeting `korda-orm`, 27 contained at least one additional identity. Changes present only in local branches count as outstanding.
+
+| Catalogue coverage | All signatures | Of the 8,876 missing on integration with a four-profile route |
+| --- | ---: | ---: |
+| Bound on the integration branch | 408 | — |
+| Additional distinct signatures submitted in open pull requests | 3,137 | 3,117 |
+| Absent from integration and every open pull request | **7,573** | **5,759** |
+
+The union of [#267 at `96af10df`](https://github.com/IzuSharp/Korda/commit/96af10df2c4d64fbfcf12ae332a65b46db042a3e), [#266 at `2ae68d38`](https://github.com/IzuSharp/Korda/commit/2ae68d389af59edb711dadb16c9e31c6bfe14e38), [#263 at `eff1d0d4`](https://github.com/IzuSharp/Korda/commit/eff1d0d4d533fab6a01ce8c1b20be88f2adc4569) reproduces all 3,137 additional identities. Use the full assembly identity, declaring type, method name and arity, parameter types and ref kinds, and return type from the product catalogue verifier. Intersect the resulting keys with the integration source catalogue before counting. A four-profile route requires the same operation to be Native or Emulated in all four integration profiles. Recount when the integration tip or a candidate changes. Candidate coverage becomes accepted only after its implementation and checks are integrated.
+
 ## Integrated declared DML
 
 The first-parent strict reports for these three merged changes kept the public denominator at 11,118 and the open profile cells at 40. Each full Linux Native SDK fixture passed Auto, Off and Require transitions in the same obj/bin directories, in addition to the four-engine candidate checks retained in the individual PRs.
