@@ -1,6 +1,7 @@
 # Korda.Orm implementation specification and task plan
 
-Status: **39 planned candidates; product implementation not authorized**. Research
+At the research handoff, the graph recorded **39 planned candidates** and
+reserved product implementation for separate authorization. Research
 has selected a supported mature-runtime route and ordinary Fluent SQL precompilation.
 These packets fix implementation
 choices in enough detail to execute against one reviewed contract; they are not
@@ -8,7 +9,7 @@ production implementations or evidence that those future product gates passed.
 
 The [implementation graph](implementation-graph.json) is the scheduling authority.
 Its reviewed immutable Design input is
-[`ba5c8ad383c70fb2e9c017804ec71b47dc5784c1`](https://github.com/IzuSharp/Korda-Design/tree/ba5c8ad383c70fb2e9c017804ec71b47dc5784c1/docs/korda-orm),
+[`c86b56fa1029cb012b93892d0651773201f1e567`](https://github.com/IzuSharp/Korda-Design/tree/c86b56fa1029cb012b93892d0651773201f1e567/docs/korda-orm),
 with **ORM-C01–ORM-C09 version 0.4.0**. Cross-file contract and packet review is
 complete for this delivery. Branch links are navigation, not an immutable
 implementation input. Any later contract change must update the graph pin and
@@ -19,6 +20,25 @@ The [research plan](../../ledger/evidence/batches/Korda-Orm-01/plan.md) and sing
 actual research, revisions, review findings and document CI. This independent
 ORM graph has no historical R/D/A/B, DB-Exec-Parity-01, C++, Rust, Server or Go
 scheduling prerequisite.
+
+## Outstanding implementation work
+
+The 2026-12-01 review covers Task-01 through Task-06 on Korda's `korda-orm`
+branch. These records identify the responsible node, work that can proceed,
+evidence still missing, and acceptance that requires a later consumer or
+integrated candidate. The product baseline is [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a)
+under the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json).
+
+| Packet | Outstanding work and acceptance evidence |
+| --- | --- |
+| Task-01–02 | [Foundation, CI, Oracle and the six language nodes](../../ledger/evidence/batches/Korda-Orm-01/task-01-02-outstanding.md) |
+| Task-03–05 | [Rendering, execution, generators, dialects, drivers, Batch, Grid, Raw and schema acquisition](../../ledger/evidence/batches/Korda-Orm-01/task-03-05-outstanding.md) |
+| Task-06 | [Compiler work by owner and the exact missing-signature inventory](../../ledger/evidence/batches/Korda-Orm-01/task-06-outstanding.md) · [Status of all 204 numbered acceptance conditions](../../ledger/evidence/batches/Korda-Orm-01/precompile-acceptance.md) |
+
+Task-04 and Task-05 share one MySQL/MariaDB XOR result-type defect. Task-02
+and Task-04 share the same 43 open dialect catalogue cells. Cross-packet links
+refer to the same work. The accepted graph continues to govern start and
+acceptance dependencies.
 
 ## Fixed route and first reading order
 
