@@ -42,6 +42,11 @@ The table lists all 58 families with a missing signature. Each pair gives the nu
 
 The separate jOOQ inventory at [3.21.10](https://github.com/jOOQ/jOOQ/commit/3c58109e7ab69772de75e640852935ee7e284177) counted 15,326 Java signatures, including 11,832 with the source disposition `required-planned`. See the [language node record](task-01-02-outstanding.md) for its mappings and the conditions needed to accept them.
 
+## Verified candidates in review
+
+- E01 candidate `58646496` adds 26 concrete NumericFields identities. The 32-case host matrix includes the six existing Int32 binary signatures. It compares four-profile SQL, promoted type, operand provenance and rewritten C#, including the exact SQLite decimal rejection under Require. The installed SQLite Auto and Off native runs exercised nested Int64 subtraction above 32-bit range and Float64 multiplication with named argument effects. Lifted arithmetic, zero-divisor results and the remaining numeric signatures stay open. [Arithmetic PR](https://github.com/IzuSharp/Korda/pull/211)
+- D01/D05 candidate `fa2213e2` adds four constant-string DROP entry bindings, ToCommand and two execution terminals. Its private Korda.Orm archive `3d45cd020c3c34aec20e8a54328857588ca46e366d931cdc40fe4297a9787a0d` executed in Linux x64 Native AOT. Direct ADO.NET, compiled code and ordinary sync/async DDL returned -1 on PostgreSQL 18.7 and 0 on SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. Recreating the view and table after each path proved that both commands ran. Dynamic identifiers and opaque commands still use their documented diagnostics. Additional DDL builders, statement options and multi-statement paths remain open. [DDL PR](https://github.com/IzuSharp/Korda/pull/215)
+
 ## Integrated evidence and remaining consumer gates
 
 Q01 fixed SELECT degrees 2–22 integrated at `6931a468`. The host compares every degree on four profiles against ordinary SQL, shape and aliases. A private SQLite Native AOT consumer reads a heterogeneous row, preserves reversed named arguments and tests the first failing schema initializer. This covers generated non-null physical columns of one relation. Computed, nullable, variable and multi-relation projections remain open. [Query compiler](https://github.com/IzuSharp/Korda/pull/205) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46620904908/job/142560802494)
