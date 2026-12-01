@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -135,6 +135,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
 Require a genuine independently accepted successor publication before ordinary and compact formats each execute all five roots in order with retained static state. Compare complete scalars, non-null identity witnesses, error identities, closed owners, partial publication and cleanup, plus actual method/context counts. The generic lane is paused without a proof; nineteen produced bodies are not accepted generated records. Keep the ongoing returned-native-callable source/lifetime study and the unexecuted retained HTTP-reader cancellation/retry proposal as separate work, while preserving earlier publications and all product-authorization boundaries.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+Record the complete authored-source path from actual checked TypeScript and independent C07 through a real bodyless binding PE/header, fixed C# fixture PE, one Producer, independent proof, static consumer and four RF targets. Two new definitions yield separate native reference and generated observation projections; no full CLR mirror is invented. Source-kind admission fixes only a necessary finite provenance/helper closure and preserves prior runtime bytes. Keep the four old associated A01-A04 definitions and their separately evidenced current-core compatibility targets distinct from RF new-definition credit. The paused generic Verifier and ongoing retained Full Stack async-reader work remain open; this finite synchronous result changes no task state, graph edge or product authorization.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -159,6 +159,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
 Retain the exact five definitions, fixed PE and one full CLR process with 179 checks and 145 field reads. Distinguish the frozen interface refusal, two successor Producer imports, successful old-semantics Verifier baseline build and failed new draft build. There are zero generic admissions, no valid successor proof, zero consumer emissions and zero generated targets. Preserve both execution-service screening pauses without routing blocked work elsewhere or crediting them as semantic tests. Passive and formal review counts remain separate from execution; the auxiliary control PE/failed reader and historical prepared controls add no negative coverage.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+Maintain separate actual units for checked TS project, isolated transpiles/internal Programs, two C07 admissions, input-tool/PE compilations, native-only references, Producer, independent Verifier, consumer and generated targets. RF adds two definitions and four fresh target processes, not a whole-root CLR oracle. Compare all twelve own fields, strict non-null wrapper/cause/handle/function identities, complete call maps and full EH/interop/foreign events. Typed first observation legitimately materializes eleven declared default slots without adding managed-body, helper, native or EH calls; preserve the parent reader's four false failures and exact correction. Keep authored behavior, real first C07 refusal, preparation errors and old-definition compatibility separate. No old result is credited as a newly executed target.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `bb19d5ff016daa30f85f4da117b68b5aac191618`; JS-C07 v0.3.0 in
+Design revision: `a4967eddcb34071b99845e155bc181843df4473e`; JS-C07 v0.3.0 in
 `docs/korda-react/interop-bindings.md`.
 
 
@@ -260,4 +260,12 @@ Carry the new dual-alias selection in the existing public C07 graph, retaining m
 A state type ID shared by conversion records does not establish a valid structural carrier. Resolve the actual closed native type and require the selected plain object shape; the repaired primitive-Number false admission demonstrates why ID agreement alone is insufficient. This carrier gate is not managed property access or complete TS structural assignability.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+The new source-kind gate joins the exact selected public BindingModule.Id and Import mode through ResolvedInput to a unique BindingInput.Key/content, then to actual selected/authored source SHA/integrity. Keep logical graph identity separate from physical path spelling, output location and native module identity. The independent actual C07 reader validates finite shape, origins, compiler options and source/emit joins; the first false unread-package requirement is corrected without changing graph bytes. Private emission receipts do not create a second public BindingGraph or redefine the shared schema. A receipt proves an association only together with the actual source/compiler/AST evidence.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `bb19d5ff016daa30f85f4da117b68b5aac191618`,
+Implement JS-C04 v0.2.0 candidate section 5 from Korda-Design `a4967eddcb34071b99845e155bc181843df4473e`,
 `docs/korda-react/compiler-backend.md`; consume JS-C01/03/05/06/12/14/15.
 The canonical internal output is ESM with separate semantic artifacts and
 declarations. Optional CommonJS/AMD/UMD adapters are already selected mature
@@ -253,3 +253,11 @@ rejected, and omitting the actual provider at runtime prevents transaction commi
 After rollback, staged modules are absent and the failed generation is invalid.
 Keep this dependency in ordinary and compact artifact manifests, using the same
 registration transaction and runtime type/layout caches.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+The returned-callable publication adds explicit source-kind provenance to the native recipe domain. Join selected module and exact dependency roles to a real compiler/source/output/import receipt. Recursively pin the actual compiler entry, both sources and both outputs, together with the receipt/header; rehash before and after emission and preserve declared/real path association. The resulting seven native provenance files are separate from the nine actual ESM sources returned per RF target. Verify the generated-binding to selected-module edge, the selected-to-authored edge and returned byte hashes. Basenames, suffix removal, matching export names or arbitrary receipt hashes cannot substitute for module and physical-content identity.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.

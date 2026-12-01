@@ -1,7 +1,7 @@
 # JS-BINDING-PROJECTION — Semantic TypeScript-to-C# projections
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `bb19d5ff016daa30f85f4da117b68b5aac191618`; JS-C07 wire 0.3 in Design
+Design revision: `a4967eddcb34071b99845e155bc181843df4473e`; JS-C07 wire 0.3 in Design
 `docs/korda-react/public-contracts-ecosystem.md` and
 `interop-implementation.md`. The complete shared declarations are authoritative.
 This task implements projection algorithms; it does not define another graph.
@@ -356,4 +356,12 @@ Declare the reverse state conversion with its real direction, exact managed/nati
 Generate real Object-to-Exception wrap and Exception-to-Object restore methods with their exact C05 signatures/effects/dependencies. The runtime-owned exception remains opaque. Preserve the distinction between registered view identity and raw carrier validation: revisiting a revoked Proxy during unwrap would incorrectly move N01's package failure into conversion. The executed cases add no count/label property read/write or arbitrary structural conversion coverage.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+The returned-callable study compiles a real binding PE once from accepted public C07 and then independently extracts bodyless C06 metadata. Preserve actual MethodDef owner, raw signature, flags, zero RVA and MVID; a projection JSON alone is not a physical declaration. This finite subscribe-only projection has nominal listener and returned-callable types, incoming view declarations, five conversions and two callback contracts. It needs no inverse-state helper because there is no outgoing structural-view conversion. Required wrap/restore declarations remain exact real helper methods. The retained Uncompiled source comment is historical and must not replace actual compilation/header evidence.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

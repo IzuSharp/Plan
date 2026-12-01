@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `bb19d5ff016daa30f85f4da117b68b5aac191618`; JS-C07 v0.3.0,
+Design revision: `a4967eddcb34071b99845e155bc181843df4473e`; JS-C07 v0.3.0,
 `docs/korda-react/interop-bindings.md` and `typescript-sources.md`.
 
 
@@ -196,4 +196,12 @@ Use the actual TypeScript Checker to validate the selected PlainSubscribe and na
 Actual TS emit and a separately generated runtime alias have different provenance. The executed alias imports the pinned original emitted provider and exposes the same function references; it is not relabeled as TS emitter output. Preserve exact source/config/package identities and the independent C07 consumer gate. Partial state, updater callbacks, selectors and open generic declarations remain outside this finite selection.
 
 This adds research evidence and implementation obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+Retain the actual checked-project and emitted-source distinction in Design runtime-returned-native-failures-round4.md. One TypeScript 6.0.3 checked project reads 77 source files plus one resolution input and emits two real ESM files; the selected subscribe is the exact imported function alias. The independent audit's two isolated transpiles have two internal single-file Programs and emit checker/resolver work, despite no additional checked project. Join complete options, compiler entry bytes, actual input keys/integrities and emitted static import. Preserve the first reader's unread-package refusal and same-graph correction; never inject an unread package file or treat authored native failure as npm behavior.
+
+This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

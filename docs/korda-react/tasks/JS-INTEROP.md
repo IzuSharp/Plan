@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `bb19d5ff016daa30f85f4da117b68b5aac191618`; JS-C06 v0.2.0 in
+Design revision: `a4967eddcb34071b99845e155bc181843df4473e`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -238,6 +238,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-associated-native-errors-round4.md` records this finite connected evidence.
 Use the recorded original native functions and exact accepted binding/header closure for nested generated callbacks. The outer native state commits before callback delivery; a failing inner merge must not create another delivery or roll back that commit. Keep actual Reflect.apply failure separate from conversion and release bookkeeping. The successful off cases in this publication do not satisfy the separate failing-returned-callable gate, and an upstream wider callback type cannot be silently narrowed to the current profile.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+Returned native invocation now has actual RF00/RF01 evidence through real typed C03/C06/C07: same original callable, exact nominal handle and public release member, native Error import after the ForeignCall barrier leaves, and root retention on a thrown invocation. Native registration deletion has already occurred; two explicit runtime roots remain until the same handle's successful retry. Optional state.unwrap registration and type-policy dependencies follow an actual matching managed-to-native view conversion; subscribe-only has six helpers without unwrap, while System.Exception keeps exact wrap/restore dependencies. The authored source branch and original Zustand branch have separate physical provenance. No callback delivery, inverse-view execution, arbitrary thrown value or GC behavior is added by these RF definitions.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

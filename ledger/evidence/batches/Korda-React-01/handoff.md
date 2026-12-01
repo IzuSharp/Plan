@@ -1,10 +1,133 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.27, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
+Revision 3.28, 2026-11-30 (America/Los_Angeles). Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed generic lifetime input publication
+## Current reviewed returned-native-callable publication
+
+Design [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react),
+tree `4a93247aeb0423d20a0a673959241bc8427b7da1`, publishes the seventeenth reviewed increment after the
+completed environment reset. This Plan revision follows
+`2a7e95bfe96254b0300f1d9fa043c34106a48ead`. All 77 normative Markdown
+files and the graph pin the actual new Design commit. All 75 tasks remain
+`planned_candidate`; `implementation_authorized` is false. The graph retains
+74 start edges, 438 acceptance edges, 506 distinct edges and a 20-node longest
+path. Both PRs remain open and unmerged.
+
+Plan 3.27 passed Document CI
+[46587829634](https://github.com/IzuSharp/Plan/actions/runs/46587829634).
+The new Design publication passed Documentation CI
+[46593770435](https://github.com/IzuSharp/Korda-Design/actions/runs/46593770435).
+Document consistency is separate from compiler acceptance, source provenance,
+actual target behavior and product authorization.
+
+Design `runtime-returned-native-failures-round4.md` retains the complete authored
+provider, checked alias and C# source. One actual TypeScript 6.0.3 checked project
+reads 77 sources plus one resolution input and emits two ESM files. The graph
+has nine binding types, three signatures and five scopes. The first C07 reader
+wrongly required an unread fixture package file; its exit-3 refusal and source
+are preserved. The corrected reader accepts the same actual C07/Emit, without
+another checked project. The independent emission audit has two isolated
+transpile calls, each with the compiler's internal single-file Program and
+emit checker/resolver work. It is not zero Program/checker work.
+
+Five input-stage C# compilations cover the two reader versions, header tool,
+binding PE and fixture PE. Actual C06 has ten type records, eleven selected
+bodyless methods, five conversions and two callable contracts. The whole
+native-declaring managed root has no CLR reference and no substitute mirror.
+Two original authored-native reference processes instead establish their own
+finite closure projection with twenty-six checks each. No behavior is credited
+to an npm unsubscribe implementation.
+
+The separately implemented Producer/Verifier source gates admit explicit
+AuthoredTypeScriptEmit provenance: exact selected C07 Module/ResolvedInput/content,
+two TS sources, two emitted outputs, actual compiler entry and one relative
+static import. Public contracts and runtime bytes are unchanged. The real
+subscribe-only conversion set no longer carries an unused inverse-state helper;
+the exact exception wrap/restore dependencies remain. Six actual helper roles
+are registered, without state.unwrap. The consumer's recipe recursively pins
+all seven native provenance files, separately from actual returned ESM loads.
+
+One same-PE import and one independent admission produce/accept identical C03
+with three modules, three roots, six bodies and 444 expressions. The canonical
+is `3bae281e06bae5bf28a87ff1135487cd757f40645c8a7ef9725601ab69c31ec7`,
+and the proof is
+`499ab184f9c6a047b367f54a0ad9066266018e49e6d72201308fd1dffa6bac89`.
+The 540 import-stage pins and twenty proof artifact roles match their physical
+bytes. This actual legal acceptance is not new negative-control coverage.
+
+RF00/RF01 are two new definitions, executed through one consumer and four fresh
+ordinary/compact target processes. All 388 comparisons pass. Each format has
+22 managed entries, five helper calls, six native calls, 72 typed own-field
+reads, 49 EH events, seventeen interop events and two foreign-error events.
+Nine actual ESM sources are returned in each process; the 734 input and eleven
+publication/spec pins remain stable. Callback delivery and wrapper restore/
+export are zero for these two handled-root paths.
+
+RF01's native registration is removed before its error, while runtime retains
+the outstanding subscription's two roots. The same handle invokes the same
+original native closure on retry and releases once only after success. Its
+filter runs before the inner managed finally, and Filtered/Caught preserve the
+same non-null managed wrapper and original native cause across retry. RF00
+releases on its first successful invocation. Native deletion, runtime release
+and host-retained identity witnesses are distinct; no GC claim is made.
+
+The first observation after Install materializes nine zero integer and two null
+reference slots through typed field reads while retaining Handle. This changes
+lazy storage, without additional managed-body/helper/native/EH calls. The parent
+reader's initial four storage-equality false failures are preserved and corrected
+only in the passive reader. Subsequent storage equality and all exact full maps/
+event arrays remain checked. No input, implementation, target or behavioral
+expectation was repaired to produce these results.
+
+RF execution receipt
+`14b75c302e1a2297a80ab6b573628f6caf934647bd7463a12cd7076d77a18ecc`
+is independently checked by raw-observation review
+`344188d0daee93a8b867261bc93cdb2cf0500963eee2bf1830e70703442440d5`
+(7,586 passive assertions, 763 assets, zero target replays). Source/physical
+reviews and the retained first C07/plan-preparation failures have their own
+attribution and do not inflate execution coverage.
+
+The separate affected lane replays four old associated-wrapper definitions,
+A01–A04, under one fresh Producer publication and independent proof. One consumer
+and eight fresh targets complete; no fixture/binding compile, TS/C07/C06 work or
+native/CLR reference process is repeated. Each format has four records, eight
+managed roots, 65 bodies, 87 helpers, sixteen native calls, sixteen callbacks,
+311 EH, 210 interop and eighteen foreign-error events, 128 typed field reads after
+observation and 48 returned ESM sources. This is compatibility credit only;
+RF00/RF01 contribute the two new definitions and their separate four targets.
+
+The 55 explicit canonical differences include 27 derived dependency values
+(24 RuntimeAbi, three PublicAbi). The exact two-callback-key bijection preserves
+all thirteen semantic observation components. The current protocol, SourceKind,
+publication and runtime-source path are checked as current evidence, not hidden
+by a blanket identity normalization. The fixed PE/header/provider and actual
+managed bodies retain their original bytes and semantics.
+
+Compatibility receipt
+`c987b25844d6cf80669af5fde40c975f3c2d8b129ebc245a7e554dba0af6e9db`
+records 1,908 passing final checks and stable 620/11 initial input/publication
+pins plus 641 continuation pins. A first passive loader path/file-URI mistake
+is preserved; the same successful A01 observation is reread and only seven
+remaining targets execute. Neither consumer nor A01 is repeated. The parent's
+separate phase-pin reader correction also starts no target. Final independent
+review
+`501b79dc9191c2968820238d3d06f133c4c7bd47c86e9d8885afd02c08958a15`
+passes 12,445 passive assertions across 672 assets.
+
+The generic-lifetime lane remains paused after two platform screenings. Its
+nineteen-body Producer publication lacks a valid successor independent proof;
+constructor CFG, ordered tracked-this/readonly admission and generated targets
+remain unfinished. This separate native-source successor consumes none of that
+paused work. The Full Stack retained-reader cancel/retry investigation is still
+in progress, with no accepted generated async/C10/reader/transport path in this
+publication. The historical BCL key/row coverage and all earlier ledger bodies
+remain preserved. Continue those concrete obligations and the full language,
+original-body, lifetime, React Props and Full Stack research registers; this
+publication is not full research or product acceptance.
+
+## Sixteenth reviewed generic lifetime input publication (historical)
 
 Design [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react),
 tree `f42b060922963148fd414f17d2888286b774eebb`, publishes the sixteenth reviewed increment after the

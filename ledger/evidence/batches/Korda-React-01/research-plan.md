@@ -3,9 +3,137 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.27. Date: 2026-11-30 (America/Los_Angeles).
+Revision: 3.28. Date: 2026-11-30 (America/Los_Angeles).
 
-## Sixteenth reviewed clean-environment technical publication
+## Seventeenth reviewed clean-environment technical publication
+
+Design [a4967eddcb34071b99845e155bc181843df4473e](https://github.com/IzuSharp/Korda-Design/tree/a4967eddcb34071b99845e155bc181843df4473e/docs/korda-react),
+tree `4a93247aeb0423d20a0a673959241bc8427b7da1`, records the actual authored returned-native-callable
+failure and successful retry study. This revision follows Plan
+`2a7e95bfe96254b0300f1d9fa043c34106a48ead` (3.27). All 77 normative
+Markdown files and the graph pin the actual new Design commit. The 75 task
+states, graph topology, public declarations and product authorization remain
+unchanged. Both PRs remain open and unmerged.
+
+| Research stage | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Real TypeScript/C07 | One checked TypeScript 6.0.3 project reads 77 source files plus one resolution input, emits two ESM files and produces nine public binding types, three signatures and five scopes. Two C07 reader admissions preserve the first exit-3 unread-package requirement error and then accept the unchanged graph/Emit. | The source audit also performs two isolated transpiles, with two internal single-file Programs and emit checker/resolver work. No additional checked project is run. |
+| Actual C06 and fixed PE | Input tools/PEs have five C# compiler invocations: reader twice, header tool once, binding once and fixture once. C06 reads ten type records and eleven selected bodyless MethodDefs; the fixture has six actual bodies, twelve fields and four EH clauses. | Full actual C07 and raw physical signatures/owners/RVAs/MVIDs are retained. No whole-root CLR substitute is introduced. |
+| Source-kind successor | Independent Producer and Verifier implementations join explicit AuthoredTypeScriptEmit provenance to the exact selected C07 input, both sources, both outputs, compiler entry and one emitted static import. Optional inverse-view support follows actual conversion facts. | Public Contracts and runtime bytes are unchanged. The actual single-binding ABI has five conversions, two callable contracts and six helpers without state.unwrap; wrap/restore dependencies remain. |
+| Original authored-native reference | Two fresh native processes pass twenty-six checks each, with the same actual TS-emitted function alias and original returned closure. | This observes the explicitly authored provider, not npm behavior, generated callback execution or a full CLR managed root. |
+| New same-PE C03/proof | One Producer and one independent Verifier pass; produced and accepted canonical bytes are identical, with three modules, three entries, six bodies and 444 expressions. Twenty proof artifact roles and 540 sealed import-stage pins match. | One legal admission on the new profile; no new negative-control or generic-Verifier acceptance is claimed. |
+| New RF00/RF01 generated execution | One consumer and four fresh targets pass 388 checks. Each format has two new definitions, six root calls, 22 managed body entries, five runtime-helper calls, six native invocations and 72 own-field reads. | Nine actual returned ESM sources per process are checked separately from the seven recursive native provenance files. The 734 input and eleven publication/spec pins remain stable. |
+
+The two RF definitions use the ordered roots Install, FirstAttempt and Retry.
+RF00 returns 10 with trace 1246, then returns 20 with trace 1246789. RF01 returns
+-100 with trace 13456, then 20 with trace 13456789. The native registration is
+removed before its authored failure; the failed returned invocation retains one
+runtime subscription with two explicit roots. The same successful retry releases
+exactly once. Native removal and runtime release are distinct observations.
+
+The actual native Error is imported after the ForeignCall segment/barrier leaves.
+The existing first-pass filter runs before the inner managed finally and sees
+its counter at zero. Filtered and Caught are the same non-null registered
+System.Exception; their private cause is the original retained native Error.
+The same managed handle and native closure are retained through the first
+attempt. The retry clears the fixture handle while preserving error identity.
+Both paths handle the root normally; no wrapper restore/export or callback
+delivery is credited. Strong host/native witnesses preclude a GC claim.
+
+Each format records all 49 EH, seventeen interop and two foreign-error events,
+with complete method/context/helper/native maps before and after observation.
+The first twelve typed field reads materialize nine declared zero integer slots
+and two null reference slots while retaining Handle; method/helper/native/EH
+counters do not change. The later observations preserve static storage. The
+independent parent reader's four initial false storage-equality failures and
+its exact correction remain recorded, without a target replay or expectation
+change. The separate preparation guard/path errors, first C07 reader failure
+and diagnostic .ctor shortening error retain their own stage attribution.
+
+The fixed fixture PE is
+`ff7a888c809401cc0bce852dd0defaca8f9402365e22b6ba6986be492bde7c6f`;
+the accepted canonical is
+`3bae281e06bae5bf28a87ff1135487cd757f40645c8a7ef9725601ab69c31ec7`;
+the actual proof is
+`499ab184f9c6a047b367f54a0ad9066266018e49e6d72201308fd1dffa6bac89`.
+RF execution receipt
+`14b75c302e1a2297a80ab6b573628f6caf934647bd7463a12cd7076d77a18ecc`
+and independent raw-observation review
+`344188d0daee93a8b867261bc93cdb2cf0500963eee2bf1830e70703442440d5`
+preserve the actual result. The review makes 7,586 passive assertions across
+763 assets and starts no compiler, consumer or target. Separate source and
+physical-input reviews do not substitute for this execution.
+
+### Separate old-definition compatibility replay
+
+A01–A04 are four retained definitions, reimported and independently admitted
+once under the current profile, then emitted by one consumer and executed in
+eight fresh ordinary/compact target processes. No fixture or binding is
+recompiled; TS, C07, C06 and the native/CLR references are not rerun. The fixed
+PE, source, header, provider and actual managed bodies remain the same. The
+current publication/protocol/SourceKind/runtime-path identities are explicit
+changes, rather than a claim that the old publication closure is unchanged.
+
+A pretarget structural comparison admits exactly 55 changed canonical leaves,
+including 27 derived dependencies (24 RuntimeAbi and three PublicAbi). All six
+conversions and both native bindings retain their semantics. Two complete
+callback keys are joined through exact structured identities; no suffix removal,
+basename comparison or arbitrary key normalization is used. The independent raw
+reader rebuilds that bijection and compares all thirteen complete semantic
+components, including full fields, maps, storage and event arrays.
+
+Each format executes four records and eight managed roots, with 65 managed body
+entries, 87 runtime-helper calls, sixteen native invocations and sixteen callback
+entries. It records 311 EH events, 210 interop events and eighteen foreign-error
+events, 128 typed field reads after observation and 48 returned ESM sources
+(twelve per process). These are current-core compatibility executions of old
+definitions; RF00/RF01 remain the only two new definitions in this publication.
+
+The actual combined receipt
+`c987b25844d6cf80669af5fde40c975f3c2d8b129ebc245a7e554dba0af6e9db`
+passes 1,908 final comparisons. All 620 initial input, eleven publication/spec
+and 641 continuation pins remain stable within their respective phases. The
+first ordinary A01 process exits successfully, but a passive loader reader
+wrongly expects a path instead of the actual file URI. The corrected reader
+rechecks that existing result; only the remaining seven targets then run. No
+consumer or A01 replay occurs. The independent parent reader separately retains
+and corrects a 640-versus-641 phase-pin comparison mistake, without execution.
+Its final review
+`501b79dc9191c2968820238d3d06f133c4c7bd47c86e9d8885afd02c08958a15`
+passes 12,445 passive assertions across 672 assets. No target, implementation or
+behavioral expectation is changed to obtain these results.
+
+Design `runtime-returned-native-failures-round4.md` records the complete sealed
+source, actual TS/PE/header/proof lineage, source-kind joins, finite algorithm,
+source and reader failures, and exact reproduction boundary. The original C#
+Uncompiled-sketch comment is preserved as historical text; actual compilation
+and C06 evidence establish its later status. Temporary tools, PEs, raw inputs
+and observations remain outside both formal repositories. No BCL member or
+generic-interface acceptance is added to the historical coverage union.
+
+### Next connected work after the seventeenth publication
+
+1. Preserve the exact accepted RF source, provider closure, proof and target
+   evidence. Continue native lifetime/error compositions through the existing
+   typed contracts, requiring actual invocation provenance and exact callable,
+   exception and release identities. Additional hosts, arbitrary thrown values,
+   async/promise behavior and collection claims need their own concrete inputs
+   and admission; these synchronous RF records do not establish them.
+2. Keep the generic-lifetime lane paused after the two execution-service
+   screenings. Its fixed PE/CLR/Producer evidence remains valid at the recorded
+   stages, but independent successor admission, constructor CFG/tracked-this
+   readonly checks, proof and generated executions remain absent. The separate
+   native-callable successor does not resume or bypass that lane.
+3. Continue the separate retained Full Stack HTTP-reader cancellation/retry
+   investigation from its separate native reference and static async input
+   work. No generated C10/async/reader/transport acceptance is claimed here. The
+   current synchronous profile does not supply those modules.
+4. Continue the complete language, original-body/BCL, reference/lifetime, native
+   host, strong React Props and generated Full Stack register. Publish bounded
+   reviewed evidence while product implementation, merge, main push, deployment
+   and product-package publication remain unauthorized.
+
+## Sixteenth reviewed clean-environment technical publication (historical)
 
 Design [bb19d5ff016daa30f85f4da117b68b5aac191618](https://github.com/IzuSharp/Korda-Design/tree/bb19d5ff016daa30f85f4da117b68b5aac191618/docs/korda-react),
 tree `f42b060922963148fd414f17d2888286b774eebb`, records the actual closed-generic lifetime inputs and

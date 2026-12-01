@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`,
+Implement JS-C03/05 version 0.2.0 from Design `a4967eddcb34071b99845e155bc181843df4473e`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -226,6 +226,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
 Compose exact constructor initialization and readonly dataflow with real EH arms. Caller filter search must precede callee finally cleanup; catch observes the completed cleanup and the same non-null error. Track the same this allocation only through executed aliases, accept base/delegating initialization only after its successful edge, and require initialization before each reachable normal return. Failed constructors may preserve their explicit published object. Existing EH structure and runtime self-receiver guards do not replace the still-unimplemented static constructor CFG admission.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+Use the actual returned-native-function failure as a finite integration of the existing two-pass EH algorithm. Only failure of the real native Reflect.apply is imported after the ForeignCall segment/barrier exits; result conversion and release bookkeeping cannot borrow this attribution. RF01 creates the registered opaque System.Exception with the original private raw cause. The caller filter sees InnerFinally zero, precedes inner unwind, and stores the same non-null error as catch; retry preserves those error references. Full physical C03/PE region and event order is retained. The handled roots exercise no restore/export and do not establish async, arbitrary throw values, cross-realm or browser behavior.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.

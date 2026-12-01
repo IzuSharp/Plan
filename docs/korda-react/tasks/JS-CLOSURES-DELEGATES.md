@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `bb19d5ff016daa30f85f4da117b68b5aac191618`.
+Implement the proposed 0.4.0 declaration contracts from Design `a4967eddcb34071b99845e155bc181843df4473e`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -163,6 +163,14 @@ public declarations, dependency edges and product authorization remain unchanged
 
 Design `runtime-generic-lifetime-round4.md` records this staged input and Producer evidence.
 Preserve allocation identity, closed generic context and retained references across the ordered roots. Constructor failure may leave an explicitly published partial object that a later same-owner operation observes; the other closed owner must remain unchanged. Do not treat thrown construction as successful caller assignment or erase the partial publication. The current five inputs add no delegate or callback execution and do not establish broader reference, capture, byref or collection lifetime behavior.
+
+This adds research evidence and acceptance obligations only. Task status,
+public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round returned-native-callable source and lifetime evidence
+
+Design `runtime-returned-native-failures-round4.md` records this finite source/admission/execution result.
+The returned-callable definitions preserve the same managed nominal handle and the actual native function across Install, first invocation and retry. Existing private associations retain exact delegate type, public contract, original native value and attached subscriptions; the runtime invokes that stored function and checks the exact Invoke/release identity. RF01's failed invocation retains two explicit roots; successful retry releases once. Observe is an actual demanded generated body but receives zero callback entries. Host witnesses and the authored provider's lastReturned closure remain strong, so strict identity and release bookkeeping do not establish collection or weak-reference timing.
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
