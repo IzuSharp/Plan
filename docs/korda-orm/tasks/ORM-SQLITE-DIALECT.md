@@ -110,6 +110,8 @@ lowering duplication against the profile limit. Pagination is LIMIT then OFFSET;
 offset-only emits `LIMIT -1 OFFSET @pN` with the `-1` as a fixed grammar literal,
 not an application value. Negative user pagination remains invalid.
 
+The SQLite `currentInstant()` expression uses the same canonical UTC TEXT representation as a `TimestampTz` literal or bound field. Confirm that it can be compared in SQL to an instant stored by the driver.
+
 ### Closed type spelling and exact-decimal boundary
 
 Native casts spell Int16/Int32/Int64/Boolean as INTEGER, Float32/Float64 as REAL,

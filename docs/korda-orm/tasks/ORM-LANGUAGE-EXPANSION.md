@@ -461,6 +461,8 @@ Implement the eight no-unit timestampDiff/localDateTimeDiff source forms as firs
 
 Record both checked UTC candidates and pending original-offset behavior on the three offsetDateTime overloads and currentOffsetDateTime. Keep Instant normalization distinct. Verify rejection of nonzero offsets, malformed strings, absent default-zone policy, and UTC NULL/precision preservation.
 
+For SQLite, `currentInstant()` renders the UTC statement clock in the same canonical TEXT form as a stored `TimestampTz`. The source clock has whole-second precision. Keep all six fractional digits in its physical representation and verify a comparison with a stored instant through the actual driver.
+
 ### X01 declared result queries
 
 Implement §6 X01 declared result queries and the four D05 view-body variants. Keep static scalar projection witnesses independent of the neutral query and captures. Verify accepted SELECT/WITH text, nested clause order, output degree, SELECT INTO at the main query depth, executable MySQL/MariaDB comments and stable lexical failures.
