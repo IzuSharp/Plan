@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Integrated scalar, CTE and metadata compiler consumption
+
+[Korda #273](https://github.com/IzuSharp/Korda/pull/273) and #266 landed in [4a550943](https://github.com/IzuSharp/Korda/commit/4a5509431e5e25b4212725e882a1098cd9067985). All four provider families ran the exact private Native AOT archive with twelve compiled sites. The integrated inventory gained 1,547 distinct SQL identities beyond 2b8ae902. Remaining provider, captured mutation and Task-06 acceptance work retains its own status. [Verification, counts and remaining families](precompile-binding-work.md#accepted-scalar-predicate-and-cte-integration)
+
 ## Typed INSERT and MERGE model consumption
 
 The compiler consumer at 3c69c146 exercised the ordinary INSERT row builders on all four engines and checked immutable MERGE match and action semantics against the shared model. The product integration is pending. [Exact identities, remaining work and native evidence](precompile-binding-work.md#ordered-insert-rows-and-immutable-merge-actions)
