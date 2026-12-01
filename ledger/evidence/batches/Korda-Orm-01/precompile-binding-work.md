@@ -73,7 +73,9 @@ Of the 7,460 outstanding signatures, 5,741 have at least one operation supported
 | X04 | 0 | 0 | 0 | 0 |
 | X05 | 0 | 0 | 0 | 0 |
 
-## Earlier integrated and open-PR snapshot
+## Current integration and open PRs
+
+The following open-PR census was taken before the accepted #263 and #269 update above.
 
 At 2026-12-02 00:39 UTC+08, [integration bd85993f](https://github.com/IzuSharp/Korda/commit/bd85993f317bbcb8e7164a15a608934ec35d6458) had **3,011 of 11,118** distinct CLR signatures. Across 21 open product PRs, **3,296** additional signatures had a complete set of catalogue operations. **4,811** had no open PR, including **3,630** with a declared four-profile route and **1,181** with other profile or receiver requirements.
 
