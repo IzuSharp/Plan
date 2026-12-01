@@ -45,9 +45,17 @@ The Task-02 fixed identifier, declared schema and CTE inputs now have a checked 
 
 The earlier MariaDB narrow signed CAST result now reads as the declared Int64 on the combined [product candidate d6ae837d](https://github.com/IzuSharp/Korda/commit/d6ae837de2e090bf7132dd3893e14a9ba42aae2d). The original five-site source ran on all four native engines against one private package. It returned the same values and getter sequence in Auto and Off. The candidate still awaits product integration. [Archive and four-engine receipt](https://github.com/IzuSharp/Korda/pull/269#issuecomment-7315943221)
 
+### Integrated conditional, scalar and CTE consumption
+
+The actual [2b8ae902 integration](https://github.com/IzuSharp/Korda/commit/2b8ae902e8efd14be73ae2d8da646ef2a885c6c9) now includes [#263](https://github.com/IzuSharp/Korda/pull/263) and [#269](https://github.com/IzuSharp/Korda/pull/269). Their compiler acceptance covers closed conditional, scalar, conversion, pattern, identifier and fixed CTE forms against the ordinary language, including the four-engine scalar and CTE consumers recorded below. The full product inventory rose by 647 net distinct SQL method identities. Profile-specific wire behavior, direct keyed DML and unproved carriers remain tracked separately. [Accepted signature and Verify inventory](precompile-binding-work.md#accepted-scalar-predicate-and-cte-integration)
+
 ### Closed public metadata and declared relation identities
 
 The [Task-06 scoped table and key metadata consumer](https://github.com/IzuSharp/Korda/pull/273#issuecomment-7317207222) verifies 211 new exact CLR signatures from the Task-02 source surface, plus five shared declarations whose identities belong to other tranches. The original ordinary methods and the generated SQL agree on typed coercion, field aliases and collations, retained and independently allocated table identities, primary and unique keys, view metadata and array/type descriptors. Seven Auto sites with eight variants each and the same seven Off controls passed against four real engines from one private Korda.Orm archive. This records compiler consumption of existing Task-02 contracts. Open dynamic relation or projection shapes and unchecked parent or foreign-key declarations retain their own acceptance work.
+
+### Conditional and foreign-key metadata consumption
+
+The [238-signature compiler candidate](https://github.com/IzuSharp/Korda/pull/276) consumes the existing Task-02 CASE, NULL-function, foreign-key, schema navigation and WITH mutation models. Its four-engine consumer checked ordered getters and physical foreign-key descriptors. Closed insertion and keyed source tests exercised the existing declaration methods and validation errors. One-column keyed SELECT remains an ordinary rejection. Runtime-degree unknown sources and actual keyed DML execution through the compiler still have dedicated acceptance work. [Exact method and package evidence](precompile-binding-work.md#conditional-models-foreign-keys-and-with-mutations)
 
 ### Reconcile the full source and profile inventories
 
