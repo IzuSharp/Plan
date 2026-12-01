@@ -8,6 +8,8 @@ The subsequent 68-signature table-source topic passed its installed four-engine 
 
 At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce72866098fda66a69736686f46871c), all four nodes have merged implementations and all four remain open for whole-node acceptance. The [acceptance matrix](precompile-acceptance.md) records evidence for each numbered condition. The sections below identify implementable work, dependencies and the exact inventory behind the coverage totals.
 
+[Five explicit named-setting bindings](precompile-binding-work.md#explicitly-bound-parameters-in-session-settings) complete the R02 signature inventory on the 7,324-signature candidate. The four-engine archive covers nonquery render and bind ordering, sync and async execution, session ownership and static or runtime profile refusals. Remaining whole-node acceptance and product Verify are tracked separately.
+
 [The 27 R02 transaction and session-command bindings](precompile-binding-work.md#caller-owned-transactions-and-structurally-fixed-session-commands) passed the complete frontend and an exact four-engine Native AOT consumer. Five declared-parameter overloads remain outside this candidate. The product branch and Verify must still accept the staging commit.
 
 [The six R03 anonymous-block bindings](precompile-binding-work.md#ordered-anonymous-sql-blocks) are staged on the 7,286-signature consolidated base. The independent topic reaches 7,292 bound identities. It awaits consolidated product integration and Verify. Ordered static statements and explicitly unsupported profile behavior are covered. Opaque statement enumeration and runtime-dependent construction retain ordinary evaluation.
