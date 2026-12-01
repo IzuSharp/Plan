@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -171,6 +171,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 The shared profile7 path now reaches actual static ordinary/compact execution for eight finite switch/EH research inputs while keeping runtime and public Contracts unchanged. This restores a concrete current compiler path but adds no historical language matrix or BCL rows. The C10 MoveNext switch motivates the prerequisite; async bodies, awaiters/builders, ValueTask, reader/codec and transport remain separate unimplemented generated work. Preserve the ordinary client's bounded-buffer default and all existing task/graph/product gates. Do not reuse this recovery to resume the separately paused generic Verifier lane or claim an old193-row replay.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Join finite Struct metadata, direct layout dependencies, public Locations/copy requirements, independent physical projection and concrete static JS using the actual frozen profile 8 publication. New-six generated work contributes one Producer/one legal Verifier/one consumer/two fresh Node processes. The old-eight affected batch contributes another normal Producer/Verifier/consumer and two targets, retaining original PE/cases/CLR bytes with a new scope and newly accepted public identities.
+
+The combined per-format counts are fourteen records, forty-one bodies, 152 typed reads and 146 EH events, but only six definitions are new. Keep the two canonical/proof/manifest identities, distinct seals and actual retained-reference policy. No language/BCL union expansion, product authorization, general value/reference lifetime, full async C10 completion or resumption of paused generic/control activity follows. The follow-on by-value input remains outside this publication's completed evidence.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

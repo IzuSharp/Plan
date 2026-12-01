@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`.
+Implement the proposed 0.4.0 declaration contracts from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -576,3 +576,14 @@ Validate every constructed type and MethodSpec argument, including an unused for
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Integrate the finite nongeneric Struct through the existing exact closed-type registry and CopiedStruct representation. A value plan checks registered ValueType/Object ancestry, Sequential/Pack 0/no declared size, ordered mutable Int32 instance fields and exact owner/field/type identity. Private carrier storage is not another type registry. The actual two-field value occupies eight bytes; these tested offsets do not define all CLR layouts or let a Struct carrier pass as an ordinary Object reference.
+
+The current profile excludes Struct generic arguments at both descriptor/context entrances and has no boxing/interface/virtual-dispatch coverage. Those source guards were reviewed before execution but not established by malformed controls. Keep broader constructed-type/boxing/dispatch requirements intact; the paused generic constructor/constraint work is not repaired by this finite value descriptor.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

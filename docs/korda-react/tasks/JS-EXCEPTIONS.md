@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
+Implement JS-C03/05 version 0.2.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -262,6 +262,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 The recovered switch path composes the existing unchanged runtime's nested finally/filter/finally behavior. Two divide-fault rows observe the same non-null DivideByZeroException in filter and catch, both finally counters still zero during filter search, then inner finally, catch and outer finally in order. Four route leaves and the caught leave retain their physical target381. Synchronous generated switch/EH composition is current evidence, not new runtime logic, general async cleanup, generated C10 completion or cross-runtime reference identity.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Preserve the saved scalar and writable value receiver across the actual normal try entry and two real finally executions. The new physical value-flow proof covers this finite normal-entry path; it does not grant handler-entry values, arbitrary EH joins or general managed-reference lifetimes. New-six targets each have 48 EH events and retain the old field value for the first switch before routing from replacement state on the second call.
+
+The legal old-eight compatibility replay separately retains typed filter/catch/finally ordering, duplicate switch targets and native-observation agreement, with 98 EH events per format. It adds no exception definitions or new two-pass runtime algorithm. Native/generated async cleanup, awaiting handlers and the stopped malformed-control evidence remain outside this result.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

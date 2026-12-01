@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`.
+Implement proposed declaration contracts 0.4.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -111,3 +111,14 @@ per-module initializer dependencies. Its executed inputs and scope belong to
 toolchain-validation-round3.md; single-assembly language counts do not absorb
 that corpus. Broader variance/equivalence/layout combinations remain acceptance
 obligations, and these research changes do not authorize product implementation.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Preserve the actual finite Struct TypeDef and every physical FieldDef, including exact ordinary accessibility and declaration order. Sequential/Pack 0/no declared size, two mutable Int32 fields, no declared value constructor/cctor/static field/interface, and exact metadata-only CoreLib ValueType/Object relations are public declaration facts. Do not infer absence of fields from a demanded subset or silently normalize unsupported PrivateScope/reserved access. The source access finding was corrected before the first build; the present public-field fixture does not independently exercise that negative gate.
+
+Retain direct TypeShape and all FieldSignature dependencies for every owner, signature and caller storage/copy use. Actual and synthetic locals/captures must have the same layout closure. The six current definitions establish their exact two-field shape, not general metadata/layout, generic or constructor acceptance.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

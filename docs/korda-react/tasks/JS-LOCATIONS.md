@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
+Implement JS-C03/05 version 0.2.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -170,3 +170,14 @@ native/dual-JS execution of 63 publications / 8,547 executions per output on the
 reviewed combined core. Its source/record/replay review scopes are explicit;
 original private publications retain their identities. Future product integration
 and any subsequent changed core still require their affected acceptance gates.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+This packet owns runtime/values and runtime/locations. Reuse existing public Local/This/Field Locations, TypeOperationExpression with TypeOperationKind.Default, Load/Store CopyRequired and CopyExpression; preserve the exact writable caller cell across DirectInstance calls. A Struct Field on a Location resolves current parent storage on each access, while a field on a copied Value is readable only. The finite CopiedStruct carrier uses private ArrayBuffer/DataView bytes and the existing type registry; Store copies into the destination and returns a separate copied RValue. No parallel span/type representation or arbitrary managed-reference lifetime model is implied.
+
+Actual FieldState C03 has four copy-required Loads, four copy-required Stores and zero explicit CopyExpressions. Six generated rows observe two calls through one writable receiver, replacement state and copied reads. Explicit by-value parameter/result support is source-implemented only in this publication: retain the separate generated copy-and-later-mutation obligation, alongside wider layouts, readonly/ref escapes, boxing and other existing fixtures. Zero registered Runtime-member entries is not zero private copies or allocations.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

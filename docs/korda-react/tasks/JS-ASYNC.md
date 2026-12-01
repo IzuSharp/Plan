@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement proposed declaration contracts 0.4.0 from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`.
+Implement proposed declaration contracts 0.4.0 from Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`.
 The authoritative declarations are `public-contracts-core.md`,
 `public-contracts-backend.md` and `public-contracts-ecosystem.md`; selected language
 architecture is `compiler-frontend.md` and `language-implementation.md`.
@@ -137,6 +137,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 The motivating unchanged C10 MoveNext has an actual state-field load at IL 1, store to local 0 at IL 6, protected entry at IL 7 and a local-fed switch at IL 8. Current profile 7 establishes selector locals only within their block and does not admit field-derived selector operands. This is a passive physical/source gap, not an observed current Verifier refusal or async execution. The next legal input must distinguish the captured pre-try value from a changed-field reread and same-type alternatives, with independent receiver/field/local/reaching-value and EH-entry proof. The actual C10 owner is a value type; current shared code separately lacks ldloca/initobj, exact value-receiver Location and CopyRequired value-copy integration. The already reviewed runtime-generated-values-round4 section 3 supplies Local/Parameter/FieldExpression Location, exact referent TypeId, CopyRequired loads/stores, CopyExpression and Default-plus-Store initialization. Reuse that established route; selector relaxation alone cannot import or execute C10. The source-bounds-02 report is passive, with zero admission/target calls. Async state machines, builders, awaiters, ValueTask and C10 remain separate future closure; this appendix changes no task state or acceptance claim.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+The new finite FieldState result closes a concrete prerequisite: actual Struct State/Shadow fields, writable value receiver, TypeOperationExpression with TypeOperationKind.Default plus Store, copy-required ordinary reads, and a scalar saved before normal try entry that still controls a later switch after the field is overwritten. This is a synchronous two-method fixture with Int32 parameters/results and zero explicit CopyExpressions, not the actual C10 state machine.
+
+Retain the remaining actual C10 obligations: broader state-machine field shapes and locations, builder/awaiter interfaces, Task and suspension/resumption, saved contexts/lifetimes and generated transport/read-cancellation/pending cleanup. Existing public Location/CopyRequired/CopyExpression mechanisms should be reused when those inputs are admitted. The ordinary value-copy follow-on is separately attributed, and the ordinary client bounded-buffer default is unchanged. No async execution or Full Stack completion is credited here.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

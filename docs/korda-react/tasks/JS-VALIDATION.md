@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -195,6 +195,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 Keep the original input stage, six-call Verifier recovery and later finite controls separately attributable. One fixture compile, one reference-harness compile, one existing metadata-reader execution and one CLR process supply the retained eight rows; none is rerun during the one-Producer/one-consumer/two-target generated stage. Preserve both real initial false proofs and final same-byte rejection receipts. Compare complete return/Fields/References, selector single evaluation, typed reads, execution contexts and actual source loads in both formats. Typed observation runs inside the target and adds no managed-body/helper/EH calls; it is not a zero-target claim. Additional control status and independent review must come from their own actual records.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Keep actual fixed-PE native input, source review, builds, legal admission and fresh target observations separately attributable. New FieldState has six definitions, one fixture/harness compile each, one retained-reader invocation and one six-root CLR process. Its ordinary/compact targets each have 18 bodies, 48 typed reads, 48 EH events and 132 owner comparisons. The independent generated reader is not an independent source review of its own Producer/Protocol contribution.
+
+The retained eight Switch definitions undergo a separate normal request/import/admission/emission and two fresh targets, each with 23 bodies, 104 reads, 98 EH events and 192 owner comparisons. Full CLR rows and actual within-target reference identity are compared; scope/full-key changes are explicit. Typed observations run inside targets without adding managed-body/registered-member/native/callback/EH calls. Preserve the owner after-read Boolean separately from recorded afterAction snapshots. Four screened control ideas have zero candidate files/Verifier calls and no negative result; source corrections and successful positives cannot substitute for that missing evidence.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

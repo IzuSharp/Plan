@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -179,6 +179,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 Traverse every public SwitchStatement arm and translate its captured selector once to a static JavaScript switch discriminant. Keep each signed-Int32 ordinal, duplicate destination and final default arm distinct, and route existing Goto/flow handling without adding a runtime interpreter. Ordinary/compact observations match all eight sealed rows. Selector occurrence and single-Goto arm checks are semantic admission obligations; a printer's ability to render extra arm code does not establish valid C03. Runtime and public-contract bytes are unchanged.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Emit the accepted public Locations, TypeOperationExpression with TypeOperationKind.Default, Load/Store, CopyExpression and DirectInstance records as concrete static JavaScript operations with exact descriptor/field identities and required child effects. Struct This must refer to writable caller storage; ordinary value captures use the declared copy behavior. The public switch discriminant still evaluates its captured saved scalar once and retains ordinal/default destinations and existing region control flow. Neither PE nor C03 is interpreted at target runtime.
+
+Only the actual four Load/four Store copy-required nodes and receiver composition are exercised by FieldState; source support for CopyExpression at by-value arguments/results is not execution credit. Preserve the finite rejection of non-null Struct Declare initializers, since the accepted producer uses Evaluate(Store). This guard was repaired in source review, not through a recorded malformed target.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

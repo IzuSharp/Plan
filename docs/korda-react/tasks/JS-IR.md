@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `86b14ffba01ac969bbe0b71c34c3ff2916b516c4`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -494,6 +494,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 Two actual malformed false admissions exposed that physical branch topology alone did not establish selector provenance or arm purity. The repaired independent Verifier rejects the same exact substituted-selector and extra-arm-call bytes while accepting the unchanged legal canonical. Its whole-method worklist establishes physical stack heights; exact Int32 capture/call/local matching applies only to the selector block with empty incoming and residual stacks. Local slot n→LocalId n+1 and executable occurrence ownership are finite enforced rules, not arbitrary alpha-renaming or a complete typed IL interpreter. Additional finite controls and their actual outcomes remain independently gated rather than overwriting the original recovery receipts.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Independently read the pinned PE for finite Struct layout/access, owner/field/signature identity, Value versus Location operands, copy bits and direct layout dependencies. The whole-method ordered physical projection must connect the field load/local store before normal try entry to the later saved-local switch despite an intervening field write. Exact physical slots, captures, receiver evaluation and ordinary EH boundaries matter; stack height alone is insufficient, and the finite forward projection is not arbitrary loop/join/handler-entry support.
+
+One legal canonical with four copy-required Loads, four Stores and zero CopyExpressions is accepted unchanged. Four malformed-control ideas were stopped during preparation, with zero candidate files and zero control Verifier calls. Do not infer negative-admission success from legal acceptance, source inspection or target agreement. Keep that evidence gap explicit without reviving the stopped operation.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

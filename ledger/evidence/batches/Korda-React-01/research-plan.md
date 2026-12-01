@@ -3,9 +3,211 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.31. Date: 2026-12-01 (America/Los_Angeles).
+Revision: 3.32. Date: 2026-12-01 (America/Los_Angeles).
 
-## Twentieth reviewed clean-environment technical publication
+## Twenty-first reviewed clean-environment technical publication
+
+Design [86b14ffba01ac969bbe0b71c34c3ff2916b516c4](https://github.com/IzuSharp/Korda-Design/tree/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react),
+tree `10a2dc36f3ae2a860e56bbc0db89a7a38cea7347`, records the finite saved-field/value-receiver composition in
+[`switch-state-flow-round4.md`](https://github.com/IzuSharp/Korda-Design/blob/86b14ffba01ac969bbe0b71c34c3ff2916b516c4/docs/korda-react/switch-state-flow-round4.md).
+This revision follows actual published Plan `e2f261632034f0744f1b6e7410cbe58c9ff542a3` (3.31).
+All 77 normative Markdown files and the graph receive the new immutable Design
+pin. The 75 tasks remain `planned_candidate`, implementation authorization
+remains false, and every dependency edge and complete prior ledger body is retained.
+
+### New finite input and actual physical path
+
+Six new FieldState definitions use one ordinary C# fixture PE,
+`9bf3e6437a1e04a2e9ec41658a4dff9f288a13142e3de976abaef519561e323f`,
+MVID `d7951433-1914-445f-91eb-e27a885fe933`. The input stage compiles the
+fixture and its ordinary CLR harness once each, reuses one passive metadata
+reader invocation with no reader rebuild, and runs one CLR process with six
+ordered roots. All 60 owner checks and 48 typed own-field reads pass; 407
+input pins remain stable. DispatchCalls and FinallyCalls are explicit fixture
+fields in that CLR observation, not instrumentation of CLR body entries.
+
+The actual Struct contains mutable Int32 State and Shadow fields. Dispatch
+reads State at IL 13 and saves it in scalar local 0 at IL 18, before normal
+entry into the try at 19. It then overwrites State from Shadow at 26, reloads
+the saved scalar at 31 and switches at 32. The four ordinal destinations are
+55/81/81/110; the physical default successor is 53 and public BreakTarget is
+54. Run calls Dispatch at IL 74 and 97 through the same writable local
+storage. The first route uses old State; the second uses the replacement left
+by the first call. Each call runs the real finally before returning. The six
+root returns are 100300, 200399, 200100, 300200, 399200 and 404100.
+
+This is new evidence for that composition. It does not add basic switch or
+historical value-language rows to the retained coverage ledger. The prior
+eight Switch definitions keep their own input identity and are separately
+replayed below as affected compatibility evidence.
+
+### Public contracts, finite metadata and typed storage
+
+Private bundle/proof version `8-switch-state-flow` and profile
+`switch-state-flow-01-values` identify the successor research implementation.
+Public Contracts remain at 807 types and public C03 remains 0.2. The successor
+is derived from the frozen seventh core; the separately paused generic lane
+is not a source or an implementation dependency.
+
+The existing public Local/This/Field Locations, Load/Store CopyRequired bits,
+TypeOperationExpression with TypeOperationKind.Default, and CopyExpression carry the value semantics. Actual
+TypeDef/FieldDef admission is limited to nonempty, nonnested, nongeneric,
+sealed mutable Structs with Sequential layout, Pack 0 and no declared size.
+Every physical instance field must be an ordinary mutable Int32 field with
+one of the six supported ordinary accessibility values. All real fields are
+retained in physical order. Wider layouts, declared value constructors/cctor,
+static fields, interfaces, readonly/byref-like forms, explicit offsets and
+custom modifier/RVA/marshal variants remain outside this finite path.
+
+Exact CoreLib ValueType is a metadata-only partial Class with the real Object
+base and no method body. It adds no BCL-member execution. Each method directly
+using a Struct retains its TypeShape and all physical FieldSignature
+dependencies, including actual/synthetic/spill locals and explicit by-value
+copy sites. A callee-body dependency does not replace the caller's own layout
+dependency. Source review closed two findings before the first build: the
+new Struct access gate preserves six ordinary values rather than losing
+PrivateScope fidelity, and synthetic Local/ByValue sites now record that
+direct layout closure. Neither was an observed failure of this fixture.
+
+Struct ldarg.0/ldloca produce exact referent Locations. DirectInstance receives
+the caller's writable storage; initobj becomes Default plus Store at its real
+origin. Ordinary Struct reads use copy-required Load/Store capture. A field
+rooted in a Location remains writable and resolves the current parent cell;
+a field rooted in a copied Struct Value is readable only. General byref
+signatures, escaped Locations and Location transfer across arbitrary block/EH
+entries remain excluded.
+
+The actual canonical contains **four copy-required Loads, four copy-required
+Stores and zero explicit CopyExpressions**. It has two managed bodies and no
+by-value Struct parameter or result. Source support for explicit copies at
+those boundaries is not credited as executed coverage by these six rows.
+The [existing location owner](../../../../docs/korda-react/tasks/JS-LOCATIONS.md)
+retains the future obligation to demonstrate independent copies across actual
+generated arguments, returns and later mutation.
+
+The backend emits ordinary static JavaScript through the accepted C03 and
+pinned Babel toolchain. The exact CopiedStruct descriptor owns a finite value
+plan; a private WeakMap associates each opaque carrier with ArrayBuffer/DataView
+storage. Each Int32 field occupies four signed little-endian bytes in physical
+order; this tested value occupies eight bytes. Copy duplicates that private
+buffer. Store copies into destination storage and returns a separate copied
+RValue. No second type registry, IL/C03 runtime interpreter or host replacement
+of the managed algorithm is introduced. Source-only guards for generic Struct
+descriptor arguments and non-null Struct Declare initializers were also fixed
+before execution; no malformed-input result is inferred from those guards.
+
+### Independent admission and fresh generated observations
+
+Protocol, Producer and Verifier each compile once. The Producer build retains
+two CS1701 warnings and one CS9236 informational diagnostic. One actual
+Producer call and one legal Verifier admission succeed. The accepted canonical
+is `df6e70538a1264b6163b56215d9f2e21d75bae6f55b390e957e8a11c5c31d1f7`;
+its proof is `228c261c63f08f01fb960855b3379cbffa58a88a0aee2f94549e02f7193b7e1b`.
+The proof has 23 exact artifact pins. The fixture module contributes five type
+records, ten fields, two bodies, 429 expressions and 127 statements; the
+CoreLib module contributes Object and ValueType metadata only.
+
+Verifier independently reads the pinned physical PE and checks the finite
+declaration/field/copy/location projection. Its whole-method ordered scan and
+finite normal-entry lineage connect the saved field load to the switch;
+matching stack height alone is insufficient. It preserves physical local
+slots, producer captures, exact field symbols, call receiver categories and
+ordinary EH boundaries. This does not establish arbitrary joins, loops,
+handler-entry values or a complete typed IL interpreter.
+
+One consumer emits the accepted publication once. Two fresh Node processes,
+ordinary and compact, each execute the six sealed rows in order against the
+retained same-PE CLR observations. Each format has six roots, **18 managed-body
+entries, 48 typed own-field reads, 48 EH events and 132 owner comparisons**.
+Complete returns, eight fields per row, saved/replacement-state behavior,
+finally counts, exact body identities and empty execution contexts match.
+There is no fixture rebuild, CLR replay or target retry in this generated stage.
+
+The generated independent review is
+`e3c673b4cd3b7edd176cad1280480c2f8cfbfe936d981b8b8aa5bc9bead1cf5f`
+(9,503 passive checks, 756 assets). The build/admission independent review is
+`6b86fcaf4de0371204a712cd859cd067bbd5d29437c6ec9509e1f9d852900c66`
+(4,579 passive checks, 599 assets). Review authority is component-specific:
+the generated-result reviewer is independent of the runtime/consumer/driver
+changes but authored the Producer/Protocol; that review supplies no
+independent credit for the reviewer's own source.
+
+### Legal affected replay of the retained eight Switch definitions
+
+The shared copy/load/store/location/descriptor changes also require a bounded
+compatibility replay. The original SwitchEhFixture PE, original eight cases
+and complete retained CLR rows remain unchanged. A new normal request uses
+scope `switch-eh-affected-core8-01`; full public symbols therefore belong to
+that new publication. No old canonical is rewritten or claimed byte-identical
+to this new scope, and no suffix-stripping identity normalization is used.
+
+This separate batch actually invokes Producer once, Verifier once, consumer
+once and two fresh Node targets. Its canonical is
+`f491c3d7e63b773ead960a20cb29f87bc3999887f7a7fa2825ec3e987f4b9e99`,
+and proof is `c25564adcd2abc30d50dced56d5d5496acc7a261ca954f4cac78eef436429d4d`.
+Each format passes eight roots, **23 bodies, 104 typed reads, 98 EH events and
+192 owner comparisons**. Full retained CLR rows and actual non-null
+Filtered/Caught reference identity within each target pass. This batch has
+zero new definitions, fixture/core builds or CLR/native reference replays.
+
+The first-pass execution receipt is
+`9bd00a8351ca0472bc9bfaeec21e7b317ec954f823071dd7fc72a21e3788e667`.
+Its 698 preparation pins become 702 actual input/gate pins; all those and the
+11 accepted/publication pins remain stable. The final owner seal covers 751
+unique logical pins. Independent raw review
+`dd7decabdd3ec86ffcbabdf8633591d9e47062123fa58551269e5d03a01e722e`
+records 11,461 passive checks and 761 read assets, with 763 assets after the
+successful reader/report notes are included. The owner report and this later
+independent review retain separate timestamps and responsibilities.
+
+### Publication, observations and remaining gates
+
+Both legal publications use the same derived recipe fingerprint
+`d269287b7f34e6d8a09565ba1afd268de6011211378fe7ef7c74596922b45a8b`;
+it is not a physical file-byte SHA. Their canonical/proof/manifest identities
+remain different. The complete Babel closure is 165 files in 11 packages.
+Each consumer loads 13 files, five builtins and 24 resolve edges; each target
+loads exactly five returned ESM files, six builtins and 12 resolve edges.
+Required ESM source hashes equal the pinned disk hashes. Builtins and the
+nonrequired consumer CommonJS file retain their distinct evidence treatment.
+
+Across the two datasets there are six new definitions plus eight retained
+compatibility definitions, two legal Producer calls, two legal Verifier calls,
+two consumers and four target processes. Each format has 14 records, 41 body
+entries, 152 typed reads and 146 EH events. These are explicit dataset sums,
+not an expanded language/BCL ledger. Registered Execution.Runtime-member,
+native and callback counts are zero; private byte storage/copy/location/EH
+operations still execute. Typed host reads occur inside the targets and add
+no managed-body, registered-member, native/callback or EH calls. The raw
+afterAction snapshots, deltas and read records are distinct from the owner's
+after-read equality Boolean; no absent second full snapshot is invented.
+
+Four malformed-control ideas were stopped during preparation by platform
+screening. They produced zero candidate files, zero control Verifier calls
+and no negative-admission result. That operation remains paused. Legal
+admission, source reasoning and successful targets do not substitute for its
+unverified gate. The separately paused generic-constructor work also remains
+paused and is not repaired or resumed here.
+
+Future acceptance still requires generated by-value Struct argument/result
+copy observations, wider field/layout forms, generic/readonly/byref-like
+values, boxing, constructors/static value storage, interface/virtual dispatch,
+managed-reference lifetime/escape rules and wider physical flow. The separate
+ordinary value-copy follow-on is outside this publication's completed evidence.
+C10 async state-machine shape, builder/awaiter interfaces and real suspension,
+read cancellation and cleanup remain open; finite FieldState is not generated
+C10 or end-to-end transport acceptance. The ordinary bounded-buffer client
+default and all 529 stable BCL keys/524 rows remain unchanged.
+
+Design CI [46638156171](https://github.com/IzuSharp/Korda-Design/actions/runs/46638156171)
+and preceding Plan CI [46620581372](https://github.com/IzuSharp/Plan/actions/runs/46620581372)
+are document gates. The final Design difference review is
+`9fcd4d8c4d48a2852cef1b4d647cd7439ed79399ac5872120df32817595a2424`, with append confirmation `c9d604e843cfd70e68199973cf660b36ae46b53f23ca3d753b42f23e4971fece`.
+These identities must be supplied from actual publication and review before
+this prepared revision is applied. They add no product authorization.
+
+
+## Twentieth reviewed clean-environment technical publication (historical)
 
 Design [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react),
 tree `f02034041f561f6fdb5cd09bfa378567b39703d8`, records the current shared static switch/EH recovery in

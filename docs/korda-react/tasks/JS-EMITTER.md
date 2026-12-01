@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`f12fbdc3688302232e85b7469c5bc0f96d098104`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`86b14ffba01ac969bbe0b71c34c3ff2916b516c4`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -236,6 +236,17 @@ Design `switch-eh-recovery-round4.md` records finite current-path evidence
 and its specific remaining source/metadata obligations.
 
 One accepted publication is emitted once into ordinary and compact static modules using the actual pinned Babel files. Two fresh Node processes execute all eight rows per format with 23 managed bodies, 104 typed own-field reads and 98 EH events each. Keep recipe fingerprints, seven publication assets, actual returned-source loader observations and core/profile identities separate from runtime-call counts. The candidate's missing package manifests were found passively and restored from exact predecessor bytes before consumer execution; no consumer failure or new printer algorithm is credited for that preparation fix.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round saved-field and value-receiver evidence
+
+Design `switch-state-flow-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+Fingerprint the actual private profile 8 sources, proof and changed runtime while keeping public C03/Contracts stable. One consumer per legal publication emits ordinary and compact static modules with the pinned Babel 165-file/11-package closure. The new-six and retained-eight publications share derived recipe d269287b7f34e6d8a09565ba1afd268de6011211378fe7ef7c74596922b45a8b but have different canonical/proof/manifest identities; a recipe fingerprint is not a physical file hash.
+
+Each target loads exactly five required ESM files with returned-source SHA equal to disk SHA; each consumer has thirteen file loads. Keep builtin and nonrequired CommonJS evidence distinct. The affected replay uses new full scope identities derived from its accepted publication, not edited old C03 or suffix normalization. No new Babel printer algorithm or broad emitter-format acceptance is claimed.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.
