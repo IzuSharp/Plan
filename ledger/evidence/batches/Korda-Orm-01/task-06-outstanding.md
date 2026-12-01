@@ -51,7 +51,11 @@ The unnumbered packet revisions still apply, including A02 parameter presentatio
 
 The cumulative A01/A02/A03/A06/A07 compiler candidate adds a 208-identity tranche. The [signature worklist](precompile-binding-work.md#scalar-type-pattern-and-conditional-compilation) records the four-engine package, overlap exclusions and the open signed Int64 cast integration check. Its 710 candidate bindings are separate from the integrated inventory below. [Compiler candidate](https://github.com/IzuSharp/Korda/pull/263)
 
-## Exact signature inventory
+## Accepted scalar, predicate and fixed CTE signatures
+
+At [2b8ae902](https://github.com/IzuSharp/Korda/commit/2b8ae902e8efd14be73ae2d8da646ef2a885c6c9), the compiler binds **3,658 of 11,118 distinct SQL signatures** and 7,460 remain. Of those, 5,741 have a four-profile operation and 1,719 require other profiles or method shapes. [#263](https://github.com/IzuSharp/Korda/pull/263) and [#269](https://github.com/IzuSharp/Korda/pull/269) contributed 647 net identities above bd85993f. The later scoped metadata and foreign-key tranches in #273 and #276 still await integration. [Product Verify jobs, exported hash and per-family work queue](precompile-binding-work.md#accepted-scalar-predicate-and-cte-integration)
+
+## Earlier exact signature inventory
 
 The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **408 bound SQL signatures and 10,710 missing**. Its 440 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,876** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
 
