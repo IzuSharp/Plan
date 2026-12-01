@@ -130,8 +130,9 @@ For PCF-17 fixed-degree M05 RETURNING, first bind the exact overload, then use
 each proved receiver variant's shared insert/update/delete root to select its
 reviewed operation and availability. Exercise reduced and named static calls,
 an upcast with a known origin and an opaque mutation parameter (ORMPC003).
-A legal receiver shape missing its reviewed binding follows ORMPC002. A required
-unsupported target follows ORMPC009. An opportunistic candidate records its
+A legal fixed-degree overload without a MethodBinding row follows ORMPC002.
+An existing row missing any receiver entry fails catalogue load with ORMPC026.
+A required unsupported target follows ORMPC009. An opportunistic candidate records its
 own rejection. Preserve the source evaluation order and result-column degree.
 
 ### 2. Resolve portable schema and type facts
