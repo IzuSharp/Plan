@@ -15,6 +15,8 @@ The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR id
 
 The unnumbered packet revisions still apply, including A02 parameter presentation, E04/E05, Q03, R01–R03, X01, DML/DDL and the M05 receiver rules. Closure follows the original positive and negative examples for each admitted shape.
 
+The cumulative A01/A02/A03/A06/A07 compiler candidate adds a 208-identity tranche. The [signature worklist](precompile-binding-work.md#scalar-type-pattern-and-conditional-compilation) records the four-engine package, overlap exclusions and the open signed Int64 cast integration check. Its 710 candidate bindings are separate from the integrated inventory below. [Compiler candidate](https://github.com/IzuSharp/Korda/pull/263)
+
 ## Exact signature inventory
 
 The locked source catalogue has 62 SQL families and 11,118 distinct public CLR signatures. The compiler has **408 bound SQL signatures and 10,710 missing**. Its 440 registered bindings also include execution and rendering ABIs. Overloads count separately. Of the missing signatures, **8,876** have at least one associated SQL operation for which each of the four profiles declares a Native or Emulated route. This criterion establishes candidates for work. Each overload still needs a real lowering, binding and execution comparison.
