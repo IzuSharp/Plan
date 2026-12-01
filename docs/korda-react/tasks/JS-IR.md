@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -447,3 +447,15 @@ or executed, and the old twenty-one object controls remain unexecuted.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+The actual signed Int32 Divide carries Read/Throw effects even under Unchecked
+arithmetic. Preserve expression/statement order so writes before the fault remain
+and later stores do not execute. IDs stay body/module local; the exact binary
+origin joins the actual fixed PE. Existing public native plans and helper boundary
+policies remain unchanged. General EH/control-flow effects need their own gates.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

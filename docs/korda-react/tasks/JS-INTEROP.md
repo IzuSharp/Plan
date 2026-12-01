@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C06 v0.2.0 in
+Design revision: `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 
@@ -196,3 +196,17 @@ native-thrown values, EH, realms, async and property contents remain separate ga
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+Four new schedules execute original subscribe/off and actual generated callback
+bodies. Each format records nine ForeignEntry and 48 ForeignCall entries, all
+properly left after five managed faults. Release observes managedDepth 2 because
+the root and RuntimeInvoke frames both exist; subscribe observes 1 and host
+callback/conversion entries observe 0. No callback fault implicitly unsubscribes.
+Host setState initiates this route; native/conversion failures and a managed-origin
+EH round trip remain unaccepted until separately executed.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

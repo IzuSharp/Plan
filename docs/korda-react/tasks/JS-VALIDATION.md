@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [1d75dda37f26ad5082eb89a9ba00c82c532feaf0](https://github.com/IzuSharp/Korda-Design/tree/1d75dda37f26ad5082eb89a9ba00c82c532feaf0/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -85,3 +85,17 @@ Keep fixtures/source under owned product paths only after separate implementatio
 authorization. No public publish, deployment, main push or merge is implied by this
 packet. Foundation's seeded declarations transfer to this owner at acceptance;
 use the actual frozen types for doubles, never create a parallel contract model.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+Keep original npm references, same-PE CLR callbacks and generated target runs
+separate. Four definitions repeat in two static formats: 36 top-level records,
+37 elementary actions, 25 roots plus nine callbacks, and five faults per format.
+Only eight generated update-group endpoints compare with CLR fields because F04
+does not observe between B and A. Count 245 typed host reads separately; use
+initial/final totals to avoid double-counting F04's nested finally. Preserve
+failure/unknown counts and source pins before independent result comparison.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`1d75dda37f26ad5082eb89a9ba00c82c532feaf0`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`f66f0e1baa03f6e9b7083d6ae22ba111612b6097`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -186,3 +186,17 @@ counts checked separately from host static-field observations.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+Ordinary and compact static output each passes the four new schedules with 34
+actual managed-body calls. The compiler/provider bytes and three recipe
+fingerprints are unchanged, while the new canonical/proof, revision descriptors
+and module source hashes identify the new fixture. Bind the exact actual artifact
+and complete registration set even when recipe identity is reused. All 72 target
+returned-source observations match disk; one emitter CJS disk-only observation
+remains separately classified.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

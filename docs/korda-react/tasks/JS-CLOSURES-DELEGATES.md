@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`.
+Implement the proposed 0.4.0 declaration contracts from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -125,3 +125,16 @@ targets, forced GC, leaks, arbitrary closures or async lifetime semantics.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+A failing generated callback retains its subscription's managed delegate and
+native adapter until that handle's real off succeeds. Repeated failure, recovery
+without re-registration, independent sibling continuation and generated release
+inside host finally all execute. Per-handle bookkeeping is compared after each
+elementary action. Captures, instance targets, reentrancy, async lifetimes, forced
+GC and global leak claims remain separate obligations.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

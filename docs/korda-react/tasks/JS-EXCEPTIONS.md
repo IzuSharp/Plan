@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`,
+Implement JS-C03/05 version 0.2.0 from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -148,3 +148,17 @@ negative mutations remain rejected; they are not extra malformed PE files.
 See Design language-validation-round3.md §18 for the exact bodies, failures and
 remaining arbitrary-EH/filter boundaries. This is bounded research evidence,
 not task acceptance.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+The current frozen profile transports actual finite ManagedError arithmetic
+faults out of generated callbacks. Five full descriptors match same-PE CLR in
+this environment. Two host catches and F04's successful generated release inside
+host finally preserve actual object references; F01's separate faults are distinct.
+There is no observer at internal creation, no cross-runtime identity or stack
+equality claim, and no imported managed EH clause. Do not accept managed
+catch/filter/finally or arbitrary native thrown values from this host-only relay.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

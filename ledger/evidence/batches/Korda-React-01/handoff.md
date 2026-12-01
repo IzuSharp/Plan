@@ -1,10 +1,57 @@
 # Korda-React-01 maintained handoff
 
 Status: round-three research active; full research acceptance remains open.
-Revision 3.21, 2026-11-30. Earlier checkpoints below retain their historical scope.
+Revision 3.22, 2026-11-30. Earlier checkpoints below retain their historical scope.
 Product implementation is unstarted and remains unauthorized.
 
-## Current reviewed typed original-package subscription publication
+## Current reviewed generated callback-fault publication
+
+Design [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react),
+tree `7c4c8a817e407502023b5cd247060956c8e748ba`, publishes the eleventh reviewed technical increment after cleanup.
+This Plan revision follows `0a7b965caff4b9a3edfd0485aaa582a9644a7646`. All 77 normative Markdown files
+and the graph pin the actual Design commit; the existing PRs remain open and
+unmerged. Public declarations, graph topology, all 75 planned-candidate states
+and implementation authorization false are unchanged.
+
+`runtime-native-callback-faults-round4.md` extends actual execution on the frozen typed native-subscription
+compiler. One fixture PE, compiled once with the installed offline SDK csc, is
+used for both direct CLR nominal callbacks and fresh public-C03 import. Its
+runtime-field signed division preserves writes before a fault and stops later
+writes. The unchanged Producer, Verifier and consumer each run successfully;
+ordinary and compact output each executes four new schedules in fresh processes.
+
+Each format passes **36 top-level records, 37 elementary actions, 25 roots plus
+nine callbacks = 34 actual managed-body calls**, twelve original setState calls,
+six original subscribe/off calls each and five actual managed arithmetic errors.
+Nine ForeignEntry and 48 ForeignCall entries leave in stack order. Per-handle
+roots survive callback faults and clear only after their own off succeeds. F02
+recovers without re-registration; F03 retains a sibling after releasing A; F04
+actually calls generated ReleaseA inside host finally and preserves the original
+error reference between host catches.
+
+Original npm callbacks/sentinels, same-PE CLR callbacks/exceptions and generated
+C# execution remain separate evidence domains. Five full error descriptors match
+the pinned CLR environment. Nine callbacks supply eight observable update-group
+endpoints: the generated host does not read fields between F04's B and A. The
+245 static field reads per format include catch/finally observations and do not
+inflate managed-body counts. Host identity does not prove the internal error
+creation point, cross-runtime identity, managed EH or arbitrary native transport.
+
+The actual pipeline receipt is `f8b7ea019637e8790dca552a0bd4b82825d94cb4df629e12430bf35e47fb6a3d`, target execution is
+`20c3cd80ed599381c06972cbedcf604ed615b8b773cc925667ff264b7b7e12d0`, and root's 2202-assertion independent comparison is
+`9754d3e5a5ff2a86a603f61af2712f33f7e6e8ed78170371f37370b5fd9b5ee8`. Their 530/545/588 input pin sets respectively remain unchanged.
+Separate read-only reviews do not add target runs. A preparation-only correction
+sets release managedDepth to 2 before execution; source/cases remain unchanged.
+
+No shared-core repair or new recipe is needed. The earlier 33-record replay and
+twelve native semantic refusals retain their own identities; they are not rerun
+or counted as new definitions here. The older twenty-one object controls remain
+unexecuted. No BCL member is added to the historical 529-key/524-row union.
+[Next connected work](research-plan.md#next-connected-work-after-the-eleventh-publication)
+continues native/conversion failure attribution, managed EH, exact generic/reference
+semantics and generated Full Stack transport after publication and document CI.
+
+## Tenth reviewed typed original-package subscription publication (historical)
 
 Design [1d75dda37f26ad5082eb89a9ba00c82c532feaf0](https://github.com/IzuSharp/Korda-Design/tree/1d75dda37f26ad5082eb89a9ba00c82c532feaf0/docs/korda-react),
 tree `2fe41f1d62bf981828b01ecde2b9063ee1ec8263`, publishes the tenth reviewed technical increment after cleanup.

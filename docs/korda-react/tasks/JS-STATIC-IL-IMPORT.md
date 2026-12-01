@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`.
+Implement the proposed 0.4.0 declaration contracts from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -430,3 +430,15 @@ retained; no arbitrary function pointer or NativeInt execution is admitted.
 
 This adds bounded research evidence and required implementation behavior; task
 status and product implementation authorization remain unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+A new fixture is compiled once; both the CLR reference and the fresh generated
+route consume the same fixed PE. Preserve the actual mutable-field loads, signed
+div at IL offset 37, and pre-/post-fault stores. The accepted C03 origin joins that
+PE, MethodDef and IL offset; seven roots reach nine real bodies. No explicit throw
+or EH region is imported by this fixture, so it does not close EH import gates.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

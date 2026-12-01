@@ -3,7 +3,51 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.21. Date: 2026-11-30.
+Revision: 3.22. Date: 2026-11-30.
+
+## Eleventh reviewed clean-environment technical publication
+
+Design [f66f0e1baa03f6e9b7083d6ae22ba111612b6097](https://github.com/IzuSharp/Korda-Design/tree/f66f0e1baa03f6e9b7083d6ae22ba111612b6097/docs/korda-react),
+tree `7c4c8a817e407502023b5cd247060956c8e748ba`, records four new managed callback-fault definitions on the frozen
+typed native-subscription compiler. This Plan revision follows `0a7b965caff4b9a3edfd0485aaa582a9644a7646`.
+The 77 normative Markdown files and graph pin that actual Design commit. All
+public declarations, task states, authorization flags and graph topology remain
+unchanged.
+
+| Research question | Actual reviewed result | Evidence boundary |
+| --- | --- | --- |
+| Original IL arithmetic callback | One fixed PE compiled once; actual signed div at IL offset 37 becomes C03 Divide NodeId 72 with Read/Throw effects and exact PE origin. Seven roots, nine bodies, nine fields; all three pipeline stages pass. | No explicit throw or EH clause, no new runtime/compiler implementation, no fixture answer table. |
+| Generated repeated fault and recovery | Both static formats pass four fresh-process schedules, 36 records / 37 elementary actions and 34 real body calls; five managed faults, recovery on the same registration and sibling continuation. | Nine callbacks compare at eight observable CLR update-group endpoints; F04's B-only intermediate state is not separately observed by the generated host. |
+| Boundary and release | Nine ForeignEntry and 48 ForeignCall entries per format leave correctly. Six original subscribe/off calls each; roots clear only for the corresponding successful off. Generated ReleaseA executes inside host finally. | Explicit bookkeeping and finite later behavior; no GC/leak proof, failing off case or managed EH. Original setState is host initiated. |
+| Exception descriptors and identity | Actual type, message, HResult and inner match five same-PE CLR exceptions. Host inner/outer catches retain the same error; F01's separate faults are distinct objects. | Fixed-environment descriptor equality, no stack/localization guarantee, no creation-point witness or cross-runtime identity. |
+| Independent observation and attribution | Original npm reference, same-PE CLR and generated lanes are separately counted; 245 host field reads per format include catch/finally observations. Root comparator passes 2202 assertions with 588 input pins stable. | Read-only checks add no target runs; bodyless dispatch/helper/native counts do not inflate real body counts. Earlier corpus identities are retained. |
+
+Complete fixture/reference source, all 36 ordered steps, exact byte identities,
+algorithms and observed limitations are maintained in Design `runtime-native-callback-faults-round4.md`.
+The new pipeline, target-execution and independent-comparison receipts are
+`f8b7ea019637e8790dca552a0bd4b82825d94cb4df629e12430bf35e47fb6a3d`, `20c3cd80ed599381c06972cbedcf604ed615b8b773cc925667ff264b7b7e12d0` and `9754d3e5a5ff2a86a603f61af2712f33f7e6e8ed78170371f37370b5fd9b5ee8`. Raw logs, prototypes,
+generated files, PEs and receipts remain outside both formal repositories.
+
+### Next connected work after the eleventh publication
+
+1. Prepare actual original-provider and callback-conversion failures separately.
+   Attribute refusal before a managed callback body, native throws and successful
+   cleanup/recovery/release to their exact boundary. Preserve original provider
+   behavior and actual retained thrown values; do not extrapolate host catch
+   identity to error creation or managed-origin full round trips.
+2. Continue managed EH/filter/finally and precise constructor/reference lifetimes
+   through the existing public contracts, using a new core copy for any extension.
+   Both earlier research cores remain frozen. Repeat only gates affected by an
+   actual shared-core/recipe change; retain all earlier failures and unexecuted
+   controls with their own identities.
+3. Continue exact generic type-context and constraint operations, original .NET
+   body import and reference CFG/call-return behavior. Preserve explicit profile
+   refusals; the old twenty-one object controls and broader array/value/interface/
+   byref/async/browser/worker coverage are not inherited by association.
+4. Continue generated Full Stack DTO/transport, strong React Props and the complete
+   language/BCL/npm/host register. Review each connected increment, publish the
+   maintained Design/Plan, verify CI and continue research. Product implementation,
+   merge, deployment, main pushes and raw-artifact uploads remain unauthorized.
 
 ## Tenth reviewed clean-environment technical publication
 

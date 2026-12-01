@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`,
+Implement JS-C01/03/05 version 0.2.0 from Design `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -232,3 +232,16 @@ are eighteen authored fixture roots, including observation helpers, and add zero
 BCL member credit. Earlier floating/bit-carrier, widened arithmetic and generic
 math publications retain their own scope; unexecuted remaining combinations stay
 open. Product status and implementation authorization are unchanged.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+The unchanged finite i32Divide primitive executes from runtime field operands in
+actual generated callbacks. Zero divisors produce DivideByZeroException; MinValue
+divided by -1 produces OverflowException. A later denominator of 1 recovers on
+the same subscription. Actual CLR type/message/HResult/inner agree in the pinned
+environment. This adds composition evidence, not a new numeric primitive or
+general checked-opcode, floating-point or BCL coverage.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.

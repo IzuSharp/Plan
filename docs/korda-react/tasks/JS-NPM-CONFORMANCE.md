@@ -1,7 +1,7 @@
 # JS-NPM-CONFORMANCE — Real generic npm and module-resolution conformance
 
 Status: `planned_candidate`; implementation authorization: `not_authorized`.
-Design revision: `1d75dda37f26ad5082eb89a9ba00c82c532feaf0`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
+Design revision: `f66f0e1baa03f6e9b7083d6ae22ba111612b6097`; JS-C07 wire 0.3 and C06/C09/C13/C15 0.2 in the
 complete Design public contracts and `interop-implementation.md`.
 
 ## Dependencies and exclusive scope
@@ -441,3 +441,17 @@ suite. Preserve these review boundaries and their actual receipts. All product
 task states remain planned; runtime conversion, callback ownership/error order,
 new binding-package installation and generated-C# npm execution still need their
 own implementation and independent gates.
+
+## Fourth-round generated callback-fault evidence
+
+Design `runtime-native-callback-faults-round4.md` records the new finite execution evidence.
+Original Zustand dispatch is measured with its actual provider export and
+separate reference callbacks/sentinels. In generated execution, A-first failure
+stops B in that traversal; B-first side effects remain before A fails; releasing A
+leaves B active. Runtime callback bodies come from C03, not the native reference.
+Generated order evidence combines exact provider execution, deterministic body
+effects and field/counter observations; there is no general instruction trace or
+acceptance of selector/rest/optional/property-content/whole-package behavior.
+
+This adds research evidence and implementation obligations only. Task status and
+product implementation authorization remain unchanged.
