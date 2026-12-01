@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Touched mutation records and conflict metadata
+
+An additional 52 M01 and eight M04 compiler bindings consume existing mutation operations. The four-engine Native AOT candidate verified the two-row INSERT, INSERT from SELECT, conflict metadata and PostgreSQL MERGE. [Exact evidence and outstanding product integration](precompile-binding-work.md#touched-insert-rows-and-merge-assignments)
+
 ## Integrated foreign key, CASE and WITH consumers
 
 [Korda #276](https://github.com/IzuSharp/Korda/pull/276) merged at [879f4725](https://github.com/IzuSharp/Korda/commit/879f4725c4507fd1518fc5820f5a2a6a039b365d) after [successful Verify](https://github.com/IzuSharp/Korda/actions/runs/46701376989/job/142893133046). The 238 new SQL identities include typed mixed foreign keys, checked CTE and mutation-prefix models, nullable CASE branches and field inspection. Separate staging work implements all 23 positional row-field constructors, with a mixed nullable DTO and nested existence queries tested in the exact four-engine Native AOT consumer. [Accepted family totals](precompile-binding-work.md#accepted-conditional-models-constraints-and-mutation-prefixes) · [Staged positional row results](precompile-binding-work.md#positional-row-fields-in-nested-queries)
