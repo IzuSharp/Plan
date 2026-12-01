@@ -4,6 +4,8 @@ At [Korda `be851a95`](https://github.com/IzuSharp/Korda/commit/be851a951ce728660
 
 The [parallel worklist](precompile-binding-work.md) assigns all remaining CLR identities once, separates four-profile candidates from the other profile routes, and identifies the first independent implementation slices.
 
+The [temporal and aggregate worklist](precompile-binding-work.md#structural-temporal-and-numerical-aggregates) records #270, the 60-site repeat of #266 and the unassigned remainder across all 32 open heads at the December 1 22:57 CST snapshot. All four precompiler nodes remain open.
+
 ## Work by owner
 
 | Node | Work that can proceed on this baseline | Evidence or dependency needed for closure |
