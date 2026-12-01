@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`,
+Implement JS-C03/05 version 0.2.0 from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -252,6 +252,16 @@ Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failu
 record separate native and frozen-core admission evidence.
 
 PC01 preserves the same underlying TaskCanceledException and caller token after two successful pending cleanups; PC02 selects the exact inner IOException; PC03 replaces it with a distinct exact outer IOException. Partial DTO/converter effects remain visible. Carry the pending outcome across actual async cleanup boundaries and rethrow identities through the fixed physical catch/ExceptionDispatchInfo lowering. This is native evidence; no additional generated EH result or changes to existing public exception contracts are claimed.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+The recovered switch path composes the existing unchanged runtime's nested finally/filter/finally behavior. Two divide-fault rows observe the same non-null DivideByZeroException in filter and catch, both finally counters still zero during filter search, then inner finally, catch and outer finally in order. Four route leaves and the caught leave retain their physical target381. Synchronous generated switch/EH composition is current evidence, not new runtime logic, general async cleanup, generated C10 completion or cross-runtime reference identity.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

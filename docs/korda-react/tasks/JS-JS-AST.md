@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `f12fbdc3688302232e85b7469c5bc0f96d098104`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses
@@ -172,3 +172,13 @@ The outgoing conversion resolves its inverse only from the explicit policy/catal
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+Traverse every public SwitchStatement arm and translate its captured selector once to a static JavaScript switch discriminant. Keep each signed-Int32 ordinal, duplicate destination and final default arm distinct, and route existing Goto/flow handling without adding a runtime interpreter. Ordinary/compact observations match all eight sealed rows. Selector occurrence and single-Goto arm checks are semantic admission obligations; a printer's ability to render extra arm code does not establish valid C03. Runtime and public-contract bytes are unchanged.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -161,6 +161,16 @@ Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failu
 record separate native and frozen-core admission evidence.
 
 The nineteenth publication joins two separately attributed research domains: PC01–03 native pending cleanup over the unchanged fixed C10/provider closure, and seven finite authored-source controls over frozen core 6. They add no generated Full Stack or switch acceptance, no BCL keys/rows and no public-contract change. Keep the pending async/interface/reader/codec/transport integration obligations with their existing owners and the bounded-buffer ordinary-client default. The separately paused generic Verifier lane is not resumed or bypassed. Product tasks, authorization and graph remain unchanged.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+The shared profile7 path now reaches actual static ordinary/compact execution for eight finite switch/EH research inputs while keeping runtime and public Contracts unchanged. This restores a concrete current compiler path but adds no historical language matrix or BCL rows. The C10 MoveNext switch motivates the prerequisite; async bodies, awaiters/builders, ValueTask, reader/codec and transport remain separate unimplemented generated work. Preserve the ordinary client's bounded-buffer default and all existing task/graph/product gates. Do not reuse this recovery to resume the separately paused generic Verifier lane or claim an old193-row replay.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -185,6 +185,16 @@ Design `full-stack-pending-cleanup-round4.md` and `runtime-returned-native-failu
 record separate native and frozen-core admission evidence.
 
 Keep the three new native cleanup definitions separate from seven frozen-core source-control definitions. The former use one harness compilation, three processes, six C10/HTTP calls, six actual pending ValueTasks and three retained-scope retries; the latter use six Producer, six independent Verifier and two consumer processes, with zero generated targets in either domain. Preserve the original preseal symlink failure, the independent reader's exact-path correction and source-review syntax correction without claiming workload reruns. Distinguish five semantic hash-refreshed refusals from one deliberately stale recursive physical leaf; verify complete raw checkpoints and exact exception/reference identity, not only success booleans.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+Keep the original input stage, six-call Verifier recovery and later finite controls separately attributable. One fixture compile, one reference-harness compile, one existing metadata-reader execution and one CLR process supply the retained eight rows; none is rerun during the one-Producer/one-consumer/two-target generated stage. Preserve both real initial false proofs and final same-byte rejection receipts. Compare complete return/Fields/References, selector single evaluation, typed reads, execution contexts and actual source loads in both formats. Typed observation runs inside the target and adds no managed-body/helper/EH calls; it is not a zero-target claim. Additional control status and independent review must come from their own actual records.
 
 This appends research evidence and acceptance obligations only. Public declarations,
 task status, graph edges and product authorization remain unchanged.

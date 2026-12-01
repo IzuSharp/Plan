@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`f12fbdc3688302232e85b7469c5bc0f96d098104`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 
@@ -229,3 +229,13 @@ New native, pure-managed affected and compatible native publications can have di
 
 This adds research evidence and implementation obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+One accepted publication is emitted once into ordinary and compact static modules using the actual pinned Babel files. Two fresh Node processes execute all eight rows per format with 23 managed bodies, 104 typed own-field reads and 98 EH events each. Keep recipe fingerprints, seven publication assets, actual returned-source loader observations and core/profile identities separate from runtime-call counts. The candidate's missing package manifests were found passively and restored from exact predecessor bytes before consumer execution; no consumer failure or new printer algorithm is credited for that preparation fix.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

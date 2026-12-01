@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `c09ffaf1ddf258f34aebf0e6f445347ba5f84c96`.
+Implement the proposed 0.4.0 declaration contracts from Design `f12fbdc3688302232e85b7469c5bc0f96d098104`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -481,3 +481,13 @@ Preserve actual declared InterfaceImpl rows in PE order and recursively close in
 
 This adds research evidence and acceptance obligations only. Task status,
 public declarations, dependency edges and product authorization remain unchanged.
+
+## Fourth-round shared static switch and EH recovery evidence
+
+Design `switch-eh-recovery-round4.md` records finite current-path evidence
+and its specific remaining source/metadata obligations.
+
+The current shared switch/EH recovery imports one real InlineSwitch table at IL86 with ordered targets109/139/139/175, including duplicate139, and true default Next107. Preserve the exact selector capture, ordinal/default edges and existing stack/EH joins in public C03; do not turn a table into synthetic If origins or shortcut default107 directly to its later route217. Eight sealed inputs now traverse this current Producer and accepted generated path, without new historical switch-language or BCL credit. Cross-block incoming selector values and residual stacks remain outside the admitted finite selector profile.
+
+This appends research evidence and acceptance obligations only. Public declarations,
+task status, graph edges and product authorization remain unchanged.

@@ -3,9 +3,267 @@
 Status: round-three research active; remaining semantic and implementation gates open.
 Round-one delivery remains a preserved historical checkpoint. Product
 implementation is unstarted and remains unauthorized.
-Revision: 3.30. Date: 2026-12-01 (America/Los_Angeles).
+Revision: 3.31. Date: 2026-12-01 (America/Los_Angeles).
 
-## Nineteenth reviewed clean-environment technical publication
+## Twentieth reviewed clean-environment technical publication
+
+Design [f12fbdc3688302232e85b7469c5bc0f96d098104](https://github.com/IzuSharp/Korda-Design/tree/f12fbdc3688302232e85b7469c5bc0f96d098104/docs/korda-react),
+tree `f02034041f561f6fdb5cd09bfa378567b39703d8`, records the current shared static switch/EH recovery in
+`switch-eh-recovery-round4.md`. This revision follows actual published Plan
+`47b3af80087d55862433abb07ac63fa0b7787257` (3.30). All 77 normative Markdown files and the graph
+pin the new immutable Design. The 75 tasks remain `planned_candidate`,
+implementation authorization stays false, and all dependency edges and previous
+ledger bodies remain unchanged.
+
+### Fixed input and actual recovered path
+
+The study supplies eight new research inputs through one real C# fixture PE,
+`9ac265c51db7f08189ea87993ad75ab8147db16dfe255ccd831c2b28c3a6c3ad`,
+MVID `33da6820-e773-4693-b100-2e4af0f503de`. The input stage compiles that
+fixture once and an ordinary CLR reference harness once, reuses one existing
+passive metadata-reader execution, and runs one CLR process with eight ordered
+root calls. Its 144 owner checks and 104 own-field reads pass with 407 stable
+input pins. The generated stage retains those exact source, expected, PE and
+native observation bytes; it recompiles none of them and reruns no CLR reference.
+
+Run's actual switch is at IL 86, with ordinal targets `[109,139,139,175]`.
+The true default successor is 107; a subsequent branch reaches route body 217.
+The public target labels are therefore `[110,140,140,176,108]`, with BreakTarget
+108. The two ordinal entries targeting 139 remain separate. The actual selector
+sequence is ldarg.0 at 78, the exact Select call at 79, stloc.0 at 84 and ldloc.0
+at 85. Select runs once in every native and generated row.
+
+Producer now models the complete physical successor table and default edge,
+applies the existing stack/EH joins and emits the public C03 SwitchStatement
+with its captured selector. Consumer visits every arm and emits static
+JavaScript switch syntax through the existing statements/Goto flow. The
+selector expression occurs once in the switch discriminant. Existing public
+C03 declarations remain unchanged; no runtime interpreter or new switch helper
+is introduced. The runtime-template bytes remain exactly
+`17317607c3eda026d7dd16aa866bec19d153f34a1cec132e2f59ae4df72b3455`.
+Private protocol/profile 7 identifies this new source and admission publication;
+the frozen sixth core is not silently changed or re-credited.
+
+### Actual admission defect, repair and generated observations
+
+The initial path uses one actual Producer call and one legal Verifier
+admission. Two separately constructed malformed candidates then receive
+incorrect accepted proofs from the initial Verifier: a different same-type
+selector, and an additional managed Select evaluation in ordinal 0's arm.
+Those are real semantic false admissions, not preparation-only findings.
+Neither invalid candidate reaches consumer or target execution.
+
+The repaired Verifier independently reads the actual pinned PE. It accepts the
+unchanged legal canonical and rejects the exact same two malformed byte streams
+with `SWITCH_SELECTOR_NODE_SHAPE` and `SWITCH_ARM_TRANSFER_SHAPE`. The original
+accepted proofs, source/tool identities, candidate bytes and later rejections
+remain intact. This retained recovery stage has six total Verifier calls:
+two legal admissions, two initial false admissions and two final same-byte
+semantic refusals. Additional finite controls are recorded separately below.
+
+The final accepted canonical is
+`1c64036d3561008e5aeca80f710d702250974d6c5ed9ceb63d61419eeafbef53`;
+its actual independent proof is
+`47e9eb26826dcd9311d76d82b5bae2a5ac7d59ea7f03aeebbe1e8bd356c96bdb`,
+produced by Verifier
+`ecc83cedf4ffa89d38bbc2020c028f8e1e9c3a527aa85d3052c9c3989e6f9873`.
+Only that legal publication is emitted. One consumer process produces ordinary
+and compact modules, then two fresh Node processes each execute the same eight
+sequential roots as the retained same-PE CLR process.
+
+| Row | Return | Route | Trace | Managed bodies per format | EH events per format |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S00 | 100 | 10 | 1279 | 2 | 10 |
+| S01 | 40 | 20 | 13579 | 3 | 10 |
+| S02 | 30 | 20 | 13579 | 3 | 10 |
+| S03 | 305 | 30 | 14579 | 3 | 10 |
+| S04 | 399 | 40 | 1579 | 2 | 10 |
+| S05 | 404 | 40 | 1579 | 2 | 10 |
+| S06 | -1020 | 20 | 1356789 | 4 | 19 |
+| S07 | -1030 | 30 | 1456789 | 4 | 19 |
+
+Each format has eight records, 23 managed-body entries, 104 typed own-field
+reads, 98 EH events and 184 owner comparison checks. Across both formats these
+are 16 roots/records, 46 body entries, 208 reads, 196 EH events and 368 checks.
+Runtime-helper, native-call and callback-entry counts are zero. Every complete
+return/Fields/References projection matches both the sealed cases and retained
+same-PE CLR observations. Normal rows retain both error fields null. Both fault
+rows directly observe the same non-null DivideByZeroException in Filtered and
+Caught, with the filter before inner cleanup, then catch and outer cleanup.
+References are compared within each process, never across CLR and Node heaps.
+
+Every completed action and typed observation leaves execution contexts empty.
+Typed own-field reads add no managed-body/helper/EH execution; they are real
+observations inside the already-running target. There is no target or consumer
+retry. The publication has two modules, four demanded managed bodies, 13 fields
+and one root entry. One emission supplies four ordinary/compact module files
+plus runtime, identity and manifest, seven publication assets in total.
+
+The stage's 650 input pins and seven publication assets remain stable. Its
+final 736-file union also retains the earlier 502 re-verification pins; these
+overlapping pin domains are not summed into test counts. The Babel inventory
+contains 11 packages/165 files. Each actual Node target records five file-source
+loads, six builtin loads and twelve resolve edges, including the runtime's
+node:util/types dependency. The observed host is Node v24.22.3 on Linux x64.
+
+### Independent review and additional finite admission controls
+
+The separately authored raw-result review passes 50,612 passive assertions over
+743 physically read assets, with all logical/real paths, sizes and hashes
+rechecked. It derives the eight expected rows from the fixture, independently
+reads the PE, verifies complete native/generated observations and 98 full EH
+records per format, and reconstructs all three recipes and actual loaders.
+All 21 final proof artifacts, including the added helper source, are rehashed.
+The consumer has 13 file loads, five builtin loads and 24 resolve edges; one
+CommonJS load has no returned source from the hook and is instead checked by
+its physical hash. All five actual target files are ESM with returned-source
+hashes matching disk bytes. This is finite actual-loading evidence.
+
+The reviewer is independent of the fixture/native harness, Producer, static
+consumer and target driver, but authored SwitchVerifier and participated in
+the inherited runtime. This report is not an independent source audit of those
+contributions. The separate helper source review and repaired actual admissions
+belong to the other reviewer and retain their own identities.
+
+Three first-reader errors remain archived: an incorrectly modeled empty native
+aggregate, overly strict literal semicolon/quote equality between ordinary and
+compact output, and Python/Node file-URL encoding disagreement for `@`.
+The fixes preserve exact domain framing, narrowly compare only observed
+closing-brace semicolons and same-value ASCII quote delimiters, and validate
+the full decoded physical URL path. All other tokens and raw resolve edges
+remain checked. No target, reference or core changes or reruns follow those
+reader corrections; lexical assertions are not test-input counts.
+
+The raw review is `reviews/switch-eh-generated-independent-01/review-04.json`,
+SHA `04cacc79203f22fc0e4e7898345c4845f1174ecaff31b9a493a4d1997ca357be`;
+its notes are `bf0a5a9b441d9d3a82243f2b8aa312c459c3ef810f79608bc1dfcc5fc0f80242`.
+It retains the six-call recovery checkpoint and predates the additional six
+Verifier controls below. Its scope is not expanded retrospectively.
+
+A separate later stage runs six new Verifier inputs under the same frozen final
+Verifier. All six exit 4 with semantic refusals, leave no accepted canonical,
+and reach their predeclared first rule. Its 527 pins remain stable. This stage
+adds zero Producer/consumer/target/compiler/native-reference executions and
+does not replay the original two malformed candidates or alter any preceding
+GENERATED-RESULT/NOTES/FINAL-SEAL bytes.
+
+| Additional input | First actual rule | Credited boundary |
+| --- | --- | --- |
+| SW-N01 | `EH_SWITCH_CASE_SUCCESSOR` | Exact ordinal successor. |
+| SW-N02 | `EH_SWITCH_ARM_COUNT` | Exact complete arm count. |
+| SW-N03 | `EH_SWITCH_DEFAULT_SUCCESSOR` | Immediate physical default 107, not its eventual route body 217. |
+| SW-N04 | `EH_SWITCH_CASE_SUCCESSOR` | First case-successor mismatch; this is not an independently reached EH-only refusal. |
+| SW-N07 | `SWITCH_PROJECTION_OCCURRENCE_OWNER` | Selector-owned executable occurrence placed outside the switch arms. |
+| SW-N08 | `SWITCH_SELECTOR_LOCAL_LINEAGE` | An existing actual Int32 local read's precise lineage. |
+
+The additional execution receipt is
+`switch-eh-next-01/generated-stage-01/additional-controls-03/execution.json`,
+SHA `fcf154542a36358bfa6113f5c549dd95b28d5f346c6f8cc1f9dd5ad523c6191b`.
+Across the original and added admission stages there are now one Producer and
+twelve Verifier invocations: two legal admissions, two initial false admissions
+and eight final refusals, involving eight distinct malformed inputs. Only the
+original SW-N05/SW-N06 pair has actual before/after same-byte repair evidence.
+The six added inputs have final refusal evidence; no earlier false admission is
+invented for them. The one consumer, two target processes and sixteen generated
+roots remain unchanged.
+
+The final source/control review is independently authored relative to the
+Producer, Verifier/helper and consumer changes. Its report
+`23e88ebee5a53fdc47d65f23ef3877b999a52b2550ac1f84f2ac7c240cf3147e`
+passes with no unresolved findings. The later result
+`2343f37509e7741d3d04625b78bd1316b966c257fd7c04dcd06a78cf1f244d35`
+and seal
+`f14b376cda57f8a9585f2bc3565f79e496f95e4be86e29a329e8dfc04fa8a04d`
+bind the six-call addition and cumulative counts without rewriting the earlier
+generated checkpoint. The review author also authored the fixture, observation
+runner and control transformations; the separate raw-result review covers
+those roles. The helper author's additional reading of these results is not
+credited as an independent review of that helper.
+
+The original generated result and notes retain their own checkpoint, including
+four then-unexecuted control definitions. Later controls or independent review
+are append-only evidence with their own definitions, identities and receipts;
+they do not overwrite that original terminal record or retrospectively turn
+unexecuted definitions into tests at the earlier checkpoint.
+
+### Implementation limits and preserved failures
+
+Whole-method physical worklist analysis tracks stack heights, not complete
+abstract stack types. Within the selector block, the Verifier requires an
+empty incoming stack and no residual values after consuming its one Int32
+selector. It matches the supported sequential capture/call/local projection,
+checks executable occurrence ownership and requires one terminal Goto per arm.
+Physical local slot n maps to LocalId n+1 under this finite enforced convention;
+this is not arbitrary local alpha-renaming.
+
+Supported selector calls are direct static nongeneric methods with Int32
+parameters and result. Cross-block incoming values, nonempty residual stacks,
+generic selectors, unestablished local reads and unimplemented selector opcodes
+receive explicit profile refusals. Occurrence protection concerns selector
+projection ownership; it is not proof of whole-method IL/C03 equivalence.
+Unexecuted alternate opcode forms and zero-table cases gain no coverage from
+source support or a proposal alone.
+
+The source-only candidate initially omitted package.json/package-lock.json.
+Passive preparation found the omission and copied the exact frozen predecessor
+bytes before any consumer call. An unsealed host-runner lookup also assumed a
+nonexistent direct MethodDefinition.DeclaringType property; passive inspection
+corrected it to actual TypeDefinition.Methods membership and exact owner keys.
+Neither issue is described as an actual consumer/target failure. The two actual
+Verifier false admissions remain separately visible.
+
+The core source changes and eight comparisons recover a finite current shared
+path. They do not add historical C# switch-language rows, BCL members, general
+typed IL verification, async state-machine/awaiter/builder support or generated
+C10/transport acceptance. No old 193-row campaign is replayed. The ordinary
+service-client bounded-buffer default is unchanged; the motivating C10 switch
+does not make its surrounding async method executable in this synchronous core.
+The separately paused generic Verifier lane remains untouched.
+
+The next concrete selector gap is visible in the unchanged C10 MoveNext
+MethodDef 0x060000f6 (855 IL bytes). It loads its value-type receiver at IL 0,
+reads the exact Int32 state field 0x040000d5 at IL 1 and stores local 0 at IL 6.
+The outer protected region starts at IL 7, whose first instruction reloads that
+local before switch 8, targets `[116,173,173,693]` and default Next 29. The current
+finite selector block has neither an admitted instance-field operand nor an
+established same-block store for that first local read. This is an inference
+from the pinned physical metadata and current source, not an actual current
+Producer/Verifier refusal. The next legal input must distinguish the captured
+pre-try field value from a later field reread or a different same-type field/local,
+with independent reaching-value, receiver/owner and EH-entry evidence. No such
+new input or execution is accepted by this publication.
+
+That C10 owner is a value type, so selector provenance is only one prerequisite.
+Passive current-source inspection also finds nonprimitive value/byref shape
+guards, absent `ldloca`/`initobj` import, value receivers represented as values
+rather than exact locations, refused CopyRequired loads/stores, and no integrated
+value-storage copy operation in this shared core. The existing reviewed
+`runtime-generated-values-round4.md` §3 already supplies the public route:
+Local/Parameter/FieldExpression Location with the exact referent TypeId,
+CopyRequired loads/stores, CopyExpression at by-value boundaries, and Default
+followed by Store to the same Location for `initobj`. Restoring that established
+integration is a separate gate; broadening the selector alone cannot admit or
+execute the actual C10 owner. Source-bound report
+`55b3f3ce00cb77af74948119d08a33736841da025d5b4663a44c663ee0dd0759`
+records zero experimental invocations. It adds neither an observed refusal nor
+new value/BCL/async completion credit.
+
+| Retained evidence | SHA-256 |
+| --- | --- |
+| Original generated recovery result, `switch-eh-next-01/GENERATED-RESULT.json` | `d7b8093e7cf6eb22d4ae76613d2d7be1b91a6e1859bb8ae3520673f52bfd6831` |
+| Original generated notes | `793541de1e25515f28d4300aae198bb180a5a7f32ffc8e637b3540b7e87e41f0` |
+| Original final evidence seal | `5600de74bc76e7b3bad707b05488893147fc645dc64aa0ed9048fe70b7cb0286` |
+| Retained native input result | `555399b3c98f00e1b75356bba272799a70a78c1bdb6cfd67774a4e3598e37f47` |
+
+Actual preceding Plan CI
+[46612025823](https://github.com/IzuSharp/Plan/actions/runs/46612025823)
+and Design Documentation CI
+[46619150643](https://github.com/IzuSharp/Korda-Design/actions/runs/46619150643)
+are publication gates, separate from compiler/reference/target evidence. All
+historical feature evidence, 529 exact BCL keys/524 rows, 75 task states,
+authorization and graph topology remain unchanged.
+
+## Nineteenth reviewed clean-environment technical publication (historical)
 
 Design [c09ffaf1ddf258f34aebf0e6f445347ba5f84c96](https://github.com/IzuSharp/Korda-Design/tree/c09ffaf1ddf258f34aebf0e6f445347ba5f84c96/docs/korda-react),
 tree `eb98be1f43289122fda680329003f7ef55e06525`, records the new native pending-cleanup study in
