@@ -1,0 +1,52 @@
+# Task-06 parallel signature work
+
+At [Korda 1ae880bd](https://github.com/IzuSharp/Korda/commit/1ae880bd30b17cc75576486a787afb8110679f84), the strict verifier reports **126 of 11,118 distinct SQL signatures bound**. Of the **10,992** remaining, **9,119** have at least one operation with a declared Native or Emulated path in all four profile catalogues. The other **1,873** stay on the schedule for applicable-profile implementation, negative evidence or a named dependency. The counts measure CLR identities. Each implementation also needs its real SQL semantics, capability decisions, compiler lowering and observable behavior. The separate pinned jOOQ source inventory has 11,832 required-planned declaration rows. [Source and compiler inventories](task-06-outstanding.md)
+
+## Ownership and first slices
+
+The partition assigns each missing identity once. Across the input, 59 missing identities name multiple families. Choose the lexicographically first family of a four-profile operation when one exists. Otherwise choose the lexicographically first family of any associated operation. Preserve every operation and receiver variant on the owner's row. The first and second numeric columns are disjoint.
+
+| Families | Four profiles | Other routes | Parallel implementation and verification |
+| --- | ---: | ---: | --- |
+| A00–A07 | 1,195 | 29 | The Types/Expressions and compiler capture owner is delivering the 10 fixed-width and 14 lifted/BigInteger Value/Literal identities. Next is A04 scalar Boolean construction and AND, OR, NOT and XOR. Exercise three-valued logic and side-effect order. [Fixed widths](https://github.com/IzuSharp/Korda/pull/193) · [Lifted and BigInteger](https://github.com/IzuSharp/Korda/pull/196) |
+| E00–E10 | 2,173 | 340 | The scalar compiler owner handles overloads sharing an operand and result rule. The first 152 E01/E03 overloads are in review. The dialect/driver owner supplies independent engine evidence. Follow with arithmetic families grouped by exact result width, nullability and rounding. [Compiler](https://github.com/IzuSharp/Korda/pull/189) · [Wire result](https://github.com/IzuSharp/Korda/pull/198) |
+| N01 | 2,911 | 0 | The Nested/Frontend owner starts degree-two row construction plus equality and inequality in WHERE. Run hit and fallback with two independently captured columns, SQL NULL and operand-order controls. The underlying family includes 48 row.constructor and 830 row.compare associations. Advance comparison degrees, row ranges and membership behind the proved constructor. Associations can overlap. |
+| Q01–Q10 | 1,213 | 240 | The Query/Frontend owner starts fixed schema SELECT projections with ordered, heterogeneous fields. Reuse the flat shape and typed emission delivered for RETURNING. Continue with a proved FROM and query scopes, followed by query.seek and CTE headers as their underlying semantics become available. |
+| M01–M06 | 627 | 430 | The DML/Frontend owner integrates the fixed RETURNING degree 2–22 work, then handles stored assignment and predicate shapes. Queue insert.values, rows/records and SELECT inputs separately. Validate actual row counts and result rows per permitted receiver/profile. [Fixed RETURNING](https://github.com/IzuSharp/Korda/pull/201) |
+| E11–E15 and N02–N05 | 361 | 278 | AdvancedTypes/Nested and provider owners pair descriptor/capture evidence with actual readers. Start the PostgreSQL declaration Value and explicit Param cases using cidr and closed ranges, carrying the exact CodecId. Retain explicit profile negatives. Stage document and nested table projections by shape and conversion contract. [PostgreSQL declarations](https://github.com/IzuSharp/Korda/pull/197) |
+| D01–D09 | 572 | 543 | The next independent DDL owner starts one closed nonquery command, including its zero-rowset sentinel, before expanding related overloads. Keep schema keys, foreign keys and relation-bound expressions with their own typed adapters and per-profile refusal cases. |
+| R01–R03 and X01–X05 | 67 | 13 | The next routines/declared-SQL owner starts the typed declared command/result wrappers with static SQL and ordered typed holes. Keep procedure transport and OUT/INOUT checks with the Raw/driver owner. Retain the unsupported and source-boundary dispositions. |
+| **Total** | **9,119** | **1,873** | **10,992 distinct missing CLR identities** |
+
+## Dispatch and integration
+
+1. Work from an immutable product commit. The first simultaneous implementation streams are atoms/Boolean, scalar functions, fixed rows, and SELECT/DML projections. Provider owners can run independent PostgreSQL, SQLite, MySQL and MariaDB comparisons against the same candidate while frontend work proceeds. DDL, declared SQL and the next grammar slices can use newly free owners. Task-01 through Task-05 owners continue delivering the actual CI routing, type, renderer, schema, execution, mapper and transport inputs.
+2. Claim an operation and a closed signature set in its product PR or linked Plan entry. Reuse an existing topic and PR. Record the exact added CLR identities in the candidate catalogue diff. A method such as fixed RETURNING has one binding row even when its operation depends on the receiver. One owner integrates its complete receiver table.
+3. Use separate worktrees and family-specific source/test files. For overlapping compiler dispatch or catalogue changes, the integration owner preserves the union by full CLR signature, compares conflicting recipes, and reruns the real CLR verifier after integrating. Independent PR checks can run together. The single consumer archive and its CI scheduling are unchanged.
+4. Each slice verifies the original method through Roslyn, compared runtime/compiled SQL and physical parameter order, execution or explicit refusal on applicable profiles, and C# capture, conversion and replay behavior. Prove the first representative of each new wire/reader behavior on the real transport. Merge only a tested candidate, then update the [outstanding record](task-06-outstanding.md) and [condition matrix](precompile-acceptance.md) with its SHA, proof and residual cases. Recompute the inventory at the merge commit so stacked and cross-family PRs are counted once.
+
+## Reproduce the worklist
+
+Run the product verifier at the named commit. It returns 1 after writing the missing-signature report for this incomplete baseline. The report SHA256 is `bd27159bef48771f5593c7dd50e1cea2dc59adcc7f0a8cbbda515b3fcdd16a30`. The script below emits one JSON line per missing signature, preserving the full CLR identity and all associated families/operations. Redirect it to a temporary file when selecting a tranche.
+
+```sh
+python3 eng/orm/catalog/verify.py --strict --missing-bindings /tmp/korda-missing.json
+```
+
+```python
+import json
+from pathlib import Path
+
+profiles = Path("src/Orm/Language/Catalog/profiles")
+supported = []
+for filename in ("postgresql-18", "sqlite-3.45", "mysql-8.4", "mariadb-11.8"):
+    entries = json.loads((profiles / (filename + ".json")).read_bytes())["Entries"]
+    supported.append({e["OperationId"] for e in entries if e["State"] in ("Native", "Emulated")})
+four = set.intersection(*supported)
+report = json.loads(Path("/tmp/korda-missing.json").read_bytes())
+for row in report["MissingBindings"]:
+    operations = row["Operations"]
+    eligible = [operation for operation in operations if operation["OperationId"] in four]
+    family = min(f for operation in (eligible or operations) for f in operation["Families"])
+    print(json.dumps({"ownerFamily": family, "fourProfiles": bool(eligible), "signature": row}))
+```
