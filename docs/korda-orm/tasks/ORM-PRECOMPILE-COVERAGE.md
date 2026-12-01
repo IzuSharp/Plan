@@ -170,6 +170,13 @@ never by fabricated source inheritance.
    Publish the BeforeDialect/AfterDialect rule dependency manifests and reject
    cyclic ranks or an after-phase output requiring Nested/dialect re-entry.
 
+8. For M05 fixed-degree RETURNING, verify one exact binding per degree 1–22.
+   Reconcile its three receiver entries with all three source operations and
+   the corresponding four-profile cells under Design section 4.1. In MariaDB,
+   insert/delete are native and update is unsupported. Reject a missing,
+   extra, duplicate or misassigned receiver entry and mixed direct/receiver
+   metadata with ORMPC026, including corruption in an unused entry.
+
 ### 3. Implement completeness and upgrade checks
 
 The checker fails on any of these exact conditions:
