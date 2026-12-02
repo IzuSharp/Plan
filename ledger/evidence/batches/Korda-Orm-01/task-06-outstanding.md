@@ -1,5 +1,7 @@
 # Task-06 outstanding precompiler work
 
+A02 and A03 have an independently verified candidate for all 210 previously pending source declarations. Two Native AOT consumers cover all four engines and changed-profile SQLite, with 440 compiled and 440 matching ordinary sites. Integration with the later cumulative product candidate and its selected CI remain pending. The front-end, emission, build and coverage packets retain their existing outstanding acceptance items. [Source identities, corrections and exact archive](precompile-binding-work.md#typed-values-defaults-casts-and-coerced-projections)
+
 ## Q02 query and table joins
 
 The [combined source candidate](https://github.com/IzuSharp/Korda/commit/fbfed3469b787737307d6ac1687211e1f2594f11) admits 5,156 primary declarations and 1,071 source-proven aliases. This includes 168 Q02 overloads on the query and table receivers. The remaining 5,605 source declarations still require admission. Unknown SQL fragments, unsupported join kinds and profile changes retain their explicit outcomes. The selected package CI and product integration remain open. [Four-engine JOIN evidence](precompile-binding-work.md#qualified-query-and-table-joins)
