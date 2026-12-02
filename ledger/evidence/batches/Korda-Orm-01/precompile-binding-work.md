@@ -168,7 +168,7 @@ The checked-in frontend passed `python3 tests/Orm/Precompile/Frontend/verify.py 
 
 The initial metadata implementation constructed intermediate Fluent fields to observe nested argument effects. The successor emits only the typed snapshots needed by the original C# evaluation. The checked-in rewrite test rejects emitted query-site expressions containing the intermediate factories or metadata accessors. Independent archive `03095a8dc7f9bc177122b2c1db1ff4e34bdd479c163fca62d10efd1bac9a843c` passed the same 36 compiled terminals, 288 templates and 36 ordinary terminal controls on all four engines, including SQLite replay and incompatible explicit profiles. [Generated hit-path fix](https://github.com/IzuSharp/Korda/commit/de955d28923b7e834552e09d3098afd89d1f3af7)
 
-A further nullable-reference annotation cleanup passed the checked-in frontend suite and is undergoing exact-archive verification. [Nullable metadata source](https://github.com/IzuSharp/Korda/commit/4976a9edb0238a74a92f02ba7e830c3f8c946832)
+A further nullable-reference annotation cleanup passed the checked-in frontend suite. Archive `d182b4ad5c9a49f615722787482218e603482be133a7a6afe5c831c4dee416e4` preserved the same 36 compiled queries, 288 templates, ordinary controls and four-engine outcomes. The final consumer publication produced no CS8620 annotation warning. [Nullable metadata source](https://github.com/IzuSharp/Korda/commit/4976a9edb0238a74a92f02ba7e830c3f8c946832)
 
 The prior typed NULL/DEFAULT candidate also passed the checked-in SQLite native profile suite and both the managed and Native AOT provider suites on MySQL and MariaDB. [Typed NULL and DEFAULT source](https://github.com/IzuSharp/Korda/commit/af07cc3db3027d83d5ab2a060120cd9da0150515)
 
