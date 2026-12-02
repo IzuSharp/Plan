@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Combined source inventory and remaining SQL/JSON profiles
+
+The combined product candidate admits 6,806 of the 11,832 required jOOQ declarations. The remaining 5,026 require source and execution evidence. All 11,118 public SQL CLR identities resolve. The remaining 21 general profile cells cover SQL/JSON, seven each for SQLite, MySQL and MariaDB. PostgreSQL has zero open cells. The two MySQL-family general VALUES cells have installed-package evidence. The combined candidate still needs its selected product checks and integration. [Combined inventory and component receipts](precompile-binding-work.md#combined-source-inventory-after-patterns-and-conditional-expressions)
+
 ## Scalar SELECT predicates
 
 The [combined source candidate](https://github.com/IzuSharp/Korda/commit/e4096b4811b709fb9e1f11ada0ff3240522c9014) admits 5,198 primary declarations and 1,089 source-proven aliases. All 66 required Q04 declarations and all required N01 declarations have source dispositions. The remaining 5,545 language declarations and 26 general profile cells still require evidence. The integration branch currently admits 3,947 declarations. The combined successor still requires its selected CI and product merge. [Scalar SELECT and full-package evidence](precompile-binding-work.md#scalar-select-comparisons-and-membership-on-four-engines)
