@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Sequence and constraint source coverage
+
+D06 closed 130 source declarations and D07 closed 65. Another 69 D07 declarations still require a correct MariaDB target for implicit foreign keys when the caller supplies a bare table or name. The database can silently select a same-named competing unique key. The checked candidate supports declared primary keys with different column names and preserves column order. Four physical engines and a changed SQLite profile passed the 308 paired sites. Product integration, the 69 bare-input cases, the other source families, the general SQL/JSON profile cells and formal node acceptance remain tracked independently. [Sequence, constraint and implicit-key evidence](precompile-binding-work.md#sequences-constraint-models-and-implicit-foreign-keys)
+
 ## Index and view source declarations
 
 All 317 D04 and D05 declarations passed the exact-package source and four-engine checks. Thirteen specified materialized OR REPLACE forms have no approved profile and have both Auto and hard Require evidence. The combined product inventory, integration, D06 and D07, the remaining source families and formal precompiler acceptance continue independently. [Index and view receipt](precompile-binding-work.md#index-and-view-source-declarations)
