@@ -530,6 +530,10 @@ The sixteen original declarations for filtered, optional, named and derived tabl
 
 Forty declarations have verified four-engine and single-provider behavior, including twelve forwarding aliases. Product integration remains open. The separate 23 VALUES bindings now route to the registered default availability, followed by the renderer's physical descriptor checks. The strict binding inventory passed on that correction. [Alias and hint evidence](precompile-binding-work.md#table-aliases-and-index-hints) · [Corrected VALUES bindings](https://github.com/IzuSharp/Korda/commit/9f0fdf5ae6d4d6817ec0fffdd687143b383b060e)
 
+## Q03 table functions and E04 vendor binary declarations
+
+Three further Q03 declarations and all 70 E04 digest/vendor-binary declarations have four-engine Native AOT and ordinary SDK evidence. Six Q03 table/unnest declarations remain open for finite array and field-list emulation and result-valued function support. The frozen 10,607-source candidate independently passed its full Linux SDK worker in 3,210.30 seconds. Product integration and whole-node acceptance remain open. [Verified scopes and candidate hashes](precompile-binding-work.md#task-06-vendor-binary-and-table-function-sources)
+
 ## Q03 physical locator and record sources
 
 [Nine Q03 declarations](https://github.com/IzuSharp/Korda/commit/325f8df1c42bcb2670fb6cd484e8bd2d21e00209) have four-engine Native AOT and source evidence. Nine Q03 declarations remain outside this tranche, covering array tables, zipped table functions and lateral relations. The associated default-profile gates and integration status remain open. [Verified scopes and exact archives](precompile-binding-work.md#q03-physical-locators-and-materialized-record-tables)
