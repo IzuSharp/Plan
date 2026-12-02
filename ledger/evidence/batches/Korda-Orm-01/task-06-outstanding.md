@@ -546,6 +546,10 @@ All 20 grouping declarations now have physical consumer and pinned-source eviden
 
 Eighteen series and ordinality declarations and twenty sampling declarations have exact-package four-engine evidence. They await cumulative product integration. The other Q03 declarations and the independent precompiler acceptance dependencies remain open. [Series evidence](precompile-binding-work.md#integer-series-and-ordinality-source-declarations) · [Sampling evidence](precompile-binding-work.md#physical-sampling-source-declarations)
 
+## E03 text function source verification
+
+All 18 remaining E03 declarations on the operator and foreign-key candidate have four-engine evidence. SQLite retains explicit capability errors for MD5 and regex replacement, and MariaDB retains the first-match replacement error. The remaining sources, profile gates and precompiler acceptance dependencies in other families continue to use their independent receipts. [Source and package checks](precompile-binding-work.md#text-concatenation-digest-and-replacement-sources)
+
 ## A00, X01 and D07 source verification
 
 Four-engine Native AOT consumers now verify 78 operator-model declarations, 46 declared SQL declarations and 69 implicit foreign-key declarations. Named and typed external foreign keys retain a capability failure on MySQL and MariaDB when the primary-key columns cannot be proved. Both providers support the source cases with a declared primary key, including ordered self-references. Product integration, the general SQL/JSON profile gaps and the whole-node acceptance dependencies remain open. [Operator models and declared SQL](precompile-binding-work.md#operator-models-and-declared-sql-contexts) · [Implicit foreign keys](precompile-binding-work.md#ordered-primary-keys-for-implicit-foreign-key-references)
