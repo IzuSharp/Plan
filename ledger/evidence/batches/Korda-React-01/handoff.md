@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.41**, 2026-12-01 (America/Los_Angeles). The user accepted official
+Revision **3.42**, 2026-12-01 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -89,32 +89,64 @@ MethodDefs / 1,436 IL bodies. Source provenance identifies 1,430 eligible
 official-source or Roslyn-generated bodies, excluding six resource getters.
 Prior CLR assertions retain their original scope.
 
-`scale-prep/campaign-002` completed all 128 automatic partitions: 16 accepted,
-112 failed. Its exact physical union is 104 bodies, including 101 source-PE
-bodies: 95 eligible official and six resource getters. Target executions are
-zero; the thousand-method gate remains open. The summary SHA-256 is
-`0a19b1a722cbfd11e8f4e484490f510ca9ea2f628fe42aadeb2f8c8f7c9133e2`.
-First failures are dominated by 65 abstract-class-slot/body boundary failures.
-Other common blockers are Span/byref-like storage, runtime static fields, managed
-location transfer, checked arithmetic and constrained calls. These are first
-failures per partition, not method failure counts. Per-root diagnostic attribution
-also needs repair before using header-stage chains as precise root causality.
-The first coordinator attempt's pin-shape error receives no campaign credit.
+The second complete campaign, `scale-prep/campaign-003`, has 18 accepted and 110
+failed partitions. The exact physical union is 120 bodies: 117 source-PE bodies
+comprise **111 eligible official and six excluded resource getters**. There are
+108 accepted requested roots and zero target executions. Summary SHA-256:
+`b34fa8247543378c8bb7168f645716c618122e80fc70b96f5a982df86a8c803b`.
+The thousand-method gate remains open. The independent audit checks the physical
+union and 100 generated ordinary/compact JS files. No abstract-body first failure
+remains; the dominant next failure was the same empty-enumerator field in 33
+partitions. The per-root diagnostic observation defect is repaired.
 
-Proceed with the precise nested-try entry/filter/fault integration and the
-abstract declaration/implementation/dispatch distinction, using the new ordinary
-fixtures and existing Runtime machinery. Then let actual batch dependencies drive
-Span/location and other shared integrations. Do not weaken independent admission,
-remove concrete dispatch bodies for counting, repeat sufficient old suites, or
-resume individual-method porting. Source, Consumer/Runtime and Verifier/fixtures
-have separate owners; the primary owner maintains protocol, source attribution,
-physical count joins and Design/Plan publication. Product authorization and task
-states remain unchanged. Continue through the scale gate and then the remaining
-research register, without adding mobile research.
+New accepted ordinary gates: fault/filter/throwing-cleanup 8/8 per output;
+abstract/base/interface/GVM 17/17; checked I/U32/64 add/subtract/multiply
+1,452/1,452. They generate/invoke 15/11, 27/26 and 6/6 methods respectively and
+add zero BCL-source method credit. Corrected GVM canonical is
+`ef1840100f503216efa5f3f06b444fff6e8895811e98ba7da1729dcf1605f605`.
+Use `checks/fault-stage`, `tests/abstract-stage/out` and `checks/checked-stage`.
+Their two/three/two decisive semantic negative controls reject after rehashing;
+retain the earlier real GVM failure and the preliminary insufficient
+checked-dependency mutation without mislabeling either.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b95f13666d406219761b707948713e308e839e31/docs/korda-react/platform-bcl-integration-round4.md),
-commit `b95f13666d406219761b707948713e308e839e31`, tree
-`b835d54c6ab20fecbf1a41191e6ce7dfb6bbb5e4`. The graph and all 75 packets
+The real platform-readonly-field gate also passes: `checks/platform-field-stage`
+request-001, producer-001, admission-002, publication-001 and js-001. Each output
+has 18/18 matched observations, eight generated/invoked methods, 12 method
+contexts and 198 reads of one actual field in three closed-T field contexts.
+The labeled metadata probe references the actual private CoreLib FieldDef;
+its ordinary C# consumer uses installed SDK runtime assembly references. This
+adds no public-reference-pack or source-BCL-body credit. Five rehashed semantic
+negatives and two real address/store IL refusals pass. Ordinary static cctors
+remain independently required. Canonical SHA-256:
+`a51ea09eb34837da703927323bc64bd5ffa22ade395a2a3597df7a61e32c8a8f`;
+selected same-compiler checkpoint SHA-256:
+`09ab339a291933a78cb867c7e1c1b4b2b0515f15b893896c01ec282475490920`.
+The original LINQ Iterator partition now gets past this field but stops at Span.
+Do not extrapolate a successful partition count.
+
+Proceed with conservative demanded-slot closure in profile/proof revision 16,
+using all declared receiver types, complete original IL of all Entry/BodyRoots,
+real concrete targets, and independently derived exact Runtime implicit equality
+and state-machine demands. Public C03 is unchanged. No test-trace pruning or
+allocation-only receiver pruning is allowed. Preserve full physical metadata
+as evidence while emitting only independently required executable MethodImpl
+rows/headers. Later assembly/subtype installation must relink/reverify; no
+incomplete open-world dispatch claim is permitted.
+
+`checks/virtual-closure-stage/inputs-002` fixes a separate ordinary SDK-reference
+library and fixture with a 28/28 CLR oracle. It covers intermediate override/GVM,
+unused-interface-method exclusion, inherited Object.Equals and dynamic
+IEquatable reimplementation. The earlier smaller JS attempt stopped at
+NEW_OBJECT_PROFILE; do not claim it measured the later virtual/equality outcome.
+Continue through the unified gate and combined LINQ campaign, then actual
+Span/location/inline-array and remaining research. Do not repeat sufficient old
+gates or return to per-method porting. Source/Producer, Verifier and backend have
+separate owners; the primary owner maintains protocol, count joins and records.
+Product authorization and all 75 planned-candidate states remain unchanged.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e4ea4749cad8b36847435d432b54daa2abcc8aa0/docs/korda-react/platform-bcl-integration-round4.md),
+commit `e4ea4749cad8b36847435d432b54daa2abcc8aa0`, tree
+`e304234d28317d5b06a639cf55305863fada1a70`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility handoff, revision 3.39

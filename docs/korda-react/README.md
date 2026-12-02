@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at b95f13666d406219761b707948713e308e839e31](https://github.com/IzuSharp/Korda-Design/tree/b95f13666d406219761b707948713e308e839e31/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at e4ea4749cad8b36847435d432b54daa2abcc8aa0](https://github.com/IzuSharp/Korda-Design/tree/e4ea4749cad8b36847435d432b54daa2abcc8aa0/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -22,8 +22,11 @@ handoff entries before historical stop instructions.
 
 The complete Stack component and the first original LINQ closure now pass that
 chain with ordinary SDK-reference consumers and a separate ordinary library.
-The first full LINQ partition campaign admits/generates 95 eligible original
-source methods; the thousand-method gate remains open. Continue common-mechanism
+The second full LINQ partition campaign admits/generates 111 eligible original
+source methods; the thousand-method gate remains open. Ordinary dispatch,
+exceptional cleanup, checked arithmetic and exact platform readonly-field gates
+now pass separately. Demand-driven dispatch closure is the next combined
+compiler integration, without pruning required original bodies. Continue common-mechanism
 integration with distinct counts for methods, executions, contexts and tests.
 After this gate,
 continue the remaining research questions. The former feasibility stop is
