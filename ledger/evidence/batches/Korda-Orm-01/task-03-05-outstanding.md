@@ -19,6 +19,8 @@ RENDER-20 also needs complete 62-family comparisons of runtime and compiled SQL,
 
 The [document field archive](precompile-binding-work.md#typed-json-captures-array-lengths-and-existence-tests) verifies the exact generator and runtime JSON/JSONB result carriers, SQLite rejection of PostgreSQL JSONB, and MySQL JSON parameter and JSON_LENGTH wire types. The scoped transport and mapping fixes have a four-engine Native AOT receipt. Their product integration remains open.
 
+The [typed SQLite SQL/JSON outcomes](precompile-binding-work.md#typed-sqlite-sqljson-scalar-outcomes) record the exact returning descriptors and path shapes that passed SQLite 3.45.3 and the installed single-package consumer. The seven general SQLite SQL/JSON cells remain open.
+
 The private [N05 declaration consumer](https://github.com/IzuSharp/Korda/pull/268) reproduced ORMGEN006 on the two SDK integer ranges and typed hstore. At `c59ff399da48c7d660ec06dc4a309a7fcf770110`, the Generator recognizes those exact provider carriers and retains ordinary mapping for an unrelated application DTO. The standalone PostgreSQL 18.7 Native AOT driver covered int4range/int8range physical widths, empty, SQL NULL, unbounded values and a wrong-width rejection. The installed package exercised both Value overloads for seven closed declarations. Qualified dynamic enum/domain declarations and remaining ADVPC cases stay open. [Compiler and archive evidence](precompile-binding-work.md)
 
 ## Task-04 — dialect implementations and profile acceptance
