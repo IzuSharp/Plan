@@ -55,6 +55,8 @@ The [text and pattern component](precompile-binding-work.md#text-concatenation-t
 
 The [conditional branch candidate](precompile-binding-work.md#conditional-branches-maps-and-decode-inputs) verifies all 33 outstanding A07 signatures. Its four-engine archive ran 39 sites and the SQLite-only SDK Require archive ran 21 sites. Its cumulative topic has **10,750 bound and 368 missing** and still needs integration with the separate grouping and writable-CTE candidates, followed by an inventory on the exact union and official product Verify. Unknown-length or arbitrary enumerables retain normal Auto execution. All four Task-06 node gates remain open. [Cumulative source](https://github.com/IzuSharp/Korda/commit/b1fa698a562fd4dc2ff3f8a41c98dae101e374af)
 
+The four variable-degree multiset overloads now have a physical `DynamicRecord` mapping on all four engines. The candidate closes six jOOQ declarations while retaining the 11,118 public CLR baseline. Its 36 remaining N01 declarations concern other operations. [Variable-degree multiset results](precompile-binding-work.md#variable-degree-multiset-aggregate-results)
+
 ## Earlier candidate checkpoints
 
 The [typed operator and model collection evidence](precompile-binding-work.md#typed-operator-arguments-positional-replacement-and-model-collections) covers 97 additional original signatures and closes the A00 and E01 inventories on this topic. Four-engine Native AOT verification includes the PostgreSQL Euler constant fix, SQLite's POWER gate and the two unsupported CUBRID column mutations. The [combined candidate](https://github.com/IzuSharp/Korda/commit/b1b47abe3d542af464ed1db18291abd2200ec404) binds **10,495 of 11,118** and leaves **623 missing**. Product integration and whole-node acceptance are pending.
