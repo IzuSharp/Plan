@@ -958,6 +958,20 @@ Four independent Linux x64 Native AOT consumers installed the same local Korda.O
 
 Reproduce the signed method checks with the precompile coverage host and the qualified join corpus, and run the SDK differential fixture in `tests/Orm/Precompile/Build/Integrated/qualified_joins.py`. The complete Java audit verified 15,326 signatures at the pinned checkout. The [joint candidate](https://github.com/IzuSharp/Korda/commit/fbfed3469b787737307d6ac1687211e1f2594f11) passed the complete generated C# API check for all 62 families and 11,118 bound CLR identities. The joint count is 6,227 admitted of the initially pending 11,832. Product PR #283 still contains 691 beyond the 3,947 on the integration branch. A further 1,589 are on the joint candidate and 5,605 await admission after it. The exact Q02 consumer checks and joint API inventory leave the cumulative CI and formal node acceptance pending.
 
+## Completed Q09 ordering and pagination
+
+The [order, fetch and metadata admission](https://github.com/IzuSharp/Korda/commit/87fed7386bd549de78e4d4ac3ad24565599cd951) closes the 89 pinned Q09 declarations that remained after the 142 cursor declarations. All three candidate packages were restored from isolated feeds. For each candidate the same Linux Native AOT executable ran on PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. Each matrix included SQLite replay with a changed parameter-limit fingerprint.
+
+| Source declarations | Frozen product commit and single Korda.Orm package SHA256 | Compiled / templates / ordinary controls per engine |
+| --- | --- | --- |
+| 29 query order declarations | `6dccd8f933346dd19265444ff8f919fce7a8332c` / `eb00981820f3fc89ce7749157ef85722ea2d8e258fa91ee03e2966abd47ceb76` | 29 / 232 / 29 |
+| 32 limits, offsets, percentages and ties | `553489aa8bf0e371e4fd7aa841b7f986763a35ab` / `6291a9475468c686179b82bd8f5cf5560b84a6461355c8cffb4008e6948f2052` | 46 / 368 / 46 |
+| 28 sort keys, preference ranks and metadata accessors | `e3338cb6c1967be576aa7d47fd26a2464d8bca8c` / `450f25ee7b45939072b366b8c8fb6c2bfe2bd0ddea52debcf2bf8290f2c06633` | 41 / 328 / 41 |
+
+The installed consumers checked replacement and appended order terms, numeric positions and fixed degrees 1–22 against 46 physical rows. Compound SELECT aliases now survive pagination lowering. A five-row multiset with duplicates distinguishes LIMIT, OFFSET, subsequently applied limits, PERCENT and WITH TIES. Nullable physical sort keys expose placement and sort direction. Finite preference lists exercise duplicate ranks, missing keys and nullable and text rank maps. Metadata reads include present and absent fields, empty and nonempty order terms and the declared SQL keyword. The coverage host verifies each original CLR symbol and all four ordinary execution paths compare the compiled results with independent expectations and policy Off.
+
+On the final candidate, `python3 eng/orm/catalog/verify.py --require-all-bindings`, `python3 tests/Orm/LanguageExpansion/verify.py --generated-api` and the pinned jOOQ `upstream_audit.py` check passed. The API check resolved all 11,118 CLR identities. The Java audit retained all 15,326 source declarations. A full catalogue acceptance check still includes work in other families.
+
 ## Keyset cursor declarations and the SQLite parser
 
 The [Q09 admission](https://github.com/IzuSharp/Korda/commit/d0ffadc25e517b6589f81e85dbf79e1d9aa1d183) covers all 142 pinned seek declarations. This includes 22 fixed degrees with scalar or SQL-field cursors, variable-degree inputs and the append methods. There are 96 primary declarations and 46 aliases. For each `seek` alias the audited `SelectImpl` method uses the same ordered inputs and final `addSeekAfter` call as its corresponding `seekAfter` overload. Q09 still has 89 non-seek declarations at this boundary.
