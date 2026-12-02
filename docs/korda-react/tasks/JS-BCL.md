@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `0190bc7ef2f2c5c480771b31661b2c6ad79490cc`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b95f13666d406219761b707948713e308e839e31`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are

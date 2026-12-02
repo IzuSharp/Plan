@@ -1,6 +1,6 @@
 # JS-CLIENT — Generate typed service clients and explicit HTTP transport lifecycles
 
-Design baseline: [0190bc7ef2f2c5c480771b31661b2c6ad79490cc](https://github.com/IzuSharp/Korda-Design/tree/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [b95f13666d406219761b707948713e308e839e31](https://github.com/IzuSharp/Korda-Design/tree/b95f13666d406219761b707948713e308e839e31/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

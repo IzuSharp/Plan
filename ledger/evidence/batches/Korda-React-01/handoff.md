@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.40**, 2026-12-01 (America/Los_Angeles). The user accepted official
+Revision **3.41**, 2026-12-01 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -58,27 +58,63 @@ unfiltered verifier attempt was automatically rejected for observed metadata
 endpoint access and has no accepted result. Its exact trigger is unknown; do not
 retry it unfiltered. The network-denying alternative is tested and unblocked.
 
-### Active next stage
+### Current LINQ checkpoint and active scale integration
 
-Reuse `dotnet-feasibility/out/Korda.Feasibility.Linq.dll`, SHA-256
-`235459dd2e78d8f6ddb179e5364590288972d512ef9d71afc7fd1c61a989fbf5`:
-80 official inputs, 1,462 MethodDefs / 1,436 IL bodies. Its earlier CLR suite is
-not rerun or upgraded to JS. `scale-prep/linq-inventory.json` records physical
-mechanism dependencies; overlap counts cannot be summed as methods or passes.
-Ordinary delegates, variance and public/private provider identity are the first
-shared joins. Managed references/Span, constrained and static-abstract calls,
-nullable/numerics and other real dependency failures follow. Do not hide
-unsupported IL behind runtime feature flags or count repeated cases/contexts as
-1,000 distinct admitted/generated original methods.
+Ordinary delegates and reference-only variance now pass the same chain: four
+roots, 29 generated / 28 invoked MethodDefs, 36/36 complete observations in each
+output, and three rehashed semantic negatives. This publication contains no LINQ
+source bodies. The first original LINQ closure also passes: three Zip roots,
+34 generated / 26 invoked total methods, 14 generated / 11 invoked original
+source methods, 15/15 complete observations per output and four semantic
+negatives. The three uninvoked source methods are nongeneric GetEnumerator,
+nongeneric Current and Reset; do not call them executed. Source algorithms and
+ordinary SDK-reference consumers are unchanged.
 
-Provider/Producer, shared Consumer/Runtime and independent Verifier/fixtures have
-separate owners. Keep public C03 as the only semantic IR. Product task states and
-authorization remain unchanged; do not stop at this first checkpoint when the
-current instruction requires scale integration and then remaining research.
+LINQ request: `tests/linq-stage/out/requests/linq-002.json`; Producer:
+`tests/linq-stage/out/import-linq-007`; admission: `out/admission-linq-004`,
+publication: `out/publication-linq-001`, JS: `out/js-linq-001` within
+`tests/linq-stage`. Canonical SHA-256:
+`c9d046d31be05b66d638daf4d655c18972a30d7ff48bb96f783920f61bbb554e`.
+The selected frozen LINQ checkpoint has SHA-256
+`11e49dcc0b94af0a16f2be367e6412e550b43d87d58213c4d0bfe5146bce17de`.
+It preserves the same compiler at this revision; newer working changes require
+new admission/publication. LINQ and BodyRoots use component transport 15;
+Stack/delegate artifacts use transport 14. All retain public C03 0.2.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react/platform-bcl-integration-round4.md),
-commit `0190bc7ef2f2c5c480771b31661b2c6ad79490cc`, tree
-`4b7a76af6348b93bf966a8939b8a3dcb11adb563`. The graph and all 75 packets
+The existing source artifact `dotnet-feasibility/out/Korda.Feasibility.Linq.dll`
+remains SHA-256
+`235459dd2e78d8f6ddb179e5364590288972d512ef9d71afc7fd1c61a989fbf5`.
+Its 80 official inputs plus six generated SR resource getters yield 1,462
+MethodDefs / 1,436 IL bodies. Source provenance identifies 1,430 eligible
+official-source or Roslyn-generated bodies, excluding six resource getters.
+Prior CLR assertions retain their original scope.
+
+`scale-prep/campaign-002` completed all 128 automatic partitions: 16 accepted,
+112 failed. Its exact physical union is 104 bodies, including 101 source-PE
+bodies: 95 eligible official and six resource getters. Target executions are
+zero; the thousand-method gate remains open. The summary SHA-256 is
+`0a19b1a722cbfd11e8f4e484490f510ca9ea2f628fe42aadeb2f8c8f7c9133e2`.
+First failures are dominated by 65 abstract-class-slot/body boundary failures.
+Other common blockers are Span/byref-like storage, runtime static fields, managed
+location transfer, checked arithmetic and constrained calls. These are first
+failures per partition, not method failure counts. Per-root diagnostic attribution
+also needs repair before using header-stage chains as precise root causality.
+The first coordinator attempt's pin-shape error receives no campaign credit.
+
+Proceed with the precise nested-try entry/filter/fault integration and the
+abstract declaration/implementation/dispatch distinction, using the new ordinary
+fixtures and existing Runtime machinery. Then let actual batch dependencies drive
+Span/location and other shared integrations. Do not weaken independent admission,
+remove concrete dispatch bodies for counting, repeat sufficient old suites, or
+resume individual-method porting. Source, Consumer/Runtime and Verifier/fixtures
+have separate owners; the primary owner maintains protocol, source attribution,
+physical count joins and Design/Plan publication. Product authorization and task
+states remain unchanged. Continue through the scale gate and then the remaining
+research register, without adding mobile research.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b95f13666d406219761b707948713e308e839e31/docs/korda-react/platform-bcl-integration-round4.md),
+commit `b95f13666d406219761b707948713e308e839e31`, tree
+`b835d54c6ab20fecbf1a41191e6ce7dfb6bbb5e4`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility handoff, revision 3.39

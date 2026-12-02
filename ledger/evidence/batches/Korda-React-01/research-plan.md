@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.40**, 2026-12-01 (America/Los_Angeles). The user has accepted the
+Revision **3.41**, 2026-12-01 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -46,15 +46,45 @@ current Design integration record. The accepted checkpoint is frozen before
 larger-component work; no completed Stack suite is repeated without an affected
 mechanism or an acceptance gate requiring it.
 
-Now expand the same mechanisms to LINQ and larger Collections components. Reuse
-the existing 80-input LINQ artifact with 1,436 IL bodies; its prior 110,596 CLR
-assertions remain CLR-only. First connect ordinary delegates and generic variance,
-public provider contracts and private physical identities, then managed-reference,
-Span, constrained/static-abstract and other actual dependency failures. At least
-1,000 distinct original MethodDefs must be independently admitted and generated;
-execution counts remain separate. Runtime feature flags alone cannot bypass
-unverified IL. Then continue the remaining research gaps. Do not return to
-individual-method studies or repeat sufficient experiments.
+The next integrated gates now also pass the same canonical chain: ordinary
+delegates/variance have four roots and 36/36 complete CLR/JS observations per
+output; the first unchanged LINQ Zip/ZipIterator closure has three roots and
+15/15 per output. The delegate publication generates 29 bodies and invokes 28;
+it contains no LINQ source bodies. The LINQ publication generates 34 bodies and
+invokes 26, including 14 original LINQ bodies with 11 actually invoked. Both
+outputs have zero differences or leaked state. The three generated but uninvoked
+source methods remain explicit. Three delegate and four LINQ semantic mutations
+reject after recomputing hashes. A separate 722-case enum unbox/address matrix is
+direct Runtime evidence, not extra canonical coverage.
+
+A full deterministic scale campaign now selects the existing LINQ artifact's
+1,436 IL definitions in 128 TypeDef/MethodDef partitions. Sixteen partitions are
+admitted/generated and 112 stop at a recorded failure. The physical union has
+104 bodies across all inputs: 101 from the component PE, of which 95 are official
+source or its actual compiler-generated bodies and six are resource getters.
+The latter are excluded from the thousand-method threshold. The campaign performs
+zero target executions. **The thousand-method gate is not met.** Requested roots
+in a failed partition are not counted as individually attempted methods.
+
+The immediate priority follows actual first-failure evidence: 65 partitions hit
+an abstract class dispatch slot incorrectly required as an IL body. Other first
+failures concern Span/byref-like storage, opaque static fields, location transfer
+across CFG/EH entries, checked arithmetic, constrained calls and exact exception
+contracts. Repair the common declaration/body/reachability mechanism and validate
+ordinary inheritance, then repeat only affected gates and batch revisions.
+Preserve concrete dispatch bodies and independent closure verification. Do not
+delete unsupported overrides or treat a feature flag as verified dead-code removal.
+Nested try entry and filter/fault composition have a new eight-case CLR oracle;
+generated execution remains pending at this checkpoint.
+
+Use explicit BodyRoots to admit exact original open-generic or instance library
+definitions without fabricating executable entries or closed contexts. Three
+negative controls reject duplicate selectors, missing requested bodies and an
+SDK selector substituted by another physical provider. Continue until at least
+1,000 distinct eligible original MethodDefs are independently admitted and
+actually emitted; then resume remaining research. The earlier 110,596 CLR
+assertions retain their scope and are not rerun or relabeled as JS. No predicted
+pass count or implementation schedule follows from the current blocker counts.
 
 Keep semantic compiler/runtime layers host-independent with explicit adapters.
 Node is the current execution host; future React Native extension is a design
@@ -63,9 +93,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react/platform-bcl-integration-round4.md),
-commit `0190bc7ef2f2c5c480771b31661b2c6ad79490cc`, tree
-`4b7a76af6348b93bf966a8939b8a3dcb11adb563`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b95f13666d406219761b707948713e308e839e31/docs/korda-react/platform-bcl-integration-round4.md),
+commit `b95f13666d406219761b707948713e308e839e31`, tree
+`b835d54c6ab20fecbf1a41191e6ce7dfb6bbb5e4`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39
