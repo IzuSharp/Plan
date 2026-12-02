@@ -487,3 +487,7 @@ The tested candidate `0409b5822c3be667e990d359c16a8e23dddbc8a6` and the integrat
 ## Q03 VALUES declarations
 
 The 23 fixed and variable degree VALUES table declarations passed exact-package four-engine testing and are available on the [product branch](https://github.com/IzuSharp/Korda/commit/4302707f932e956dccf123b200f20db6ea981b11). Cumulative product integration and the remaining Q03 declarations are pending. [Physical evidence and compiler regression](precompile-binding-work.md#values-tables-with-a-retained-row-shape)
+
+## Q03 alias and index hint declarations
+
+Forty declarations have verified four-engine and single-provider behavior, including twelve forwarding aliases. Product integration remains open. The separate 23 VALUES bindings now route to the registered default availability, followed by the renderer's physical descriptor checks. The strict binding inventory passed on that correction. [Alias and hint evidence](precompile-binding-work.md#table-aliases-and-index-hints) · [Corrected VALUES bindings](https://github.com/IzuSharp/Korda/commit/9f0fdf5ae6d4d6817ec0fffdd687143b383b060e)
