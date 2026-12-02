@@ -1,5 +1,17 @@
 # Task-06 outstanding precompiler work
 
+## Frozen 10,607-source package and normal SDK
+
+The frozen release candidate includes the corrected schema UPDATE capture, both INSERT target-column bindings and the standard SQLite-only DDL checks. The exact package passed 684 compiled sites, 4,791 templates and 685 Off controls on four engines. The local CI plan selected 24 module checks and 67 actions including its independent native SDK worker. See the [verification record](precompile-binding-work.md#frozen-10607-source-product-candidate) for the exact scope and open checks. A later development branch carries the remaining source work.
+
+## Declared routines, SQL lambdas and composite values
+
+All 51 previously pending E12, E15 and N04 declarations have candidate package evidence. The receipt includes ordinary and compiled record producers, scalar and aggregate native registrations, physical PostgreSQL composites, and the two database engines that support sequences. E13 document sources, ordinary profile capability cells and cumulative product verification remain tracked. [Declared value and routine evidence](precompile-binding-work.md#declared-routines-sql-lambdas-and-composite-values)
+
+## Window declarations and analytic aggregates
+
+The E00, E10 and Q07 candidate accounts for all 264 previously outstanding source declarations in those three families. PostgreSQL NTILE and the MySQL-family integer window extrema now have exact-package wire results. Two value modifiers retain a documented profile refusal and 58 invalid frame cases retain source diagnostics. The cumulative product inventory, remaining advanced sources and profile cells, selected CI, and formal coverage and frontend acceptance are still due. [Source, driver and diagnostic results](precompile-binding-work.md#window-declarations-and-analytic-aggregates)
+
 ## DDL comment and privilege declarations
 
 D08 and D09 closed all 105 source declarations on their exact four-engine package. The two bare-column comment cases have independent hard Require diagnostics and ordinary database evidence. The 69 D07 implicit-key declarations, the remaining source families, general SQL/JSON cells, cumulative product integration and formal acceptance still have separate gates. [Comment and privilege receipt](precompile-binding-work.md#ddl-comments-and-privileges-on-physical-objects)
@@ -10,15 +22,31 @@ D06 closed 130 source declarations and D07 closed 65. Another 69 D07 declaration
 
 ## Index and view source declarations
 
+The SQLite-only SDK gate now checks the materialized-view profile miss in Auto and keeps the six supported sites in Require. Its package and hard Require diagnostic are recorded with the [D04/D05 checks](precompile-binding-work.md#index-and-view-source-declarations). This fixture correction adds no source admissions.
+
 All 317 D04 and D05 declarations passed the exact-package source and four-engine checks. Thirteen specified materialized OR REPLACE forms have no approved profile and have both Auto and hard Require evidence. The combined product inventory, integration, D06 and D07, the remaining source families and formal precompiler acceptance continue independently. [Index and view receipt](precompile-binding-work.md#index-and-view-source-declarations)
 
 ## Schema, catalog, domain and standalone type declarations
 
 D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
 
+## SQL/JSON constructor and model source coverage
+
+The joined development topic admits 10,865 of 11,832 pinned SQL declarations. Its 9,394 primary declarations and 1,471 verified aliases leave 967. All 11,118 public SQL CLR identities resolve. Nine more E13 declarations passed the complete receiver, frontend and package checks. Seventeen E13 declarations await the general SQL/JSON result and outcome matrix. The frozen 10,607-source package passed its combined four-engine run. Its full normal CI checks remain in progress after a frontend diagnostic discrepancy reproduced locally. Hosted Verify and integration are pending. [Joined development topic](https://github.com/IzuSharp/Korda/commit/277e1bbc40655668fb53ba024270a581016ebb80) · [Receiver evidence](precompile-binding-work.md#json-constructor-aggregate-and-policy-model-declarations)
+
+## Direct JSON and JSONB operator sources
+
+The later combined topic has 10,607 of 11,832 source declarations. Its 9,181 primary entries and 1,426 verified aliases leave 1,225 declarations. All 11,118 public SQL CLR identities resolve. The 10,555-source archive passed four physical engines. The subsequent 52 WITH declarations, the SQLite Boolean outcome work and the strict Schema write check are together on the branch being verified by the normal package pipeline. Product integration is pending. [Combined candidate](https://github.com/IzuSharp/Korda/commit/433b77747fb6421fcfe6196dc6871e97abd1a77e) · [Combined physical evidence](precompile-binding-work.md#direct-json-and-jsonb-operators)
+
+The cumulative topic admits 10,440 of 11,832 pinned source declarations, comprising 9,069 primary declarations and 1,371 aliases. The remaining 1,392 include 151 E13 declarations for document constructors, model options and related APIs. All 11,118 public SQL CLR identities resolve. Seven general document-option cells on each of SQLite, MySQL and MariaDB remain pending. Full local package verification and product integration are tracked separately. [Operator source and profile evidence](precompile-binding-work.md#direct-json-and-jsonb-operators) · [Cumulative product commit](https://github.com/IzuSharp/Korda/commit/bfa1a4d162bd0a75495315c82c91216cc8647ef6)
+
 ## Terminal JSON arrays and the 9,541-source successor
 
 The successor admits 8,263 primary sources and 1,278 verified aliases, leaving 2,291 of 11,832. All 11,118 public SQL CLR identities resolve. Since the 9,393-source candidate, the four-engine evidence covers 104 WHERE/HAVING/QUALIFY declarations and 44 UPDATE/DELETE declarations. The seven general SQL/JSON cells on each of SQLite, MySQL and MariaDB remain open. Combined product integration and full local verification continue. [Combined source commit](https://github.com/IzuSharp/Korda/commit/f5ad849f2f6357c8f03bd4f609b80c563fba014e) [Retained write evidence](https://github.com/IzuSharp/Plan/pull/443) [SQL/JSON and candidate evidence](precompile-binding-work.md#terminal-json-array-paths-and-inverse-key-metadata)
+
+## Q05 WITH mutation targets
+
+All 52 WITH-prefixed write declarations have [four-engine and single-provider evidence](precompile-binding-work.md#with-prefixed-insert-update-delete-and-merge-targets) on the [product topic](https://github.com/IzuSharp/Korda/commit/894cab097c30e2722b5852b482ad1ee3ef29bb0e). The [Q05 successor](https://github.com/IzuSharp/Korda/commit/bcbeef52e0de49635f0ea610121773a21d99f72d) also verifies the eight model declarations and six SELECT FROM declarations across four physical engines. All 524 Q05 declarations have source evidence on the topic. Product integration and full node acceptance remain outstanding.
 
 ## Retained WITH mutations and the 9,393-source candidate
 
@@ -481,3 +509,23 @@ The first-build projection binds Select, Project and As. Seven compiled sites ex
 The tested candidate `0409b5822c3be667e990d359c16a8e23dddbc8a6` and the integration commit share Git tree `1b727b44dfc385b1cce8bac0b6c8e24d813843ad`. The combined check exercised six selected precompile groups, four modules and 118 tooling tests. The private four-provider consumer compiled 16 sites with eight templates per site. PostgreSQL 18.7 and SQLite 3.45.3 passed four corpus queries each. MySQL 8.4.11 and MariaDB 11.8.10 passed three each and reproduced the same Int32 XOR result-type error in Auto and Off. The subsequent private `Korda.Orm` archive at candidate `44e9ea1a` (SHA256 `1402f6010ee454ee80af13997aa77b7a1744ddd025601ff6e26c486fa1bce5cc`) produced 16 compiled Auto sites with eight templates per site. The route comparison had eight compiled sites and eight explicit runtime sites. Both MySQL-family engines then returned `-2147483641` via Auto and Off. The signed wire correction merged at [`7790a78b`](https://github.com/IzuSharp/Korda/commit/7790a78b3c1abf2368af8ad0cf34cbade096d005). [Task-05 driver evidence](task-03-05-outstanding.md) · [Product Verify](https://github.com/IzuSharp/Korda/actions/runs/46624379735/job/142588746006). [Combined Verify](https://github.com/IzuSharp/Korda/actions/runs/46575787513/job/142403951926) · [XOR reproduction](https://github.com/IzuSharp/Korda/pull/103#issuecomment-7298064950)
 
 [ORM-PRECOMPILE-VERIFY](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-VERIFY.md) and [ORM-PACKAGE](../../../../docs/korda-orm/tasks/ORM-PACKAGE.md) still need the applicable Auto/Off/Require, transitive import, mapper and Native AOT scenarios on the exact `Korda.Orm` consumer archive. [ORM-INTEGRATION](../../../../docs/korda-orm/tasks/ORM-INTEGRATION.md) owns the complete same-archive four-profile correctness matrix. Its accepted candidate is an input to [ORM-PERFORMANCE](../../../../docs/korda-orm/tasks/ORM-PERFORMANCE.md).
+
+## SELECT set operations
+
+All 18 Q08 declarations have source and physical evidence on the [product topic](https://github.com/IzuSharp/Korda/commit/6a43ff7360f119820b8b147ea138b17038c4f71d). Six explicit DISTINCT overloads share the same verified jOOQ implementation as their default forms. Product integration and the other Task-06 acceptance dependencies remain open. See the [set operation evidence](precompile-binding-work.md#select-set-multiplicities-and-provider-refusals).
+
+## Q03 VALUES declarations
+
+The 23 fixed and variable degree VALUES table declarations passed exact-package four-engine testing and are available on the [product branch](https://github.com/IzuSharp/Korda/commit/4302707f932e956dccf123b200f20db6ea981b11). Cumulative product integration and the remaining Q03 declarations are pending. [Physical evidence and compiler regression](precompile-binding-work.md#values-tables-with-a-retained-row-shape)
+
+## Q03 filtered and named sources
+
+The sixteen original declarations for filtered, optional, named and derived tables passed the exact Native AOT package on all four engines. They await cumulative integration. Q03 record tables, array sources, physical row locators and the remaining table function declarations continue separately. [Physical and source evidence](precompile-binding-work.md#filtered-optional-and-named-table-sources)
+
+## Q03 alias and index hint declarations
+
+Forty declarations have verified four-engine and single-provider behavior, including twelve forwarding aliases. Product integration remains open. The separate 23 VALUES bindings now route to the registered default availability, followed by the renderer's physical descriptor checks. The strict binding inventory passed on that correction. [Alias and hint evidence](precompile-binding-work.md#table-aliases-and-index-hints) · [Corrected VALUES bindings](https://github.com/IzuSharp/Korda/commit/9f0fdf5ae6d4d6817ec0fffdd687143b383b060e)
+
+## Q03 series and sampling declarations
+
+Eighteen series and ordinality declarations and twenty sampling declarations have exact-package four-engine evidence. They await cumulative product integration. The other Q03 declarations and the independent precompiler acceptance dependencies remain open. [Series evidence](precompile-binding-work.md#integer-series-and-ordinality-source-declarations) · [Sampling evidence](precompile-binding-work.md#physical-sampling-source-declarations)
