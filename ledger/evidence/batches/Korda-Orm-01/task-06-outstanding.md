@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Routine and control source coverage
+
+All 70 declarations in R01, R02 and R03 have source-specific coverage. R02 includes all nine named SET and typed value replacement declarations. Two installed single-package cohorts covered the four live databases and the ordinary SQLite SDK. The joined development topic admits 11,378 of 11,832 sources and leaves 454 after the nine physical row and materialized record sources and the 61 Q01 admissions. The separate frozen package contains 10,607 admitted sources and remains under full local regression. [Routine source and package evidence](precompile-binding-work.md#routine-parameters-session-controls-and-anonymous-blocks)
+
 ## Frozen 10,607-source package and normal SDK
 
 The frozen release candidate includes the corrected schema UPDATE capture, both INSERT target-column bindings and the standard SQLite-only DDL checks. The exact package passed 684 compiled sites, 4,791 templates and 685 Off controls on four engines. The local CI plan selected 24 module checks and 67 actions including its independent native SDK worker. See the [verification record](precompile-binding-work.md#frozen-10607-source-product-candidate) for the exact scope and open checks. A later development branch carries the remaining source work.
