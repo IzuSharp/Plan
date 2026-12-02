@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 0d1c8a51c164ba0b81d386a0f57a2740577cce1d](https://github.com/IzuSharp/Korda-Design/tree/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 519198bd544c6eb14a4332dd734bb9ac6bd0437b](https://github.com/IzuSharp/Korda-Design/tree/519198bd544c6eb14a4332dd734bb9ac6bd0437b/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -22,16 +22,18 @@ handoff entries before historical stop instructions.
 
 The complete Stack component and the first original LINQ closure now pass that
 chain with ordinary SDK-reference consumers and a separate ordinary library.
-The third full LINQ partition campaign admits/generates 233 eligible original
-source methods; the thousand-method gate remains open. Demanded dispatch and
-AppContext now pass 28/28 and 19/19 observations per output. Exact invariant
-resource adaptation preserves original managed wrappers, and the subsequent
-ordinary LINQ composition passes 520/520 per output: 126 official source bodies
-generated, 32 invoked. Method unions, executions, contexts and resource entries
-remain separate. Original Span bodies now pass 26/26 per output through the same
-compiler, with all 41 generated methods invoked and independent semantic
-controls. InlineArray and exact generic reference adaptation remain the next
-integrated gate; their CLR oracles are not generated-execution credit. Then
+The latest complete LINQ partition campaign admits/generates 307 eligible original
+source methods; the thousand-method gate remains open. Original Span and
+InlineArray pass 26/26 and 23/23 observations per JS output. Exact reference
+adaptation and corrected boxed/abstract summaries allow all 780 unchanged
+ordinary LINQ composition observations to match: 128 official source bodies
+generated, 41 invoked. A separate 15-case direct Aggregate gate exercises real
+array/List Span fast paths. Bounded instance constrained calls and generic
+allocation/typed-null platform roles also pass 28/28 and 21/21, with independent
+semantic controls. These are separate axes, not additive source-method counts.
+The fresh profile19 campaign retains 307 and exposes shared ArrayPool, primitive
+owner and static interface boundaries. Continue those common mechanisms and the
+existing fixed-64-bit native contract through the same compiler, then
 continue the remaining research questions. The former feasibility stop is
 historical; it does not block this explicitly authorized research continuation.
 The 75 task states and product implementation authorization flags are unchanged.

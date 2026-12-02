@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.44**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.45**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -89,16 +89,22 @@ MethodDefs / 1,436 IL bodies. Source provenance identifies 1,430 eligible
 official-source or Roslyn-generated bodies, excluding six resource getters.
 Prior CLR assertions retain their original scope.
 
-The third complete campaign, `scale-prep/campaign-004`, has 34 accepted and 94
-failed partitions. The exact physical union is 244 bodies: 239 source-PE bodies
-comprise **233 eligible official and six excluded resource getters**. There are
-226 accepted requested roots and zero target executions. Summary SHA-256:
-`d26603b2bef66d9ed3f4b7854b4fc980a9a5185e1c42ab88ff8ef9f6c25475e1`.
-The independent audit checks the physical union and 196 emitted module files.
-The thousand-method gate remains open. First failures prioritize shared storage,
-InlineArray, managed borrows and constrained dispatch; they predict no pass count.
-No cross-revision union is permitted. This campaign predates the resource seam
-and identity cache below.
+The latest complete deterministic LINQ campaign, campaign006 on profile19,
+covers the same 1,436 original IL definitions in 128 partitions: 40 independently
+admitted/generated and 88 recorded failures. Its exact physical union contains
+465 bodies, including 313 from the source PE: **307 eligible official-source
+bodies and six excluded resource getters**. There are 270 accepted requested
+roots. The independent audit checks all 228 emitted module files and the complete
+original root inventory. Target executions are zero. **The thousand-method gate
+is not met.** This is the same union as final-profile18 campaign005, with no
+regression. New common mechanisms moved first failures deeper into dependency
+closures but did not increase the count. Neither earlier revisions nor separate
+composition publications are added to this union.
+
+Campaign006 summary SHA-256:
+`40be17f0bb60f6d4cf763d29016025d1a391e969ae81b40bb757fcd51a61f189`;
+independent audit:
+`9dceea40effb609d8d4b47b8372c659ea112c31c54ba4ec55d591a818eea2f34`.
 
 New accepted ordinary gates: fault/filter/throwing-cleanup 8/8 per output;
 abstract/base/interface/GVM 17/17; checked I/U32/64 add/subtract/multiply
@@ -159,7 +165,8 @@ identified repeated identity construction, corrected by descriptor and relation
 string caching that preserves original checks and assignability computation.
 The final instrumented JS stage took 167.579 seconds across both formats; do not
 turn this into a product benchmark or speedup. Do not add these 126 bodies to the
-separate campaign's 233. Original ArrayPipeline/Aggregate is still unadmitted.
+separate batch union. The later full 780-case gate below supersedes that
+ArrayPipeline admission boundary.
 
 `checks/resource-v16-source` preserves source and deployed tools for this accepted
 revision, including cached-runtime-template.mjs SHA-256
@@ -187,22 +194,70 @@ The ref-readonly-field controls are admission evidence, not JS field-emission
 acceptance. Historical node conventions remain reusable; absent old raw source
 must not be described as literally copied.
 
-The unchanged full LINQ composition's actual round006 gets beyond Span and stops
-at exact CoreLib Unsafe.As<T>(object). It has no 780-case generated execution
-credit. `checks/inline-array-stage` has eight roots and 23/23 CLR-only observations;
-actual original IL requires precise byref As, AsRef and a discarded ldind.u1/pop
-probe. Profile18 is being integrated by the three existing owners: per-origin
-access/scoped transforms, Ref ABI binding separate from write rights, all-pointee
-write summaries and guarded real InlineArray/reference relations. Original
-CreateSpan/ReadOnlySpan constructors and algorithms remain imported. Root owns
-protocol/fixtures/gates; do not mix v17 proofs with working v18 tools. Complete
-these actual gates, join necessary prior fixed-64-bit native semantics, and repeat
-the full original inventory toward 1,000. Product authority and all 75 task states
-are unchanged; do not repeat sufficient old tests or return to per-method porting.
+Profile18 now passes actual InlineArray execution: eight ordinary roots,
+23/23 complete CLR observations per output, 40 generated / 33 invoked methods
+and 54 contexts. Exact As/AsRef and the discarded-read probe preserve real
+readonly/scoped rights and physical layouts. Thirty-six original-IL controls
+produce 12 safe admissions and 24 Producer refusals; all 12 safe inputs also pass
+independent verification. Six rehashed InlineArray controls reject independently.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react/platform-bcl-integration-round4.md),
-commit `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`, tree
-`63cf0a44a53d79ea0c0e2c7485a87064d7775ee9`. The graph and all 75 packets
+All three unchanged ordinary LINQ composition roots now pass **780/780** per
+output, generating 267 methods and invoking 70. Exact physical provenance gives
+128 eligible official-source methods generated, 41 invoked and 70 source closed
+contexts; 87 source methods remain uninvoked. Actual boxed-receiver and physical
+abstract-declaration summary failures were fixed without weakening concrete
+closure. Admission009 reuses the pinned Producer008 result, then freshly verifies,
+emits and executes both outputs. The instrumented runtime is not a benchmark.
+The query's Aggregate does not prove a direct Span fast path: a separate 15/15
+array/List/struct Aggregate gate observes TryGetSpan, CollectionsMarshal.AsSpan
+and the actual Span element/reference helpers. An affected boxed Stack regression
+passes 12 unchanged prior inputs; it is not a new full Stack replay.
+
+Profile19 adds bounded instance constrained calls using existing public C03,
+original physical MethodImpl rows and all concrete write/borrow summaries. Ten
+ordinary roots pass 28/28 per output with all 23 generated bodies invoked; five
+rehashed semantic controls reject. This covers struct/class/boxed receivers,
+readonly defensive copies, array cells, nulls and exceptional disposal. Static
+abstract/default calls, primitive/ref-like receivers and Object fallback remain
+separate. Exact generic allocation and typed-null platform roles pass 21/21 per
+output with all 12 generated bodies invoked. Four rehashed controls reject;
+an independent audit verifies complete CLR/JS values, 233 proof artifacts and ten
+output files. Tests use pinned=false and initialize primitive slots before reads.
+A genuine duplicate GC-owner catalog failure was fixed in construction, with no
+Verifier rule relaxation. No LINQ-source credit follows from these ordinary gates.
+
+The full campaign now exposes 18 partitions sharing ArrayPool.Shared's thread
+storage, 15 primitive-static-owner boundaries, 16 static constrained calls and
+12 Object constrained fallback boundaries. These are first failures per partition,
+not independent method failure counts or projected passes. Prioritize platform
+pooling, exact original static primitive bodies and integral clt.un, then static
+interface dispatch and the existing fixed-64-bit native contract. Actual CoreLib
+IntPtr/UIntPtr.Size bodies are ldc.i4 8;ret and need no named runtime substitute.
+Safe-Number native arithmetic is not fixed-64-bit acceptance. All work remains in
+the same compiler; general byte reinterpretation, native layout and broader
+platform domains remain explicit gaps.
+
+Exact accepted paths under the research root: InlineArray round003;
+linq-composition-stage request/producer008 and admission/publication/js009;
+aggregate-span-stage round001; boxed-summary-stage round001; constrained-stage
+round001; array-allocation-stage round002. Their rehashed controls and individual
+source/tool pins remain attached to the actual revision; do not mix old proofs
+with new tools. Full composition canonical SHA-256:
+`f5c17b94bc3d0cb533cf9c2ef4a138e6327a2976751f508c021f2cec55ee1d9f`.
+Final v18 source delta manifest:
+`f0338f897de39ca150f66076964cc4b7498928fabe78523a02adc317a63461ff`.
+V19 source delta manifest:
+`f8f41ba9fdf0c220c58eba7874cc1c991286194c5beb3b61e08fca06b8639939`.
+Both use the exact v17 source base and per-file hashes; neither is another
+maintained compiler or a full SDK image. Constrained001 predates only the
+unrelated Producer GC-owner correction included in allocation002. Preserve
+original compile/admission failures. Product authority and all 75 task states
+remain unchanged. Continue toward 1,000 before remaining research; avoid repeated
+old suites, speculative pass totals and individual-member porting.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/519198bd544c6eb14a4332dd734bb9ac6bd0437b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `519198bd544c6eb14a4332dd734bb9ac6bd0437b`, tree
+`ec24d6cc017fbcc6ae7d1e66c867cbfa39e9400b`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility handoff, revision 3.39

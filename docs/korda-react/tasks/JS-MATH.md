@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`, target profile
+Implement JS-C05 version 0.2.0 from Design `519198bd544c6eb14a4332dd734bb9ac6bd0437b`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion

@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.44**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.45**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -57,16 +57,17 @@ source methods remain explicit. Three delegate and four LINQ semantic mutations
 reject after recomputing hashes. A separate 722-case enum unbox/address matrix is
 direct Runtime evidence, not extra canonical coverage.
 
-The third complete deterministic LINQ campaign covers the same 1,436 original
-IL definitions in 128 partitions: 34 admitted/generated and 94 recorded failures.
-Its exact physical union is 244 bodies, including 239 from the source PE:
-**233 eligible official-source bodies and six excluded resource getters**.
-It accepts 226 requested roots; dependencies are deduplicated separately. The
-independent audit checks 196 emitted JS module files. Target executions remain
-zero. **The thousand-method gate is not met.** This campaign includes demanded
-dispatch, AppContext, checked and platform-field mechanisms, but predates the
-subsequent invariant-resource seam and identity cache. Counts from earlier
-revisions or separate composition publications are not added to this union.
+The latest complete deterministic LINQ campaign, campaign006 on profile19,
+covers the same 1,436 original IL definitions in 128 partitions: 40 independently
+admitted/generated and 88 recorded failures. Its exact physical union contains
+465 bodies, including 313 from the source PE: **307 eligible official-source
+bodies and six excluded resource getters**. There are 270 accepted requested
+roots. The independent audit checks all 228 emitted module files and the complete
+original root inventory. Target executions are zero. **The thousand-method gate
+is not met.** This is the same union as final-profile18 campaign005, with no
+regression. New common mechanisms moved first failures deeper into dependency
+closures but did not increase the count. Neither earlier revisions nor separate
+composition publications are added to this union.
 
 Additional ordinary-assembly gates now pass ordinary and compact JS: nested
 iterator fault/throwing cleanup/filter traces 8/8 (15 generated, 11 invoked
@@ -122,18 +123,48 @@ Eight rehashed C03 controls reject independently. An earlier run wrongly admitte
 two missing-exception-dependency mutations; both were repaired and the positive
 chain regenerated. Preserve that failure and the exact v17 source checkpoint.
 
-The unchanged full LINQ composition's next actual attempt (round 006) now stops
-at CoreLib's object-reference Unsafe.As<T>(object), not the former Span-local gate.
-No 780-case JS acceptance is claimed. The eight-root InlineArray fixture has
-23/23 CLR observations only and exposes exact byref As, AsRef and discarded read
-probe contracts in ordinary generated IL. Integrate these finite generic seams
-in profile18: separate Ref ABI binding from actual write permission, preserve
-per-origin scoped/access transforms, verify all scalar/exceptional/virtual write
-requirements, and guard the same-type/real-InlineArray element relation for open
-generics. Keep original Span constructors and LINQ algorithms. General native
-integers still require the proven fixed-64-bit contract to be joined to this
-component Runtime. Complete actual gates, then rerun the full original source
-inventory. No new pass count follows from a design or first-failure count.
+Profile18 now passes actual InlineArray execution: eight ordinary roots,
+23/23 complete CLR observations per output, 40 generated / 33 invoked methods
+and 54 contexts. Exact As/AsRef and the discarded-read probe preserve real
+readonly/scoped rights and physical layouts. Thirty-six original-IL controls
+produce 12 safe admissions and 24 Producer refusals; all 12 safe inputs also pass
+independent verification. Six rehashed InlineArray controls reject independently.
+
+All three unchanged ordinary LINQ composition roots now pass **780/780** per
+output, generating 267 methods and invoking 70. Exact physical provenance gives
+128 eligible official-source methods generated, 41 invoked and 70 source closed
+contexts; 87 source methods remain uninvoked. Actual boxed-receiver and physical
+abstract-declaration summary failures were fixed without weakening concrete
+closure. Admission009 reuses the pinned Producer008 result, then freshly verifies,
+emits and executes both outputs. The instrumented runtime is not a benchmark.
+The query's Aggregate does not prove a direct Span fast path: a separate 15/15
+array/List/struct Aggregate gate observes TryGetSpan, CollectionsMarshal.AsSpan
+and the actual Span element/reference helpers. An affected boxed Stack regression
+passes 12 unchanged prior inputs; it is not a new full Stack replay.
+
+Profile19 adds bounded instance constrained calls using existing public C03,
+original physical MethodImpl rows and all concrete write/borrow summaries. Ten
+ordinary roots pass 28/28 per output with all 23 generated bodies invoked; five
+rehashed semantic controls reject. This covers struct/class/boxed receivers,
+readonly defensive copies, array cells, nulls and exceptional disposal. Static
+abstract/default calls, primitive/ref-like receivers and Object fallback remain
+separate. Exact generic allocation and typed-null platform roles pass 21/21 per
+output with all 12 generated bodies invoked. Four rehashed controls reject;
+an independent audit verifies complete CLR/JS values, 233 proof artifacts and ten
+output files. Tests use pinned=false and initialize primitive slots before reads.
+A genuine duplicate GC-owner catalog failure was fixed in construction, with no
+Verifier rule relaxation. No LINQ-source credit follows from these ordinary gates.
+
+The full campaign now exposes 18 partitions sharing ArrayPool.Shared's thread
+storage, 15 primitive-static-owner boundaries, 16 static constrained calls and
+12 Object constrained fallback boundaries. These are first failures per partition,
+not independent method failure counts or projected passes. Prioritize platform
+pooling, exact original static primitive bodies and integral clt.un, then static
+interface dispatch and the existing fixed-64-bit native contract. Actual CoreLib
+IntPtr/UIntPtr.Size bodies are ldc.i4 8;ret and need no named runtime substitute.
+Safe-Number native arithmetic is not fixed-64-bit acceptance. All work remains in
+the same compiler; general byte reinterpretation, native layout and broader
+platform domains remain explicit gaps.
 
 Use explicit BodyRoots to admit exact original open-generic or instance library
 definitions without fabricating executable entries or closed contexts. Three
@@ -151,9 +182,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react/platform-bcl-integration-round4.md),
-commit `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`, tree
-`63cf0a44a53d79ea0c0e2c7485a87064d7775ee9`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/519198bd544c6eb14a4332dd734bb9ac6bd0437b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `519198bd544c6eb14a4332dd734bb9ac6bd0437b`, tree
+`ec24d6cc017fbcc6ae7d1e66c867cbfa39e9400b`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39
