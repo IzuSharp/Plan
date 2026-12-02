@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 519198bd544c6eb14a4332dd734bb9ac6bd0437b](https://github.com/IzuSharp/Korda-Design/tree/519198bd544c6eb14a4332dd734bb9ac6bd0437b/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at b23a0988473e9efbb2682ec9cadeb20ecd7b44ff](https://github.com/IzuSharp/Korda-Design/tree/b23a0988473e9efbb2682ec9cadeb20ecd7b44ff/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -22,20 +22,34 @@ handoff entries before historical stop instructions.
 
 The complete Stack component and the first original LINQ closure now pass that
 chain with ordinary SDK-reference consumers and a separate ordinary library.
-The latest complete LINQ partition campaign admits/generates 307 eligible original
-source methods; the thousand-method gate remains open. Original Span and
-InlineArray pass 26/26 and 23/23 observations per JS output. Exact reference
-adaptation and corrected boxed/abstract summaries allow all 780 unchanged
-ordinary LINQ composition observations to match: 128 official source bodies
-generated, 41 invoked. A separate 15-case direct Aggregate gate exercises real
-array/List Span fast paths. Bounded instance constrained calls and generic
-allocation/typed-null platform roles also pass 28/28 and 21/21, with independent
-semantic controls. These are separate axes, not additive source-method counts.
-The fresh profile19 campaign retains 307 and exposes shared ArrayPool, primitive
-owner and static interface boundaries. Continue those common mechanisms and the
-existing fixed-64-bit native contract through the same compiler, then
-continue the remaining research questions. The former feasibility stop is
-historical; it does not block this explicitly authorized research continuation.
+The latest complete profile23 batch independently admits/emits **1,078** eligible
+official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
+563 partitions run freshly with zero reused outcomes; independent auditing checks
+2,076 emitted module files. This is a partitioned same-compiler union. The further
+single-publication check retains all 1,084 source roots together. Shared repairs
+now cover typed Boolean indirect reads, per-site complete generic constraints,
+ordinary empty values and same-width IEEE unordered comparisons. Their ordinary
+and source execution gates pass independently. The unchanged-root profile26
+retry reaches the existing constrained Object/boxing-fallback boundary in original
+HashSet<T>.Remove. No combined publication, complete-LINQ or thousand-method
+execution claim follows.
+Original Span/InlineArray and all 780 ordinary
+LINQ composition observations retain their exact prior execution scope. Shared
+pooling now lets original ToArray pass 27/27 observations in both JS outputs;
+21 source methods are generated and 15 invoked. Ordinary fixed-64-bit native
+integers pass 863/863, with a separate 26/26 mixed-width raw-IL calibration,
+semantic negative controls and affected Span/InlineArray/ToArray replay.
+Exact delegate descriptor dependencies fix a shared integration omission without
+weakening admission. Source-generation, actual invocation and case counts remain
+separate; neither historical revisions nor separate publications are added.
+Static interface dispatch now passes 30 ordinary and 24 original InfiniteSequence
+observations per output, with 12 independent rehashed semantic refusals. The
+source gate generates nine and invokes seven source methods in 21 contexts.
+Fresh complete profile23 replay adds 55 distinct source bodies and loses none.
+Selector Sum has a preserved real refusal at checked floating-to-integral
+conversion; comparer construction and RVA data also remain
+open common mechanisms. Continue the remaining research through this compiler.
+The former feasibility stop is historical.
 The 75 task states and product implementation authorization flags are unchanged.
 The compiler and Runtime keep explicit host seams; mobile research is excluded
 from this round.

@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.45**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.46**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -89,22 +89,27 @@ MethodDefs / 1,436 IL bodies. Source provenance identifies 1,430 eligible
 official-source or Roslyn-generated bodies, excluding six resource getters.
 Prior CLR assertions retain their original scope.
 
-The latest complete deterministic LINQ campaign, campaign006 on profile19,
-covers the same 1,436 original IL definitions in 128 partitions: 40 independently
-admitted/generated and 88 recorded failures. Its exact physical union contains
-465 bodies, including 313 from the source PE: **307 eligible official-source
-bodies and six excluded resource getters**. There are 270 accepted requested
-roots. The independent audit checks all 228 emitted module files and the complete
-original root inventory. Target executions are zero. **The thousand-method gate
-is not met.** This is the same union as final-profile18 campaign005, with no
-regression. New common mechanisms moved first failures deeper into dependency
-closures but did not increase the count. Neither earlier revisions nor separate
-composition publications are added to this union.
+The last accepted frozen batch, campaign014 on profile23, independently reaches
+**1,078 distinct eligible official-source MethodDefs**, excluding six resource
+adapters. All 1,436 original IL roots and the same 563 campaign013 partitions
+run freshly, with zero reused outcomes: 353 admit/generate, 210 fail and 1,043
+requested roots accept. The independently joined union has 1,309 physical bodies,
+including 1,084 from the source PE. All 2,076 emitted module files pass independent
+checks. Against campaign013, 55 source bodies are added, none lost, 26 previously
+failed partitions accept and no accepted partition regresses. The earlier
+1,023-method result remains its own profile22 evidence. Target executions are
+zero; this partitioned compilation gate is neither a single complete LINQ
+publication nor execution of 1,078 methods or support for 1,078 public BCL APIs.
 
-Campaign006 summary SHA-256:
-`40be17f0bb60f6d4cf763d29016025d1a391e969ae81b40bb757fcd51a61f189`;
-independent audit:
-`9dceea40effb609d8d4b47b8372c659ea112c31c54ba4ec55d591a818eea2f34`.
+Campaign013 summary SHA-256:
+`8e4f15c083d4b696871c1b1a04fe5596b41a544f88ee1eb28d10271250e96456`.
+Independent audit: `checks/campaign-013-independent-audit.json`; original-IL
+complexity: `checks/source-complexity-stage/campaign-013.json`, SHA-256
+`8b971c2af4ef8f54d1e1e898ac314a9986aef76162e06d1c6ba98325b2937612`.
+The full parent campaign012 and all 308 fresh refinement children remain pinned.
+Core22 is frozen as accepted evidence. Profile23 has earned the separate
+ordinary/source gates, semantic controls and affected regression results below;
+its complete campaign014 replay is now independently audited below.
 
 New accepted ordinary gates: fault/filter/throwing-cleanup 8/8 per output;
 abstract/base/interface/GVM 17/17; checked I/U32/64 add/subtract/multiply
@@ -226,16 +231,123 @@ output files. Tests use pinned=false and initialize primitive slots before reads
 A genuine duplicate GC-owner catalog failure was fixed in construction, with no
 Verifier rule relaxation. No LINQ-source credit follows from these ordinary gates.
 
-The full campaign now exposes 18 partitions sharing ArrayPool.Shared's thread
-storage, 15 primitive-static-owner boundaries, 16 static constrained calls and
-12 Object constrained fallback boundaries. These are first failures per partition,
-not independent method failure counts or projected passes. Prioritize platform
-pooling, exact original static primitive bodies and integral clt.un, then static
-interface dispatch and the existing fixed-64-bit native contract. Actual CoreLib
-IntPtr/UIntPtr.Size bodies are ldc.i4 8;ret and need no named runtime substitute.
-Safe-Number native arithmetic is not fixed-64-bit acceptance. All work remains in
-the same compiler; general byte reinterpretation, native layout and broader
-platform domains remain explicit gaps.
+Profiles20–22 integrate original primitive static ownership, exact integral
+clt.un, platform ArrayPool and fixed-64-bit native arithmetic. Original primitive
+static bodies pass 221/221 observations per output; the pool's ordinary and
+custom-subclass gate passes 28/28. Unchanged original LINQ ToArray passes 27/27,
+including 4,097-element growth, struct copies and throwing enumeration: 21 source
+bodies generated, 15 invoked. Original throwing ToArray does not call builder
+Dispose/ReturnArrays, so no universal pool-return claim is made.
+
+NativeInt/NativeUInt use distinct nominal identities and 64-bit BigInt carriers.
+The ordinary-assembly gate passes 863/863 in both outputs; a separate raw-IL
+mixed I4/native calibration passes 26/26. Nine native and four mixed rehashed
+semantic controls reject. Affected original Span/InlineArray/ToArray subsets
+pass 13/13, 9/9 and 4/4. These subsets retain their original CLR oracles and do
+not count as fresh full-suite runs. Native pointers, floating/native conversion,
+arbitrary layout and huge allocation/host-OOM parity remain unsupported.
+
+The uniform finer partitions also exposed a shared delegate descriptor omission.
+Producer and independent Verifier now require actual delegate TypeDef-to-Invoke
+Signature and RuntimeAbi metadata dependencies; the unreferenced-helper rule
+remains unchanged. The original ordinary delegate gate still passes 36/36 in
+both outputs, a previously failed 16-root partition now admits/emits, and two
+rehashed controls reject specifically for either missing metadata edge. A source
+complexity audit of the 1,023 accepted methods finds 907 non-accessors, 131 with
+original backward branches and 122 with EH regions; these are static features,
+not executed branch coverage or additional method counts.
+
+Profile23 now passes actual ordinary static-interface execution (30/30 per JS
+output, 30 generated / 26 invoked methods) and original InfiniteSequence
+execution (24/24, 20 generated / 15 invoked; nine source methods generated,
+seven invoked in 21 closed contexts). The source gate uses int, long and an
+ordinary user struct through the original static operator rows; two original
+ThrowHelpers remain uninvoked. Twelve rehashed semantic controls all reject,
+and independent original-PE/C03/output auditing passes. Native863 and the 28
+instance-constrained cases pass freshly under profile23 with their old exact
+CLR observations; these are affected regressions, not new source counts.
+
+A same-core joint request with all 28 original entries and 189 exact distinct PE
+inputs also passes Producer/Verifier/Consumer: 96 physical methods, including nine
+source methods, and twenty JS files. It is compilation-only evidence, with zero
+target executions and no additive method credit. No root/type was removed.
+
+Static calls use the same constrained representation and demanded-slot closure,
+with actual static/static MethodImpl, full owner/MVAR identities and null
+receiver. Primitive interface facts remain metadata, not implicit interface
+boxing. Exact CoreLib IsUnmanagedAttribute recognition fixes the newly observed
+metadata omission; raw struct/new flags alone do not authorize the flag.
+
+Campaign014 is complete and independently audited: 1,078 eligible source bodies
+plus six resource adapters, with no old outcome reuse. The original-IL complexity
+join finds 959 non-accessors, 149 methods with backward branches and 137 with EH;
+these static properties do not establish dynamic coverage. A further single
+publication attempt retains all 1,084 accepted source roots together. It exposes
+a common Producer omission at an ordinary out-bool ldind.u1 in original
+AppendPrepend1Iterator.TryGetFirst. Profile24 repairs the exact Boolean read;
+ordinary ref/out/in/alias/exception cases and original LINQ Any/First cases each
+pass 24/24 in both outputs. The latter generates 43 source bodies and invokes 13
+in 24 contexts; actual TryGetFirst executes 48 times per output. Four rehashed
+semantic controls and two original-IL int/struct byte-read controls reject.
+The unchanged 1,084-root retry advances to a false static generic dependency:
+MaxInteger<T> requires IBinaryInteger<T>, yet Double was selected by its slot
+interface alone. Profile25 corrects complete per-site constraint domains and
+independently retains each site's initialization/borrow obligations. The new
+ordinary corpus passes 24/24 in both outputs with all 33 generated bodies invoked;
+audit confirms the exact site sets, and a separate restricted-root compilation
+retains all candidate types while excluding two incompatible slot bodies.
+Six rehashed controls reject, including deletion of one site's cctor edge while
+another site's edge to the same cctor remains. Original SA30/Sequence24 pass
+freshly with unchanged CLR. No source methods are added from these regressions.
+
+The unchanged ordinary fixture initially exposed empty Sequential/Pack0/Size1
+structs and static-field ownership. Common fixes retain actual Size1 and nominal
+Type.Fields membership while keeping instance layout/copies separate. A second
+8-case ordinary corpus passes both outputs with all nine bodies invoked, covering
+empty values, generic statics, copies and nominal boxing/unboxing.
+
+The identical 1,084-root profile25 retry reaches a legitimate Double comparison
+from original Sequence.DecrementingIterator (06000441, IL113). Its INumber<T>
+constraint permits Double. Profile26 now imports original same-width Single and
+Double cgt.un/clt.un through existing ordered comparisons and LogicalNot. The
+unchanged ordinary two-assembly corpus passes 344/344 in both outputs, with
+4,152 integer observations each, 38 generated / 26 invoked methods and 29 closed
+contexts. Twelve original numeric comparison bodies actually execute; NaN,
+infinities, signed zero, subnormals and once-only ordered operand evaluation are
+independently checked. Four rehashed semantic controls reject; the Runtime is
+unchanged. Preserve the original strict-JSON ledger serialization failure001 and
+its unaccepted source: the corrected ledger encodes all floating operands by
+width and exact bits, while Verifier independently reads the original PE.
+
+The unchanged 1,084-root profile26 retry then stops at the existing constrained
+Object/boxing-fallback boundary: original IntersectByIterator.MoveNext060004cf
+IL108 reaches CoreLib HashSet<T>.Remove0600a3cd. No combined publication or target
+execution follows. Reuse prior Object-constrained and primitive-instance research
+to integrate exact override selection, receiver storage and necessary box copies
+through this same compiler. Keep the full root set and all recorded failures.
+The last complete audited batch remains campaign014/profile23, not a profile26
+full-batch replay. Comparison support does not resolve checked floating conversion.
+
+The retained Object-constrained metadata identifies the same HashSet.Remove
+IL71/77 call; no repeat source probe is required. The scan guard rejects before
+closed-target selection, so it does not prove that every receiver requires boxing.
+Resolve the real slot first, then use the loaded reference, original value
+location for a true override, or copied box carrier for a base fallback. Start
+primitive instance support with a typed ManagedRef this: original Int32 hash is
+ldarg.0;ldind.i4;ret and needs no complete scalar-field ABI. Identity/default-value
+hash still needs explicit platform/layout contracts; historical research is
+implementation evidence, not current-core acceptance. The next ordinary corpus
+must distinguish mutation, defensive copy, hidden methods, null/exception order
+and boxed-copy isolation before the unchanged-root retry.
+
+A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
+refuses checked Double-to-Int32 conversion in original Int32.TryConvertFromChecked
+(0600182d, IL41). Static dispatch reached the actual numeric method; the full
+original generic conversion body remains required. Verifier/JS did not run, and
+later conversion branches are untested. Continue this generic numeric boundary,
+primitive/Object instance contracts, comparer construction and RVA data through
+shared mechanisms. Default-interface fallback and selected inherited static
+implementations remain excluded. No per-method campaign or pass forecast follows.
 
 Exact accepted paths under the research root: InlineArray round003;
 linq-composition-stage request/producer008 and admission/publication/js009;
@@ -252,13 +364,83 @@ Both use the exact v17 source base and per-file hashes; neither is another
 maintained compiler or a full SDK image. Constrained001 predates only the
 unrelated Producer GC-owner correction included in allocation002. Preserve
 original compile/admission failures. Product authority and all 75 task states
-remain unchanged. Continue toward 1,000 before remaining research; avoid repeated
-old suites, speculative pass totals and individual-member porting.
+remain unchanged. The frozen thousand-method generation gate is met. Continue remaining shared
+mechanism research with exact current-profile execution; avoid repeated old
+suites, speculative pass totals and individual-member porting.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/519198bd544c6eb14a4332dd734bb9ac6bd0437b/docs/korda-react/platform-bcl-integration-round4.md),
-commit `519198bd544c6eb14a4332dd734bb9ac6bd0437b`, tree
-`ec24d6cc017fbcc6ae7d1e66c867cbfa39e9400b`. The graph and all 75 packets
+Accepted profile23 source checkpoint: `checks/accepted-static-interface-v23-source/manifest.json`,
+SHA-256 `e4deb4891fbec2b95e84b95f0f237653515ba9a308921fe0327db2d35898570b`.
+It selects 130 files, including helpers and batch coordination; 63 differ from
+the exact v17 base. New ordinary gate: `checks/static-abstract-stage` round001;
+source gate: its `linq-sequence-acceptance` round001. Semantic controls are
+`negatives-001/result.json`; the independent audit is `artifact-audit-001.json`,
+SHA-256 `86a685fee4ee70c339c5d2aed54651f7aa0e4d5c5b6228e9439a893b42726217`.
+Both affected groups are under `affected-regressions`; the actual Sum refusal
+and CLR-only corpus are under `linq-sum-acceptance`. Campaign014 is complete;
+its exact source/profile/tool snapshot and outcomes remain immutable.
+
+Accepted profile24 source checkpoint:
+`checks/accepted-boolean-indirect-v24-source/manifest.json`, SHA-256
+`079afa846a6cee71e7c12e5c252c6aabc7e1a5b03cc01e3203945c5c50833650`.
+It selects 130 files, with 63 deltas against the same v17 base. Both Boolean
+positive gates, independent negative controls and original-LINQ artifact audit
+are under `checks/boolean-indirect-stage`; the identical-root joint retry and
+its actual generic-domain refusal are under the original whole-source directory's
+`profile24-retry`. A proof from either profile cannot authorize changed tools.
+
+Accepted profile25 source checkpoint:
+`checks/accepted-static-constraint-v25-source/manifest.json`, SHA-256
+`0257865561000fed0b7d833271c7cbe164db10140d96a2dd360cbee5a601d7ae`.
+It selects 132 files, with 67 deltas against v17. Full ordinary gate is
+`checks/static-constraint-stage` round002; the original failed round001 and
+`initial-source-001` remain unaccepted historical evidence. Read its
+`artifact-audit-002.json`, six-control `negatives-001/result.json`, restricted
+compile-only comparison and `affected-regressions/summary.json`. Empty-value
+execution is `checks/empty-value-stage` round001. The joint-source refusal is
+`whole-source-closure/profile25-retry/producer-002/producer-failure.json`;
+source/constraint evidence distinguishes this legal Double domain from the
+previous false MaxInteger candidate. No full LINQ publication is accepted.
+
+Accepted profile26 source checkpoint:
+`checks/accepted-float-comparison-v26-source/manifest.json`, SHA-256
+`5e7235c04d7464af2e412f4b541889dec01ea6515e46bc2e87496823224701d3`.
+It selects 132 files, with 67 deltas against v17. Exact gate/audit are
+`checks/floating-comparison-stage/gate-002/result.json` and
+`artifact-audit-002.json`; controls are `negatives-001/result.json`.
+The initial-source001 manifest is unaccepted and preserves the actual failed
+ledger serialization revision, including the recovered exact earlier Importer.
+The next combined-closure refusal is under
+`whole-source-closure/profile26-retry`, with all original roots/inputs retained.
+No new source-method count, whole-source admission or changed Runtime is claimed.
+
+The durable `Korda_Compiler_Native64_Checkpoint.zip` has SHA-256
+`07207db3838c890922a33e6832402742dd3462f48ade8050b2b007e6803d17a9`;
+it is an increment over `Korda_IntegratedCompiler_Evidence_3_45.zip`
+(`4fdbfd9465fcc2fc677f59260114c73810c2063feaa4ddd61cba92726fe95838`).
+It includes complete campaigns008–010 and prepared/unexecuted007/011 markers,
+not campaigns012–014 or the accepted profile23/24 continuation. Read its exact dependency/reconstruction instructions;
+external SDK, Node and Babel remain required. Staged SA patches and CLR-only
+preparations in the archive grant no Korda execution credit.
+
+Evidence increment `Korda_IntegratedCompiler_Evidence_3_46.zip` is complete:
+SHA-256 `15cac97a59ee96befcffa2ad51ceb3141e6b60db6ae8490f82bc7db252dc10c3`,
+425,143,268 bytes. Its 22,782 payload files retain complete campaigns012–014,
+accepted profiles23–26, both unaccepted initial25/26 revisions, all positive and
+negative gates, and the unchanged-root failures. The manifest SHA-256 is
+`9cb222a31d1b3f3281c30ff2dcc6535971a75a0af30c50ced206bd81b79d60c7`.
+Use both pinned base archives above and the archive's exact-content dependency
+map; current absolute paths must not substitute for old tool revisions. It does
+not bundle the SDK/Node/Babel installations or formal Git repositories. The
+packager runs no compiler or target. Current follow-up Object analysis is recorded
+here as a plan and earns no new execution credit.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b23a0988473e9efbb2682ec9cadeb20ecd7b44ff/docs/korda-react/platform-bcl-integration-round4.md),
+commit `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`, tree
+`1dcbed33e53694808150854a6b4b9821446a8e09`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
+Design PR25 is updated at this commit; its Documentation CI run46921214061
+completed successfully. Local diff-selected Design CI selected zero checks for
+these prose changes. Research compiler evidence remains separate from document CI.
 
 ## Historical feasibility handoff, revision 3.39
 
