@@ -14,7 +14,7 @@ Five SQL/JSON construction and aggregate RETURNING declarations have four-engine
 
 The [typed temporal results](precompile-binding-work.md#temporal-results-from-typed-json-constructors) now have a four-provider Native AOT consumer. PostgreSQL has [native and compiled evidence](precompile-binding-work.md#correlated-text-defaults-on-postgresql) for row-dependent SQL/JSON text defaults. PCOV-01 and PCF-19 remain partial pending the general path and outcome cases.
 
-The correlated default follow-up checks six installed sites and forty-one templates on four engines. PostgreSQL text fallbacks preserve conditional evaluation and reject a selected two-row scalar with SQLSTATE `21000`. The tested PostgreSQL wrapped JSON_QUERY case still returns `42804`. PCF-19 remains partial pending the full receiver and general profile inventory. [Computed default results and current limits](precompile-binding-work.md#computed-defaults-in-correlated-sqljson-queries)
+The correlated default follow-up checks six installed sites and forty-one templates on four engines. PostgreSQL text fallbacks preserve conditional evaluation and reject a selected two-row scalar with SQLSTATE `21000`. The nine-site follow-up exercises raw column comparisons and their explicit-value equivalents, and PostgreSQL now returns the expected wrapped fallback in both. PCF-19 remains partial pending the full receiver and general profile inventory. [Computed default results and current limits](precompile-binding-work.md#computed-defaults-in-correlated-sqljson-queries)
 
 ## Frozen 10,607-source package and normal SDK
 
