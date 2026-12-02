@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Declared routines, SQL lambdas and composite values
+
+All 51 previously pending E12, E15 and N04 declarations have candidate package evidence. The receipt includes ordinary and compiled record producers, scalar and aggregate native registrations, physical PostgreSQL composites, and the two database engines that support sequences. E13 document sources, ordinary profile capability cells and cumulative product verification remain tracked. [Declared value and routine evidence](precompile-binding-work.md#declared-routines-sql-lambdas-and-composite-values)
+
 ## Window declarations and analytic aggregates
 
 The E00, E10 and Q07 candidate accounts for all 264 previously outstanding source declarations in those three families. PostgreSQL NTILE and the MySQL-family integer window extrema now have exact-package wire results. Two value modifiers retain a documented profile refusal and 58 invalid frame cases retain source diagnostics. The cumulative product inventory, remaining advanced sources and profile cells, selected CI, and formal coverage and frontend acceptance are still due. [Source, driver and diagnostic results](precompile-binding-work.md#window-declarations-and-analytic-aggregates)
