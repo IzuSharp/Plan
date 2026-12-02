@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03/04 v0.2.0 candidate from Korda-Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement JS-C03/04 v0.2.0 candidate from Korda-Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `docs/korda-react/compiler-ir.md` and `compiler-backend.md`. Consume JS-C05/06/08
 and JS-C13. The output is provider-independent JS/declaration AST; Babel objects
 exist only in JS-EMITTER. The backend never chooses C# overloads or guesses

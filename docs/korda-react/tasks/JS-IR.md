@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -604,3 +604,21 @@ Preserve public C03 0.2 and Contracts 0.4.0. Batch admission must independently 
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 independent scalar receiver proof
+
+Keep public C03 0.2 and Contracts 0.4.0. A scalar's unique PrimitiveShape can own
+exact physical member metadata; its instance this is a ManagedRef of that same
+shape. Reconstruct the complete original PE/IL owner, receiver category/type,
+actual generic arguments, box/constrained operands, original defensive copies
+and initialization obligations independently. Do not introduce a second scalar
+DefinedShape or reinterpret scalar receiver support as physical field layout.
+
+Independently reconstruct every demanded physical slot row and its owner to
+Signature/MethodBody dependencies. Keep original Object.GetHashCode managed IL
+and verify the exact RuntimeHelpers identity-hash RuntimeAbi/catalog binding.
+The five rehashed controls fail at THIS_TYPE, STATIC_DISPATCH_MISSING_DEPENDENCY,
+DISPATCH_EXACT_PHYSICAL_SLOT_ROW, MISSING_DEPENDENCY and LOAD_TYPE, respectively.
+No invalid target is emitted or executed, and no stale-hash/profile failure is
+credited. The accepted 45-case/two-case gates and source snapshot are pinned in
+the handoff; new transport/tool revisions require their own admission proofs.

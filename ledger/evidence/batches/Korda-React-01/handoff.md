@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.46**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.47**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -322,30 +322,66 @@ width and exact bits, while Verifier independently reads the original PE.
 The unchanged 1,084-root profile26 retry then stops at the existing constrained
 Object/boxing-fallback boundary: original IntersectByIterator.MoveNext060004cf
 IL108 reaches CoreLib HashSet<T>.Remove0600a3cd. No combined publication or target
-execution follows. Reuse prior Object-constrained and primitive-instance research
-to integrate exact override selection, receiver storage and necessary box copies
-through this same compiler. Keep the full root set and all recorded failures.
-The last complete audited batch remains campaign014/profile23, not a profile26
-full-batch replay. Comparison support does not resolve checked floating conversion.
+execution follows at that revision. Profile27 below integrates the narrower
+typed receiver and true-override gate through the same compiler. Keep this original
+failure and the full root set. The last complete audited batch remains
+campaign014/profile23; later mechanism gates are not full-batch replays.
+Comparison support does not resolve checked floating conversion.
 
 The retained Object-constrained metadata identifies the same HashSet.Remove
 IL71/77 call; no repeat source probe is required. The scan guard rejects before
 closed-target selection, so it does not prove that every receiver requires boxing.
-Resolve the real slot first, then use the loaded reference, original value
-location for a true override, or copied box carrier for a base fallback. Start
-primitive instance support with a typed ManagedRef this: original Int32 hash is
-ldarg.0;ldind.i4;ret and needs no complete scalar-field ABI. Identity/default-value
-hash still needs explicit platform/layout contracts; historical research is
-implementation evidence, not current-core acceptance. The next ordinary corpus
-must distinguish mutation, defensive copy, hidden methods, null/exception order
-and boxed-copy isolation before the unchanged-root retry.
+Profile27 now executes the narrow receiver gate with exact slots, loaded references,
+original value locations for true overrides, and existing boxes whose payloads
+remain separate from the caller's value cell. Primitive instance methods retain
+one PrimitiveShape, exact ManagedRef this and original IL. Their physical backing
+fields and unmodeled initializers remain outside admission. Actual MethodSpec/type
+arguments, concrete constrained operands and box tokens determine required scalar
+owner metadata; incidental scalar parameters/returns do not invent receivers.
+The independent Verifier reconstructs these facts and the target dependency rows.
+
+The main two-assembly gate passes 45/45 complete CLR cases in each output:
+268 integer observations, 35 generated/invoked bodies and 47 closed contexts.
+Original Int32/Int64/Char hashes execute 22/18/18 times per output, while original
+Object.GetHashCode executes four times. The exact RuntimeHelpers identity leaf
+executes twenty times and preserves stable branded object/box identity, null zero
+and bypass of virtual overrides. No cross-runtime raw hash equality or collision
+freedom is asserted. Ref mutation, original in copies, boxed-payload isolation,
+inherited versus hidden methods, null/evaluation/throw/cleanup order all retain
+their full observations. A separate array-identity gate passes 2/2, fourteen
+integer observations and three generated/invoked bodies in each output.
+
+Five rehashed negative bundles all produce SEMANTIC_REJECTION at the expected
+typed-this, dispatch-target dependency, wrong base row, identity RuntimeAbi and
+defensive-copy rules. Invalid targets are neither published nor executed.
+Existing constrained28 and primitive-static221 pass freshly through profile27
+with unchanged original cases/oracles. The first static-regression request omitted
+its ordinary library; preserve that input-set failure. Corrected round002 includes
+the original library and passes without a compiler change or altered fixture.
+
+The new default nested-value fixture still stops at actual ValueType.GetHashCode;
+the Boolean fixture stops at its original initializer requirement. These are
+positive-input Producer refusals, with no Verifier/JS credit. Implicit boxed base
+fallback, default-value layout/hash, Enum/String/Nullable/ref-like hashing and
+general scalar-field ABI remain unresolved. The narrow gate does not establish
+complete HashSet/IntersectBy execution or expand the campaign014 method count.
+
+The same 1,084-root profile27 retry keeps all 184 PE inputs and five source
+families. After 32.360 seconds Producer stops at SIZEOF_SCALAR_PROFILE in the
+original ToArray0600012a -> ToArray060002c1 -> FillIncrementing060000e0 ->
+Vector<T>.get_Count0600abc9 chain, IL5. No later stage or target executes.
+Continue with the exact vector sizeof/representation/platform contract and its
+ordinary positive/semantic-negative gate, then retry the unchanged full root set.
+Preserve the earlier HashSet refusal; reaching a new first blocker does not prove
+that all older dependency branches or full container behavior are complete.
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
 refuses checked Double-to-Int32 conversion in original Int32.TryConvertFromChecked
 (0600182d, IL41). Static dispatch reached the actual numeric method; the full
 original generic conversion body remains required. Verifier/JS did not run, and
 later conversion branches are untested. Continue this generic numeric boundary,
-primitive/Object instance contracts, comparer construction and RVA data through
+the remaining primitive/default-value domains, vector representation, comparer
+construction and RVA data through
 shared mechanisms. Default-interface fallback and selected inherited static
 implementations remain excluded. No per-method campaign or pass forecast follows.
 
@@ -413,6 +449,43 @@ The next combined-closure refusal is under
 `whole-source-closure/profile26-retry`, with all original roots/inputs retained.
 No new source-method count, whole-source admission or changed Runtime is claimed.
 
+Accepted profile27 source checkpoint:
+`checks/accepted-scalar-instance-v27-source/manifest.json`, SHA-256
+`32cf2427f2c19156c1e71a7b17600601f6e912bca1da719a43f0c089ed66dac9`.
+It selects 133 files and preserves the actual deployed tools of this one compiler.
+Under `checks/constrained-object-stage`, the main gate is round001; array identity
+is `array-acceptance` round001. Independent original-PE/artifact audits are
+`fixture/artifact-audit-main-002.json` and `fixture/artifact-audit-array-001.json`,
+SHA-256 `6b78dd7de55ab19274fc433defa48d8876bd0fc95590d7cc66bb5095700a3005`
+and `9510bdf20c7ba17eefec92af7a91a33abf9476b2b7efc7813d14e9888f041c00`.
+The main canonical SHA-256 is
+`2f2981ea97e2b4abdc0bbe4f4804795fc52fbd214b6deb943a9d5be64b1b85cf`;
+array canonical is
+`88bc7d7bb273053f905dc083c744d7045a71d91bdee9771a64f1ce3087c2e345`.
+Rehashed controls are `negatives-001/result.json`, SHA-256
+`4fb26269859d7739e5ae4cc9fde5bb427dd5a8b15c1df3ecfe2641c1b555485b`.
+Affected regressions are `affected-constrained` round001 and
+`affected-primitive-static` round002. Preserve its failed round001, the real
+`fallback-boundary` and `boolean-boundary` refusals, and the initial artifact-audit
+script failure; none earns successful compiler-test credit.
+The original full-root continuation is
+`checks/static-abstract-stage/whole-source-closure/profile27-retry/request-002.json`
+with `producer-002/producer-failure.json`; the latter SHA-256 is
+`030dc79cce4de53280d622ed7ba092e028831af659b2eafdc1be02b281ea9f2b`.
+
+For an input/implementation change, use `checks/run-gate.py` with a fresh output
+and round, the relevant original fixture/cases/CLR files and its exact ordinary
+DLL passed as `--extra`. Keep the existing offline wrapper and the frozen source,
+deployed tools and external SDK/Babel pins together. The main reproduction inputs
+are `fixture/inputs-001/Korda.ConstrainedObjectAcceptance.dll`,
+`fixture/cases-001.json`, `fixture/clr-001.json` and
+`fixture/inputs-001/Korda.ConstrainedObject.Ordinary.dll`, relative to the stage.
+`run-semantic-negatives.py REQUEST ACCEPTED_CANONICAL FRESH_OUTPUT` requires a
+real accepted positive publication and recomputes dependency/catalog hashes.
+The original-PE artifact audit reads retained outputs without executing targets.
+Reuse unchanged accepted evidence; never overwrite the original paths or combine
+old proofs with changed sources/tools.
+
 The durable `Korda_Compiler_Native64_Checkpoint.zip` has SHA-256
 `07207db3838c890922a33e6832402742dd3462f48ade8050b2b007e6803d17a9`;
 it is an increment over `Korda_IntegratedCompiler_Evidence_3_45.zip`
@@ -431,16 +504,17 @@ negative gates, and the unchanged-root failures. The manifest SHA-256 is
 Use both pinned base archives above and the archive's exact-content dependency
 map; current absolute paths must not substitute for old tool revisions. It does
 not bundle the SDK/Node/Babel installations or formal Git repositories. The
-packager runs no compiler or target. Current follow-up Object analysis is recorded
-here as a plan and earns no new execution credit.
+packager runs no compiler or target. That archive predates the executed profile27
+receiver gate and does not by itself contain or prove the newer results above.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b23a0988473e9efbb2682ec9cadeb20ecd7b44ff/docs/korda-react/platform-bcl-integration-round4.md),
-commit `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`, tree
-`1dcbed33e53694808150854a6b4b9821446a8e09`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/ff1d120571ac15e0e197b8bbbda0308d734e60e1/docs/korda-react/platform-bcl-integration-round4.md),
+commit `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, tree
+`f63e2839057526b307d818595c064c0a0db3a596`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
-Design PR25 is updated at this commit; its Documentation CI run46921214061
-completed successfully. Local diff-selected Design CI selected zero checks for
-these prose changes. Research compiler evidence remains separate from document CI.
+Design PR25 is open and unmerged at this commit. Local diff-selected Design CI
+selected zero checks and completed successfully for these prose changes. Remote
+Documentation CI is pending confirmation. Research compiler evidence remains
+separate from document CI.
 
 ## Historical feasibility handoff, revision 3.39
 

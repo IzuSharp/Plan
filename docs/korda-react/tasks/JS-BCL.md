@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -982,3 +982,23 @@ The current 10,589-root discovery queue records 97 imported roots, 43 independen
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 integrated receiver evidence and remaining closure
+
+The accepted platform-BCL architecture now reuses original scalar instance hash
+bodies, original Object.GetHashCode and one exact identity-hash platform leaf
+through the retained Producer/Verifier/Consumer/Runtime. The current main gate
+passes 45/45 complete cases per JS format with 35 generated/invoked bodies; a
+separate array gate passes 2/2 with three bodies. Five rehashed semantic controls
+reject, and the unchanged constrained28/primitive-static221 observations pass
+as affected regressions. Keep these method/case/context counts separate from
+the frozen campaign014 union of 1,078 eligible official LINQ source bodies.
+
+The single-publication retry preserves all 1,084 source roots, including six
+resource adapters, all 184 PE inputs and five source families. It next refuses
+SIZEOF_SCALAR_PROFILE in the original ToArray/FillIncrementing/Vector<T>.get_Count
+chain. There is no combined admission, publication or target execution. Continue
+the shared vector sizeof/representation contract and the retained default hash,
+Boolean initialization, comparer factory, checked conversion and RVA boundaries;
+never remove an original branch or root to obtain acceptance. Product task
+states, graph edges and implementation authority remain unchanged.

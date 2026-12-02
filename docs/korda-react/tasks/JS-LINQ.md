@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement Design **0.4.0 candidate contracts**, publication pin `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -262,3 +262,23 @@ variants with zero per-call EH leaks. Thirteen source-facade helpers receive onl
 import-path relocation and all frozen core/provider files remain unchanged. Design's
 composed-core follow-up records the exact hashes and overlap boundaries. This
 research integration preserves the future product acceptance gates above.
+
+## Profile27 unchanged-source closure continuation
+
+The common scalar-this/Object-hash receiver gate passes through the retained
+compiler; its ordinary cases do not create extra LINQ source coverage. The last
+complete independently audited batch remains campaign014/profile23: 1,078
+eligible source MethodDefs generated, excluding six adapters, with zero batch
+target executions. Preserve the separate exact prior LINQ composition and
+source-component execution evidence.
+
+The profile27 single-publication attempt retains all 1,084 source roots, 184
+physical inputs and five families. Its first refusal is SIZEOF_SCALAR_PROFILE:
+ToArray0600012a -> ToArray060002c1 -> FillIncrementing060000e0 -> original
+Vector<T>.get_Count0600abc9 IL5. No independent admission/publication/JS follows.
+Keep original source algorithms, candidate dependency closure and all earlier
+failure records. Integrate the shared target vector-size/representation contract,
+validate ordinary vector/scalar behavior and semantic controls, then retry the
+identical roots. Do not replace original vector count with an unexplained
+constant or claim all HashSet/default-value/comparer paths passed because a new
+first blocker was reached.

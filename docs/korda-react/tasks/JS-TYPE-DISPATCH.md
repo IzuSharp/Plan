@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`.
+Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -669,3 +669,25 @@ Use complete physical owner/method identity plus exact declaring-type and method
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 integrated receiver selection
+
+The latest `platform-bcl-integration-round4.md` gate now executes exact Object
+GetHashCode dispatch through the retained compiler. Keep the physical slot,
+GetBaseDefinition/MethodImpl identity and complete owner/method contexts through
+selection. A class reference is loaded from its variable cell before the null
+check; a real value override receives its original typed location; an existing
+box preserves carrier identity and supplies its distinct payload location to a
+value target. A reference/base target receives the carrier. Do not choose by a
+method name, unbox the carrier before selecting its target owner, or manufacture
+an unverified fallback box.
+
+Scalar owner metadata retains complete actual interfaces and independently
+reconstructed instance/static rows, with exact Signature/MethodBody/RuntimeAbi
+obligations. Metadata membership does not make a raw scalar assignable to an
+interface. The main 45/45 cases per format distinguish mutable ref, in-copy,
+existing-box isolation, inherited override versus hiding and exception/evaluation
+order; all 35 generated bodies execute. Five rehashed controls reject. Earlier
+constrained28 passes freshly with unchanged cases. Default ValueType hash and
+unadmitted String/Enum/Nullable/ref-like hash domains remain separate shared
+mechanisms; historical R3 fallback research is not current-core acceptance.

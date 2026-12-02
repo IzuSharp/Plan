@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement Design **0.4.0 candidate contracts**, publication pin `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B08/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -348,3 +348,25 @@ explicit obligations. The review re-extracts the source and executes the bounded
 matrix; it does not freshly run the full compiler/source-map publication gate.
 No new public member join, product acceptance, dependency edge, publication pin or
 task-status change follows from E18.
+
+## Profile27 hash receiver gate and unresolved default hashing
+
+Use the latest common dispatch/receiver evidence in
+`platform-bcl-integration-round4.md`. Original Int32/Int64/Char hash algorithms,
+actual mutable struct/class overrides and original Object.GetHashCode now run
+through the same compiler. Only the exact RuntimeHelpers identity leaf is a
+platform contract. Preserve loaded-reference null timing, true-override writes,
+original in copies, existing-box payload isolation and exclusion of hidden
+same-name methods. This gate does not establish full HashSet/IntersectBy or
+comparer-factory execution.
+
+The new ordinary nested-value fixture remains rejected at actual
+ValueType.GetHashCode. Retain the older source/layout research as an implementation
+basis, then integrate its exact physical field order, override/layout facts,
+copy rules and platform leaf under the current verifier before accepting default
+hashing. Current logical fieldwise storage alone is not a full physical hash
+layout proof. String/Enum/Nullable/ref-like defaults and the known reference-field
+Equals side-effect issue remain explicit domains. Do not use object identity as
+a substitute for value equality/hash, alter HashSet's source algorithm or delete
+its unexecuted branches. The next full-root failure at vector sizeof is separate
+from those still-required behavior gates.

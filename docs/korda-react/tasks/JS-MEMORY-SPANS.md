@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`.
+Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -499,3 +499,22 @@ Treat managed addresses, byref-like values, pointer operations, volatile prefixe
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 next shared sizeof boundary
+
+The current unified-source retry stops at SIZEOF_SCALAR_PROFILE in original
+Vector<T>.get_Count0600abc9 IL5, reached from source ToArray/FillIncrementing.
+The existing typed scalar this and scalar/native sizeof contracts do not define
+arbitrary vector storage or physical struct hashing. Recover the exact original
+sizeof operand and select an explicit target vector representation/size contract,
+including supported element types, initialization and scalar-fallback behavior.
+Coordinate that contract with the importer, independent Verifier, numerics and
+Runtime owners; a private copy of vector layout rules is not another authority.
+
+Require an ordinary positive corpus and a few decisive metadata/representation
+negative controls before retrying the unchanged 1,084 roots. Keep full source
+branches and dependency candidates; do not prune a path because its hardware
+acceleration condition is expected to be false. Existing Span, InlineArray,
+scalar receiver, raw-field and ref-like boundaries retain their exact evidence;
+this new first refusal establishes no hardware SIMD execution or general layout
+acceptance.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement JS-C01/03/05 version 0.2.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -274,3 +274,22 @@ Classify and repair widths, signedness, checked conversions, constants, arithmet
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 original primitive instance algorithms
+
+Original Int32, Int64 and Char GetHashCode bodies now execute through typed scalar
+ManagedRef this in the same compiler. Their actual per-output invocation counts
+are 22, 18 and 18 in the 45-case receiver gate. Preserve the original indirect
+loads, widths, signed/unsigned shifts, masks and exact fixed-64-bit carriers;
+values above 2^53 must not pass through a Number approximation. This proves the
+selected original methods and receiver mechanism, not every primitive instance
+API or a raw scalar-field ABI. The original primitive-static221 observations
+also pass freshly on the new core with unchanged CLR expectations.
+
+Boolean's original initializer remains a real Producer refusal even though its
+hash body contains a typed indirect read. Floating hashes, checked floating-to-
+integral conversion and other recorded domains keep their existing boundaries.
+The unchanged source-closure retry reaches sizeof in Vector<T>.get_Count; its
+target vector size/element representation must be an explicit shared contract,
+with ordinary behavioral and independent semantic gates. Scalar/native-size
+support does not establish arbitrary vector layout or hardware SIMD execution.

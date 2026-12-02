@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`,
+Implement JS-C03/05 version 0.2.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -275,3 +275,22 @@ Generate complete logical value observations from the admitted field schema, inc
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 scalar this, original copies and box isolation
+
+The integrated receiver gate uses ManagedRef<T> for an ordinary scalar instance
+this without changing scalar value copying or claiming a field layout. Preserve
+exact referent type, location origin, lifetime, permissions and the physical
+ldarg.0/ldind projection. The independent callee summary uses the original caller
+cell only for a true value override; a loaded reference variable and an existing
+box payload are different storage identities. Keep scalar/struct writes and
+reference-bearing writebacks before exceptional exits in the summary.
+
+Use original C# IL for in-T defensive copies. An existing box must isolate later
+value-field mutation from the source value while retaining the identity of
+reference-valued fields. The current 45-case gate observes those distinctions,
+including mutation followed by failure. Fresh semantic negatives reject a
+primitive this changed to Value and a removed original ldobj copy obligation.
+These results do not accept implicit boxed base fallback, default-value physical
+hash layouts, ref-like boxing or raw scalar backing-field access. Keep their
+separate positive-input failures and implementation gates.

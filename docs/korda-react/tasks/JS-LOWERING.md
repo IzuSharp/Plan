@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -132,3 +132,23 @@ and 4 workers where the host supports them.
 Acceptance returns the frozen schedule, capability transition fixtures and
 analysis invalidation tests. It does not mark every registered pass semantically
 accepted. JS-INTEGRATION and JS-LANGUAGE-COVERAGE own that combined gate.
+
+## Profile27 integrated scalar instance and identity lowering
+
+Use the existing Consumer and Runtime for the current receiver gate. Emit exact
+owned primitive metadata even for a direct instance member with no selected
+MethodImpl rows; actual interfaces and readonly facts come from the admitted
+physical metadata. Lower scalar this as a typed managed cell while keeping the
+scalar value representation and copy rules unchanged. Ordinary call, constrained
+call and boxed virtual dispatch must select a receiver from the resolved target
+owner: original value location or existing-box payload for a value target,
+original carrier for a reference/base target.
+
+The exact runtime.identity-hash leaf uses per-runtime branded reference/box
+identity, returns zero for null and bypasses virtual GetHashCode. Retain original
+Object.GetHashCode and primitive hash algorithms as generated IL-derived bodies.
+Do not replace string/default-value hashing with identity, compare raw identity
+hash integers across processes, or promise distinct hashes for distinct objects.
+Current execution covers 45 ordinary cases and a separate two-case array gate
+in each output. Implicit boxed base fallback and default value-hash layout remain
+unimplemented current-core gates.

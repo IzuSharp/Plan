@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b23a0988473e9efbb2682ec9cadeb20ecd7b44ff`.
+Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -602,3 +602,29 @@ Drive the fixed framework provider from data-defined physical roots through the 
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile27 integrated scalar receivers and Object hash
+
+Consume the current `platform-bcl-integration-round4.md` and the maintained
+handoff. Import ordinary scalar instance methods through the same pending-body
+queue, preserving their exact CoreLib TypeDef/MethodDef, full original IL and
+ManagedRef this. Keep PrimitiveShape as the sole scalar identity; receiver
+storage does not grant raw backing-field or initializer permission. Recover
+required scalar owner metadata from actual top-level generic type/method
+arguments, concrete constrained operands and box tokens, not incidental return
+or local scalar shapes. An existing platform member must still have its exact
+physical signature and provider binding.
+
+Retain original Object.GetHashCode IL and its actual call to the exact
+RuntimeHelpers.GetHashCode(object) platform leaf. Resolve the original virtual
+slot before classifying reference, true value override or existing-box payload.
+Do not synthesize an Object header to omit the base algorithm, import a hidden
+same-name method as an override, or convert a profile guard removal into fallback
+support. Preserve whole-closure, initialization, source-origin and borrowed-this
+projection checks. The 45-case gate and two-case array gate pass; Boolean's
+original initializer and default ValueType hash remain actual Producer refusals.
+
+The same 1,084 source-root retry next stops at original Vector<T>.get_Count
+0600abc9 IL5 with SIZEOF_SCALAR_PROFILE. Investigate its real sizeof operand and
+shared target representation contract without changing the roots or the original
+LINQ algorithms. This research evidence does not change this task's authorization.
