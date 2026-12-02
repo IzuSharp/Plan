@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Sequence and constraint source coverage
+
+D06 closed 130 source declarations and D07 closed 65. Another 69 D07 declarations still require a correct MariaDB target for implicit foreign keys when the caller supplies a bare table or name. The database can silently select a same-named competing unique key. The checked candidate supports declared primary keys with different column names and preserves column order. Four physical engines and a changed SQLite profile passed the 308 paired sites. Product integration, the 69 bare-input cases, the other source families, the general SQL/JSON profile cells and formal node acceptance remain tracked independently. [Sequence, constraint and implicit-key evidence](precompile-binding-work.md#sequences-constraint-models-and-implicit-foreign-keys)
+
 ## Index and view source declarations
 
 All 317 D04 and D05 declarations passed the exact-package source and four-engine checks. Thirteen specified materialized OR REPLACE forms have no approved profile and have both Auto and hard Require evidence. The combined product inventory, integration, D06 and D07, the remaining source families and formal precompiler acceptance continue independently. [Index and view receipt](precompile-binding-work.md#index-and-view-source-declarations)
@@ -7,6 +11,10 @@ All 317 D04 and D05 declarations passed the exact-package source and four-engine
 ## Schema, catalog, domain and standalone type declarations
 
 D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
+
+## Terminal JSON arrays and the 9,541-source successor
+
+The successor admits 8,263 primary sources and 1,278 verified aliases, leaving 2,291 of 11,832. All 11,118 public SQL CLR identities resolve. Since the 9,393-source candidate, the four-engine evidence covers 104 WHERE/HAVING/QUALIFY declarations and 44 UPDATE/DELETE declarations. The seven general SQL/JSON cells on each of SQLite, MySQL and MariaDB remain open. Combined product integration and full local verification continue. [Combined source commit](https://github.com/IzuSharp/Korda/commit/f5ad849f2f6357c8f03bd4f609b80c563fba014e) [Retained write evidence](https://github.com/IzuSharp/Plan/pull/443) [SQL/JSON and candidate evidence](precompile-binding-work.md#terminal-json-array-paths-and-inverse-key-metadata)
 
 ## Retained WITH mutations and the 9,393-source candidate
 
