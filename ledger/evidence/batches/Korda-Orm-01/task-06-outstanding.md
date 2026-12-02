@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Admitted scalar predicates and the combined source candidate
+
+The combined topic now admits 7,606 of 11,832 required source declarations. Its 6,390 primary declarations and 1,216 aliases leave 4,226 outstanding. All 11,118 public SQL CLR identities are bound. A04, A05, E11 and E14 have no pending required source declarations on this tree. The branch also includes 328 M04 sources, leaving 112 in M04. Twenty-one general SQL/JSON profile cells remain open, seven each for SQLite, MySQL and MariaDB. The combined topic has passed the strict binding gate and is undergoing a fresh installed-package and selected-CI run. [Source, engine and CI evidence](precompile-binding-work.md#scalar-predicates-quantified-comparisons-and-sqljson-sequences)
+
 ## Combined source inventory and remaining SQL/JSON profiles
 
 The combined product candidate admits 6,806 of the 11,832 required jOOQ declarations. The remaining 5,026 require source and execution evidence. All 11,118 public SQL CLR identities resolve. The remaining 21 general profile cells cover SQL/JSON, seven each for SQLite, MySQL and MariaDB. PostgreSQL has zero open cells. The two MySQL-family general VALUES cells have installed-package evidence. The combined candidate still needs its selected product checks and integration. [Combined inventory and component receipts](precompile-binding-work.md#combined-source-inventory-after-patterns-and-conditional-expressions)
