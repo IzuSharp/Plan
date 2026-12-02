@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1054,3 +1054,20 @@ Unsafe.WriteUnaligned<Vector<T>>. No later stage or target follows. Continue
 shared live byte views and owned storage with original algorithms and full
 closure. General Unsafe/Vector behavior and the campaign014 source count remain
 unchanged; this adds no product implementation authority.
+
+## Profile31 shared byte codecs and original Vector algorithms
+
+The common platform boundary now supplies exact byref As, ReadUnaligned and
+WriteUnaligned over admitted owned storage, plus exact SetElementUnsafe with its
+pre-ABI writable requirement. Original Vector constructors, indexing, CopyTo,
+Create, WithElement and their full dependencies retain managed bodies. The
+16-byte software codec is target policy over the two original UInt64 fields;
+physical field offsets remain unspecified. Preserve all 12 supported T domains.
+
+Two ordinary two-DLL gates pass 52 cases and 3389 integers per output; the
+maintained handoff separates body generation/invocation, four canonical controls,
+five Producer permission refusals, the numeric-NaN Runtime boundary and six
+regressions. Final003 Producer results reuse unchanged downstream002 evidence
+only after exact-byte comparison and complete pin checking. The whole-root
+retry now stops at original generic sizeof in SpanHelpers.Fill<T>; complete
+LINQ, general vector arithmetic and the campaign014 source count remain unchanged.

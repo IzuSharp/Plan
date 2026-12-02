@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [b4bd59c639f7db5ac36876c1c642ca3b407e263b](https://github.com/IzuSharp/Korda-Design/tree/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [3340d73223d7f5fb84cf463fc0b0090be0bd8a59](https://github.com/IzuSharp/Korda-Design/tree/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -364,3 +364,24 @@ Ref-wrapper writable-summary case; they have zero Verifier or target execution.
 All use the same frozen source/tools. Keep the actual whole30 WriteUnaligned
 failure, zero later stages and unchanged campaign014 count explicit. The saved
 3.49 archive excludes these Profile30 results and cannot supply their recovery.
+
+## Profile31 separate positive, refusal and replay accounting
+
+Count the primary gates per output as primitive 38 cases / 1043 integers,
+38 generated / 38 invoked / 88 contexts, and Vector 14 / 2346,
+136 / 52 / 316. The 84 uninvoked Vector bodies comprise three ThrowHelpers and
+81 SR getters and remain listed with their physical identities and original
+incoming sites. Count exact Runtime leaves separately from original managed
+bodies and preserve all 12 supported Vector T contexts.
+
+Four canonical semantic rejections follow four actual rehash/Verifier runs;
+one selector-driver failure ran neither. Five ordinary Producer permission
+refusals run no Verifier or target. The separate numeric-NaN gate has four
+scenarios, seven calls, three Runtime refusals, four returns and 18 integers per
+output, with 12 generated/invoked bodies in 12 contexts and zero CLR execution.
+Six affected regressions pass 446 cases per output. Seven final003 Producer
+replays check byte-identical canonical inputs and 741 pins before reusing actual
+002 downstream observations. No new execution credit follows from reuse.
+Preserve the generic-size whole-root failure, pure reader/driver failures and
+all source snapshots. No branch coverage, NaN arithmetic payload parity, full
+Vector/LINQ acceptance or campaign014 source-count increase is established.

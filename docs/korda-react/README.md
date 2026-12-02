@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at b4bd59c639f7db5ac36876c1c642ca3b407e263b](https://github.com/IzuSharp/Korda-Design/tree/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 3340d73223d7f5fb84cf463fc0b0090be0bd8a59](https://github.com/IzuSharp/Korda-Design/tree/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -125,6 +125,42 @@ an unimplemented common mechanism. Full original closure and campaign014's
 1,078 eligible source count are preserved; task states and product authority
 remain unchanged. The saved 3.49 recovery increment covers Profile29 and
 explicitly predates these Profile30 results.
+
+## Profile31 live byte views and software Vector storage
+
+The common compiler and Runtime now preserve live typed byte views over owned
+primitive cells and exact software Vector16 storage. Original local, field,
+array, value-copy and boxed identities remain authoritative. Exact byref
+As/ReadUnaligned/WriteUnaligned use one shared codec; original Vector
+constructors, indexing, CopyTo, Create and WithElement keep their managed bodies.
+The precise SetElementUnsafe leaf retains its original In signature while
+requiring the caller's actual writable capability before readonly ABI adaptation.
+No general readonly-to-write upgrade or arbitrary aggregate layout follows.
+
+Two ordinary two-DLL positives match **52 cases / 3389 Int32 observations per
+output**. Primitive views generate and invoke 38 bodies in 88 contexts; Vector
+generates 136 and invokes 52 in 316 contexts. Its 84 uninvoked bodies are three
+ThrowHelpers and 81 resource getters retained by original branches. All 12 Vector
+scalar domains use the explicit software CLR oracle, observing 16 bytes and
+hardware acceleration false. Known Single/Double bit patterns survive copies,
+boxing, partial stores and unary negation; finite numeric writes remain visible
+through old views. Arithmetic-produced NaN payload parity is not claimed.
+
+Four rehashed canonical controls reject; one earlier selector-driver failure
+executed neither canonicalizer nor Verifier. Five ordinary readonly-write inputs
+separately stop Producer before target execution. A distinct numeric-NaN boundary
+uses four scenarios and seven calls per output: three explicit Runtime profile
+refusals, four managed observation returns and 18 integers, with zero CLR runs.
+The six affected regression gates pass 446 cases per output. Seven final-003
+Producer replays preserve exact canonical bytes and 741 frozen pins. Downstream
+results produced by deployment002 are explicitly reused, with no fresh-execution
+credit.
+
+The unchanged 1,084-root whole-closure retry reaches generic sizeof in original
+SpanHelpers.Fill<T> and stops Producer with SIZEOF_SCALAR_PROFILE. No Verifier,
+combined publication or target follows. This preserves the full original
+closure and campaign014's 1,078 eligible source count. Task states, dependencies
+and product implementation authority remain unchanged.
 
 ## Read the plan
 

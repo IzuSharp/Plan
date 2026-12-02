@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement Design **0.4.0 candidate contracts**, publication pin `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -332,3 +332,20 @@ owned-storage proposal is unimplemented; preserve original vector/scalar loops
 and every dependency branch even with hardware-false. Neither the bounded
 SkipInit gate nor a new frontier accepts complete LINQ or adds MethodDefs to
 campaign014's existing 1,078 eligible source bodies.
+
+## Profile31 unchanged-root generic-size frontier
+
+Live owned byte views and software Vector16 storage now pass bounded ordinary
+execution with original constructor/index/CopyTo/Create/WithElement bodies.
+This closes the prior exact WriteUnaligned<Vector<T>> mechanism gap without
+rewriting source algorithms or pruning hardware-disabled branches. The two
+primary gates are not a complete LINQ publication and add no eligible source
+MethodDefs to campaign014's last accepted count of 1,078.
+
+The unchanged 1,084-root, 184-PE, five-family retry retains 564 pins and stops
+Producer after 30.642 seconds at IR_TYPE_VALUE / SIZEOF_SCALAR_PROFILE:
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL20. No Verifier,
+Consumer, combined publication or target follows. Generic size/storage is the
+next shared research contract; preserve this actual failure and all prior ones.
+No full Vector arithmetic, complete LINQ or product implementation authority follows.

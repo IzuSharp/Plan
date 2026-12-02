@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -203,3 +203,20 @@ failure caching. The exact Unsafe owner adds no initializer or placeholder
 exception. The 44 platform invocations per output do not count as managed bodies.
 Keep physical vector storage and other Unsafe members outside this bounded
 acceptance until their shared mechanisms have their own evidence.
+
+## Profile31 live views and exact setter adaptation
+
+Lower exact As/ReadUnaligned/WriteUnaligned through the shared owned-byte path.
+Keep source-cell width, byte offset, access width and Add stride separate, retain
+original address evaluation order, and preserve current parent/cell access after
+ordinary mutation. Formation performs no referent read; actual access checks
+extent, permissions and lifetime. Partial writes preserve untouched storage.
+
+Exact SetElementUnsafe retains the original In signature but receives the
+caller's actual writable handle before readonly ABI adaptation. Do not lower
+ordinary readonly AsRef into a writable location. Known Single/Double bits
+survive copy/boxing/sign-bit negation; numeric operations decode and finite
+writes return through the codec. Unknown numeric-NaN byte observation is an
+explicit Runtime profile refusal. Original Vector loops and all branches remain
+managed; the next whole-root boundary is generic sizeof, not another per-method
+replacement. Refer to the maintained handoff for distinct execution counts.

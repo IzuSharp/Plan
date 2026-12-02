@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
+Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -567,3 +567,21 @@ input refuse at Producer; the latter specifically observes summary propagation
 without any actual store. This accepts no privilege increase, unspecified
 uninitialized contents, arbitrary pointer arithmetic or physical vector layout.
 The next WriteUnaligned<Vector<T>> storage/view contract remains unimplemented.
+
+## Profile31 owned scalar and Vector byte storage
+
+The shared live-byte mechanism supports the 12 Vector scalar codec domains plus
+Char for scalar storage, with exact software Vector16 value storage. Preserve
+current cell contents under ordinary writes, parent replacement and partial
+unaligned transfers; copied values and boxes retain their independent storage.
+Raw Single/Double carriers preserve known bits while ordinary finite numeric
+writes remain visible to prior views. Boolean and GC-reference byte codecs,
+arbitrary struct layout and pointer overloads remain excluded.
+
+The numeric-NaN boundary separately proves refusal before partial cross-cell
+commit and successful complete-cell replacement without reading an unknown old
+payload. It has zero CLR NaN-payload oracle credit. Original Span/Vector loops
+remain imported, including unexecuted branches. The unchanged whole-root retry
+reaches SpanHelpers.Fill<T>'s generic sizeof; extend the shared generic size and
+storage contract as the next research item, without treating bounded Vector
+storage as general sizeof(T) or full Vector arithmetic acceptance.

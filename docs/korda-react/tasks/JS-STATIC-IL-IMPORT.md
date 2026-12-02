@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
+Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -678,3 +678,20 @@ original Span throw helpers retain uninvoked branches. The unchanged full-root
 retry next refuses WriteUnaligned<Vector<T>>. Preserve its original physical
 callee and caller chain instead of replacing Vector.CopyTo or pruning guarded
 source branches. No source-generation credit belongs to the SkipInit leaf.
+
+## Profile31 physical byte intrinsics and retained Vector bodies
+
+Bind original Unsafe.As06008267, ReadUnaligned0600827e and WriteUnaligned06008280
+by exact PE/MVID/MethodDef, original byref signature and method generic formals.
+Read's scoped ref-readonly attributes remain physical requirements. Exact
+SetElementUnsafe0600ab54 is a Runtime leaf with no generated original body;
+GetElementUnsafe0600ab53 and constructor/index/CopyTo/Create/WithElement bodies
+remain original IL. Pointer overloads and unapproved raw layouts stay excluded.
+
+The independent audit reconstructs 272 primitive and 391 Vector original call
+sites, matches generic binders and original-site dependencies, and inventories
+all 84 generated-but-uninvoked Vector-gate methods. It parses both output formats
+without target execution. Do not prune source branches for software hardware
+false or equate body generation with invocation. The new whole-source frontier
+is the original generic sizeof at SpanHelpers.Fill<T>06001fa2 IL20; no later
+stage or campaign014 count increase follows. Exact artifacts are in the handoff.

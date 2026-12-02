@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement JS-C03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -399,3 +399,20 @@ intrinsic's Runtime behavior or drop address-site exception/initializer duties.
 Readonly permission refusals occur in Producer before Verifier or target and are
 not runtime exception positives. Three original Span throw helpers remain
 uninvoked branches; these finite observations establish no general EH coverage.
+
+## Profile31 access, initialization and support-domain failures
+
+Preserve original address evaluation before a byte access, including throws and
+strict static-field initialization. The primitive gate records 53 EH events and
+one attempt each for the successful and failing initializers, with cached outer
+exception identity. Vector's 12 managed boundary failures retain complete finally
+traces and unchanged destinations; its gate records 163 EH events. Both output
+formats close every frame and EH activation.
+
+FLOAT_NUMERIC_NAN_BITS_PROFILE is a separate Runtime support-domain refusal,
+not a managed CLR exception or a canonical semantic control. Seven calls per
+output contain three exact refusals followed by managed state observations and
+a successful complete-cell overwrite; no CLR payload oracle is used. A partial
+cross-cell refusal commits neither cell. Keep these outcomes separate from the
+five Producer readonly refusals and the generic-size whole-root Producer stop.
+The maintained handoff preserves all actual attempts and their exact boundaries.

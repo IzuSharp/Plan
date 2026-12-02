@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
+Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -739,3 +739,20 @@ bodies, alias results and callable permission summaries. Required writable
 permission propagates through a Ref wrapper even when SkipInit performs no
 memory write. This adds no general receiver layout, implicit boxing or dispatch
 fallback, and no new task state, authorization or dependency edge.
+
+## Profile31 exact storage formals and actual writable origins
+
+Preserve original method-owned AllowByRefLike formals for exact byref Unsafe
+operations and the unconstrained type formal of Vector<T>. All 12 supported
+scalar T contexts remain in the positive original managed callers. Runtime
+leaf counters are MethodDef counters, so do not invent closed Runtime contexts
+from the original managed caller counts. No arbitrary reference/aggregate byte
+codec follows from a generic formal.
+
+Original Ref ABI binding must carry precise origin rights into RequiredWrites.
+The exact Vector setter validates the actual writable capability before its
+original In adaptation; general AsRef remains readonly when its source is.
+Readonly constructor permissions require exact owner and matching staticness.
+The final003 owner-metadata correction and seven byte-identical Producer replays
+are explicit in the handoff; unchanged002 downstream executions are reused,
+not relabeled as new003 behavior. Task state and product authority do not change.

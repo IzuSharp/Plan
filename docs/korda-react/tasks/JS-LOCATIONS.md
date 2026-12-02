@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement JS-C03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -327,3 +327,20 @@ bounds/provenance rules. Static-field address formation retains its initializer
 and failure state. Positive cases use initialized cells and preserve caller-owned
 returned references; they do not authorize observing unspecified CLR storage,
 foreign locations or expired-frame references.
+
+## Profile31 live owned byte locations
+
+Retain a view's owner/path, source-cell width, byte offset, access width,
+writability and active-frame provenance. Owned arrays supply their complete
+extent; a local, argument, box payload or individual field supplies only that
+cell. Ordinary writes and whole-parent replacement must be visible through an
+existing view. Partial cross-cell stores preserve unaffected bytes and prepare
+required old bytes before committing any modified cell.
+
+Typed-null and already valid one-past formation does not read memory. Actual
+loads/stores enforce extent and rights; no new dangling-frame or unknown-location
+capability follows. Five actual ordinary Producer refusals cover readonly direct
+and summary writes plus field/constructor owner-staticness mismatches. Correct
+readonly field reads remain accepted. Array/value/box identities and complete
+state records are independently checked in both outputs; no arbitrary object
+field adjacency is admitted. See the maintained Profile31 handoff for evidence.

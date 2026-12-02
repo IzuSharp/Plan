@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement JS-C01/03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -328,3 +328,22 @@ is now Unsafe.SkipInit in original Vector<T>.get_Indices. Keep owned storage,
 controlled views, original software loops and later generic numeric conversions
 as shared unresolved mechanisms. Existing checked-conversion and hash boundaries
 remain unchanged.
+
+## Profile31 raw floating bits and numeric operations
+
+Use private immutable width/bits carriers for bit-origin Single/Double values.
+Original loads/stores, arguments/returns, value copies and boxing preserve exact
+raw bits, including quiet/signaling and positive/negative NaNs, signed zero and
+infinities. Unary negation flips the sign bit. Numeric comparison and arithmetic
+explicitly decode; finite results, infinities and signed zero encode exactly
+when written through the common live codec. Existing views observe those writes.
+
+An arithmetic-produced numeric NaN has no admitted payload and byte observation
+must explicitly refuse FLOAT_NUMERIC_NAN_BITS_PROFILE. The separate ordinary
+boundary gate observes three Runtime refusals and four managed returns in seven
+calls per output, with zero CLR payload-oracle execution. A partial cross-cell
+write must not commit an earlier cell before discovering unknown old bits; a
+full-cell overwrite must succeed without reading the discarded old payload.
+Do not infer arithmetic NaN payload parity from the raw-pattern positives.
+All 12 supported Vector scalar domains remain present, including Single/Double;
+see the maintained handoff for exact primary, regression and boundary counts.

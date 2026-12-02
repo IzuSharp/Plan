@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -676,3 +676,20 @@ Producer and Verifier reconstruct that permission independently from original
 IL. The third readonly Ref-wrapper refusal observes propagation of the inner
 Out requirement, not a memory write. Public C03 0.2 and the original task state,
 authority and dependency edges remain unchanged.
+
+## Profile31 exact byte-view and Vector-layout obligations
+
+Independently retain the original byref signatures and method-owned generic
+formals: ReadUnaligned is scoped ref-readonly Byte and WriteUnaligned is Ref Byte
+plus Value T. Exact platform leaves have no managed body; physical CodeKind
+ManagedIl describes provenance and does not choose emitted execution identity.
+Vector's sequential two-field metadata keeps absent physical offsets absent.
+The 16-byte and 0/8 positions belong to the target codec contract.
+
+Every original Vector storage site requires its TypeShape and both physical-field
+Signature dependencies at that IL origin. Four actual rehashed controls reject
+changed Read modifiers, a substituted Runtime role, forged physical offsets and
+a header-origin layout edge. The earlier selector-driver failure is separate
+and ran no canonicalizer or Verifier. Preserve exact owner/staticness for readonly
+constructor authority and actual RequiredWrites through Ref summaries. The
+accepted31 checkpoint changes no public C03 0.2 or platform ABI 0.3 declaration.

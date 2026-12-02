@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.50**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.51**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -479,6 +479,114 @@ closure; the new read-only proposal is unimplemented. Passing SkipInit grants
 no arbitrary reinterpretation, physical vector storage or general Unsafe access.
 Campaign014 remains at 1,078 eligible original source MethodDefs.
 
+### Profile31: live owned byte views and bounded Vector storage
+
+The shared mechanism now implements exact byref Unsafe.As<TFrom,TTo>,
+ReadUnaligned<T> and WriteUnaligned<T> over admitted owned storage. Preserve
+source-cell width, byte offset, access width and Add stride separately. Arrays
+provide their complete owned extent; a scalar or field provides only its own
+cell extent. A retained view reads the current parent/cell after ordinary writes
+or whole-parent replacement, and partial stores preserve untouched bytes.
+Formation does not read storage or reject an otherwise valid typed-null or
+one-past handle; an actual access checks extent, lifetime and permissions.
+Pointer overloads, GC-reference byte codecs, Boolean byte reinterpretation and
+arbitrary aggregate layouts remain outside this bounded contract.
+
+Exact software Vector<T> uses 16 bytes and the original two readonly UInt64
+fields. Offsets 0/8 are the explicit target codec policy; the pinned PE has no
+ClassLayout or FieldLayout offsets, and public physical metadata retains that
+absence. All 12 original scalar domains remain admitted, with no invented struct
+constraint on Vector<T>. Original constructor, getter, CopyTo, Create and
+WithElement algorithms stay imported. Only exact SetElementUnsafe uses the
+platform setter, preserving the actual writable capability before its original
+In ABI adaptation and propagating RequiredWrites through ordinary summaries.
+Readonly AsRef bridges do not create write authority. Public C03 0.2 and platform
+ABI 0.3 remain unchanged.
+
+Bit-origin Single/Double values carry exact width and bits through load/store,
+arguments, return, copying, boxing and sign-bit negation. Numeric operations
+explicitly decode; finite results, infinities and signed zero can be encoded
+back into the same live storage. An ordinary numeric NaN has no promised payload:
+requesting its bytes fails at FLOAT_NUMERIC_NAN_BITS_PROFILE. The raw-bit positives
+do not use an arithmetic-generated NaN as a payload oracle.
+
+| Ordinary primary gate, each output | Cases | Int32 observations | Generated / invoked bodies | Closed contexts |
+| --- | ---: | ---: | ---: | ---: |
+| Primitive owned views | 38 | 1043 | 38 / 38 | 88 |
+| Software Vector storage | 14 | 2346 | 136 / 52 | 316 |
+
+All 52 cases and 3389 integers match the prewritten expectations and their
+original CLR records. Expectations were frozen before compilation or execution.
+The Vector CLR process explicitly disables hardware intrinsics and
+each supported-domain record observes 16/false. The independent audit joins 272
+primitive and 391 Vector original call sites, exact generic binders, emitted
+ordinary/compact registrations and complete observations. It checks 13 original
+Vector storage sites against the TypeShape and both physical-field Signature
+dependencies. Runtime setter 82, Count 2037 and hardware 12 calls carry no managed
+body credit. The original GetElementUnsafe body runs 840 times. All 84 generated
+but uninvoked Vector-gate bodies are retained and enumerated: three ThrowHelpers
+and 81 SR getters reached statically through the original resource switch.
+The two outputs leave no active frames or EH state; method/context counts are
+not branch coverage.
+
+Five ordinary legal-C# permission inputs stop Producer at
+MANAGED_MEMORY / BORROW_PROVENANCE: direct readonly-to-write, the same requirement
+through a cross-DLL Ref wrapper, readonly instance-field writing, a foreign-owner
+static initializer writing another owner's static readonly field, and a matching
+owner's static initializer writing an instance readonly field. These run no CLR,
+Verifier or target. Constructor permission requires the correct owner and
+instance/static relationship; successful readonly-field reading is preserved.
+
+Four distinct canonical controls reject after rehashing at
+PHYSICAL_PARAMETER_SIGNATURE, PLATFORM_MEMBER_SOURCE,
+VALUE_EXACT_FIELD_ORDER_AND_METADATA and BYTE_VIEW_VECTOR_LAYOUT_SITE_DEPENDENCY.
+Their four canonicalizer/Verifier executions are separate from an earlier
+selector-driver failure, which ran neither. The independent artifact audit also
+retains one Python reader failure that treated an integer EH-event count as a
+list; correcting the reader required no target rerun or artifact change.
+
+A separate numeric-NaN Runtime boundary has four scenarios and seven generated
+entry calls per output, with 12 generated/invoked methods in 12 contexts. Three
+calls refuse the unknown payload at the exact Runtime boundary; four calls
+return 18 complete observation integers. Follow-up managed observations verify
+that As formation completed, a cross-cell partial write committed neither cell,
+and a full-cell replacement succeeds without reading the prior unknown payload.
+Both outputs end cleanly. There is no CLR run, CLR NaN-payload equivalence credit,
+canonical negative-control credit or Producer-permission-refusal credit.
+
+The affected floating comparison 344, SkipInit 13, array/null 21, Boolean indirect 24,
+Vector query 22 and initialization 22 cases all pass, totaling 446 per output.
+The initial floating-comparison attempt's missing Boolean owner metadata is
+preserved. Final 003 changes only Producer source/binary for that owner binding;
+its floating gate is a fresh full run. Seven other Producer replays compare
+actual canonical bytes with their previously independently verified inputs and
+recheck 741 frozen pins. Their unchanged Verifier, Consumer, Runtime and JS
+evidence is explicitly reused. Two primitive semantic controls ran under 002;
+the unchanged non-Producer bytes permit their retained evidence, while the two
+Vector controls actually ran under 003. No old observation becomes a new run.
+
+The accepted31 checkpoint is
+`checks/accepted-live-byte-views-v31-source/manifest.json`, SHA-256
+`ba6d2cf3d6315ca6478284ceb699546ba5842642fee984f485fe9749f9d98d91`.
+It freezes 140 source/tool files identical to deployed003 and 17 evidence pins,
+with explicit byte-identical downstream reuse in its accepted status. The
+independent primary and numeric-NaN artifact audits perform no new target runs.
+
+The unchanged whole-root retry keeps 1,084 roots, 184 PEs, five families and 564 pins.
+Producer stops after 30.642 seconds at IR_TYPE_VALUE / SIZEOF_SCALAR_PROFILE:
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL20. The last site is
+the original generic sizeof. No later stage, combined publication or target
+follows. Continue the shared generic-size/storage contract with full original
+closure; bounded Vector storage does not establish arbitrary sizeof(T), general
+vector arithmetic or complete LINQ. Campaign014 remains at 1,078 eligible
+official-source MethodDefs and all 75 product tasks remain unauthorized candidates.
+
+The next read-only research locates original Unsafe.SizeOf<T>06008265 as
+sizeof !!0 followed by ret. The proposed common generic-size import should keep
+that original managed body and its complete dependencies. It has not run a new
+gate; Profile31 remains the current accepted checkpoint.
+
 ### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -486,9 +594,9 @@ refuses checked Double-to-Int32 conversion in original Int32.TryConvertFromCheck
 (0600182d, IL41). Static dispatch reached the actual numeric method; the full
 original generic conversion body remains required. Verifier/JS did not run, and
 later conversion branches are untested. Continue this generic numeric boundary,
-the remaining primitive/default-value domains, vector representation, comparer
-construction and RVA data through
-shared mechanisms. Default-interface fallback and selected inherited static
+the remaining primitive/default-value domains, generic size and broader vector
+operations, comparer construction and RVA data through shared mechanisms.
+Default-interface fallback and selected inherited static
 implementations remain excluded. No per-method campaign or pass forecast follows.
 
 Use explicit BodyRoots to admit exact original open-generic or instance library
@@ -507,9 +615,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react/platform-bcl-integration-round4.md),
-commit `b4bd59c639f7db5ac36876c1c642ca3b407e263b`, tree
-`55e539aebc52f61193c3c03f9f52de50993f8fe9`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react/platform-bcl-integration-round4.md),
+commit `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`, tree
+`e3529816a99db04560d70ba386e72e6beed754f5`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39
