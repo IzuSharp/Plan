@@ -526,6 +526,10 @@ The sixteen original declarations for filtered, optional, named and derived tabl
 
 Forty declarations have verified four-engine and single-provider behavior, including twelve forwarding aliases. Product integration remains open. The separate 23 VALUES bindings now route to the registered default availability, followed by the renderer's physical descriptor checks. The strict binding inventory passed on that correction. [Alias and hint evidence](precompile-binding-work.md#table-aliases-and-index-hints) · [Corrected VALUES bindings](https://github.com/IzuSharp/Korda/commit/9f0fdf5ae6d4d6817ec0fffdd687143b383b060e)
 
+## Q03 physical locator and record sources
+
+[Nine Q03 declarations](https://github.com/IzuSharp/Korda/commit/325f8df1c42bcb2670fb6cd484e8bd2d21e00209) have four-engine Native AOT and source evidence. Nine Q03 declarations remain outside this tranche, covering array tables, zipped table functions and lateral relations. The associated default-profile gates and integration status remain open. [Verified scopes and exact archives](precompile-binding-work.md#q03-physical-locators-and-materialized-record-tables)
+
 ## Q06 grouping declarations
 
 All 20 grouping declarations now have physical consumer and pinned-source evidence in the [cumulative candidate](https://github.com/IzuSharp/Korda/commit/a910619ba75aefee0e51f20c2feb83eede56704a). Its branch-wide inventory contains 11,299 of 11,832 jOOQ declarations, leaving 533 outside that candidate. Integration and the four whole-node gates remain open. [Exact package and verification](precompile-binding-work.md#q06-grouping-declarations)
