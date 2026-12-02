@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.42**, 2026-12-01 (America/Los_Angeles). The user has accepted the
+Revision **3.43**, 2026-12-01 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -57,14 +57,16 @@ source methods remain explicit. Three delegate and four LINQ semantic mutations
 reject after recomputing hashes. A separate 722-case enum unbox/address matrix is
 direct Runtime evidence, not extra canonical coverage.
 
-The second complete deterministic LINQ campaign covers the same 1,436 original
-IL definitions in 128 partitions: 18 admitted/generated and 110 recorded failures.
-Its exact physical union is 120 bodies, including 117 from the source PE:
-**111 eligible official-source bodies and six excluded resource getters**.
-It accepts 108 requested roots; dependencies are deduplicated separately.
-Target executions remain zero. **The thousand-method gate is not met.** This
-campaign predates the later checked and platform-field revisions, so their
-benefit is not extrapolated into its count.
+The third complete deterministic LINQ campaign covers the same 1,436 original
+IL definitions in 128 partitions: 34 admitted/generated and 94 recorded failures.
+Its exact physical union is 244 bodies, including 239 from the source PE:
+**233 eligible official-source bodies and six excluded resource getters**.
+It accepts 226 requested roots; dependencies are deduplicated separately. The
+independent audit checks 196 emitted JS module files. Target executions remain
+zero. **The thousand-method gate is not met.** This campaign includes demanded
+dispatch, AppContext, checked and platform-field mechanisms, but predates the
+subsequent invariant-resource seam and identity cache. Counts from earlier
+revisions or separate composition publications are not added to this union.
 
 Additional ordinary-assembly gates now pass ordinary and compact JS: nested
 iterator fault/throwing cleanup/filter traces 8/8 (15 generated, 11 invoked
@@ -86,25 +88,41 @@ BCL source-body credit. Five rehashed field/ordinary-cctor controls and two real
 IL address/store inputs are refused. Ordinary initialization remains mandatory;
 the exemption applies only to the precisely cataloged platform field.
 
-The next common multiplier is demand-driven virtual/interface closure. Type
-metadata currently imports unused concrete interface implementations, introducing
-unrelated parse/Span dependencies. A new profile/proof revision will independently
-reconstruct demanded physical slots from all original Entry/BodyRoot IL, direct
-calls, constructors, delegates, initializers and exact Runtime implicit equality
-and state-machine roles. Conservatively include every declared receiver type;
-retain every required concrete target body. Do not use observed executions,
-allocation-only reachability or unsupported-override deletion to inflate counts.
-The public IR and retained compiler remain the same. The new ordinary fixture's
-28-case CLR oracle is ready; its initial smaller JS publication exposed an
-ordinary new Object() runtime boundary and has no positive execution credit.
+Demanded virtual/interface closure now passes independent verification and real
+ordinary assembly execution: 28/28 observations per output, 25 generated bodies,
+24 invoked MethodDefs and 53 closed contexts. All declared receiver types remain
+conservative candidates; original required concrete bodies and Runtime implicit
+equality/state-machine demands remain complete. The first 23/28 equality outcome
+is preserved; dynamic IEquatable dispatch corrects the five failures. Four
+rehashed slot controls reject, and explicitly requesting the unused P/Invoke
+body is refused. AppContext's exact two-switch-operation seam independently
+passes 19/19, including UTF-16 keys, validation and unchanged out values on error.
 
-The next combined full batch follows that integration, including the already
-accepted checked and field mechanisms. Real Span/byref-like storage, inline
-arrays, managed-location transfer, constrained/static-abstract calls, precise
-platform exceptions and layout-dependent operations remain unresolved where
-actually required. A private LINQ partition passed the field gate and then
-reached Span; this is not an accepted partition. No future pass count follows
-from the earlier first-failure histogram.
+The exact CoreLib bottom resource lookup now has an invariant JS implementation.
+Original managed wrappers, switch handling and initialization remain imported.
+Verifier independently compares all 1,459 string pairs with the pinned PE's
+embedded resource; a changed value with fresh request/catalog hashes is rejected.
+An ordinary List consumer passes 15/15, including actual enumeration invalidation.
+A fresh ordinary LINQ composition publication passes 520/520 CLR observations
+in each JS format, with 249 generated / 49 invoked methods. Its official source
+subset is 126 generated / 32 invoked methods in 42 closed source contexts.
+Uninvoked bodies remain explicit. The first full run timed out; profile-guided
+canonical identity/relation-string caching fixes repeated construction overhead
+without changing assignability rules or source algorithms. No performance or
+all-body execution claim follows.
+
+The third composition root remains blocked by the original Aggregate body's
+ReadOnlySpan local. Integrate the public managed-reference amendment in the
+existing importer, independent verifier and runtime: refslot rebinding versus
+referent stores, exact readonly/scoped metadata, finite origin/rights analysis,
+return and ref/out/receiver writeback summaries including exceptional exits,
+and actual InlineArray N-element copying. The ordinary eight-root Span fixture
+has 26/26 CLR-only observations; JS admission and escape/readonly/layout negative
+gates remain pending. Revision 17 changes the component profile/proof, not public
+C03 0.2. Reuse the existing location/copy/CFG mechanisms; do not claim literal
+reuse of unavailable historical prototype files. Then rerun the full original
+source inventory. Constrained/static-abstract calls, native-width/layout cases
+and remaining first failures require their actual common-mechanism gates.
 
 Use explicit BodyRoots to admit exact original open-generic or instance library
 definitions without fabricating executable entries or closed contexts. Three
@@ -122,9 +140,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e4ea4749cad8b36847435d432b54daa2abcc8aa0/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e4ea4749cad8b36847435d432b54daa2abcc8aa0`, tree
-`e304234d28317d5b06a639cf55305863fada1a70`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react/platform-bcl-integration-round4.md),
+commit `e0d76d90fabbd4961c8601183e6d26c5714f2c35`, tree
+`233128e9c723451a3367094fc97c09d88033b74c`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

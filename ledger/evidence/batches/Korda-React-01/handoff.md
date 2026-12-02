@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.42**, 2026-12-01 (America/Los_Angeles). The user accepted official
+Revision **3.43**, 2026-12-01 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -89,15 +89,16 @@ MethodDefs / 1,436 IL bodies. Source provenance identifies 1,430 eligible
 official-source or Roslyn-generated bodies, excluding six resource getters.
 Prior CLR assertions retain their original scope.
 
-The second complete campaign, `scale-prep/campaign-003`, has 18 accepted and 110
-failed partitions. The exact physical union is 120 bodies: 117 source-PE bodies
-comprise **111 eligible official and six excluded resource getters**. There are
-108 accepted requested roots and zero target executions. Summary SHA-256:
-`b34fa8247543378c8bb7168f645716c618122e80fc70b96f5a982df86a8c803b`.
-The thousand-method gate remains open. The independent audit checks the physical
-union and 100 generated ordinary/compact JS files. No abstract-body first failure
-remains; the dominant next failure was the same empty-enumerator field in 33
-partitions. The per-root diagnostic observation defect is repaired.
+The third complete campaign, `scale-prep/campaign-004`, has 34 accepted and 94
+failed partitions. The exact physical union is 244 bodies: 239 source-PE bodies
+comprise **233 eligible official and six excluded resource getters**. There are
+226 accepted requested roots and zero target executions. Summary SHA-256:
+`d26603b2bef66d9ed3f4b7854b4fc980a9a5185e1c42ab88ff8ef9f6c25475e1`.
+The independent audit checks the physical union and 196 emitted module files.
+The thousand-method gate remains open. First failures prioritize shared storage,
+InlineArray, managed borrows and constrained dispatch; they predict no pass count.
+No cross-revision union is permitted. This campaign predates the resource seam
+and identity cache below.
 
 New accepted ordinary gates: fault/filter/throwing-cleanup 8/8 per output;
 abstract/base/interface/GVM 17/17; checked I/U32/64 add/subtract/multiply
@@ -124,29 +125,61 @@ selected same-compiler checkpoint SHA-256:
 The original LINQ Iterator partition now gets past this field but stops at Span.
 Do not extrapolate a successful partition count.
 
-Proceed with conservative demanded-slot closure in profile/proof revision 16,
-using all declared receiver types, complete original IL of all Entry/BodyRoots,
-real concrete targets, and independently derived exact Runtime implicit equality
-and state-machine demands. Public C03 is unchanged. No test-trace pruning or
-allocation-only receiver pruning is allowed. Preserve full physical metadata
-as evidence while emitting only independently required executable MethodImpl
-rows/headers. Later assembly/subtype installation must relink/reverify; no
-incomplete open-world dispatch claim is permitted.
+Demanded-slot closure is accepted in component transport/proof 16, public C03
+0.2. Every declared receiver remains conservative; original required bodies,
+constructors, delegates, initializers and implicit equality/async demands remain
+independently reconstructed. `checks/virtual-closure-stage` request/producer/
+admission/publication/js-003 passes 28/28 per output, 25 generated / 24 invoked
+methods and 53 contexts. Initial js-002 matched 23/28; the five equality failures
+were fixed by verified dynamic IEquatable dispatch. Four semantic controls and
+an explicit original P/Invoke BodyRoot reject. `checks/appcontext-stage` round
+001 passes 19/19 for exact platform switch operations, with a dependency-removal
+control rejected. Selected frozen dispatch/configuration checkpoint SHA-256:
+`602a3f3723e10689fef3823353eb811823f213c9637fb7022453793d846d491b`.
 
-`checks/virtual-closure-stage/inputs-002` fixes a separate ordinary SDK-reference
-library and fixture with a 28/28 CLR oracle. It covers intermediate override/GVM,
-unused-interface-method exclusion, inherited Object.Equals and dynamic
-IEquatable reimplementation. The earlier smaller JS attempt stopped at
-NEW_OBJECT_PROFILE; do not claim it measured the later virtual/equality outcome.
-Continue through the unified gate and combined LINQ campaign, then actual
-Span/location/inline-array and remaining research. Do not repeat sufficient old
-gates or return to per-method porting. Source/Producer, Verifier and backend have
-separate owners; the primary owner maintains protocol, count joins and records.
-Product authorization and all 75 planned-candidate states remain unchanged.
+The exact CoreLib SR.InternalGetResourceString seam now uses all 1,459 invariant
+string pairs from the original PE. Independent verification reads the embedded
+resource and compares every UTF-16 key/value, while original managed wrappers,
+switch handling and initialization remain. `checks/resource-consumer-stage`
+round 001 passes 15/15 ordinary List observations per output (111 generated / 29
+invoked methods); actual invalidation throws are included. Initializer removal
+and a changed resource value with fresh pins/catalog reject semantically. No
+ResourceManager, satellite/culture loading or source-component count is implied.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e4ea4749cad8b36847435d432b54daa2abcc8aa0/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e4ea4749cad8b36847435d432b54daa2abcc8aa0`, tree
-`e304234d28317d5b06a639cf55305863fada1a70`. The graph and all 75 packets
+`checks/linq-composition-stage` request/producer/admission/publication/js-005
+passes all unchanged 520 streaming CLR observations in each output. Generated
+methods: 249; invoked: 49; contexts: 59. Exact original provenance identifies
+126 eligible official LINQ bodies generated, 32 invoked and 42 source contexts.
+Canonical SHA-256:
+`5b4752d56c1a8ecee971e2722648d677a68fa209fa7ee94a33de6c8cde8d0f22`;
+summary SHA-256:
+`c53b50ec8c5e3e34625f80cb51bce1d14b7d62ddf3c85b2baf5bc3f6fee57c60`.
+A prior full 300-second timeout has no completed execution credit. CPU sampling
+identified repeated identity construction, corrected by descriptor and relation
+string caching that preserves original checks and assignability computation.
+The final instrumented JS stage took 167.579 seconds across both formats; do not
+turn this into a product benchmark or speedup. Do not add these 126 bodies to the
+separate campaign's 233. Original ArrayPipeline/Aggregate is still unadmitted.
+
+`checks/resource-v16-source` preserves source and deployed tools for this accepted
+revision, including cached-runtime-template.mjs SHA-256
+`c6082c58ce82272d5c7b9ebdb2b792b8f7f15a9f2a523012de4d7948b8f1fac1`.
+New v17 working source changes invalidate old proof/tool combinations. The public
+managed-reference amendment now fixes refslot/referent, readonly/scoped, origin
+and lifetime, exceptional writeback and InlineArray copy obligations. Producer,
+Verifier and Runtime owners are implementing these in the same retained compiler.
+`checks/span-stage` has eight ordinary roots and 26 actual CLR observations only;
+no Korda execution credit yet. Prepare real illegal IL and rehashed semantic
+escape/readonly/layout controls, complete that gate, restore actual Aggregate,
+and repeat the whole physical source inventory toward 1,000. Historical ref
+node conventions are reusable; unavailable earlier raw implementation files must
+not be described as directly integrated. Product authority and all 75 task
+states remain unchanged. Do not repeat sufficient old gates or return to
+per-method porting.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react/platform-bcl-integration-round4.md),
+commit `e0d76d90fabbd4961c8601183e6d26c5714f2c35`, tree
+`233128e9c723451a3367094fc97c09d88033b74c`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility handoff, revision 3.39

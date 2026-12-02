@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at e4ea4749cad8b36847435d432b54daa2abcc8aa0](https://github.com/IzuSharp/Korda-Design/tree/e4ea4749cad8b36847435d432b54daa2abcc8aa0/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at e0d76d90fabbd4961c8601183e6d26c5714f2c35](https://github.com/IzuSharp/Korda-Design/tree/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -22,12 +22,14 @@ handoff entries before historical stop instructions.
 
 The complete Stack component and the first original LINQ closure now pass that
 chain with ordinary SDK-reference consumers and a separate ordinary library.
-The second full LINQ partition campaign admits/generates 111 eligible original
-source methods; the thousand-method gate remains open. Ordinary dispatch,
-exceptional cleanup, checked arithmetic and exact platform readonly-field gates
-now pass separately. Demand-driven dispatch closure is the next combined
-compiler integration, without pruning required original bodies. Continue common-mechanism
-integration with distinct counts for methods, executions, contexts and tests.
+The third full LINQ partition campaign admits/generates 233 eligible original
+source methods; the thousand-method gate remains open. Demanded dispatch and
+AppContext now pass 28/28 and 19/19 observations per output. Exact invariant
+resource adaptation preserves original managed wrappers, and the subsequent
+ordinary LINQ composition passes 520/520 per output: 126 official source bodies
+generated, 32 invoked. Method unions, executions, contexts and resource entries
+remain separate. The public borrow contract now guides actual Span, refslot and
+InlineArray integration into the same compiler; generated acceptance is pending.
 After this gate,
 continue the remaining research questions. The former feasibility stop is
 historical; it does not block this explicitly authorized research continuation.
