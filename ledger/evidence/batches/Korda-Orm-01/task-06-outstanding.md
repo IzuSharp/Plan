@@ -14,6 +14,10 @@ The combined topic now admits 7,606 of 11,832 required source declarations. Its 
 
 The combined product candidate admits 6,806 of the 11,832 required jOOQ declarations. The remaining 5,026 require source and execution evidence. All 11,118 public SQL CLR identities resolve. The remaining 21 general profile cells cover SQL/JSON, seven each for SQLite, MySQL and MariaDB. PostgreSQL has zero open cells. The two MySQL-family general VALUES cells have installed-package evidence. The combined candidate still needs its selected product checks and integration. [Combined inventory and component receipts](precompile-binding-work.md#combined-source-inventory-after-patterns-and-conditional-expressions)
 
+## Table DDL
+
+D01 has candidate evidence for all 373 source declarations. Four Native AOT executables verified 400 compiled sites and 27 declared four-profile rejections against 427 ordinary controls. Cumulative product CI and integration remain pending. D02 and D03 retain their independent source and physical acceptance work. [Source dispositions and four-provider checks](precompile-binding-work.md#table-ddl-source-declarations-and-schema-effects)
+
 ## SQL arrays and XML
 
 E11 and E14 now have candidate evidence for all 265 pending declarations. The same package ran 306 pairs of compiled and ordinary queries on four database engines and repeated SQLite with a changed profile. General profile cells, the cumulative source inventory, selected product CI and packet-level acceptance retain their own gates. [Array and XML evidence and remaining integration](precompile-binding-work.md#sql-array-and-xml-source-declarations)
