@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## M01 fixed-degree INSERT declarations
+
+[The four-engine M01 receipt](precompile-binding-work.md#fixed-degree-insert-targets-rows-records-and-select-sources) adds 286 upstream declarations on its product topic, independently of the 5,587-declaration successor. Exact source-ID comparison leaves 5,959 outside both candidates. Integration has 7,885 pending. Product PR #283 covers another 691 and leaves 7,194 outside open product PRs. The two candidate trees still require combined product verification and integration.
+
 ## A01 source declarations
 
 The [names and field metadata tranche](precompile-binding-work.md#a01-names-declarations-and-field-metadata) verified 297 of the 473 pending A01 declarations on product candidate `ad02c3b7fd45c7a336d8e8f27b04e91e4f8eb8eb`. The remaining 176 include SQL type traits, physical table and relation metadata, foreign-key navigation and variable-degree row fields. Each pending declaration still needs its exact ordinary CLR entry, source disposition and matching profile evidence. The four precompile nodes retain their outstanding integration and acceptance requirements.
