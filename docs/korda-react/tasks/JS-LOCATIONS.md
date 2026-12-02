@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement JS-C03/05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -294,3 +294,19 @@ primitive this changed to Value and a removed original ldobj copy obligation.
 These results do not accept implicit boxed base fallback, default-value physical
 hash layouts, ref-like boxing or raw scalar backing-field access. Keep their
 separate positive-input failures and implementation gates.
+
+## Profile28 static-address initialization timing
+
+Forming an ordinary static-field location must initialize its exact owner before
+the location is passed onward. Preserve this for original ldsflda even when the
+callee ignores the reference and performs no read or write. Carry both Throw
+and TypeInitialization effects and the original IL-site initializer edge.
+Platform-mapped fields retain their separate exact contract.
+
+The accepted profile28 corpus observes normal and throwing initializers before
+an unused-byref call; its semantic control removing both field effects rejects
+at VALUE_STATIC_FIELD_INITIALIZATION_EFFECTS after rehashing. Owned scalar static
+fields use the existing static-state mechanism and original readonly cctor store
+rules. They do not change primitive instance layout, scalar copying, typed this,
+box isolation, ref lifetime or the existing raw-field exclusions. Reuse the
+final build002 artifacts identified in the handoff rather than older proofs.

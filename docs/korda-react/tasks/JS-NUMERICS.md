@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement JS-C01/03/05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -293,3 +293,20 @@ The unchanged source-closure retry reaches sizeof in Vector<T>.get_Count; its
 target vector size/element representation must be an explicit shared contract,
 with ordinary behavioral and independent semantic gates. Scalar/native-size
 support does not establish arbitrary vector layout or hardware SIMD execution.
+
+## Profile28 Boolean initialization evidence
+
+The profile27 Boolean refusal is now superseded by bounded original-state
+integration. Original TrueString/FalseString FieldDefs and the managed `.cctor`
+pass with physical owner/order/modifier checks; the private instance backing
+field stays excluded. Reverse first-read order passes two complete cases per
+output. A separate two-case original hash gate passes without importing or
+executing an untriggered BFI initializer. Preserve typed indirect reads and the
+existing scalar representation; static state does not establish physical layout.
+
+The unchanged profile28 source-root retry still stops at original
+Vector<T>.get_Count0600abc9 IL5 SIZEOF_SCALAR_PROFILE. Continue the explicit
+vector-size/supported-element/target-representation contract and ordinary
+semantic gate. Checked floating conversion, floating hash and other unaccepted
+primitive domains retain their existing boundaries. Product state and authority
+are unchanged.

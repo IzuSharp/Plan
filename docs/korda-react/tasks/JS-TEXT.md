@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C05 candidate contracts version 0.4.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, target profile
+Implement JS-C05 candidate contracts version 0.4.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, target profile
 B06/B18/B21 and runtime text/numeric boundary rules. This shard owns managed String identity/ordinal operations, StringBuilder,
 interpolation handlers and numeric parse/format. JS-UNICODE owns scalar/Char/Rune
 algorithms and Unicode tables; JS-ENCODING owns encoders/decoders; JS-MEMORY-SPANS owns
@@ -187,3 +187,21 @@ Address ldstr, managed string identity, UTF-16 storage, indexing and text-depend
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile28 exact ordinal leaf and managed-string identity
+
+Use one exact original static String.Equals(String,String)->Boolean platform
+leaf with complete physical owner/MethodDef/signature/modifier and RuntimeAbi
+checks. Original String.op_Equality stays a managed body. Instance/object/
+StringComparison overloads and other operators are not implicitly mapped.
+Compare ordinal UTF-16 content with null handling, preserving embedded NUL,
+unpaired surrogates and canonical-distinct text. Do not normalize text or replace
+content equality with managed-object identity.
+
+The 12-case supplemental gate includes literal/null edge cases, distinct
+runtime-created equal text and constructor order; counts remain separate from
+broader string coverage. Exact exception Message projection preserves the explicit
+nonnull managed-string carrier. Two default/null-message inputs remain actual
+Runtime refusals. A rehashed control removing the ordinal leaf's RuntimeAbi edge
+rejects independently. This bounded public observation route does not admit
+String raw storage, string hashing or cultural comparison.

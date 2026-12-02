@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1002,3 +1002,21 @@ the shared vector sizeof/representation contract and the retained default hash,
 Boolean initialization, comparer factory, checked conversion and RVA boundaries;
 never remove an original branch or root to obtain acceptance. Product task
 states, graph edges and implementation authority remain unchanged.
+
+## Profile28 shared initialization continuation
+
+The retained compiler now integrates exact scalar static fields/original cctors,
+strict actual value-target initialization and static-address timing. Final gates
+pass main22, Boolean reverse2/hash2, exception observation4 and supplement12 in
+each output. Seven distinct semantic controls reject across eight attempts; the
+first driver's incorrect expected guard and incomplete result remain explicit.
+The accepted source/tools and all independent audits are pinned in the handoff.
+
+Only exact base Exception getter and static ordinal String.Equals leaves are
+added; original managed callers remain imported. Two valid default/null-message
+inputs reach Runtime and remain unsupported. This resolves the bounded Boolean
+initializer gap without accepting arbitrary primitive layout or default value
+hashing. The unchanged 1,084-root/184-PE/five-family retry still refuses vector
+sizeof, with zero later-stage or target executions. Continue common vector,
+default-hash, checked-conversion, comparer and RVA mechanisms while retaining the
+original roots and campaign014's unchanged distinct-source count.

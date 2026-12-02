@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.47**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.48**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -276,9 +276,10 @@ the primitive target dependency, a wrong base row, identity RuntimeAbi and the
 original in-copy obligation. Existing constrained28 and primitive-static221
 observations pass as affected regressions, with their original CLR oracles.
 
-The default nested-value corpus still refuses actual ValueType.GetHashCode;
-the Boolean corpus still refuses its unmodeled original initializer. Both are
-ordinary-input failures, with no independent admission or JS execution. Implicit
+At profile27, the default nested-value corpus refuses actual ValueType.GetHashCode
+and the Boolean corpus refuses its unmodeled original initializer. Both are
+ordinary-input failures, with no independent admission or JS execution at that
+revision. Profile28 below resolves the bounded initialization gap. Implicit
 boxed base fallback, default ValueType/Enum/String/Nullable/ref-like hash and
 arbitrary scalar storage remain separate obligations. Historical implementations
 are reusable research, not current-core acceptance of those domains.
@@ -293,6 +294,74 @@ including supported elements, initialization and scalar fallback behavior.
 Validate that contract with ordinary inputs and semantic controls before the
 same full-root retry; do not infer SIMD execution, general physical layouts or
 whole HashSet/IntersectBy acceptance from the receiver gate.
+
+### Profile28: exact initialization owners and scalar static state
+
+The existing strict/BeforeFieldInit contract now applies to owned scalar metadata
+without changing PrimitiveShape or exposing primitive instance backing fields.
+Import exact physical static FieldDefs, their metadata order and modifiers, and
+the real managed `.cctor` through the ordinary body/dependency pipeline. BFI
+method-only use may defer initialization, but any actual static-field access
+retains its exact initializer. Forming an ordinary `ldsflda` location triggers
+initialization even when the receiving method never reads that reference.
+
+Strict calls use the actual physical owner of the static method, constructor or
+value/primitive instance target, including targets selected by virtual and
+constrained dispatch. Ordinary reference-class instance calls do not trigger
+initialization merely because the class has a static constructor. Existing
+admitted interface static bodies retain the same rule; base/interface owners are
+not initialized automatically. Independent verification reconstructs the original
+IL-site dependency and required effects, rather than trusting transported dispatch
+rows or execution traces. Public C03 0.2, Contracts 0.4.0 and platform ABI 0.3
+remain unchanged. The explicit target policy has no zero-value receiver exemption;
+the strict-instance fixtures use nonzero values.
+
+Final build002 passes these complete CLR comparisons in each JS output:
+
+| Ordinary gate | Cases | Generated / invoked MethodDefs |
+| --- | ---: | ---: |
+| Initialization main | 22/22 | 30 / 29 |
+| Boolean reverse field order | 2/2 | 5 / 5 |
+| Boolean hash without field access | 2/2 | 4 / 3 |
+| Exception observation | 4/4 | 6 / 6 |
+| Constructor order and ordinal-string supplement | 12/12 | 10 / 10 |
+
+The main gate has 39 invoked closed contexts. Original Boolean TrueString and
+FalseString state, its original initializer, strict direct/constrained/boxed
+targets, static-address timing, failure cleanup/cache, reentrancy and separate
+generic-owner state retain complete observations. Hash-only BFI use omits the
+untriggered Boolean initializer. Affected receiver45, constrained28 and
+static-interface30 gates pass freshly with their original cases and CLR oracles.
+These publications overlap and do not add distinct source methods to campaign014.
+
+The first main attempt really refused the original Exception inner-field access.
+Final build002 uses only the exact base Exception InnerException/Message getter
+leaves and exact static String.Equals(String,String) ordinal leaf. Original
+String.op_Equality remains managed IL; true derived overrides remain ordinary
+dispatch rows. Message observation preserves explicit nonnull managed-string
+identity and known runtime-generated messages. Default and explicitly null message
+states remain unimplemented: each legal input executes one case in each output
+and fails EXCEPTION_MESSAGE_DEFAULT_PROFILE. Those are real unsupported behavior,
+not successful positive cases or malformed-proof negative controls.
+
+Seven distinct controls reject at independent semantic rules after canonical
+rehashing, with no invalid target publication/execution. There are eight Verifier
+attempts: round002 passes five expected controls, then records a valid earlier
+initializer guard that disagrees with the driver's expected rule; round003 runs
+only that control and the final ABI control with corrected expectations. Preserve
+both rounds and their original scripts. No hash/profile failure earns credit.
+
+The accepted 135-file source/tool checkpoint and exact audit/reproduction paths
+are pinned in the handoff. The unchanged 1,084-root profile28 retry preserves
+184 physical inputs, five families and 558 frozen pin records. Producer stops after
+28.666 seconds at the same original Vector<T>.get_Count0600abc9 IL5
+SIZEOF_SCALAR_PROFILE boundary. No later stage, combined publication or target
+execution follows. Continue the common vector-size/representation contract with
+original operands, ordinary positive inputs and semantic controls before another
+unchanged-root retry. Default value hashing, raw scalar layout and the two
+exception-message states retain their separate unresolved obligations.
+
+### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
 refuses checked Double-to-Int32 conversion in original Int32.TryConvertFromChecked
@@ -320,9 +389,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/ff1d120571ac15e0e197b8bbbda0308d734e60e1/docs/korda-react/platform-bcl-integration-round4.md),
-commit `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, tree
-`f63e2839057526b307d818595c064c0a0db3a596`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react/platform-bcl-integration-round4.md),
+commit `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, tree
+`0837a7a26c1f7202838b62cd43feb747afb6818f`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

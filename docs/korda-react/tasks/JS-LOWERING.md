@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -152,3 +152,21 @@ hash integers across processes, or promise distinct hashes for distinct objects.
 Current execution covers 45 ordinary cases and a separate two-case array gate
 in each output. Implicit boxed base fallback and default value-hash layout remain
 unimplemented current-core gates.
+
+## Profile28 initialization at the actual operation
+
+Use admitted owner metadata and the existing ready/running/failed initialization
+state machine for exact scalar static fields and original managed initializers.
+Strict static, constructor and value/primitive instance calls initialize their
+actual physical owner before the body. Direct base-constructor calls retain
+their own trigger; do not automatically walk base or interface initializers.
+Ordinary reference-class instance calls and BFI method-only use do not acquire
+an extra trigger. Form an ordinary static-field address only after initialization.
+
+The main and supplemental gates observe cleanup, failure caching, reentrancy,
+separate generic owner state and derived/base constructor ordering. Keep the
+original explicit managed-string carrier for the exact Message leaf; default or
+null-message states fail at the stated Runtime boundary. The exact static ordinal
+leaf compares UTF-16 content with null handling, while original String.op_Equality
+remains generated managed IL. No broader exception, string or primitive-layout
+behavior follows from these bounded results.

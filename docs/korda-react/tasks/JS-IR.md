@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -622,3 +622,21 @@ DISPATCH_EXACT_PHYSICAL_SLOT_ROW, MISSING_DEPENDENCY and LOAD_TYPE, respectively
 No invalid target is emitted or executed, and no stale-hash/profile failure is
 credited. The accepted 45-case/two-case gates and source snapshot are pinned in
 the handoff; new transport/tool revisions require their own admission proofs.
+
+## Profile28 independent initialization evidence
+
+Keep public C03 0.2 and the existing effect/dependency vocabulary. Reconstruct
+the original owner's BFI flag, static FieldDef identity, actual `.cctor`, strict
+call trigger and per-IL-site origin from physical inputs. Inspect actual viable
+value dispatch targets independently of transported rows or traces. A header
+edge cannot replace the original consumer-site initializer dependency. Ordinary
+callvirt effects conservatively include TypeInitialization; ordinary static
+fields retain Throw and TypeInitialization, including address formation.
+
+Seven distinct rehashed controls reject across eight Verifier attempts: missing
+BFI-field closure, substituted dispatch origin, removed direct-call effects,
+removed static-address effects, forged BFI metadata, wrong initializer link and
+missing ordinal-leaf RuntimeAbi. The first driver run is incomplete because its
+sixth expected guard was wrong; the next runs only that control and the seventh.
+Keep their original mutations, rules, canonical hashes and scripts. Neither
+invalid targets nor stale-hash/profile failures earn acceptance credit.

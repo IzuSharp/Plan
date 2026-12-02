@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.47**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.48**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -335,7 +335,7 @@ Profile27 now executes the narrow receiver gate with exact slots, loaded referen
 original value locations for true overrides, and existing boxes whose payloads
 remain separate from the caller's value cell. Primitive instance methods retain
 one PrimitiveShape, exact ManagedRef this and original IL. Their physical backing
-fields and unmodeled initializers remain outside admission. Actual MethodSpec/type
+fields and unmodeled initializers remain outside admission at that revision. Actual MethodSpec/type
 arguments, concrete constrained operands and box tokens determine required scalar
 owner metadata; incidental scalar parameters/returns do not invent receivers.
 The independent Verifier reconstructs these facts and the target dependency rows.
@@ -359,9 +359,10 @@ with unchanged original cases/oracles. The first static-regression request omitt
 its ordinary library; preserve that input-set failure. Corrected round002 includes
 the original library and passes without a compiler change or altered fixture.
 
-The new default nested-value fixture still stops at actual ValueType.GetHashCode;
-the Boolean fixture stops at its original initializer requirement. These are
-positive-input Producer refusals, with no Verifier/JS credit. Implicit boxed base
+At profile27 the default nested-value fixture stops at actual ValueType.GetHashCode
+and the Boolean fixture stops at its original initializer requirement. These are
+positive-input Producer refusals, with no Verifier/JS credit at that revision.
+Profile28 below resolves the bounded initialization gap. Implicit boxed base
 fallback, default-value layout/hash, Enum/String/Nullable/ref-like hashing and
 general scalar-field ABI remain unresolved. The narrow gate does not establish
 complete HashSet/IntersectBy execution or expand the campaign014 method count.
@@ -374,6 +375,74 @@ Continue with the exact vector sizeof/representation/platform contract and its
 ordinary positive/semantic-negative gate, then retry the unchanged full root set.
 Preserve the earlier HashSet refusal; reaching a new first blocker does not prove
 that all older dependency branches or full container behavior are complete.
+
+### Profile28: initialization and exact observation boundaries
+
+Profile28 integrates owned scalar static state through the same compiler and
+existing initialization state machine. PrimitiveShape remains the only scalar
+identity; exact original static fields and managed `.cctor` bodies are admitted
+with physical owner/signature/modifier/order and dependency checks. Primitive
+instance backing fields remain excluded. BFI method-only use can defer the
+initializer; a real static-field access cannot. Ordinary field-address formation
+initializes the owner before an unused reference reaches its callee.
+
+Strict initialization follows the actual static, constructor or value/primitive
+instance target owner, including concrete/generic constrained and boxed dispatch.
+It does not follow a declared Object slot instead of the selected target or add
+an implicit walk over base/interface owners. Ordinary reference-class instance
+calls retain their prior trigger rules. Independent Verifier checks original
+PE/IL-site dependencies and effects, including conservative TypeInitialization
+effects on ordinary callvirt and Throw/TypeInitialization on static-field access.
+The same rules cover an actual direct constructor call. The target explicitly
+does not exempt zero-value receivers; the positive strict-value cases use nonzero
+values. Existing public C03 0.2, Contracts 0.4.0 and platform ABI 0.3 are unchanged.
+
+Final build002 main comparison passes 22/22 in both outputs, with 30 generated,
+29 invoked MethodDefs and 39 closed contexts. Boolean reverse-order field reads
+pass 2/2 (5/5 bodies), while hash-only BFI use passes 2/2 (4 generated/3 invoked)
+without importing an untriggered Boolean initializer. The main cases distinguish
+strict direct/constrained/boxed targets, ldsflda before an unused byref call,
+cleanup before TypeInitializationException wrapping, cached failure/inner identity,
+reentrant owners and separate closed generic state. The supplemental gate passes
+12/12 (10/10 bodies), observing derived/base constructor-trigger order and null,
+empty, embedded-NUL, unpaired-surrogate and distinct dynamic-string ordinal cases.
+An independent four-case exception observation gate invokes all six bodies.
+Affected receiver45, constrained28 and static-interface30 comparisons all pass on
+this final tool revision with their existing CLR oracles. Counts are per output
+and per publication, not an additive distinct-method union or branch coverage.
+
+Preserve main gate001's actual Producer refusal at Exception.get_InnerException
+0600051d IL1, reading opaque field040001bd. Final build002 maps only the exact
+base getter, exact base Exception.get_Message and static
+String.Equals(String,String) ordinal signatures. Derived overrides remain real
+rows, and original String.op_Equality remains a managed body. The subsequent raw
+string dependency chain was independently read from PE; it was not another
+executed refusal. Message returns the original explicit nonnull managed-string
+carrier or a known runtime-generated message. Two legal default/null-message
+inputs each reach one target execution per output and fail
+EXCEPTION_MESSAGE_DEFAULT_PROFILE. Their canonical admission and publication
+do not establish supported Message behavior; retain these real Runtime failures.
+
+Seven distinct rehashed controls cover BFI field initializer closure, original
+dispatch-site initializer origin, direct value-call effects, static-address
+effects, original BFI metadata, exact scalar initializer link and ordinal-leaf
+RuntimeAbi. All reject semantically, with zero invalid publications/target
+executions. Eight attempts are retained: round002 completes five expected controls
+before its sixth hits FRAMEWORK_REQUIRED_PHYSICAL_INITIALIZER earlier than the
+driver expected. That driver run is incomplete. Round003 runs only controls six
+and seven with corrected guard expectations; the sixth canonical bytes are
+unchanged. Do not describe these as seven passes in one uninterrupted round.
+
+The profile28 whole-source attempt again retains all 1,084 roots, 184 PEs,
+five families and 558 frozen pin records. Producer takes 28.666 seconds and stops at
+SIZEOF_SCALAR_PROFILE in original ToArray0600012a -> ToArray060002c1 ->
+FillIncrementing060000e0 -> Vector<T>.get_Count0600abc9 IL5. Later stages and
+target executions are zero. Keep the exact vector sizeof/representation gate as
+the next common closure step; this attempt adds no campaign014 method count and
+does not accept complete LINQ, HashSet or IntersectBy behavior. Default value/hash
+layout and default exception messages remain separate obligations.
+
+### Remaining common mechanisms and retained evidence
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
 refuses checked Double-to-Int32 conversion in original Int32.TryConvertFromChecked
@@ -473,6 +542,60 @@ The original full-root continuation is
 with `producer-002/producer-failure.json`; the latter SHA-256 is
 `030dc79cce4de53280d622ed7ba092e028831af659b2eafdc1be02b281ea9f2b`.
 
+Accepted profile28 source/tool checkpoint:
+`checks/accepted-initialization-v28-source/manifest.json`, SHA-256
+`7c9e44d4f2a12a3bef7de573be5d32d49f87fc3b8f1ae2a1306287635e25774e`.
+It selects 135 files including the actual deployed tools. Its status is bounded
+owned-scalar and instance initialization acceptance; copying the checkpoint runs
+no compiler or target. The original build002 source checkpoint remains
+`checks/initialization-stage/initial-source-002/manifest.json`, SHA-256
+`c5e3cbdcd6106fbc780672acca6ad49321b05692615a1388a2f2b994e744b58f`.
+Under that stage, final positive gates are main `gate-002/result.json` and
+`boolean-reverse`, `boolean-hash`, `exception-observation`, `supplement`,
+`affected-receivers`, `affected-constrained`, `affected-static-interface` round002.
+The distinct legal-input Runtime failures are `exception-default-boundary` and
+`exception-null-boundary` round002. Preserve main gate001 and the earlier audit
+script/fixture assumptions; they are not successful compiler tests.
+
+The main canonical SHA-256 is
+`db9d16736a1032428754a372f56ed3457fe3034e69302f6586592301b0075bda`;
+proof SHA-256 is
+`aa23a0669a77ab37b38870a669137dc456673e211af9fc932cf2e78cb7f4e9b4`.
+Independent retained-artifact audits are `fixture/artifact-audit-main-002.json`,
+`artifact-audit-reverse-003.json`, `artifact-audit-hash-003.json` and
+`artifact-audit-additional-002.json`; the additional audit SHA-256 is
+`5aa777b1968e2f27691e88325d478d62220dfb6df99f8e0b127656971fe830d6`.
+These read original PE facts and actual final artifacts without new target calls.
+The seven-control/eight-attempt index is
+`semantic-controls-index-002-003.json`, SHA-256
+`e30d8c17179d00e9822ee3b6e9332c4520ad571c80fd3e158e4285b838f78be3`.
+It retains the original mutation, recomputed canonical hash, rejection rule/phase
+and run for every attempt, plus round002's preserved original runner and driver
+failure. Round003 corrects the expected guard and executes only unresolved controls.
+
+The unchanged full-root result is
+`checks/static-abstract-stage/whole-source-closure/profile28-retry/result.json`,
+SHA-256 `712f629963866fc8ea6b218903b8dd606a07d6b49c77ed6e031fed0a496f8e71`.
+Its original `request-002.json` and `producer-002/producer-failure.json` remain;
+the failure SHA-256 is
+`b08164b517ea3a2e0c0415794665995dabcbcad32266b120a873bfa6b5cb197a`.
+
+For a relevant implementation/input change, the profile28 main reproduction uses
+`checks/run-gate.py`, a fresh stage/round and original
+`fixture/inputs-002/Korda.InitializationAcceptance.dll`, `fixture/cases-002.json`,
+`fixture/clr-002.json`, with
+`fixture/inputs-002/Korda.Initialization.Ordinary.dll` passed as `--extra`.
+Use the dedicated original cases/oracles for Boolean reverse/hash and each
+supplemental gate. `fixture/metadata-002.json` and
+`fixture/instruction-contract-002.json` bind original IL and physical owners;
+the earlier input001 assumed a direct hash call that was actually constrained
+callvirt and remains historical. The stage's `run-semantic-negatives.py` requires
+`REQUEST ACCEPTED_CANONICAL FRESH_OUTPUT`, `--gate-result`, `--metadata` and
+`--instruction-contract` for a real accepted positive gate. Both canonicalizer and
+Verifier run through the offline wrapper; invalid targets never execute. Retain
+the source/tool/input revisions and external dependencies together. Reuse existing
+unchanged accepted observations instead of replaying completed suites.
+
 For an input/implementation change, use `checks/run-gate.py` with a fresh output
 and round, the relevant original fixture/cases/CLR files and its exact ordinary
 DLL passed as `--extra`. Keep the existing offline wrapper and the frozen source,
@@ -505,11 +628,12 @@ Use both pinned base archives above and the archive's exact-content dependency
 map; current absolute paths must not substitute for old tool revisions. It does
 not bundle the SDK/Node/Babel installations or formal Git repositories. The
 packager runs no compiler or target. That archive predates the executed profile27
-receiver gate and does not by itself contain or prove the newer results above.
+receiver and profile28 initialization gates and does not by itself contain or
+prove the newer results above.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/ff1d120571ac15e0e197b8bbbda0308d734e60e1/docs/korda-react/platform-bcl-integration-round4.md),
-commit `ff1d120571ac15e0e197b8bbbda0308d734e60e1`, tree
-`f63e2839057526b307d818595c064c0a0db3a596`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react/platform-bcl-integration-round4.md),
+commit `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, tree
+`0837a7a26c1f7202838b62cd43feb747afb6818f`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 Design PR25 is open and unmerged at this commit. Local diff-selected Design CI
 selected zero checks and completed successfully for these prose changes. Remote

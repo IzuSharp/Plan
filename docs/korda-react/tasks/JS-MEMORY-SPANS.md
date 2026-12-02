@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
+Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -518,3 +518,19 @@ acceleration condition is expected to be false. Existing Span, InlineArray,
 scalar receiver, raw-field and ref-like boundaries retain their exact evidence;
 this new first refusal establishes no hardware SIMD execution or general layout
 acceptance.
+
+## Profile28 retained vector boundary
+
+The latest unchanged-root attempt still refuses original Vector<T>.get_Count
+sizeof at MethodDef0600abc9 IL5 after the bounded initialization integration.
+Keep the physical operand and full original source closure as the authority for
+the next vector-size/representation decision. Owned scalar static fields and
+original cctors do not grant instance storage layout, arbitrary sizeof, SIMD
+hardware capability or default-value physical hashing.
+
+Coordinate the ordinary vector/scalar positive gate and independent metadata/
+representation controls with the importer, Verifier, numerics and Runtime.
+Static-field address formation must also preserve the now-proven initialization
+timing before exposing a managed location. Existing Span/InlineArray proofs retain
+their original scope; no source root is removed and no new combined-publication
+or execution result is claimed.

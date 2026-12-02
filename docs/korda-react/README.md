@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at ff1d120571ac15e0e197b8bbbda0308d734e60e1](https://github.com/IzuSharp/Korda-Design/tree/ff1d120571ac15e0e197b8bbbda0308d734e60e1/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 636d5362d2fed9115bfdeaa26d9c61be4d21f23c](https://github.com/IzuSharp/Korda-Design/tree/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -28,16 +28,26 @@ official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
 2,076 emitted module files. This is a partitioned same-compiler union. The further
 single-publication check retains all 1,084 source roots together. Shared repairs
 now cover typed Boolean indirect reads, per-site complete generic constraints,
-ordinary empty values and same-width IEEE unordered comparisons. Profile27 now
+ordinary empty values and same-width IEEE unordered comparisons. Profile27
 integrates typed scalar instance receivers and exact Object hash dispatch: 45/45
 complete ordinary cases per output, all 35 generated bodies invoked, five
 independently rehashed semantic controls, and a separate 2/2 array identity gate.
 Original Int32/Int64/Char hash algorithms and the original Object body execute;
 only the exact RuntimeHelpers identity-hash leaf is platform-provided. Existing
-constrained28 and primitive-static221 cases also pass on this profile. Default
-ValueType hash and Boolean's original initializer remain real Producer refusals.
-The unchanged 1,084-root profile27 retry, with all 184 PE inputs and five source
-families, next stops at SIZEOF_SCALAR_PROFILE in original Vector<T>.get_Count.
+constrained28 and primitive-static221 cases also pass on that profile.
+Profile28 now integrates exact scalar static fields and original initializers,
+strict initialization of actual value-instance targets, and initialization when
+an ordinary static field address is formed. Its final main gate passes 22/22 per
+output (30 generated, 29 invoked bodies); Boolean reverse-order and hash-only
+gates each pass 2/2, exception observation 4/4 and the supplemental gate 12/12.
+Seven distinct rehashed semantic controls reject across eight Verifier attempts;
+the preserved first driver round had one incorrect expected guard and was incomplete.
+The exact exception getter and static ordinal-string leaves preserve original
+managed callers. Two legal default/null exception-message inputs each execute
+and fail at the explicit Runtime boundary; they remain unsupported behavior.
+Default ValueType hash and raw scalar instance storage remain separate gaps.
+The unchanged 1,084-root profile28 retry, with all 184 PE inputs and five source
+families, still stops at SIZEOF_SCALAR_PROFILE in original Vector<T>.get_Count.
 There is no combined publication or complete-LINQ/thousand-method execution
 claim, and the last complete batch remains campaign014/profile23.
 Original Span/InlineArray and all 780 ordinary
@@ -54,8 +64,8 @@ observations per output, with 12 independent rehashed semantic refusals. The
 source gate generates nine and invokes seven source methods in 21 contexts.
 Fresh complete profile23 replay adds 55 distinct source bodies and loses none.
 Selector Sum has a preserved real refusal at checked floating-to-integral
-conversion; vector size/representation, default-value hash, primitive initialization,
-comparer construction and RVA data also remain
+conversion; vector size/representation, default-value hash, default exception
+messages, comparer construction and RVA data also remain
 open common mechanisms. Continue the remaining research through this compiler.
 The former feasibility stop is historical.
 The 75 task states and product implementation authorization flags are unchanged.

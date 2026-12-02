@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement Design **0.4.0 candidate contracts**, publication pin `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -282,3 +282,20 @@ validate ordinary vector/scalar behavior and semantic controls, then retry the
 identical roots. Do not replace original vector count with an unexplained
 constant or claim all HashSet/default-value/comparer paths passed because a new
 first blocker was reached.
+
+## Profile28 unchanged-root retry
+
+After the shared initialization and exact exception/string observation mechanisms
+were integrated, a fresh profile28 attempt retained all 1,084 roots, 184 physical
+inputs, five families and 558 frozen pin records. Producer stops after 28.666 seconds at
+the same original ToArray/FillIncrementing/Vector<T>.get_Count0600abc9 IL5
+SIZEOF_SCALAR_PROFILE boundary. Verifier, Consumer, combined publication and
+target execution do not follow. The exact result and original failure are pinned
+in the maintained handoff; preserve the earlier profile27 failure too.
+
+The new ordinary mechanism gates are separate publications. They add nothing to
+campaign014's 1,078 eligible original source MethodDefs and do not accept whole
+LINQ, HashSet or IntersectBy behavior. Continue the shared vector representation
+gate with exact original operands, ordinary positive cases and semantic controls,
+then retry the unchanged root set. Default hash, comparer, checked conversion and
+RVA obligations remain independent.

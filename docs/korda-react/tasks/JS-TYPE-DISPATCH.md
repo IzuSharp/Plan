@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
+Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -691,3 +691,21 @@ order; all 35 generated bodies execute. Five rehashed controls reject. Earlier
 constrained28 passes freshly with unchanged cases. Default ValueType hash and
 unadmitted String/Enum/Nullable/ref-like hash domains remain separate shared
 mechanisms; historical R3 fallback research is not current-core acceptance.
+
+## Profile28 selected-target initialization
+
+Carry initialization obligations from the actual physical target owner after
+slot/receiver selection. A declared Object method does not discharge a strict
+value override's initializer. Independently reconstruct viable physical rows
+and original constrained receiver facts, and require each applicable initializer
+at the original caller IL site. A nonvirtual callvirt still has its actual direct
+target obligation. Existing admitted interface static methods follow their
+precise owner; this adds no default-interface or inherited-static fallback.
+
+The final 22-case initialization gate distinguishes direct, concrete/generic
+constrained and existing-box strict value calls, with isolated closed generic
+owner state. The existing 45-case receiver, 28-case constrained and 30-case static
+interface gates also pass on the new profile. A rehashed control replacing a real
+dispatch-site initializer origin with a header origin rejects independently.
+These observations preserve all earlier receiver/copy/hash boundaries and grant
+no new product authorization.

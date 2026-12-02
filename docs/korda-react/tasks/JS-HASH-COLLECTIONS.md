@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement Design **0.4.0 candidate contracts**, publication pin `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B08/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -370,3 +370,18 @@ Equals side-effect issue remain explicit domains. Do not use object identity as
 a substitute for value equality/hash, alter HashSet's source algorithm or delete
 its unexecuted branches. The next full-root failure at vector sizeof is separate
 from those still-required behavior gates.
+
+## Profile28 initializer obligations of hash targets
+
+A true value hash override can require strict initialization even when its body
+never reads an owner static field. Preserve that exact actual-owner obligation
+for direct, constrained and boxed calls; do not attach it only to the declared
+Object slot. Profile28 observes these routes and original Boolean hash-only BFI
+behavior through the same compiler, with independent per-site dependency checks.
+
+This advances the receiver/initialization mechanism without implementing default
+ValueType/Enum/String/Nullable/ref-like hashing or comparer construction. Preserve
+the real default-value refusal and physical-layout obligations. The same full-root
+attempt remains stopped at vector sizeof and has no combined HashSet/IntersectBy
+publication or execution. No new hash-family coverage count or product authority
+follows from the bounded initialization cases.

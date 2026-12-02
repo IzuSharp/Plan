@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`.
+Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -628,3 +628,20 @@ The same 1,084 source-root retry next stops at original Vector<T>.get_Count
 0600abc9 IL5 with SIZEOF_SCALAR_PROFILE. Investigate its real sizeof operand and
 shared target representation contract without changing the roots or the original
 LINQ algorithms. This research evidence does not change this task's authorization.
+
+## Profile28 original scalar state and initialization closure
+
+Import exact owned-scalar static FieldDefs and original managed `.cctor` bodies
+through the existing physical metadata/body queue. PrimitiveShape remains unique;
+this does not admit instance backing fields, RVA data or arbitrary scalar layout.
+Preserve original field order, owner/type/modifiers and field-to-owner plus
+consumer-to-owner TypeShape dependencies. A BFI method alone may omit an
+untriggered initializer, while every actual static-field access retains it.
+
+Reconstruct strict initialization for the actual static, constructor and
+value-instance target at each original call site, including selected virtual or
+constrained targets. Keep exact IL-offset origins and full original closure.
+The final profile28 gate and evidence are in the maintained handoff; the earlier
+Boolean refusal is historical. The whole 1,084-root retry still stops at original
+Vector<T>.get_Count sizeof, with no later stage or root pruning. Product authority
+and this task's original state/dependencies remain unchanged.

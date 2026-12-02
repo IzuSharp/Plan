@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `ff1d120571ac15e0e197b8bbbda0308d734e60e1`,
+Implement JS-C03/05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -347,3 +347,21 @@ Keep each actual stage failure, diagnostic, first failed dependency and availabl
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile28 initializer failure and exact exception projection
+
+Preserve cleanup before initializer failure wrapping, cached TypeInitializationException
+and inner identity, reentrancy and distinct closed generic owner state. The final
+22-case initialization gate and four-case observation gate execute through the
+same compiler and shared Runtime. Strict initialization belongs to the actual
+target owner; ordinary instance dispatch cannot bypass its failure state.
+
+Map only the independently matched original base Exception.get_InnerException
+and get_Message signatures. Derived overrides remain ordinary dispatch rows.
+Message preserves the original explicit nonnull managed-string carrier or known
+runtime-generated message. Default and explicitly null-message legal inputs each
+execute once per output and fail EXCEPTION_MESSAGE_DEFAULT_PROFILE; their admitted
+publication is not supported behavior. Keep those two Runtime failures separate
+from malformed-canonical semantic controls and from the initial Producer refusal
+on opaque inner-field access. Broader default messages, derived-message behavior
+and stack traces retain their own implementation/acceptance obligations.
