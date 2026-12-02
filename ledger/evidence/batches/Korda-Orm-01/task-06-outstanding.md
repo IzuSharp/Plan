@@ -14,6 +14,8 @@ D06 closed 130 source declarations and D07 closed 65. Another 69 D07 declaration
 
 ## Index and view source declarations
 
+The SQLite-only SDK gate now checks the materialized-view profile miss in Auto and keeps the six supported sites in Require. Its package and hard Require diagnostic are recorded with the [D04/D05 checks](precompile-binding-work.md#index-and-view-source-declarations). This fixture correction adds no source admissions.
+
 All 317 D04 and D05 declarations passed the exact-package source and four-engine checks. Thirteen specified materialized OR REPLACE forms have no approved profile and have both Auto and hard Require evidence. The combined product inventory, integration, D06 and D07, the remaining source families and formal precompiler acceptance continue independently. [Index and view receipt](precompile-binding-work.md#index-and-view-source-declarations)
 
 ## Schema, catalog, domain and standalone type declarations
