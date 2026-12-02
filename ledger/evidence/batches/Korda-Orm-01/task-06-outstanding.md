@@ -8,6 +8,8 @@ ORM-PRECOMPILE-COVERAGE, ORM-PRECOMPILE-FRONTEND, ORM-PRECOMPILE-EMIT and ORM-PR
 
 ## Earlier candidate checkpoints
 
+The [finite lists and materialized records candidate](precompile-binding-work.md#finite-membership-lists-captured-range-bounds-and-materialized-records) closes the nine A05 identities still missing on the 10,148-signature comparison baseline. Its independent inventory is **10,157 bound and 961 missing**. Twelve compiled sites passed the four-engine native run, including binding-time errors, SQL NULL, record origin and provider read conversions. Unknown list arity or record shape still selects the dynamic path. The current integration and product PR totals above are tracked separately.
+
 The [E15 candidate](precompile-binding-work.md#declared-sql-routines-and-their-ordered-arguments) covers all 12 previously missing named scalar and aggregate signatures. Its exact four-engine package passed native positive execution, profile replay, and undeclared rejection. Product integration remains pending. Recompute the union against the current product candidate after it includes these changes. Full node acceptance and the existing coverage outside E15 remain open.
 
 The earlier jointly tested successor covered **10,019 of 11,118**, leaving **1,099** unbound. The [four-engine and PostgreSQL declaration consumers](precompile-binding-work.md#four-engine-consumer-for-10019-bound-signatures) independently restored the same archive. The 108 aggregate signatures in the next topic remain outside this figure at that checkpoint. The subsequent four-engine package verified MySQL-family result widths.
