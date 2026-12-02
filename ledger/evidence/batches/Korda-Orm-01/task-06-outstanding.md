@@ -6,7 +6,9 @@ The [cumulative candidate](https://github.com/IzuSharp/Korda/commit/82ea179a8813
 
 The 70 routine and control declarations are accounted for in R01, R02 and R03. Complete E03 text functions, E04 binary functions, E05 date and time, E06 session functions and all six Q03 array and Result-valued table declarations are included in the current total. [Routine evidence](precompile-binding-work.md#routine-parameters-session-controls-and-anonymous-blocks) · [E03 evidence](https://github.com/IzuSharp/Plan/pull/476) · [E04 evidence](https://github.com/IzuSharp/Plan/pull/477) · [E05/E06 evidence](https://github.com/IzuSharp/Plan/pull/475) · [Q03 Result-valued sites](precompile-binding-work.md#q03-result-valued-table-functions) · [Q03 finite array implementation](https://github.com/IzuSharp/Korda/commit/54298cfa1b95b692fd7182ce99cd1931ace9302e)
 
-The 11,806-source package has independent four-engine results from the combined regression, numeric, text, operator, SQL fragment, temporal and session consumers. All of them restored the same immutable package. The normal CI worker is running its 24 module checks and 70 selected actions. [Shared package evidence](precompile-binding-work.md#frozen-11806-source-package)
+The 11,806-source package has independent four-engine results from the combined regression, numeric, text, operator, SQL fragment, temporal, session and implicit foreign-key consumers. All of them restored the same immutable package. The normal CI worker is running its 24 module checks and 70 selected actions. [Shared package evidence](precompile-binding-work.md#frozen-11806-source-package)
+
+The nested raw-field comparison regression has four-engine compiled and Off results and a standard SQLite-only native SDK result. Product integration and the separate outer pagination regression remain open. [Nested comparison evidence](precompile-binding-work.md#captured-raw-comparisons-in-nested-json-queries)
 
 ## Frozen 10,607-source package and normal SDK
 
