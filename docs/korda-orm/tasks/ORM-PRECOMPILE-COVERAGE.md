@@ -374,3 +374,7 @@ Cover the constant-component SqlTupleId constructor, tag 17, typed nullable NULL
 ### A02 parameter value inspection and forced rendering
 
 Accept unsupported-mode only for the two explicit Param flag setters and three DSL.inlined overloads enumerated in Design A02 parameter value inspection and forced rendering. Require each exact source declaration, reason, empty CLR binding and four-profile negative corpus. Report these five separately from host-only inspections, accepted bindings, aliases, absent-in-pin and pending work. Mutate a flagged row, add a sixth, remove a reason or add a public binding and the coverage checker must fail.
+
+### M04 single-column keyed MERGE SELECT
+
+Bind `org.jooq.MergeValuesStep1.select.d69206fec57cfea2372d2ff2` to its exact fixed-degree CLR method. With source `201 AS input_id`, input target `id` and an omitted declared primary key `v`, compare ordinary and compiled PostgreSQL 18 operations for both a match and an insert. Require `(41,201)` to become `(201,201)` and an empty table with `v DEFAULT 901` to receive `(201,901)`. Check mismatched or insufficient source descriptors, explicit keys outside the input list and an empty matched update before publication. Compare the SQLite, MySQL and MariaDB refusals to their ordinary operation and phase on the otherwise valid input. Positive admission requires the installed physical case. [Design rule](https://github.com/IzuSharp/Korda-Design/blob/41f98dbe6f42821a848fc5ee9580179efd41c260/docs/korda-orm/precompile-coverage.md#deprecated-keyed-merge-input)
