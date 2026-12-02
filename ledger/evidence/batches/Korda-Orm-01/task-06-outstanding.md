@@ -81,7 +81,7 @@ The [conditional branch candidate](precompile-binding-work.md#conditional-branch
 
 The four variable-degree multiset overloads now have a physical `DynamicRecord` mapping on all four engines. The candidate closes six jOOQ declarations while retaining the 11,118 public CLR baseline. Its 36 remaining N01 declarations concern other operations. [Variable-degree multiset results](precompile-binding-work.md#variable-degree-multiset-aggregate-results)
 
-The [mixed computed VALUES check](precompile-binding-work.md#mixed-computed-values-columns-on-mysql-and-mariadb) passed both physical driver suites. The installed Require build reports ORMPC003 on columns of a retained VALUES table. The two general MySQL and MariaDB cells remain open pending the compiler proof and installed consumer runs.
+The [retained mixed VALUES candidate](precompile-binding-work.md#retained-mixed-values-projections-on-the-installed-package) resolves the installed Require ORMPC003 reported by the earlier mixed computed VALUES check. Both general MySQL and MariaDB VALUES cells have a verified product candidate with four-engine native receipts. Transfer to the product integration branch and packet acceptance remain pending.
 
 ## Earlier candidate checkpoints
 
