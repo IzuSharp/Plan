@@ -374,3 +374,8 @@ Cover the constant-component SqlTupleId constructor, tag 17, typed nullable NULL
 ### A02 parameter value inspection and forced rendering
 
 Accept unsupported-mode only for the two explicit Param flag setters and three DSL.inlined overloads enumerated in Design A02 parameter value inspection and forced rendering. Require each exact source declaration, reason, empty CLR binding and four-profile negative corpus. Report these five separately from host-only inspections, accepted bindings, aliases, absent-in-pin and pending work. Mutate a flagged row, add a sixth, remove a reason or add a public binding and the coverage checker must fail.
+
+
+### Q10 lock wait source setters
+
+Verify the independent declarations of `SelectQuery.setForLockModeNoWait`, `setForLockModeSkipLocked` and `setForLockModeWait(int)`, plus their three deprecated `setForUpdate*` forwarding methods. Resolve three exact CLR signatures against the installed assembly. Under a held row, check immediate conflict for a newly initialized Update/NoWait and no rows after replacing NoWait with SkipLocked. Compare ordinary and compiled controls, including preservation of a prior lock's strength, OF targets and wait value. Verify SQLite's lock refusal, the PostgreSQL/MySQL single-command bounded-wait refusals and the MariaDB bounded wait result. Keep all six sources required-planned until the design is accepted and these physical results exist. [Design rule](https://github.com/IzuSharp/Korda-Design/blob/c85294f412a33e166e193bb9dab2a3aca828beef/docs/korda-orm/precompile-coverage.md#43-complete-locking-modes-and-explicit-execution-boundary)
