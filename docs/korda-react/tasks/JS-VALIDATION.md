@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [636d5362d2fed9115bfdeaa26d9c61be4d21f23c](https://github.com/IzuSharp/Korda-Design/tree/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [349286d96ae679030752564401c1cdec32d37701](https://github.com/IzuSharp/Korda-Design/tree/349286d96ae679030752564401c1cdec32d37701/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -330,3 +330,21 @@ Generalize source/build gates, physical projection, raw receipts, complete typed
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile29 attributable software-vector evidence
+
+Keep default-CLR calibration distinct from the matching software-target oracle.
+Both use all 22 cases: the default host actually observes 32-byte/hardware-true,
+while disabled hardware actually gives 16-byte/hardware-false. Final build002
+passes all 462 Int32 observations per output, invokes all nine generated managed
+MethodDefs in 135 closed contexts and retains twelve supported plus ten legal
+unsupported type arguments. The two Count/HW platform leaves are excluded from
+managed-body counts; original support getters remain included.
+
+Four distinct semantic controls span five attempts, with the first driver's
+wrong fourth expected guard and incomplete outcome retained. The corrected
+attempt repeats only the same fourth canonical bytes. The separate resource
+mutation is unexecuted static preparation and has zero semantic credit. Keep
+initialization22's build001 evidence at that version; do not relabel it as a
+final-build rerun. Preserve whole29's actual SkipInit failure and zero later-stage
+or target execution, without adding any campaign014 source MethodDefs.

@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.48**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.49**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -361,6 +361,71 @@ original operands, ordinary positive inputs and semantic controls before another
 unchanged-root retry. Default value hashing, raw scalar layout and the two
 exception-message states retain their separate unresolved obligations.
 
+### Profile29: explicit software Vector size and capability
+
+The common platform boundary now admits exactly original
+Vector<T>.get_Count and Vector.get_IsHardwareAccelerated as platform leaves.
+The explicit pure-JS target has 16-byte software vectors, no hardware vector
+acceleration and fixed 64-bit native integers. Count divides that target width
+by the admitted element size; it does not infer vector storage from JS objects
+or reuse the executing CLR host's hardware width. The original Count IL and
+hardware getter remain physical provenance, not generated managed-body credit.
+Original Vector<T>.get_IsSupported and Scalar<T>.get_IsSupported remain ordinary
+managed bodies through the same static IL/IR pipeline.
+
+The supported element set is Byte, SByte, Int16, UInt16, Int32, UInt32, Int64,
+UInt64, NativeInt, NativeUInt, Single and Double. Ten further legal type
+arguments exercise refusal: Boolean, Char, Half, Int128, UInt128, Decimal,
+an ordinary enum, an ordinary struct, String and Object. The actual physical
+Vector<T> binder has no struct constraint. Unsupported legal arguments return
+false from the retained IsSupported algorithm and throw the modeled
+NotSupportedException from Count; do not reject their type instantiation by
+inventing a generic constraint.
+
+Final build002 passes all 22 cases and 462 complete Int32 observations in each
+output. All nine generated managed MethodDefs execute in 135 closed contexts:
+the two original support bodies and seven ordinary fixture/helper bodies.
+These method, context and observation counts are separate. The same 22 cases
+on the default CLR observe 32-byte vectors and hardware acceleration; they are
+calibration only. The hardware-disabled CLR actually observes 16 bytes and no
+acceleration and supplies the matching software-target oracle.
+
+Independent review found that the first candidate did not activate the original
+resource-table check for a Count-only platform demand. The complete 137-file
+candidate source/tool snapshot is retained. Final build002 triggers that check
+from the independently recovered exact physical Count role, preserving original
+resource values and existing SR declaration/initialization obligations. The
+affected initialization22 gate passed on build001; it is not a final-build002
+rerun. The intervening change is confined to that Verifier resource trigger.
+The independent artifact audit reconstructs all nine bodies and matches all
+1,459 original-PE resource strings to the Runtime table. It is a retained-output
+audit, not another target run or a per-hook dynamic counter. The accepted
+profile29 source/tool checkpoint contains 137 files; its pins are in the handoff.
+
+Four distinct rehashed controls reject across five Verifier attempts: the exact
+open owner binder, RuntimeAbi dependency, original exception-site origin and
+bodyless platform declaration. The first driver retained an incomplete result
+because its fourth expected guard was too late; the repeated canonical bytes
+then reject at PLATFORM_MEMBER_PHYSICAL_DEFINITION with the corrected expectation.
+No core change or invalid target execution is involved. A separate resource
+mutation remains static preparation only: the fixed trusted Runtime path
+prevents using its copied Runtime input without changing the trust boundary.
+Canonicalization, Verifier and target executions are all zero, no path refusal
+was actually executed, and it earns no resource-semantic rejection credit.
+
+The unchanged 1,084-root retry retains 184 PEs, five source families and 560
+frozen pin records. It passes the former Count frontier, then Producer stops
+after 30.603 seconds at MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY:
+ToArray0600012a IL18 -> ToArray060002c1 IL25 -> FillIncrementing060000e0 IL34 ->
+Vector<T>.get_Indices0600abca IL7 -> Unsafe.SkipInit06008289. No later stage,
+combined publication or target execution follows. Continue the exact SkipInit
+no-write/out contract, owned vector storage and controlled views with the
+original Indices/software loops. SkipInit's physical newobj/throw placeholder is
+not a portable implementation of that intrinsic. A false hardware capability
+does not authorize pruning the complete original closure. General vector
+operations, physical struct layout and complete LINQ remain unaccepted, and
+campaign014 stays at 1,078 eligible original source MethodDefs.
+
 ### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -389,9 +454,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react/platform-bcl-integration-round4.md),
-commit `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, tree
-`0837a7a26c1f7202838b62cd43feb747afb6818f`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/349286d96ae679030752564401c1cdec32d37701/docs/korda-react/platform-bcl-integration-round4.md),
+commit `349286d96ae679030752564401c1cdec32d37701`, tree
+`44527b8eba46f43c68d241135455423ec6009ae1`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

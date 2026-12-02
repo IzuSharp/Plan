@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.48**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.49**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -442,6 +442,131 @@ the next common closure step; this attempt adds no campaign014 method count and
 does not accept complete LINQ, HashSet or IntersectBy behavior. Default value/hash
 layout and default exception messages remain separate obligations.
 
+### Profile29: software size leaves and the next original dependency
+
+Profile29 retains the selected platform-BCL architecture. Exactly the original
+Vector<T>.get_Count and Vector.get_IsHardwareAccelerated signatures become
+platform leaves under an explicit 16-byte software-vector, hardware-false,
+native64 target policy. This is the target's capability contract, not a claim
+about the CLR process or future browser SIMD. Their physical MethodDefs, original
+IL and exact signatures remain provenance; neither leaf is counted as an
+IL-generated managed body. Original Vector<T>.get_IsSupported and
+Scalar<T>.get_IsSupported remain fully imported managed bodies. General sizeof
+and arbitrary raw struct/vector storage are not admitted by this boundary.
+
+Twelve element types are supported: Byte, SByte, Int16, UInt16, Int32, UInt32,
+Int64, UInt64, NativeInt, NativeUInt, Single and Double. Boolean, Char, Half,
+Int128, UInt128, Decimal, an ordinary enum, an ordinary struct, String and Object
+are ten legal unsupported arguments. The actual CoreLib Vector<T> parameter
+has no generic constraints, so reference arguments are legal instantiations.
+IsSupported returns false for these domains and Count throws the exact modeled
+NotSupportedException. Per-call original TypeShape, exception and RuntimeAbi
+dependencies, exact physical signatures and original resource values remain
+independent admission obligations.
+
+The ordinary two-DLL main gate passes 22/22 cases and all 462 Int32 observations
+in each final build002 output. All nine generated managed bodies execute:
+two original support getters and seven fixture/helper bodies, in 135 closed
+contexts. Repeated direct and cross-DLL observations include Count failures and
+finally traces; the main fixture does not compare exception-message content.
+Each original support getter executes 88 times, and each Count/HW platform leaf
+executes 88 times per output. These invocation totals do not add MethodDefs.
+The default CLR's 22 cases actually observe 32-byte vectors and hardware-true;
+that is host calibration. A separate hardware-disabled CLR run actually observes
+16-byte vectors and hardware-false and is the software-target oracle. Do not
+merge either CLR configuration into a method count or compare the default
+host's hardware result as the JS expectation.
+
+The first source/tool candidate had a real independent resource-verification
+gap: InitializeResources was activated by physical SR member demand, but the
+Count leaf could consume Arg_TypeNotSupported without such a member. Preserve
+`checks/vector-size-stage/initial-deployed-001/manifest.json`, SHA-256
+`7251c898a0dfbdeb1f84e3bac35b9b984f77737193c2fe529380634568bcfefa`,
+with its complete 137 files. The correction adds the independently recovered
+exact physical vector.count role to the trigger. It retains full original-PE
+resource-table validation and does not invent a managed SR body or waive
+existing SR initializer dependencies. Final main evidence is build002. The
+affected initialization22 comparison passed on build001; only the Verifier
+resource trigger changed afterward, and that comparison was not rerun as build002.
+
+Four distinct rehashed controls reject at PLATFORM_OPEN_TYPE_BINDER,
+MISSING_DEPENDENCY, PLATFORM_VECTOR_EXCEPTION_SITE_DEPENDENCY and
+PLATFORM_MEMBER_PHYSICAL_DEFINITION. Five Verifier attempts are retained:
+negatives001 completed three expected controls and recorded its fourth's actual
+earlier physical-definition refusal against an incorrect expected dispatch rule.
+Negatives002 repeats only that fourth control with identical canonical bytes and
+the corrected expected rule. Core inputs are unchanged, and invalid publication
+and target executions are zero. Preserve the incomplete driver result and both
+original runners; this is not four passes in one uninterrupted attempt.
+
+The additional resource mutation is blocked at static preparation by the fixed
+trusted Runtime input path. The accepted input contains Count without an SR
+lookup member, but the copied Runtime cannot enter the unchanged trust boundary.
+No canonicalizer, Verifier or target ran, no actual path rejection was observed,
+and no resource-semantic rejection was reached. This records an unexecuted
+resource-control gap, not a fifth successful semantic control. The corrected
+resource trigger has the positive gate and independent source/PE review above;
+the main cases do not provide message-content comparison coverage.
+
+Independent artifact inspection reconstructs the seven fixture and two original
+managed bodies, matches original type/equality operations and exception regions,
+and checks the complete retained observations. It independently parses and
+matches all 1,459 original-PE resource strings to the Runtime table, including
+Arg_TypeNotSupported, with Count present and no SR lookup imported. This is
+source/PE/output evidence, not a per-resource-hook dynamic hit counter or another
+compiler/target execution. The accepted profile29 snapshot contains 137 exact
+source/tool files and records ACCEPTED_BOUNDED_SOFTWARE_VECTOR_SIZE_QUERIES.
+
+The fresh whole-source attempt preserves all 1,084 roots, 184 PEs, five families
+and 560 frozen pin records. After 30.603 seconds Producer exits 2 at
+MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY. The original chain is
+ToArray0600012a IL18 -> iterator ToArray060002c1 IL25 ->
+FillIncrementing060000e0 IL34 -> CoreLib Vector<T>.get_Indices0600abca IL7 ->
+Unsafe.SkipInit06008289. The former Count boundary was passed. No Verifier,
+Consumer, combined publication or target execution follows; campaign014/profile23
+remains the last complete source batch with 1,078 eligible MethodDefs. Retain
+all original branches even when the target hardware flag is false. The next
+shared gate must model SkipInit's no-write/out behavior without zeroing an
+existing location through an exact platform intrinsic contract. Its actual
+physical IL is a newobj/throw placeholder, not a portable no-op implementation.
+Then establish owned vector storage/controlled views needed by the original
+Indices loop. Full Vector and LINQ behavior remain unaccepted.
+
+Exact paths relative to the research root are
+`checks/vector-size-stage/gate-002/result.json`, SHA-256
+`ed40526af9e1c12488081f896e2b46d84ddef0f5692897c21ee45affc6e01413`;
+`checks/vector-size-stage/deployed-002.json`, SHA-256
+`e0e81cf3f4ba158edfbb2d10cbd67672fa655f98191d90cf6dc9cac0cc22224e`;
+and `checks/vector-size-stage/independent-core-review-002.json`, SHA-256
+`7690792c1fbcce50697859638670a700c1ecb4566b41a9aae4b874ed44de7a0c`.
+The review reads physical PE/source and executes no compiler or target. The
+unchanged-root `checks/static-abstract-stage/whole-source-closure/profile29-retry/result.json`
+has SHA-256 `60a04e2f9e43016d8e1d431d3efcfa823a80e51823372056aeefe8e2d841faed`;
+its `producer-002/producer-failure.json` has SHA-256
+`e9bd2787d3dd214d118382b015fec5c79b349e0c0b3d91b8ea21eac4b63e2e40`.
+Do not overwrite prior profile27/28 refusals or mix admission proofs across
+these source/tool revisions.
+
+The control index is
+`checks/vector-size-stage/semantic-controls-index-001-002.json`, SHA-256
+`89e0a2e5558654000e7816f37bf47ff8702a64939489478ea90dff3b94221b5e`.
+The unexecuted resource preparation is
+`checks/vector-size-stage/resource-negative-001/result.json`, SHA-256
+`4ee665d92a13e18e7b3a959b51d1c532cdb45664dbe883b5ce921d386e15a097`.
+
+Accepted source/tool manifest:
+`checks/accepted-vector-size-v29-source/manifest.json`, SHA-256
+`5d44e865d45a1f95562d4376d9939d333a234494d99eb6a6017a7646c0f3435a`.
+Independent artifact audit:
+`checks/vector-size-stage/fixture/artifact-audit-002.json`, SHA-256
+`9d9c594f41109a883aa9a9d6c29ff399a27512fd3f0855470243814a29e758fb`.
+The ordinary inputs are `fixture/inputs-001/Korda.VectorSizeAcceptance.dll`
+and `fixture/inputs-001/Korda.VectorSize.Ordinary.dll`, relative to the vector
+stage. Pair `fixture/cases-software-001.json` with
+`fixture/clr-software-001.json`; preserve the separately labeled default-host
+calibration. Resume from these exact source/tools and ordinary two-DLL inputs,
+not from a subsequent live compiler revision or a substituted expected width.
+
 ### Remaining common mechanisms and retained evidence
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -631,9 +756,27 @@ packager runs no compiler or target. That archive predates the executed profile2
 receiver and profile28 initialization gates and does not by itself contain or
 prove the newer results above.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react/platform-bcl-integration-round4.md),
-commit `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, tree
-`0837a7a26c1f7202838b62cd43feb747afb6818f`. The graph and all 75 packets
+Evidence increment `Korda_IntegratedCompiler_Evidence_3_48.zip` adds the complete
+accepted profile27/28 source/tool snapshots and their ordinary fixtures, PE
+inputs, cases, CLR observations, positive outputs, semantic controls and actual
+whole-source failures. It is 15,083,409 bytes, SHA-256
+`10664dd8d91c8d4a4cd5134f720c4b50d434a44b44cecb067327c64fff053b06`;
+the manifest SHA-256 is
+`809998cfad60a9788751c1d3c5a595a5fe69f068b1ff89d560d3ed20beb22a12`.
+Use the pinned 3.46 archive and its 3.45/Native64 dependencies for exact-content
+reconstruction. Independent restore checks recover and hash-match both accepted
+checkpoints, including their Contracts sources, without running a target.
+Three historical profile28 build001 compiler DLLs are unavailable; their original
+source checkpoint, deployed manifest and failure logs remain preserved and are
+explicitly labeled reconstructible source, not recovered binary bytes. The
+accepted profile27/28 binaries are complete. This increment excludes SDK/Node,
+full Git repositories and profile29 fixtures/results; its only vector evidence
+is the earlier read-only contract. Recover maintained documents from the pinned
+formal repositories rather than treating this archive as a new document source.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/349286d96ae679030752564401c1cdec32d37701/docs/korda-react/platform-bcl-integration-round4.md),
+commit `349286d96ae679030752564401c1cdec32d37701`, tree
+`44527b8eba46f43c68d241135455423ec6009ae1`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 Design PR25 is open and unmerged at this commit. Local diff-selected Design CI
 selected zero checks and completed successfully for these prose changes. Remote

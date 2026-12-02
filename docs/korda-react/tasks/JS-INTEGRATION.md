@@ -1,6 +1,6 @@
 # JS-INTEGRATION — Join real compiler, runtime, bindings and Full Stack workflows
 
-Design baseline: [636d5362d2fed9115bfdeaa26d9c61be4d21f23c](https://github.com/IzuSharp/Korda-Design/tree/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [349286d96ae679030752564401c1cdec32d37701](https://github.com/IzuSharp/Korda-Design/tree/349286d96ae679030752564401c1cdec32d37701/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

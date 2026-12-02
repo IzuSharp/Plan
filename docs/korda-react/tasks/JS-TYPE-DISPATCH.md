@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
+Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -709,3 +709,19 @@ interface gates also pass on the new profile. A rehashed control replacing a rea
 dispatch-site initializer origin with a header origin rejects independently.
 These observations preserve all earlier receiver/copy/hash boundaries and grant
 no new product authorization.
+
+## Profile29 physical generic owner and support domain
+
+The exact physical Vector<T> binder has no struct constraint. Preserve its
+identity and generic argument context at Count and original support-getter call
+sites; String/Object are legal unsupported instantiations in the ordinary gate.
+Do not replace an open owner binder with Int32, infer support from generic
+legality or broaden the supported set because a scalar has a known size.
+Independent canonical mutation of the Count owner binder rejects.
+
+Count/HW bind to exact bodyless platform declarations. Original
+Vector<T>.IsSupported and Scalar<T>.IsSupported remain managed MethodDefs;
+replacing the platform declaration with a managed body rejects at the independent
+physical-definition guard. This scope adds no instance-field layout, vector
+receiver copying, default value hashing or dispatch fallback. Preserve existing
+receiver/initialization contracts and all task states and dependencies.

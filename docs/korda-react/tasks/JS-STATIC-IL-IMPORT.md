@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
+Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -645,3 +645,20 @@ The final profile28 gate and evidence are in the maintained handoff; the earlier
 Boolean refusal is historical. The whole 1,084-root retry still stops at original
 Vector<T>.get_Count sizeof, with no later stage or root pruning. Product authority
 and this task's original state/dependencies remain unchanged.
+
+## Profile29 exact vector leaves and original closure
+
+Recover the exact physical Count/HW MethodDefs, full signatures, owner binder
+and original IL as platform provenance. The actual Vector<T> parameter has no
+struct constraint. Keep original Vector<T>.IsSupported and Scalar<T>.IsSupported
+managed bodies in the normal import queue; platform leaves receive no managed
+source-body credit. Retain actual exception/type/RuntimeAbi dependencies at the
+original caller IL site and activate original resource checks for exact Count.
+
+The unchanged 1,084-root attempt passes the former Count sizeof boundary and
+refuses original Vector<T>.get_Indices0600abca IL7 calling Unsafe.SkipInit06008289.
+Preserve its newobj/throw intrinsic placeholder without treating it as portable
+implementation or replacing the whole caller. The next common mechanism must
+supply the precise no-write/out and storage/view contract. Keep every original
+branch, including hardware-guarded paths; no root, source algorithm or task
+state changes to obtain acceptance.

@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 636d5362d2fed9115bfdeaa26d9c61be4d21f23c](https://github.com/IzuSharp/Korda-Design/tree/636d5362d2fed9115bfdeaa26d9c61be4d21f23c/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 349286d96ae679030752564401c1cdec32d37701](https://github.com/IzuSharp/Korda-Design/tree/349286d96ae679030752564401c1cdec32d37701/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -71,6 +71,34 @@ The former feasibility stop is historical.
 The 75 task states and product implementation authorization flags are unchanged.
 The compiler and Runtime keep explicit host seams; mobile research is excluded
 from this round.
+
+## Profile29 software-vector continuation
+
+The latest bounded mechanism uses an explicit 16-byte software-vector,
+hardware-false, native64 target policy. Exact original Vector Count and hardware
+capability getters are platform leaves; their original IL is provenance, not
+generated managed-body credit. Original Vector<T>.IsSupported and
+Scalar<T>.IsSupported remain managed source bodies. All 22 ordinary cases and
+462 Int32 observations pass per final build002 output, with all nine generated
+managed bodies invoked in 135 closed contexts. Twelve supported and ten legal
+unsupported type arguments retain exact support/refusal behavior. The actual
+hardware-disabled CLR supplies the matching 16-byte/hardware-false oracle;
+the default CLR's 32-byte/hardware-true results are separate calibration.
+
+The initial resource-verification gap and complete 137-file candidate snapshot
+are preserved. Final build002 activates original resource validation for the
+exact Count leaf. The affected initialization22 gate passed on build001, before
+that Verifier-only correction; it is not relabeled as a final-build rerun.
+Four distinct semantic controls reject across five preserved Verifier attempts.
+The separate resource mutation remains unexecuted static preparation and earns
+no resource-semantic rejection credit.
+
+The unchanged 1,084-root/184-PE/five-family retry passes Count and stops in
+original Vector<T>.get_Indices at Unsafe.SkipInit, with no later stage or target
+execution. Continue its common no-write/out and owned-storage/view mechanisms
+with the original loops and full dependency closure. General vector operations
+and complete LINQ remain unaccepted. Campaign014's 1,078 eligible source methods,
+all task states and product implementation authority remain unchanged.
 
 ## Read the plan
 

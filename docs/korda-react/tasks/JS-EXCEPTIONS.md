@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
+Implement JS-C03/05 version 0.2.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -365,3 +365,20 @@ publication is not supported behavior. Keep those two Runtime failures separate
 from malformed-canonical semantic controls and from the initial Producer refusal
 on opaque inner-field access. Broader default messages, derived-message behavior
 and stack traces retain their own implementation/acceptance obligations.
+
+## Profile29 unsupported vector elements and resources
+
+Unsupported legal Vector<T> arguments remain valid instantiations. The retained
+managed IsSupported algorithm returns false and the exact Count platform leaf
+throws the modeled NotSupportedException. The ordinary gate checks repeated
+cross-DLL/direct throws and finally traces, but does not compare exception
+message text. Original caller-site exception/type dependencies are independently
+required; a rehashed header-origin substitution rejects semantically.
+
+The corrected exact Count trigger activates original-PE resource validation
+without inventing an SR managed body or dropping existing initializer duties.
+Preserve the first complete candidate and its review finding. The separate
+resource-value mutation remains statically blocked at the trusted Runtime path:
+no canonicalizer, Verifier, target or actual path rejection ran. This cannot be
+credited as message coverage or a resource semantic refusal. Prior default/null
+Message failures and broader exception obligations remain unresolved.

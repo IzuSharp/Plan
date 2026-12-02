@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`.
+Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -534,3 +534,20 @@ Static-field address formation must also preserve the now-proven initialization
 timing before exposing a managed location. Existing Span/InlineArray proofs retain
 their original scope; no source root is removed and no new combined-publication
 or execution result is claimed.
+
+## Profile29 size without implicit storage admission
+
+The admitted Count leaf supplies the explicit 16-byte software-vector policy and
+exact twelve-element domain. It does not grant raw vector/struct layout,
+unrestricted reinterpretation, hardware SIMD or a new Span representation.
+The complete unchanged-root closure now reaches Unsafe.SkipInit from original
+Vector<T>.get_Indices and stops at BORROW_INTRINSIC_BOUNDARY, with no later stage
+or target execution.
+
+Continue an exact intrinsic no-write/out contract that preserves an existing
+location's contents, followed by owned vector storage and bounded typed views
+needed by the original software loop. SkipInit's physical newobj/throw body is
+an intrinsic placeholder, not an executable no-op implementation. A false
+hardware flag cannot justify pruning source branches. Keep read/write effects,
+borrow provenance, copy isolation and supported element/width checks explicit;
+existing Span and InlineArray evidence retains its original bounded scope.

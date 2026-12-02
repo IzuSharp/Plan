@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1020,3 +1020,20 @@ hashing. The unchanged 1,084-root/184-PE/five-family retry still refuses vector
 sizeof, with zero later-stage or target executions. Continue common vector,
 default-hash, checked-conversion, comparer and RVA mechanisms while retaining the
 original roots and campaign014's unchanged distinct-source count.
+
+## Profile29 software Vector boundary
+
+The retained compiler now binds exact original Vector Count and hardware
+capability getters to the explicit 16-byte, hardware-false, native64 platform
+contract. Original Vector<T>.IsSupported and Scalar<T>.IsSupported remain managed
+bodies. The 22-case final gate covers twelve supported and ten legal unsupported
+element types with complete observations in both outputs. The two platform
+leaves do not earn managed-body generation credit. Preserve the initial
+resource-trigger omission, its complete candidate checkpoint and final correction.
+
+The unchanged 1,084-root retry passes Count and next refuses Unsafe.SkipInit in
+original Vector<T>.get_Indices. Continue shared intrinsic, storage and view
+mechanisms with original loops and full closure; a false hardware flag does not
+permit branch deletion. No full Vector/LINQ acceptance or additional campaign014
+source count follows. Exact evidence and negative-attempt boundaries are in the
+maintained handoff; task state and product authority remain unchanged.

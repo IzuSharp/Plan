@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `349286d96ae679030752564401c1cdec32d37701`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -170,3 +170,20 @@ null-message states fail at the stated Runtime boundary. The exact static ordina
 leaf compares UTF-16 content with null handling, while original String.op_Equality
 remains generated managed IL. No broader exception, string or primitive-layout
 behavior follows from these bounded results.
+
+## Profile29 software-vector target leaves
+
+Emit only the admitted Count and hardware capability platform roles under the
+explicit 16-byte, hardware-false, native64 target policy. Count returns width
+divided by the exact supported element size and throws the modeled
+NotSupportedException for unsupported legal arguments. Original support getters
+remain ordinary generated managed code. Do not infer physical storage from a
+JS carrier, silently substitute CLR hardware width or count leaf provenance as
+a generated body.
+
+The 22-case final gate compares 462 Int32 observations per output against the
+actual software-CLR oracle; default host CLR observations remain calibration.
+The whole-source attempt next refuses Unsafe.SkipInit in original Vector Indices.
+Continue exact no-write/out behavior and owned storage/views without zeroing an
+existing location or translating the high-level caller by hand. Hardware-false
+must not remove original dependency branches or widen the accepted Vector scope.

@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `349286d96ae679030752564401c1cdec32d37701`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -640,3 +640,22 @@ missing ordinal-leaf RuntimeAbi. The first driver run is incomplete because its
 sixth expected guard was wrong; the next runs only that control and the seventh.
 Keep their original mutations, rules, canonical hashes and scripts. Neither
 invalid targets nor stale-hash/profile failures earn acceptance credit.
+
+## Profile29 independent platform and resource evidence
+
+Keep Count/HW platform declarations bodyless and independently reconstruct their
+physical signatures, unconstrained owner binder, target software policy and
+original call-site type/exception/RuntimeAbi dependencies. Original support
+getters remain managed bodies. Four rehashed mutations reject at
+PLATFORM_OPEN_TYPE_BINDER, MISSING_DEPENDENCY,
+PLATFORM_VECTOR_EXCEPTION_SITE_DEPENDENCY and PLATFORM_MEMBER_PHYSICAL_DEFINITION.
+They comprise four distinct controls and five attempts: the fourth first hit a
+valid earlier guard than the driver expected, and only that identical canonical
+input was repeated after correcting the expectation. Preserve both rounds.
+
+The exact Count role now activates original resource-table verification even
+without an SR lookup member; the incomplete first candidate remains preserved.
+A separate copied-Runtime resource mutation was statically blocked by the fixed
+trust path. No canonicalizer or Verifier ran and no rejection was observed; it
+is an unexecuted resource-control gap, not semantic credit. Public C03 and this
+task's authorization remain unchanged.

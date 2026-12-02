@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`, target profile
+Implement JS-C05 version 0.2.0 from Design `349286d96ae679030752564401c1cdec32d37701`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -171,3 +171,20 @@ Preserve the completed original Int32 Math.Min body and affected Read evidence a
 
 This appends research evidence and existing-owner obligations only. Public
 declarations, task status, dependency edges and product authorization are unchanged.
+
+## Profile29 target capability and numeric boundaries
+
+The pure-JS target now declares software Vector width 16 bytes, hardware
+acceleration false and native integers 64 bits. Exact Count and hardware getter
+platform leaves implement that target contract; they do not report the CLR
+host's capability or establish SIMD execution. Default-CLR observations actually
+show 32 bytes/hardware-true and remain calibration. The hardware-disabled CLR
+actually shows 16 bytes/hardware-false and supplies the matching oracle.
+
+The twelve supported primitive element types retain their exact widths; Boolean,
+Char and the other tested unsupported legal arguments do not become vector
+operands merely because scalar sizes exist. Original support getters remain
+managed algorithms. General arithmetic, conversions, Half/Int128 behavior and
+checked floating-to-integral conversion keep their independent boundaries.
+Continue common mechanisms without translating high-level Vector/Math methods
+individually or increasing the retained source-generation count.

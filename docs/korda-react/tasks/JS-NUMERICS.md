@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `636d5362d2fed9115bfdeaa26d9c61be4d21f23c`,
+Implement JS-C01/03/05 version 0.2.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -310,3 +310,21 @@ vector-size/supported-element/target-representation contract and ordinary
 semantic gate. Checked floating conversion, floating hash and other unaccepted
 primitive domains retain their existing boundaries. Product state and authority
 are unchanged.
+
+## Profile29 explicit software-vector size
+
+Use the declared 16-byte software-vector, hardware-false, native64 policy for
+Count. The exact supported set is Byte, SByte, Int16, UInt16, Int32, UInt32,
+Int64, UInt64, NativeInt, NativeUInt, Single and Double. Ten legal unsupported
+arguments, including Boolean, Char, Half, Int128, UInt128, Decimal and reference
+types, retain IsSupported false and Count's modeled NotSupportedException.
+Do not manufacture a struct constraint absent from the original Vector<T> binder.
+
+All 22 cases and 462 Int32 observations pass per final output. Original
+Vector<T>.IsSupported and Scalar<T>.IsSupported are generated managed bodies;
+Count/HW are exact platform leaves. Width metadata does not establish vector
+storage, arbitrary sizeof or hardware acceleration. The unchanged-root frontier
+is now Unsafe.SkipInit in original Vector<T>.get_Indices. Keep owned storage,
+controlled views, original software loops and later generic numeric conversions
+as shared unresolved mechanisms. Existing checked-conversion and hash boundaries
+remain unchanged.
