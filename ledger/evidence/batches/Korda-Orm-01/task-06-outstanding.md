@@ -18,6 +18,10 @@ All 317 D04 and D05 declarations passed the exact-package source and four-engine
 
 D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
 
+## SQL/JSON constructor and model source coverage
+
+The joined topic admits 10,732 of 11,832 pinned declarations. Its newest 125 source entries cover document constructors, aggregates and option models. The installed four-provider package also exercised the other 26 E13 entries. Seventeen still depend on the general SQL/JSON option cells. Two predicate accessors and seven RETURNING models still need precise receiver routing before admission. Full-product integration and the complete normal SDK run remain pending. [Source and package evidence](precompile-binding-work.md#json-constructor-aggregate-and-policy-model-declarations)
+
 ## Direct JSON and JSONB operator sources
 
 The later combined topic has 10,607 of 11,832 source declarations. Its 9,181 primary entries and 1,426 verified aliases leave 1,225 declarations. All 11,118 public SQL CLR identities resolve. The 10,555-source archive passed four physical engines. The subsequent 52 WITH declarations, the SQLite Boolean outcome work and the strict Schema write check are together on the branch being verified by the normal package pipeline. Product integration is pending. [Combined candidate](https://github.com/IzuSharp/Korda/commit/433b77747fb6421fcfe6196dc6871e97abd1a77e) · [Combined physical evidence](precompile-binding-work.md#direct-json-and-jsonb-operators)
