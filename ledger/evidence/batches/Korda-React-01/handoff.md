@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.43**, 2026-12-01 (America/Los_Angeles). The user accepted official
+Revision **3.44**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -164,22 +164,45 @@ separate campaign's 233. Original ArrayPipeline/Aggregate is still unadmitted.
 `checks/resource-v16-source` preserves source and deployed tools for this accepted
 revision, including cached-runtime-template.mjs SHA-256
 `c6082c58ce82272d5c7b9ebdb2b792b8f7f15a9f2a523012de4d7948b8f1fac1`.
-New v17 working source changes invalidate old proof/tool combinations. The public
-managed-reference amendment now fixes refslot/referent, readonly/scoped, origin
-and lifetime, exceptional writeback and InlineArray copy obligations. Producer,
-Verifier and Runtime owners are implementing these in the same retained compiler.
-`checks/span-stage` has eight ordinary roots and 26 actual CLR observations only;
-no Korda execution credit yet. Prepare real illegal IL and rehashed semantic
-escape/readonly/layout controls, complete that gate, restore actual Aggregate,
-and repeat the whole physical source inventory toward 1,000. Historical ref
-node conventions are reusable; unavailable earlier raw implementation files must
-not be described as directly integrated. Product authority and all 75 task
-states remain unchanged. Do not repeat sufficient old gates or return to
-per-method porting.
+New source changes invalidate old proof/tool combinations. Managed borrows now
+pass through the same compiler in v17: `checks/span-stage` round004 has 26/26
+observations per JS output, 41 generated/invoked MethodDefs and 75 contexts, with
+zero LINQ-source credit. Canonical SHA-256:
+`555bcec36c1b60b7399cecbfbda8558dbdb026d12af2fa3e513cf970671508d6`;
+JS summary:
+`748e599e552aa60c2272ebbfd57014ff77b5af53c898c569bcf36c89b149b5ca`.
+The 94-file checkpoint `checks/accepted-borrow-v17-source/manifest.json` has SHA-256
+`c68ffd7490256c4f1a4f176cc7702c4328b2ef9bfe508b572c08cd47ee7cea5e`.
+It preserves exact sources/deployed tools, not a second compiler or full SDK.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e0d76d90fabbd4961c8601183e6d26c5714f2c35`, tree
-`233128e9c723451a3367094fc97c09d88033b74c`. The graph and all 75 packets
+`checks/borrow-negative-stage` producer-controls002 has seven safe admissions and
+15 original-IL refusals. Verifier-controls002 admits the same seven safe controls;
+the 15 Producer refusals do not acquire independent-Verifier credit. C03-negatives002
+rejects all eight rehashed controls. Earlier negatives001 wrongly admitted two
+missing ordinary indirect-read exception dependencies; both were fixed before
+final Span round004. Original-IL cases cover readonly/scoped, local/byvalue-cell
+escape, exceptional/forwarded writeback, uninitialized slots, boxing, readonly
+fields and all-target virtual writeback joins. No invalid target body executes.
+The ref-readonly-field controls are admission evidence, not JS field-emission
+acceptance. Historical node conventions remain reusable; absent old raw source
+must not be described as literally copied.
+
+The unchanged full LINQ composition's actual round006 gets beyond Span and stops
+at exact CoreLib Unsafe.As<T>(object). It has no 780-case generated execution
+credit. `checks/inline-array-stage` has eight roots and 23/23 CLR-only observations;
+actual original IL requires precise byref As, AsRef and a discarded ldind.u1/pop
+probe. Profile18 is being integrated by the three existing owners: per-origin
+access/scoped transforms, Ref ABI binding separate from write rights, all-pointee
+write summaries and guarded real InlineArray/reference relations. Original
+CreateSpan/ReadOnlySpan constructors and algorithms remain imported. Root owns
+protocol/fixtures/gates; do not mix v17 proofs with working v18 tools. Complete
+these actual gates, join necessary prior fixed-64-bit native semantics, and repeat
+the full original inventory toward 1,000. Product authority and all 75 task states
+are unchanged; do not repeat sufficient old tests or return to per-method porting.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react/platform-bcl-integration-round4.md),
+commit `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`, tree
+`63cf0a44a53d79ea0c0e2c7485a87064d7775ee9`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility handoff, revision 3.39

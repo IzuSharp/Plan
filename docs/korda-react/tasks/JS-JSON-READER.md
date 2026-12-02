@@ -1,6 +1,6 @@
 # JS-JSON-READER — Incremental UTF-8 JSON token and checkpoint algorithms
 
-Design baseline: [e0d76d90fabbd4961c8601183e6d26c5714f2c35](https://github.com/IzuSharp/Korda-Design/tree/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [0d1c8a51c164ba0b81d386a0f57a2740577cce1d](https://github.com/IzuSharp/Korda-Design/tree/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only, with Browser and Node capabilities tested separately.

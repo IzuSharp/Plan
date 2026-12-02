@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.43**, 2026-12-01 (America/Los_Angeles). The user has accepted the
+Revision **3.44**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -111,18 +111,29 @@ canonical identity/relation-string caching fixes repeated construction overhead
 without changing assignability rules or source algorithms. No performance or
 all-body execution claim follows.
 
-The third composition root remains blocked by the original Aggregate body's
-ReadOnlySpan local. Integrate the public managed-reference amendment in the
-existing importer, independent verifier and runtime: refslot rebinding versus
-referent stores, exact readonly/scoped metadata, finite origin/rights analysis,
-return and ref/out/receiver writeback summaries including exceptional exits,
-and actual InlineArray N-element copying. The ordinary eight-root Span fixture
-has 26/26 CLR-only observations; JS admission and escape/readonly/layout negative
-gates remain pending. Revision 17 changes the component profile/proof, not public
-C03 0.2. Reuse the existing location/copy/CFG mechanisms; do not claim literal
-reuse of unavailable historical prototype files. Then rerun the full original
-source inventory. Constrained/static-abstract calls, native-width/layout cases
-and remaining first failures require their actual common-mechanism gates.
+The original Span bodies now pass the retained chain in component transport/proof
+17 (public C03 0.2). Eight ordinary roots match 26/26 CLR observations in each JS
+format; all 41 generated MethodDefs execute in 75 closed contexts. The fixture
+covers cross-DLL references, readonly live views, actual overlap, struct copies
+with shared references, empty/null windows, bounds and covariance. This adds zero
+LINQ-source MethodDef credit. Seven safe original-IL controls pass both Producer
+and independent Verifier; fifteen illegal controls are Producer refusals only.
+Eight rehashed C03 controls reject independently. An earlier run wrongly admitted
+two missing-exception-dependency mutations; both were repaired and the positive
+chain regenerated. Preserve that failure and the exact v17 source checkpoint.
+
+The unchanged full LINQ composition's next actual attempt (round 006) now stops
+at CoreLib's object-reference Unsafe.As<T>(object), not the former Span-local gate.
+No 780-case JS acceptance is claimed. The eight-root InlineArray fixture has
+23/23 CLR observations only and exposes exact byref As, AsRef and discarded read
+probe contracts in ordinary generated IL. Integrate these finite generic seams
+in profile18: separate Ref ABI binding from actual write permission, preserve
+per-origin scoped/access transforms, verify all scalar/exceptional/virtual write
+requirements, and guard the same-type/real-InlineArray element relation for open
+generics. Keep original Span constructors and LINQ algorithms. General native
+integers still require the proven fixed-64-bit contract to be joined to this
+component Runtime. Complete actual gates, then rerun the full original source
+inventory. No new pass count follows from a design or first-failure count.
 
 Use explicit BodyRoots to admit exact original open-generic or instance library
 definitions without fabricating executable entries or closed contexts. Three
@@ -140,9 +151,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e0d76d90fabbd4961c8601183e6d26c5714f2c35`, tree
-`233128e9c723451a3367094fc97c09d88033b74c`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react/platform-bcl-integration-round4.md),
+commit `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`, tree
+`63cf0a44a53d79ea0c0e2c7485a87064d7775ee9`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

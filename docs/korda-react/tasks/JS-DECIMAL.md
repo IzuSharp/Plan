@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `e0d76d90fabbd4961c8601183e6d26c5714f2c35`,
+Implement JS-C05 version 0.2.0 from Design `0d1c8a51c164ba0b81d386a0f57a2740577cce1d`,
 `runtime-semantics.md` Decimal section, B03/B04 in `csharp-target-profile.md`,
 `dotnet-sources.md` DS-15 and `semantic-validation.md` SV-05. Use BigInt-backed
 96-bit coefficient, scale and sign with .NET rounding/overflow policy. Do not

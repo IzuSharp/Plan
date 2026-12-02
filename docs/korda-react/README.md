@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at e0d76d90fabbd4961c8601183e6d26c5714f2c35](https://github.com/IzuSharp/Korda-Design/tree/e0d76d90fabbd4961c8601183e6d26c5714f2c35/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 0d1c8a51c164ba0b81d386a0f57a2740577cce1d](https://github.com/IzuSharp/Korda-Design/tree/0d1c8a51c164ba0b81d386a0f57a2740577cce1d/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -28,9 +28,10 @@ AppContext now pass 28/28 and 19/19 observations per output. Exact invariant
 resource adaptation preserves original managed wrappers, and the subsequent
 ordinary LINQ composition passes 520/520 per output: 126 official source bodies
 generated, 32 invoked. Method unions, executions, contexts and resource entries
-remain separate. The public borrow contract now guides actual Span, refslot and
-InlineArray integration into the same compiler; generated acceptance is pending.
-After this gate,
+remain separate. Original Span bodies now pass 26/26 per output through the same
+compiler, with all 41 generated methods invoked and independent semantic
+controls. InlineArray and exact generic reference adaptation remain the next
+integrated gate; their CLR oracles are not generated-execution credit. Then
 continue the remaining research questions. The former feasibility stop is
 historical; it does not block this explicitly authorized research continuation.
 The 75 task states and product implementation authorization flags are unchanged.
