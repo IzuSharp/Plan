@@ -97,6 +97,48 @@ The files with the most pending declarations are `DSL.java` (2,142), `QOM.java` 
 
 The next N01 batch starts with 616 fixed BETWEEN and upper-end declarations across degrees 1–22. The 29 variable or generic-end entries require separate receiver proofs. N01 also has 345 row/subquery comparison declarations, 299 quantified declarations and 230 membership declarations. Separate scalar and DDL tranches can proceed on the indexed scopes above. A batch records the original signature, CLR documentation ID, selected operation, applicable profiles, ordinary result or diagnostic, compiled result and archive evidence before changing its disposition. The combined product topic continues through a PR targeting `korda-orm`.
 
+## Per-family source queues for atoms, DDL, mutations and queries
+
+The 33 families below cover 5,938 pending source declarations at [the 1,826-declaration review cutoff](https://github.com/IzuSharp/Korda/pull/281). Each source belongs to one family and file. “CLR IDs” counts the distinct mapped C# documentation identities within that family. “Shared group” counts source declarations with the same SQL operation and complete set of mapped CLR identities as another declaration in the family. For any proposed alias, inspect the exact pinned Java implementation and verify the target, receiver, operand order and behavior. A shared group alone leaves each member pending. “Route gaps” counts declarations with a missing operation route or a missing or unfinished profile cell.
+
+| Family | Sources | CLR IDs | Shared group | Route gaps | Largest pinned source files | Checks before admission |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| A00 | 78 | 64 | 17 | 0 | `QOM.java` (78) | QOM argument position, operator reconstruction and duplicate children. |
+| A01 | 473 | 482 | 26 | 13 | `DataType.java` (125), `DSL.java` (97) | Quoted identifiers, projected field position and exact SQL type or alias. |
+| A02 | 153 | 129 | 118 | 0 | `DSL.java` (145), `Param.java` (8) | Literal, captured value, named parameter and SQL NULL, including copied inputs. |
+| A03 | 57 | 44 | 24 | 0 | `ResultQuery.java` (25), `DSL.java` (14) | CAST versus result coercion, failed conversions and declared wire type. |
+| A04 | 72 | 66 | 29 | 0 | `Condition.java` (31), `DSL.java` (22) | Predicate identity, SQL three-valued logic and short-circuit side effects. |
+| A05 | 139 | 116 | 54 | 12 | `Field.java` (86), `QOM.java` (28) | Order, null-safe comparisons, ANY/ALL and scalar or row receiver selection. |
+| A06 | 169 | 77 | 108 | 0 | `QOM.java` (108), `Field.java` (58) | Case-sensitive and insensitive patterns, literal escapes, binary input and NULL. |
+| A07 | 140 | 165 | 48 | 0 | `DSL.java` (56), `QOM.java` (30) | Selected CASE branch, mixed conversion, empty inputs and result nullability. |
+| D01 | 373 | 298 | 142 | 0 | `AlterTableStep.java` (103), `DSLContext.java` (68) | Table and column metadata before and after ALTER, defaults and constraint names. |
+| D02 | 110 | 46 | 76 | 0 | `DSLContext.java` (36), `DSL.java` (36) | Database or schema identity after create, rename and drop on the matching profile. |
+| D03 | 214 | 144 | 94 | 0 | `QOM.java` (72), `DSLContext.java` (44) | Domain type, validated CHECK constraint, errors and retained identities. |
+| D04 | 119 | 86 | 59 | 0 | `QOM.java` (32), `DSL.java` (29) | Physical index columns, order, uniqueness and predicate-specific rejection. |
+| D05 | 198 | 148 | 145 | 0 | `DSLContext.java` (80), `DSL.java` (71) | View definition, mapped column order, replacement and actual selected rows. |
+| D06 | 130 | 116 | 38 | 0 | `QOM.java` (56), `AlterSequenceFlagsStep.java` (18) | Sequence start, increment, restart, stored state and captured bound order. |
+| D07 | 346 | 135 | 180 | 121 | `DSL.java` (80), `ConstraintTypeStep.java` (79) | Ordered constraint keys, references and actions, successful enforcement and exact rejection. |
+| D08 | 49 | 36 | 26 | 0 | `QOM.java` (18), `DSL.java` (13) | Stored comments and observable target object on each supported profile. |
+| D09 | 56 | 38 | 22 | 0 | `QOM.java` (20), `DSL.java` (14) | Actual grantee, privilege and grant option before grant and after revoke. |
+| M01 | 445 | 426 | 107 | 5 | `InsertSetStep.java` (37), `QOM.java` (29) | Inserted values and count for field maps, rows, defaults and source queries. |
+| M02 | 174 | 134 | 113 | 1 | `UpdateQuery.java` (59), `UpdateSetFirstStep.java` (46) | Updated rows and count for selected assignment, predicate and limit. |
+| M03 | 76 | 77 | 23 | 1 | `DeleteConditionStep.java` (20), `QOM.java` (15) | Deleted keys and count, including empty selection and bounded mutation. |
+| M04 | 440 | 317 | 182 | 8 | `MergeNotMatchedStep.java` (46), `QOM.java` (31) | Matched and unmatched MERGE branches, key selection and resulting table state. |
+| M05 | 107 | 48 | 18 | 0 | `DeleteReturningStep.java` (27), `InsertReturningStep.java` (27) | Returned rows, old/new images, column ordering and one mutation per source statement. |
+| M06 | 9 | 7 | 4 | 0 | `Queries.java` (5), `DSLContext.java` (2) | Statement order, transaction rollback and transport rejection on unsupported profiles. |
+| Q01 | 270 | 215 | 148 | 0 | `DSLContext.java` (60), `DSL.java` (58) | Projection shape, duplicate or distinct results, optional filters and target record. |
+| Q02 | 372 | 290 | 167 | 93 | `Table.java` (115), `SelectJoinStep.java` (111) | Matched and unmatched joins, nullable sides, aliases, correlations and relation scope. |
+| Q03 | 135 | 143 | 10 | 24 | `DSL.java` (51), `Table.java` (42) | Table-function row type, named columns, actual cardinality and driver codec. |
+| Q04 | 66 | 35 | 39 | 0 | `SelectCorrelatedSubqueryStep.java` (65), `DSL.java` (1) | Correlated scalar, quantified or record results for empty and NULL-producing subqueries. |
+| Q05 | 524 | 425 | 214 | 0 | `WithStep.java` (163), `DSLContext.java` (108) | Physical CTE column identity, named recursion, materialization and writable effects. |
+| Q06 | 20 | 20 | 2 | 0 | `DSL.java` (9), `Select.java` (4) | Grouping keys and indicator masks, empty input and returned aggregate rows. |
+| Q07 | 147 | 36 | 127 | 110 | `DSL.java` (35), `WindowRowsStep.java` (30) | Window partitions, ordered frame endpoints, captured offset and peer exclusion. |
+| Q08 | 18 | 9 | 18 | 0 | `Select.java` (9), `SelectUnionStep.java` (9) | Row multiplicity under set operators and each ALL variant. |
+| Q09 | 231 | 147 | 104 | 0 | `SelectOrderByStep.java` (25), `SelectQuery.java` (17) | Returned order, null placement, pagination boundaries and stable seek values. |
+| Q10 | 28 | 16 | 18 | 0 | `SelectQuery.java` (16), `SelectForUpdateStep.java` (6) | Held locks across two sessions, profile rejections and view write restrictions. |
+
+The complete file lists, source signatures, CLR identities and route-gap messages are reproducible from `python3 eng/orm/catalog/verify.py --require-all-bindings --pending-sources /tmp/korda-pending-sources.json` on the linked cutoff. Filter its `Declarations` by `Family` and `File` before splitting a family between workers. Allocate shared CLR implementations to a single worker and verify each distinct pinned source in the group. Record observable results for ordinary and compiled calls and explicit profile errors where support is unavailable.
+
 ## Complete public SQL method identity inventory
 
 The cumulative source at `779edd92` binds all 11,118 public SQL CLR identities, including 261 identities owned by multiple operations. The exact missing-signature report is empty. The 11,163 published bindings also include compiler and execution contracts outside the public SQL denominator. The preceding 11,110-signature source passed the pinned javac audit against jOOQ 3.21.10 at `3c58109e`, comparing 15,326 full signatures, 784 public top-level declarations, 433 QOM interfaces, 505 renderer files and 198 no-type files. The Coverage regression deliberately removes a scalar and a single degree-two RETURNING binding and verifies the three missing insert, update and delete operations for that shared method. [Cumulative source](https://github.com/IzuSharp/Korda/commit/779edd925ffc68fbb6b2ac54389571323206b06e) · [Missing and damaged binding test](https://github.com/IzuSharp/Korda/commit/89e38828)
