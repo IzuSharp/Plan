@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.51**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.52**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -844,6 +844,162 @@ neither implementation. Old private live-byte-view implementation bytes have
 not been recovered by this work; formal prior relationships inform the new
 shared mechanism, and current acceptance derives from the new original-PE gates.
 
+### Profile32: original managed SizeOf, finite layouts and the next whole-root boundary
+
+This continuation completes the bounded generic-size work proposed by the
+Profile31 record above. Retain original Unsafe.SizeOf<T>06008265 as a managed
+body with raw signature 10010008 and IL fe1c2d00001b2a: sizeof !!0; ret. Its
+method formal is ordinal zero, flags32, with no constraints. The original
+TypeSpec operand is MVAR0. The common C03 size expression has no value operand,
+returns Int32 Value in Unchecked mode and has no effects. The independent
+Verifier validates the original operand and physical layout dependencies at
+their original sites, including actual closed generic substitutions. The shared
+runtime resolves those descriptors; no platform SizeOf role, bodyless declaration
+or replacement managed algorithm is introduced.
+
+Fourteen scalar widths, eight enum underlying types, six reference categories
+and all twelve supported software Vector<T> scalar arguments form forty positive
+domains. Reference categories are Object, String, ordinary class, interface,
+delegate and array; each reports an eight-byte reference slot, without measuring
+instance fields or initializing the referenced type. Target native integers
+are eight bytes and exact software Vector<T> is sixteen bytes. Enum size comes
+from its actual integral value__ signature. General structs, InlineArray,
+Nullable<T>, ref-like layouts, unsupported Vector<T>, raw pointer/byref/void
+descriptors and arbitrary field sums receive no new layout support. A one-byte
+Boolean size is not permission for Boolean byte reinterpretation; neither enum
+size nor reference-slot size creates a byte codec.
+
+The primary fixture freezes all expected records before its two wrapped Roslyn
+compilations and CLR calibration. Its source and both DLLs are unchanged across
+the two actual positive attempts. The initial gate001 stops Producer at the old
+blanket Unsafe admission guard, with no Verifier, Consumer or target. Gate002
+admits only the exact original managed SizeOf entry after the guard repair.
+The previously saved CLR records are reused without recompilation or calibration.
+Their host explicitly sets DOTNET_EnableHWIntrinsic=0 and records the software
+Vector width/capability. Ordinary code remains in two separate assemblies and
+uses actual allows-ref-struct wrappers, exact type- and method-owned ordinal-zero
+binders, repeated calls and the complete original call graph.
+
+| Actual Profile32 gate, each output | Cases or calls | Complete Int32 observations | Generated / invoked bodies | Closed contexts |
+| --- | --- | ---: | ---: | ---: |
+| Positive, forty domains plus concrete case | 41 cases | 630 | 10 / 10 | 321 |
+| Unsupported finite-layout boundary | 6 refusing Probe + 6 returning Observe calls | 30 | 4 / 4 | 14 |
+| Affected primitive owned views | 38 cases | Original full records | 38 / 38 | 88 |
+| Affected Vector queries | 22 cases | Original full records | 9 / 9 | 135 |
+| Affected Vector storage | 14 cases | Original full records | 136 / 52 | 316 |
+
+The positive original SizeOf body runs 571 times in forty exact closed contexts
+per output, with zero Runtime SizeOf leaf calls. All 630 integers match the
+prewritten expectations and CLR, including the sole strict class initializer
+sentinel: size leaves Calls at zero, explicit Touch returns 73 and sets Calls
+to one, and repeated Touch/later size queries preserve one. The concrete
+Vector<int> sizeof at IL13 is real. All eight concrete enum sizeof expressions
+are folded constants, while their generic SizeOf calls remain real original IL.
+Do not turn those constants into claimed enum sizeof opcodes.
+
+Independent artifact auditing reconstructs the physical metadata and all 72
+ordinary fixture call sites. It joins 71 selected sites to C03 and preserves
+the one unselected StrictReference default-constructor Object.ctor call.
+All sixteen original SizeOf call sites have their exact generic binders and
+dependencies. The concrete Vector IL13 carries TypeShape and both original
+UInt64 field Signature edges at that site. The concrete method's EByte generic
+call at IL61 carries the actual enum TypeShape and value__ Signature; that field
+is physically 04000003. The nine selected ordinary managed bodies plus original
+SizeOf yield ten generated and invoked bodies, while runtime delegate declarations
+and the unselected ordinary constructor retain their separate identities. Both
+output modules, all observations, actual invocation census and frame/EH cleanup
+are checked without executing a target again.
+
+Four canonical semantic controls run four canonicalizers and four independent
+Verifiers after dependency/catalog rehashing. Their actual rejection rules are
+VALUE_SIZEOF_PHYSICAL_OPERAND for another owner's formal operand,
+PHYSICAL_GENERIC_PARAMETER for deleted flags32, MISSING_DEPENDENCY for removed
+enum storage Signature, and SIZEOF_LAYOUT_SITE_DEPENDENCY for moving a concrete
+Vector field edge to method-header origin. There are zero negative publications,
+Producer invocations, CLR runs or target executions in that control set.
+The three affected gates perform fresh final002 pipeline runs totaling 74 cases
+per output against their frozen original CLR observations. The positive,
+regression, semantic-control and Runtime-domain counts remain separate.
+
+The unsupported fixture contains six valid ordinary C# domains: sequential
+struct, InlineArray(4), Nullable<int>, ref struct with an Int32 field,
+Vector<bool> and Vector<char>. Its exact managed calls pass Producer, Verifier
+and Consumer; the six executions in each output then refuse with the exact
+non-ManagedError SIZEOF_CLOSED_LAYOUT_PROFILE. They are not CLR-invalid programs
+or modeled CLR exceptions. No CLR size-oracle process runs for this gate.
+One fresh Runtime per output executes Probe then Observe for inputs 0 through 5.
+Before SizeOf, the managed wrapper increments Attempts, records LastInput and
+sets Phase to 10 + input. All subsequent observations are exactly
+[input, 10 + input, input + 1, 0, input]: the Phase99 continuation never runs and
+Completed remains zero. Both original SizeOf and the cross-DLL wrapper run six
+times in six actual closed contexts. The four generated bodies are invoked in
+fourteen total contexts, Runtime leaf calls are zero, and each refusal and
+following observation closes frame/EH state. The host calls only independently
+admitted generated roots after checking proof, tools, PEs and module pins.
+
+Preserve both audit-reader corrections independently of target results. The
+first positive Python reader assumed the wrong EByte value__ FieldDef; the
+corrected reader derives its identity from raw metadata. The first unsupported
+reader contained an unmatched Python bracket; only that reader was corrected.
+Both failed attempts and successful audit artifacts are retained, with no
+recompilation, CLR/JS rerun, altered expectations or acceptance credit from a
+reader failure. The unsupported artifact audit also checks original managed
+pre-query stores, the six actual closed binders and the entire thirty-integer
+state trace against the prewritten record.
+
+Accepted32 freezes 142 source/tool files byte-identical to final deployed002 and
+21 explicit evidence pins. The checkpoint copy performs zero compiler or target
+execution. Its actual bounded acceptance derives from the gates and independent
+audits above. Profile32 adds no product authorization, task, dependency edge,
+general layout capability or complete LINQ/source-closure acceptance. Plan 3.52
+binds the graph and every task to the published Profile32 Design revision,
+preserving all 75 task identities, states, dependencies and authorization.
+
+The final whole-root attempt executes the same original request path and bytes,
+retaining 1,084 roots, 184 PEs, five families and 834 distinct frozen pins.
+Producer exits 2 after 30.741 seconds at MANAGED_MEMORY /
+BORROW_INTRINSIC_BOUNDARY. The full physical chain is
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL83 ->
+Unsafe.BitCast0600826e. Category, code and this full chain agree with the first
+Profile32 whole attempt, so sameSemanticFrontier is true; diagnostic text need
+not be byte-identical after source-line changes. There is no Verifier, Consumer,
+combined publication or target. Campaign014/profile23 remains the last complete
+partitioned source batch with 1,078 eligible MethodDefs. Keep all original
+branches and earlier failure evidence; software hardware-false does not prune
+the static closure.
+
+The next BitCast investigation must preserve its real 66-byte managed fallback:
+two sizeof instructions, type IsValueType checks, the original throw branch and
+As/ReadUnaligned operations. The inherited guard's placeholder wording is not a
+description of this physical body. Its original algorithm is not yet supported
+and no BitCast acceptance is claimed. Continue shared type/layout mechanisms
+from the exact frozen input without inventing a per-method replacement.
+
+Exact paths relative to the research root:
+
+| Evidence | Path | SHA-256 |
+| --- | --- | --- |
+| Accepted source/tools | `checks/accepted-generic-sizeof-v32-source/manifest.json` | `09fae76e6cfae842a73ed9bd94b83f66aa49f468cec8f4f3f169c289bb1ff459` |
+| Preserved initial admission refusal | `checks/generic-sizeof-stage/positive/gate-001/result.json` | `af08490c75deca731bf9855af319dbbf62cb6c75fe27bcda1b61b646a6fd3f10` |
+| Positive gate | `checks/generic-sizeof-stage/positive/gate-002/result.json` | `2fdc09f0f9426e9b1b58bca85dc3e78346050d9deabe23858e3df9f5c11cb099` |
+| Independent positive artifact audit | `checks/generic-sizeof-stage/fixture/artifact-audit-positive-002.json` | `ee27167e3ba7d7a9385931576f2dcb7129a6c8b6949e2038369489c102fa1734` |
+| Four rehashed semantic controls | `checks/generic-sizeof-stage/negatives-001/result.json` | `e6000eb65359a99fa6adfb0b121cb31830efe3f9bc50e7633bff617b9031622c` |
+| Three affected regression gates | `checks/generic-sizeof-stage/affected-run-001/result.json` | `1df8cf0aaa0238c8783f9ab95bc3a2d25ed669a2b522d9d09ad01a18a153468f` |
+| Unsupported Runtime-domain gate | `checks/generic-sizeof-stage/unsupported/gate-001/result.json` | `b10b7acc2e7044670e72edc29e5cadc27c68aae82043cae4bd0c030e07e3fd3c` |
+| Unsupported actual Runtime outcomes | `checks/generic-sizeof-stage/unsupported/gate-001/js/result.json` | `8bc572e6ddc4cd753bcf4bd32b761696d5d22b1491a422d3685f94a730c4e65f` |
+| Independent unsupported artifact audit | `checks/generic-sizeof-stage/fixture/artifact-audit-unsupported-001.json` | `b6d9316203dbcd07218dc4156e23f204385db4018d1c1ee67b94c39cc604d248` |
+| Final whole-root retry | `checks/static-abstract-stage/whole-source-closure/profile32-retry-final-002/result.json` | `233010d1ef494e9c31659a2d4485fdbfac98db2f19988b2c59ca567dbe9f4b27` |
+| Final original BitCast refusal | `checks/static-abstract-stage/whole-source-closure/profile32-retry-final-002/producer-002/producer-failure.json` | `90fe2031f821fa3b3426a0837f7aad2cb4b9eaf26005bfebebba6343bd891727` |
+
+The final whole run uses the original
+checks/static-abstract-stage/whole-source-closure/profile32-retry/request-002.json
+at SHA-256 2d5cf61bf62c3fb67b8f0c2ce03023433335cf294109c2b5a13c3d9a25ead568.
+Its retained copy is byte-identical. Reuse the frozen ordinary input, independent
+expectations, original CLR records and both output formats; do not replace the
+whole request with the bounded positive fixture. The 3.51 recovery increment
+described below predates this work and supplies neither accepted32 nor its gates.
+
 ### Remaining common mechanisms and retained evidence
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -1080,15 +1236,41 @@ target execution. All 84 formal-document pins bind the published Design/Plan
 3.50 heads. This increment predates Profile31; recover its new byte-view sources
 and results from the subsequent increment, never by relabelling the prior one.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react/platform-bcl-integration-round4.md),
-commit `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`, tree
-`e3529816a99db04560d70ba386e72e6beed754f5`. The graph and all 75 packets
+Evidence increment `Korda_IntegratedCompiler_Evidence_3_51.zip` is complete and
+saved: 17,140,215 bytes, SHA-256
+`758c989b3b7c10ae719c2ea7e093e3c60192cc055325d821986ebf6983dca5dd`;
+its manifest SHA-256 is
+`7bb1f00e0eb2922a2d09fae54a148b7bf05eb8b6801c290fb5a7e7cedb9c77b9`.
+It preserves the accepted31 snapshot, live-byte-view and software Vector inputs,
+complete observations, permission/semantic/Runtime boundaries, replay joins and
+actual whole-root failure. Its 1,601 logical files contain 569 new payloads over
+the pinned 3.50 direct base and five older transitive bases. Actual reconstruction
+hash-matches all 140 accepted31 snapshot files plus sixteen shared Contracts
+sources, 156 files total, without compiler or target execution. All supplied
+new payloads are verified. Inherited profile28 intermediate-binary gaps remain
+explicit; accepted31 has no missing required byte. Formal documents are pinned
+Git revisions. This archive predates Profile32 and must not be relabeled as its
+source or acceptance recovery.
+
+Published 3.51 Design commit 3340d73223d7f5fb84cf463fc0b0090be0bd8a59 has successful
+Documentation CI #104, run 46957493458. Published Plan commit
+0b8b2ee998337e02e5eee8bcaf7d477f3ba198a0, tree
+67e826677c228f28bc068d835c7dbe5e81b43435, has successful
+[Document CI #595, run 46959043685](https://github.com/IzuSharp/Plan/actions/runs/46959043685).
+These are separate exact-head remote results preserved with the 3.51 delivery;
+neither establishes CI or publication for the subsequent 3.52 Plan revision.
+Design PR25 and Plan PR42 were open and unmerged at that recorded checkpoint. Document CI and
+research compiler/runtime acceptance remain separate.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react/platform-bcl-integration-round4.md),
+commit `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, tree
+`2b0cd2e14bae290b5903aa88af86d89669a49a49`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 Design PR25 is open and unmerged at this published commit. The equivalent local
-test commit 62badfb283228a9720416cc4a940dd32a2dc3398 has the same tree; its normal
-diff-selected Design CI routed zero checks and exited 0. Remote
-[Documentation CI #104, run 46957493458](https://github.com/IzuSharp/Korda-Design/actions/runs/46957493458)
-completed successfully for the exact published 3340d732 head. This Design run
+Design test commit has the same tree; its normal diff-selected document CI
+routed zero checks and exited 0 in 0.127 seconds. Remote
+[Documentation CI #105, run 46965737744](https://github.com/IzuSharp/Korda-Design/actions/runs/46965737744)
+completed successfully for this exact published e548e951 head. This Design run
 does not establish Plan CI: check Plan against its own exact published head.
 Research compiler evidence remains separate from document CI.
 

@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [3340d73223d7f5fb84cf463fc0b0090be0bd8a59](https://github.com/IzuSharp/Korda-Design/tree/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [e548e95104b33f670cf9cb7242e44a47b1fc0c0f](https://github.com/IzuSharp/Korda-Design/tree/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -385,3 +385,30 @@ replays check byte-identical canonical inputs and 741 pins before reusing actual
 Preserve the generic-size whole-root failure, pure reader/driver failures and
 all source snapshots. No branch coverage, NaN arithmetic payload parity, full
 Vector/LINQ acceptance or campaign014 source-count increase is established.
+
+## Profile32 full records and distinct size-domain evidence
+
+Count the positive gate as 41 cases / 630 complete integers, 10 generated and
+invoked managed bodies / 321 contexts per output. Original SizeOf runs 571 times
+in forty actual closed contexts and has zero Runtime-leaf calls. Audit all 72
+original fixture call sites as 71 selected plus one unselected constructor site;
+retain actual Vector sizeof IL13, folded concrete enum constants, exact generic
+binders/storage dependencies and the strict class initializer's zero-to-one
+sequence. Both generated outputs match prewritten expectations and frozen CLR.
+
+Four actual rehashed controls reject in four Verifier attempts with no invalid
+publication/target. Three affected gates pass 74 cases per output without new
+CLR calibration. A separate unsupported-domain gate has six legal domains,
+twelve Probe/Observe calls, six exact Runtime refusals, six managed returns and
+thirty integers per output; four bodies execute in fourteen contexts, original
+SizeOf runs six times and no Runtime leaf executes. It has no CLR size oracle,
+semantic-control credit or Producer-permission credit.
+
+Preserve the initial blanket Unsafe Producer refusal, exact original-entry
+repair and two corrected pure-Python audit failures; none is a target rerun.
+Accepted32 freezes 142 deployed002-identical files and 21 evidence pins. The
+final whole-root002 retry preserves 834 pins and the same original request,
+then stops at BitCast after 30.741 seconds with no later stage. The saved 3.51
+archive restores all 156 accepted31/Contracts files and has separate successful
+Design/Plan remote CI; it predates Profile32. Refer to the handoff for exact
+hashes and preserve all task states, dependencies and product authority.

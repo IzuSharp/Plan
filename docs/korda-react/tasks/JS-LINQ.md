@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement Design **0.4.0 candidate contracts**, publication pin `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -349,3 +349,23 @@ Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL20. No Verifier,
 Consumer, combined publication or target follows. Generic size/storage is the
 next shared research contract; preserve this actual failure and all prior ones.
 No full Vector arithmetic, complete LINQ or product implementation authority follows.
+
+## Profile32 unchanged-root BitCast frontier
+
+The finite shared size operation imports original Unsafe.SizeOf<T> as a managed
+body and advances the prior generic-size frontier. Its 41-case ordinary gate
+and six separate Runtime-domain boundaries do not establish a complete LINQ
+publication. Keep the full original request, dependency closure and all
+hardware-disabled branches; campaign014/profile23 remains at 1,078 eligible
+original source MethodDefs.
+
+The final whole32 attempt retains the same request bytes and path, 1,084 roots,
+184 PEs, five families and 834 distinct frozen pins. Producer exits 2 after
+30.741 seconds at MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY:
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL83 ->
+Unsafe.BitCast0600826e. Category, code and full physical chain match the first
+Profile32 whole attempt. No Verifier, Consumer, combined publication or target
+follows. BitCast has a real 66-byte managed fallback, not the placeholder implied
+by the inherited guard text. Its common type/layout dependencies are the next
+research item; no BitCast or complete-source success is forecast.

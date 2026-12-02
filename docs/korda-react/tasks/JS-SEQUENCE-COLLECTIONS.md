@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design round-three **0.4.0 candidate**, publication pin `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement Design round-three **0.4.0 candidate**, publication pin `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B07/B09**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a

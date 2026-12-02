@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -220,3 +220,20 @@ writes return through the codec. Unknown numeric-NaN byte observation is an
 explicit Runtime profile refusal. Original Vector loops and all branches remain
 managed; the next whole-root boundary is generic sizeof, not another per-method
 replacement. Refer to the maintained handoff for distinct execution counts.
+
+## Profile32 original managed SizeOf and common size lowering
+
+Keep original Unsafe.SizeOf<T> as a normal generated managed body. Lower its
+sizeof instruction through the shared size operation using the current exact
+closed descriptor. Do not replace the original call by a platform declaration,
+a fixture-specific constant or a per-method algorithm. A size query has no
+value/address evaluation, allocation, referent read/write or initializer effect.
+Concrete Vector sizeof and generic formal operands retain their original sites.
+
+The positive gate generates and invokes ten managed bodies in 321 contexts;
+original SizeOf contributes 571 calls in forty contexts. The separate unsupported
+gate admits the original calls before six exact Runtime-domain refusals. Managed
+state updates before each call survive, its Phase99 continuation never runs,
+and follow-up generated observations leave frame/EH state clean. Preserve these
+ordinary execution and finite-domain distinctions; arbitrary layout and the
+next original BitCast body remain outside this accepted size contract.

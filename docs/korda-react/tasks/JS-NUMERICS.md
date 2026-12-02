@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement JS-C01/03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -347,3 +347,22 @@ full-cell overwrite must succeed without reading the discarded old payload.
 Do not infer arithmetic NaN payload parity from the raw-pattern positives.
 All 12 supported Vector scalar domains remain present, including Single/Double;
 see the maintained handoff for exact primary, regression and boundary counts.
+
+## Profile32 finite scalar and enum widths
+
+Preserve fourteen scalar physical widths, including Boolean one, Char two,
+Single four, Double eight and the target's eight-byte native integers. Enum
+width comes from its actual integral value__ field; do not infer numeric
+conversion, enum byte reinterpretation or broader generic arithmetic from a
+successful size query. Exact Vector size is sixteen for all twelve supported
+scalar T domains. Reference categories report eight-byte slots rather than
+numeric or object-layout information.
+
+The original managed SizeOf body executes across forty closed domains in the
+41-case positive gate. Concrete enum sizeof expressions are compiler-folded
+constants; the generic enum calls provide the real managed-size evidence. The
+38-case primitive-view and 14-case Vector-storage regressions preserve the prior
+raw-bit/finite-write behavior, while the 22-case Vector-query regression retains
+its own scope. Unknown numeric-NaN byte observation and unsupported aggregate
+size boundaries remain explicit. The next BitCast managed fallback is research
+work and establishes no new raw-bit or general numeric acceptance yet.

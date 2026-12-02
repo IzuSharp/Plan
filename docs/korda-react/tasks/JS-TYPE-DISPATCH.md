@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
+Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -756,3 +756,21 @@ Readonly constructor permissions require exact owner and matching staticness.
 The final003 owner-metadata correction and seven byte-identical Producer replays
 are explicit in the handoff; unchanged002 downstream executions are reused,
 not relabeled as new003 behavior. Task state and product authority do not change.
+
+## Profile32 actual closed generic size descriptors
+
+Resolve sizeof through the actual closed type descriptor while retaining the
+original generic formal's owner and ordinal. Ordinary cross-DLL wrappers retain
+allows-ref-struct; type VAR0 and method MVAR0 at different owners must not alias
+merely because both use ordinal zero. The positive gate covers fourteen scalar,
+eight enum, six reference-category and twelve supported Vector domains. Reference
+size is the target slot width, independent of the referenced type's fields or
+initializer. A strict class sentinel remains uninitialized until explicit Touch.
+
+Original SizeOf has forty actual closed contexts and 571 calls per positive
+output, with no Runtime-leaf identity. The six legal unsupported-domain calls
+retain exact bindings through admission and fail at SIZEOF_CLOSED_LAYOUT_PROFILE
+in the shared runtime. Flags32 permits those legal type arguments; it does not
+provide arbitrary physical layout. Keep original value/reference distinctions,
+finite-layout policy and byte-codec permission separate. The handoff retains
+complete binder, source and execution audits without broadening task authority.

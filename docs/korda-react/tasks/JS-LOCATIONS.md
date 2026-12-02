@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement JS-C03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -344,3 +344,20 @@ and summary writes plus field/constructor owner-staticness mismatches. Correct
 readonly field reads remain accepted. Array/value/box identities and complete
 state records are independently checked in both outputs; no arbitrary object
 field adjacency is admitted. See the maintained Profile31 handoff for evidence.
+
+## Profile32 size queries do not create location capabilities
+
+The common sizeof operation resolves an exact closed type descriptor without
+forming, loading, storing or retaining a location. Eight-byte reference-slot
+size does not inspect an object, initialize its owner or expose adjacent fields.
+Boolean/enum size does not create byte-view permissions, and exact Vector16 size
+does not broaden the existing owned extent or writable capability. Keep every
+Profile31 alias, readonly-origin, active-frame and partial-write rule intact.
+
+A strict class sentinel observes zero initializer calls before explicit Touch
+and exactly one afterward. Six legal unsupported-layout calls fail in the
+shared runtime after managed pre-call state changes, then generated Observe
+confirms the complete state and clean frames. Their admitted generic formals
+are not evidence of a usable address layout. Existing primitive/Vector storage
+regressions pass without new CLR runs or replacement expectations. Preserve the
+finite query contract separately from future BitCast storage research.

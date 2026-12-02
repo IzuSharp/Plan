@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.51**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.52**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -587,6 +587,123 @@ sizeof !!0 followed by ret. The proposed common generic-size import should keep
 that original managed body and its complete dependencies. It has not run a new
 gate; Profile31 remains the current accepted checkpoint.
 
+### Profile32: original managed SizeOf and actual closed layout
+
+This continuation completes the bounded generic-size research proposed in the
+Profile31 record above. Original Unsafe.SizeOf<T>06008265 remains managed IL:
+fe1c2d00001b2a, sizeof !!0 followed by ret. Its signature is static generic
+arity one, Int32 return and no parameters; the exact method-owned ordinal-zero
+formal retains flags32 and no constraints. There is no new Runtime SizeOf leaf
+or replacement algorithm. The common C03 TypeOperationExpression carries the
+actual physical sizeof operand, no value input, Int32 Value result, Unchecked
+mode and no effects. Producer and independent Verifier reconstruct actual
+generic substitutions and layout dependencies from original metadata and sites.
+The shared runtime resolves the current closed descriptor.
+
+The finite physical-size contract covers fourteen scalar types, eight legal enum
+underlying types, six reference categories and all twelve supported Vector<T>
+scalar arguments. References occupy an eight-byte target slot regardless of
+their instance fields; the target native integers are also eight bytes. Exact
+software Vector<T> occupies sixteen bytes using its retained two-field metadata
+and existing target policy. An enum obtains its width from its actual value__
+field signature. Arbitrary field summation, unsupported Vector<T>, Nullable<T>,
+general aggregate layout, pointer/byref/void descriptors and object allocation
+size are not inferred. Boolean's one-byte size does not expand the byte-view
+codec domain, and enum size does not authorize enum reinterpretation. The raw
+floating-bit contract and all existing address permissions remain unchanged.
+
+The two-DLL positive gate freezes its complete expected Int32 records before
+compilation. Forty domains and one additional concrete-size case produce 41
+cases and 630 integers, all matching CLR and both generated output formats.
+The CLR process explicitly uses DOTNET_EnableHWIntrinsic=0 and observes the
+software sixteen-byte Vector policy. Ordinary generic wrappers preserve
+AllowByRefLike, repeated calls, and type-owned VAR0 versus method-owned MVAR0
+at different physical owners. A strict class size query leaves its initializer
+count at zero; explicit Touch runs it once, and repeated Touch and later size
+queries retain count one. A concrete unsafe sizeof(Vector<int>) remains a real
+IL13 instruction. The eight concrete enum sizeof expressions fold to constants;
+their closed generic SizeOf calls remain original calls, not invented opcodes.
+
+Each output generates and invokes 10 managed bodies in 321 closed contexts.
+The original SizeOf body accounts for 571 invocations in forty exact closed
+contexts and zero Runtime-leaf calls. The independent audit joins all 72 original
+fixture call sites: 71 selected sites and one unselected default instance
+constructor's Object.ctor call. It checks all sixteen original SizeOf call sites,
+the concrete Vector IL13 TypeShape and both physical-field Signature edges, and
+the actual enum value__ Signature at the generic call. The selected nine
+ordinary managed bodies plus original SizeOf remain distinct from four original
+delegate runtime declarations and an unselected ordinary constructor. Both
+outputs preserve complete observations and finish with no frames or EH state.
+These counts establish neither branch coverage nor arbitrary layout support.
+
+The first positive attempt actually stopped Producer at the old blanket Unsafe
+guard, before Verifier, Consumer or target. The exact original managed SizeOf
+entry was then admitted under frozen002; fixture sources, physical inputs,
+prewritten expectations and CLR observations did not change or run again.
+Two independent artifact readers also preserve their own initial failures:
+the positive reader hard-coded the wrong EByte value__ FieldDef, and the
+unsupported reader had a Python bracket syntax error. Correcting those readers
+required no compiler or target execution and gives no new behavioral credit.
+
+Four actual canonical mutations are rehashed and independently rejected in four
+Verifier attempts: a sizeof formal bound to another owner at
+VALUE_SIZEOF_PHYSICAL_OPERAND, deleted physical flags32 at
+PHYSICAL_GENERIC_PARAMETER, missing actual enum storage Signature at
+MISSING_DEPENDENCY, and a concrete Vector layout edge moved from its original
+site to a header at SIZEOF_LAYOUT_SITE_DEPENDENCY. None produces a publication
+or target execution. The affected primitive views 38, Vector queries 22 and
+Vector storage 14 cases all pass under the same final002 tools, totaling 74 per
+output. Their original fixtures and CLR records are reused explicitly; no new
+CLR observations or new eligible source MethodDefs are claimed.
+
+A separate ordinary two-DLL gate exercises six legal source domains outside
+this finite size contract: sequential struct, InlineArray, Nullable<int>,
+ref struct, Vector<bool> and Vector<char>. Producer, Verifier and Consumer
+accept their original managed calls. Each output then executes six exact
+non-managed SIZEOF_CLOSED_LAYOUT_PROFILE refusals and six generated Observe
+calls, twelve root calls and thirty complete observation integers. A single
+fresh Runtime per output preserves cumulative Attempts and LastInput; Phase
+reaches 10 + input before the query and never reaches 99, while Completed stays
+zero. All four generated managed bodies are invoked in fourteen contexts.
+Original SizeOf and its cross-DLL wrapper each run six times in six exact closed
+contexts, with no Runtime leaf invocation. Every call leaves clean frame/EH
+state. This is a Runtime support-domain gate with zero CLR size-oracle execution,
+not invalid CLR input, a managed exception, a canonical semantic negative or a
+Producer permission refusal.
+
+The accepted32 checkpoint is
+checks/accepted-generic-sizeof-v32-source/manifest.json, SHA-256
+09fae76e6cfae842a73ed9bd94b83f66aa49f468cec8f4f3f169c289bb1ff459.
+It preserves 142 source/tool files identical to final deployed002 and 21 explicit
+evidence pins. Freezing the checkpoint and both independent artifact audits
+perform no compiler or target execution. Plan 3.52 binds the graph and all 75
+packets to the published Profile32 Design revision. All IDs, states, dependency
+edges and product authorization remain unchanged.
+
+The final unchanged-root retry runs the original request bytes and original
+request path with 1,084 roots, 184 PEs, five families and 834 distinct frozen
+pins. Producer exits 2 after 30.741 seconds at MANAGED_MEMORY /
+BORROW_INTRINSIC_BOUNDARY: ICollectionToArray0600012b IL20 ->
+RepeatIterator<T>.CopyTo060002e4 IL22 -> Span<T>.Fill06001f67 IL14 ->
+SpanHelpers.Fill<T>06001fa2 IL83 -> Unsafe.BitCast0600826e. Its category, code
+and full physical chain match the first Profile32 whole-root attempt;
+sameSemanticFrontier is true. No Verifier, Consumer, combined publication or
+target follows. Campaign014/profile23 remains the complete partitioned-source
+checkpoint with 1,078 eligible original MethodDefs. Keep every original branch,
+including hardware-disabled paths, and do not count this retry as a combined
+success.
+
+The next BitCast research must use the actual pinned 66-byte managed fallback,
+which contains two sizeof operations, type IsValueType checks, the original
+throw path and existing As/ReadUnaligned operations. The inherited refusal's
+placeholder wording does not describe these physical bytes. This original
+body is still unsupported; no BitCast gate or implementation credit follows.
+Continue its common type/layout mechanisms without replacing the original
+algorithm or expanding complete LINQ, general Vector or product acceptance.
+The saved 3.51 recovery increment and its successful exact-head Design/Plan CI
+remain separate prior evidence, detailed in the maintained handoff; that archive
+predates this Profile32 increment.
+
 ### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -615,9 +732,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react/platform-bcl-integration-round4.md),
-commit `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`, tree
-`e3529816a99db04560d70ba386e72e6beed754f5`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react/platform-bcl-integration-round4.md),
+commit `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, tree
+`2b0cd2e14bae290b5903aa88af86d89669a49a49`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

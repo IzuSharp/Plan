@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1071,3 +1071,22 @@ regressions. Final003 Producer results reuse unchanged downstream002 evidence
 only after exact-byte comparison and complete pin checking. The whole-root
 retry now stops at original generic sizeof in SpanHelpers.Fill<T>; complete
 LINQ, general vector arithmetic and the campaign014 source count remain unchanged.
+
+## Profile32 original SizeOf and the next original-body frontier
+
+Retain original Unsafe.SizeOf<T>06008265 as managed sizeof !!0; ret over the
+shared finite closed-layout policy. It is generated and invoked rather than
+substituted by a Runtime leaf. Preserve exact physical provider, method generic
+owner and flags32, original generic call sites, enum storage signatures and
+Vector field dependencies. The forty-domain positive gate passes 41 cases and
+630 integers per output with 571 original SizeOf invocations. Six further legal
+domains remain explicit Runtime size-policy refusals, separately audited.
+
+Accepted32 preserves 142 source/tool files identical to deployed002 and 21
+explicit evidence pins. Four canonical controls and three affected regressions
+retain their separate counts. The unchanged 1,084-root whole retry stops at
+BitCast0600826e after reaching SpanHelpers.Fill IL83; its original body is a real
+66-byte managed fallback, still unsupported. Continue shared type/layout
+mechanisms without replacing its algorithm or pruning source branches. No
+complete LINQ publication, campaign014 source-count increase or product task
+authorization follows. The maintained handoff records recovery and exact pins.

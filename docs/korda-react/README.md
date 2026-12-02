@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 3340d73223d7f5fb84cf463fc0b0090be0bd8a59](https://github.com/IzuSharp/Korda-Design/tree/3340d73223d7f5fb84cf463fc0b0090be0bd8a59/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at e548e95104b33f670cf9cb7242e44a47b1fc0c0f](https://github.com/IzuSharp/Korda-Design/tree/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -161,6 +161,46 @@ SpanHelpers.Fill<T> and stops Producer with SIZEOF_SCALAR_PROFILE. No Verifier,
 combined publication or target follows. This preserves the full original
 closure and campaign014's 1,078 eligible source count. Task states, dependencies
 and product implementation authority remain unchanged.
+
+## Profile32 original managed SizeOf and finite closed layouts
+
+The common type-size operation now resolves the actual closed generic operand
+and retains original Unsafe.SizeOf<T>06008265 as a generated and invoked managed
+body. Its physical IL is sizeof !!0; ret. It is not a new platform leaf. The
+finite target contract covers fourteen scalars, eight enum underlying types,
+six reference categories as eight-byte reference slots, and all twelve supported
+software Vector<T> domains at sixteen bytes. Size queries do not allocate,
+access a location or initialize a type. Boolean size does not grant a Boolean
+byte codec, and reference-slot size does not measure an object's fields.
+
+The ordinary two-DLL positive gate passes 41 cases and 630 complete Int32
+observations per output, with 10 managed bodies generated and invoked in 321
+closed contexts. Original SizeOf runs 571 times across all 40 closed T domains.
+The independent audit retains type-owned and method-owned ordinal-zero binders,
+the actual concrete Vector sizeof instruction, folded concrete enum constants,
+and a strict class initializer observed at zero before explicit Touch and one
+after it. The CLR oracle explicitly uses software-vector mode.
+
+Four rehashed canonical controls reject in four Verifier attempts. Three
+affected gates pass 74 cases per output using their unchanged CLR evidence.
+A separate legal-input Runtime boundary covers sequential struct, InlineArray,
+Nullable<int>, ref struct, Vector<bool> and Vector<char>. Each output makes
+twelve generated entry calls: six exact non-managed SIZEOF_CLOSED_LAYOUT_PROFILE
+refusals and six state observations returning thirty integers. It generates and
+invokes four managed bodies in fourteen contexts, including six calls to the
+original SizeOf body; there is no CLR size oracle or Runtime SizeOf leaf credit.
+
+The accepted32 manifest freezes 142 source/tool files identical to deployed002
+and 21 evidence pins. The initial blanket Unsafe admission refusal, its exact
+original-method repair and two independent Python audit-reader corrections
+remain preserved. Final whole-root002 retains the same 1,084 roots, 184 PEs,
+five families and request bytes. Producer stops after 30.741 seconds with 834
+frozen pins at original BitCast0600826e from SpanHelpers.Fill<T> IL83. That method
+has a real 66-byte managed fallback; it remains the next unsupported shared
+mechanism. No later stage or combined publication follows, and campaign014's
+1,078 eligible source count and all task states remain unchanged. The graph and
+all 75 task packets bind the published Profile32 Design revision. The maintained
+handoff records artifacts, recovery and publication boundaries.
 
 ## Read the plan
 

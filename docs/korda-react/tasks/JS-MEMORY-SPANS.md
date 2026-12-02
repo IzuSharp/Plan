@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
+Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -585,3 +585,21 @@ remain imported, including unexecuted branches. The unchanged whole-root retry
 reaches SpanHelpers.Fill<T>'s generic sizeof; extend the shared generic size and
 storage contract as the next research item, without treating bounded Vector
 storage as general sizeof(T) or full Vector arithmetic acceptance.
+
+## Profile32 physical size versus storage-codec authority
+
+Use the common finite size policy for fourteen scalars, actual enum underlying
+widths, eight-byte reference/native-integer slots and exact sixteen-byte software
+Vector<T> across all twelve supported scalar T domains. Derive enum width from
+its original value__ Signature and retain Vector's original two-field metadata.
+A size query does not inspect storage or sum arbitrary fields. Boolean size one,
+enum size and reference-slot size grant no new byte codec or address rights.
+
+Ordinary sequential struct, InlineArray, Nullable<int>, ref struct, Vector<bool>
+and Vector<char> remain legal generic inputs with explicit Runtime size-domain
+refusals. No unknown aggregate layout is silently approximated. The original
+managed SizeOf body remains generated and invoked, and affected owned-view,
+Vector-query and Vector-storage gates pass 74 cases per output. The unchanged
+whole closure reaches original BitCast in SpanHelpers.Fill at IL83. Continue
+shared storage/type mechanisms from its real managed body, preserving all source
+branches and the current raw floating-bit and readonly/lifetime contracts.

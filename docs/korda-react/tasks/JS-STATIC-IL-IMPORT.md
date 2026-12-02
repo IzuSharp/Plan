@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`.
+Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -695,3 +695,21 @@ without target execution. Do not prune source branches for software hardware
 false or equate body generation with invocation. The new whole-source frontier
 is the original generic sizeof at SpanHelpers.Fill<T>06001fa2 IL20; no later
 stage or campaign014 count increase follows. Exact artifacts are in the handoff.
+
+## Profile32 original SizeOf body and exact physical admission
+
+Import original Unsafe.SizeOf<T>06008265 as managed IL, retaining raw signature
+10010008, original sizeof MVAR0; ret, and its exact method-owned flags32 formal.
+The initial blanket Unsafe guard refusal is preserved; its repair admits this
+precise original body without relaxing unrelated Unsafe members. No platform
+SizeOf leaf or fabricated managed substitute is introduced.
+
+The independent audit retains all sixteen original SizeOf call sites and all
+72 fixture call sites: 71 selected sites plus the unselected ordinary default
+constructor's Object.ctor call. Concrete Vector sizeof IL13 is real; concrete
+enum sizeof expressions fold to constants, while actual closed generic calls
+retain their physical sites and storage dependencies. Original SizeOf runs 571
+times across forty T domains per positive output. The next whole-root frontier
+is BitCast0600826e, whose actual 66-byte managed fallback must be preserved in
+future shared-mechanism research. The inherited placeholder diagnostic is not
+its physical body. See the maintained handoff for artifacts and failure history.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement JS-C03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -416,3 +416,21 @@ a successful complete-cell overwrite; no CLR payload oracle is used. A partial
 cross-cell refusal commits neither cell. Keep these outcomes separate from the
 five Producer readonly refusals and the generic-size whole-root Producer stop.
 The maintained handoff preserves all actual attempts and their exact boundaries.
+
+## Profile32 finite-size Runtime refusals and cleanup
+
+A supported sizeof query has no managed throw or initialization effect. Original
+Unsafe.SizeOf<T> remains a generated managed body. The separate unsupported-size
+gate admits six legal ordinary inputs, then requires exact non-ManagedError
+SIZEOF_CLOSED_LAYOUT_PROFILE refusals. These are target support-domain outcomes,
+not CLR-invalid programs, modeled CLR exceptions, canonical semantic controls or
+Producer permission refusals. No CLR size-oracle run belongs to this gate.
+
+Each output uses one fresh Runtime for six Probe/Observe pairs. Attempts and
+LastInput advance before the size call, Phase remains 10 + input, Completed
+stays zero and the Phase99 continuation never runs. The six generated Observe
+returns contain thirty complete integers. All four generated methods execute
+in fourteen contexts, with original SizeOf invoked six times and no Runtime
+leaf calls. Every refusal and subsequent observation leaves clean frame/EH
+state. Keep these counts separate from the positive gate, four canonical
+controls and the whole-root Producer stop at original BitCast.

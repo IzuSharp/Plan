@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `3340d73223d7f5fb84cf463fc0b0090be0bd8a59`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -693,3 +693,20 @@ a header-origin layout edge. The earlier selector-driver failure is separate
 and ran no canonicalizer or Verifier. Preserve exact owner/staticness for readonly
 constructor authority and actual RequiredWrites through Ref summaries. The
 accepted31 checkpoint changes no public C03 0.2 or platform ABI 0.3 declaration.
+
+## Profile32 pure size expressions and physical layout dependencies
+
+Represent sizeof as the common TypeOperationExpression with its exact original
+type operand, no value input, Int32 Value result, Unchecked mode and EffectsNone.
+Preserve the difference between type-owned VAR0 and method-owned MVAR0, including
+physical owner identity, flags32 and actual closed substitutions. Generic-call
+layout dependencies belong to the original consuming IL site; a matching
+method-header edge does not satisfy that obligation.
+
+Independently reconstruct an enum's actual value__ Signature and the exact
+Vector TypeShape plus both physical-field Signatures. The four actual rehashed
+controls reject another owner's sizeof formal, deleted flags32, removed enum
+storage Signature and a header-origin Vector field edge. Original SizeOf remains
+a generated managed body, and runtime finite-domain failure does not change
+its execution identity into a platform leaf. No public C03 0.2 schema, task
+state, product authorization or existing dependency edge changes.
