@@ -1,5 +1,11 @@
 # Task-06 outstanding precompiler work
 
+## Integrated source inventory after product PR 283
+
+[Product PR 283](https://github.com/IzuSharp/Korda/pull/283) merged into korda-orm at [180001b7](https://github.com/IzuSharp/Korda/commit/180001b77759a7ea9d44af21f20a1fbaa9689e5b). The integration branch now admits 4,638 of the 11,832 initially pending pinned jOOQ declarations, including this PR's 691. Integration still needs 7,194. The separate public CLR inventory remains 11,118 of 11,118. Historical counts below refer to their respective candidate SHAs.
+
+The merge tree matches the tree locally tested at [3243f226](https://github.com/IzuSharp/Korda/commit/3243f2269856f24256d249242079fa8137e9801f). The local Linux run passed check-index, 120 tooling tests and the selected ORM package job with 23 modules and all 70 actions. The [hosted Linux run](https://github.com/IzuSharp/Korda/actions/runs/46889365296) passed ORM, security and Verify. Product publication was skipped. Source admission and formal node acceptance continue on the successor candidates.
+
 ## Admitted scalar predicates and the combined source candidate
 
 The combined topic now admits 7,606 of 11,832 required source declarations. Its 6,390 primary declarations and 1,216 aliases leave 4,226 outstanding. All 11,118 public SQL CLR identities are bound. A04, A05, E11 and E14 have no pending required source declarations on this tree. The branch also includes 328 M04 sources, leaving 112 in M04. Twenty-one general SQL/JSON profile cells remain open, seven each for SQLite, MySQL and MariaDB. The combined topic has passed the strict binding gate and is undergoing a fresh installed-package and selected-CI run. [Source, engine and CI evidence](precompile-binding-work.md#scalar-predicates-quantified-comparisons-and-sqljson-sequences)
