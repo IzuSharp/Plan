@@ -2,7 +2,7 @@
 
 ## Routine and control source coverage
 
-All 70 declarations in R01, R02 and R03 have source-specific coverage. R02 includes all nine named SET and typed value replacement declarations. Two installed single-package cohorts covered the four live databases and the ordinary SQLite SDK. The joined development topic admits 11,317 of 11,832 sources and leaves 515 after the nine physical row and materialized record declarations. The separate frozen package contains 10,607 admitted sources and remains under full local regression. [Routine source and package evidence](precompile-binding-work.md#routine-parameters-session-controls-and-anonymous-blocks)
+All 70 declarations in R01, R02 and R03 have source-specific coverage. R02 includes all nine named SET and typed value replacement declarations. Two installed single-package cohorts covered the four live databases and the ordinary SQLite SDK. The joined development topic admits 11,378 of 11,832 sources and leaves 454 after the nine physical row and materialized record sources and the 61 Q01 admissions. The separate frozen package contains 10,607 admitted sources and remains under full local regression. [Routine source and package evidence](precompile-binding-work.md#routine-parameters-session-controls-and-anonymous-blocks)
 
 ## Frozen 10,607-source package and normal SDK
 
