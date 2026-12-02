@@ -2,7 +2,7 @@
 
 ## M01 fixed-degree INSERT declarations
 
-[The four-engine M01 receipt](precompile-binding-work.md#fixed-degree-insert-targets-rows-records-and-select-sources) adds 286 upstream declarations on its product topic, independently of the 5,587-declaration successor. Exact source-ID comparison leaves 5,959 outside both candidates. Integration has 7,885 pending. Product PR #283 covers another 691 and leaves 7,194 outside open product PRs. The two candidate trees still require combined product verification and integration.
+[The four-engine M01 receipt](precompile-binding-work.md#fixed-degree-insert-targets-rows-records-and-select-sources) adds 286 upstream declarations on its product topic, independently of the 5,587-declaration successor. Exact source-ID comparison leaves 5,959 outside both candidates. Integration has 7,885 pending. Product PR #283 covers another 691 and leaves 7,194 outside open product PRs. The [combined topic](https://github.com/IzuSharp/Korda/commit/25e74e35e5fd4189253cd3e807f96d7763c2c05b) has the same 5,873 admitted and 5,959 pending declarations. Combined package tests and product integration remain outstanding.
 
 ## A01 source declarations
 
