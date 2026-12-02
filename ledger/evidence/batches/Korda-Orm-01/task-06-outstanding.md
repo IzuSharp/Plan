@@ -491,3 +491,7 @@ The 23 fixed and variable degree VALUES table declarations passed exact-package 
 ## Q03 alias and index hint declarations
 
 Forty declarations have verified four-engine and single-provider behavior, including twelve forwarding aliases. Product integration remains open. The separate 23 VALUES bindings now route to the registered default availability, followed by the renderer's physical descriptor checks. The strict binding inventory passed on that correction. [Alias and hint evidence](precompile-binding-work.md#table-aliases-and-index-hints) · [Corrected VALUES bindings](https://github.com/IzuSharp/Korda/commit/9f0fdf5ae6d4d6817ec0fffdd687143b383b060e)
+
+## Q03 series and sampling declarations
+
+Eighteen series and ordinality declarations and twenty sampling declarations have exact-package four-engine evidence. They await cumulative product integration. The other Q03 declarations and the independent precompiler acceptance dependencies remain open. [Series evidence](precompile-binding-work.md#integer-series-and-ordinality-source-declarations) · [Sampling evidence](precompile-binding-work.md#physical-sampling-source-declarations)
