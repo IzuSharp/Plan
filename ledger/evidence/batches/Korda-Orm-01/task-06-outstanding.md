@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## SELECT set operations
+
+All 18 Q08 declarations have source and physical evidence on the [product topic](https://github.com/IzuSharp/Korda/commit/6a43ff7360f119820b8b147ea138b17038c4f71d). Six explicit DISTINCT overloads share the same verified jOOQ implementation as their default forms. Product integration and the other Task-06 acceptance dependencies remain open. See the [set operation evidence](precompile-binding-work.md#select-set-multiplicities-and-provider-refusals).
+
 ## DDL comment and privilege declarations
 
 D08 and D09 closed all 105 source declarations on their exact four-engine package. The two bare-column comment cases have independent hard Require diagnostics and ordinary database evidence. The 69 D07 implicit-key declarations, the remaining source families, general SQL/JSON cells, cumulative product integration and formal acceptance still have separate gates. [Comment and privilege receipt](precompile-binding-work.md#ddl-comments-and-privileges-on-physical-objects)

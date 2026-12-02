@@ -1,5 +1,14 @@
 # Task-06 parallel signature work
 
+
+## SELECT set multiplicities and provider refusals
+
+The [Q08 admission](https://github.com/IzuSharp/Korda/commit/6a43ff7360f119820b8b147ea138b17038c4f71d) covers all nine UNION, EXCEPT and INTERSECT forms for each of the two pinned SELECT interfaces. Twelve declarations have primary source evidence. For the six explicit DISTINCT aliases, the jOOQ wrapper forwards the operand and the delegate calls the same set operator with the same operand as its default counterpart. All 18 declarations have independent CLR calls and observable row checks.
+
+The [frozen four-provider candidate](https://github.com/IzuSharp/Korda/commit/cb905654a211bbc34a4260e585d1372c9a5f6322) has SHA256 `effc415a70a7098826cec236d29ffc26f4d3f340b932980045fda59c16bf6e52`. Its Linux x64 Native AOT executable compared original and compiled row multiplicities for overlapping inputs, repeated bound values and ordered left and outer queries. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 each ran all 18 Compiled and 18 Off controls with 140 accepted templates. SQLite also replayed the cases with a different parameter limit. EXCEPT ALL and INTERSECT ALL retain their documented SQLite refusal in both original and compiled execution.
+
+A separate ordinary SQLite-only package build compiled 14 sites, retained all 18 Off controls and reported `ORMPC027` at the four unsupported sites under Auto. Require rejected all four original locations and preserved the previously published generation. Coverage, generated API and the pinned Java inventory checks passed. This family record concerns source admission on the product topic.
+
 ## DDL comments and privileges on physical objects
 
 The D08 and D09 corpus admits all 49 comment declarations and all 56 grant and revoke declarations. These cover 59 operations and 74 distinct public CLR identities. The pinned CommentImpl exposes the same immutable text through getComment() and $comment(), accounting for one alias. The routine overloads use an individual typed parameter for the variadic call and an explicitly typed sequence for the collection call. The consumer reads back comments on tables, columns, views, materialized views and overload-specific routines. It inspects role and user permissions, grant options, PUBLIC privileges and the state after revocation. [Pinned declarations](https://github.com/IzuSharp/Korda/blob/dd444a9f3ccc41c3a0b74228514d7b40bcbe9a07/tests/Orm/Precompile/Corpus/comment_grant_sources.py) · [Physical state assertions](https://github.com/IzuSharp/Korda/blob/dd444a9f3ccc41c3a0b74228514d7b40bcbe9a07/tests/Orm/Precompile/Corpus/CommentGrantState.cs.txt)
