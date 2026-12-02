@@ -48,6 +48,12 @@ Four signatures cover InsertText and InsertTextNullable with value and field ope
 
 The connector reported VARBINARY for MySQL INSERT with a SQL NULL source parameter, and VARCHAR when any other parameter was NULL. MariaDB reported VARCHAR in all five cases. The ordinary renderer now establishes a text character set for the MySQL operation's untyped source. A typed binary source and physical text columns retain their original grammar. The installed archive passed the same checks after the fix. [Renderer and provider regression](https://github.com/IzuSharp/Korda/commit/250a2daa0ce7bf2d1963d09c402daecaea3da96c)
 
+## Returning rows and mutation model inspection
+
+Twelve CLR signatures cover whole-row and ordered field results, both collection forms, a projection on MERGE, insert assignment and conflict stages, and access to the original projection or MERGE command. Receivers select their matching source operations, including the common store operation for an explicit mutation upcast of an INSERT or UPDATE. Rendering and fallback use the same returning command. Require rejects an unknown enumerable, an undeclared whole-row shape and a foreign qualified asterisk. [Source and controls](https://github.com/IzuSharp/Korda/commit/279fc146b20846d4045e87d0872e692a8cbc8da7)
+
+The installed Korda.Orm archive with SHA256 `5476a01f95060c65693c57e49e0497a63f4b3f4fd2984131793eb2e7ab17fe4e` emitted 106 templates for 27 compiled sites with 27 Off controls. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 checked concrete result carriers, one-column dynamic records, whole-row physical order, reversed field order, projection replacement, and the target table after each supported mutation or profile refusal. PostgreSQL also performed MERGE RETURNING. The strict catalogue and published metadata check passed. [Host cases](https://github.com/IzuSharp/Korda/blob/279fc146b20846d4045e87d0872e692a8cbc8da7/tests/Orm/Precompile/Frontend/ReturningModelCases.cs)
+
 ## Ordered SQL statement collections
 
 The two Sql.Queries constructors and eight SqlQueries list, enumeration and block members account for the final ten M06 signatures. A Require build rejects an unknown enumerable, an out-of-range index and a row-producing query in a statement block. The frontend compares ordinary and emitted SQL, template identity, session requirements and profile refusals, then rebinds the generated consumer. [Product candidate and cases](https://github.com/IzuSharp/Korda/commit/b3060d36a9993d3e06ed4beba58f9b70e1de4d92)
