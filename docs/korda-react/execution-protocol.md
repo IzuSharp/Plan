@@ -6,19 +6,26 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at 962282510ecb0123532a889b9d3d37c0a5b993a8](https://github.com/IzuSharp/Korda-Design/tree/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react),
+[IzuSharp/Korda-Design at 0190bc7ef2f2c5c480771b31661b2c6ad79490cc](https://github.com/IzuSharp/Korda-Design/tree/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react),
 JS-C01–JS-C15 declaration candidate version 0.4.0; C07/C10 wire schemas 0.3 and C03 wire schema 0.2 retain their independent versions. Current operating-system scope is Linux only;
 other OS ports are not pending acceptance requirements. Do not substitute moving main or infer a product pass
 from these documents.
 
-The controlling route decision is the pinned Design's
-`platform-bcl-feasibility-round4.md`: shared official algorithms, JS platform
-contracts and one static IL/IR pipeline. The rapid feasibility campaign has
-stopped. The next separately authorized implementation should join component
-providers and ordinary assemblies to the canonical compiler/runtime, then test
-whole dependency slices. Do not resume the exhaustive research campaign or treat
-the temporary vertical probe as a second production compiler. Historical
-continuation wording does not override this decision.
+The accepted route is the pinned Design's `platform-bcl-feasibility-round4.md`:
+official shared algorithms, JS platform implementations, a general Runtime and
+one static IL/IR pipeline. The user's subsequent instruction authorizes research
+integration as specified in `platform-bcl-integration-round4.md`. Join the
+component providers and ordinary assemblies to the retained canonical compiler
+and Runtime, accept a complete BCL component, then extend the same mechanisms to
+thousand-method source reuse and remaining research questions. The standalone
+feasibility probe must not become a second long-term compiler.
+
+This authorization covers temporary research, experiments, Design, Plan and the
+handoff. It does not authorize changes to the product repository. Historical
+feasibility-stop language is superseded by the current instruction; the product
+implementation gates below remain in force. Keep semantic Runtime and compiler
+layers independent of the selected host adapter. Future hosts may use that seam;
+this round does not add mobile-platform studies.
 
 ## 1. Before any future product execution
 

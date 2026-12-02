@@ -7,19 +7,28 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 962282510ecb0123532a889b9d3d37c0a5b993a8](https://github.com/IzuSharp/Korda-Design/tree/962282510ecb0123532a889b9d3d37c0a5b993a8/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 0190bc7ef2f2c5c480771b31661b2c6ad79490cc](https://github.com/IzuSharp/Korda-Design/tree/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
 
-The rapid feasibility adjudication is complete: select shared official BCL
-algorithms, a JS platform implementation and the same static IL/IR route for
-libraries and ordinary C# assemblies. Read the pinned Design's
-`platform-bcl-feasibility-round4.md` and the current handoff before older records.
-This research campaign is stopped at the user's requested architecture decision;
-it does not require completing all 75 task studies or every BCL target first.
-The inherited publications retain their compiler/provider identities and bounded
-evidence. The 75 task states and implementation authorization flags are unchanged.
+The user has accepted the platform standard-library architecture: official
+shared BCL source, JavaScript platform implementations, a general Runtime and
+one static IL/IR pipeline for libraries and ordinary C# assemblies. The current
+research priority is actual integration into the retained canonical Producer,
+independent Verifier, public-C03 Consumer and shared Runtime. Read the pinned
+Design's `platform-bcl-integration-round4.md`, then the current research-plan and
+handoff entries before historical stop instructions.
+
+First accept a complete source component and an ordinary SDK-reference program
+with a separate ordinary library through that same chain. Then expand to LINQ
+and larger collections with separate counts for distinct imported/generated
+methods, actually executed methods, cases and official tests. After this gate,
+continue the remaining research questions. The former feasibility stop is
+historical; it does not block this explicitly authorized research continuation.
+The 75 task states and product implementation authorization flags are unchanged.
+The compiler and Runtime keep explicit host seams; mobile research is excluded
+from this round.
 
 ## Read the plan
 

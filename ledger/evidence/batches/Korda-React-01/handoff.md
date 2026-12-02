@@ -1,5 +1,88 @@
 # Korda-React-01 maintained handoff
 
+## Current instruction: accepted architecture, canonical integration research
+
+Revision **3.40**, 2026-12-01 (America/Los_Angeles). The user accepted official
+shared BCL source + JS platform implementations + a common runtime + one static
+IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
+below is historical. Do not ask again for authority to perform these research
+experiments; the product repository remains read-only.
+
+Continue the existing Producer, independent Verifier, public C03 Consumer and
+shared runtime. Their source and complete public contracts are retained. The
+standalone feasibility probe is reference evidence only. The first complete
+Stack<T>/Enumerator component, explicit interfaces and two EnumerableHelpers
+methods now pass the actual canonical chain with ordinary SDK-reference consumers
+and a separate ordinary library. Continue the same mechanisms to real
+thousand-method LINQ/Collections reuse, followed by remaining research problems.
+
+Owners work in parallel on provider/importer integration, the shared backend and
+runtime, and independent fixtures/official-test adaptation. The primary owner
+integrates protocol, verification, evidence and maintained Design/Plan records.
+No separate long-term compiler, per-method implementation campaign or new mobile
+research is authorized. Host-specific checks belong in explicit adapters; keep
+the semantic core independent of Node APIs without claiming untested platforms.
+
+### Accepted first component and exact checkpoint
+
+The publication contains 97 independently verified/generated managed bodies and
+49 bodyless declarations across five logical modules. Each JS variant invokes
+84 MethodDefs in 126 closed contexts, including all 33 Stack/Enumerator methods
+and both reachable source helpers (35 methods / 75 source contexts). Twenty-five
+ordinary roots run 113 cases, all equal to CLR, in each of ordinary and compact
+output. No selected source method or expected observation is missing. Twelve
+official test definitions are adapted; no unchanged full-suite credit is claimed.
+
+The root's eight semantic mutations all fail independent verification after
+hash recomputation. A separate direct Runtime differential passes 3,441 numeric
+cases after correcting Int32/Int64 minimum-value remainder overflow. Static
+branch inventory is not dynamic branch coverage. Large allocation/GC/OOM,
+unexecuted official fixtures, browsers/mobile and performance are not accepted.
+
+Research root:
+`/workspace/scratch/c0ef5eaa77c9/research/platform-bcl-integration`.
+Accepted request: `tests/out/requests/component-request-009.json`; Producer:
+`tests/out/import-011`; verifier: `checks/admission-006`; publication:
+`checks/publication-001`; JS comparison: `tests/out/js-001`. Canonical SHA-256:
+`a787b25ef0e3b2128691f6b4e80d7bfa3de090737b2007e53af484151b9b8713`.
+Frozen selected checkpoint: `checks/accepted-stack-checkpoint.tar.gz`, SHA-256
+`927c591c3ccaffff2678984a693b6bbffb3d97ca7f16f85e9ee38ec7b2cee126`.
+The reproduction supplement contains omitted build scripts, ordinary-library and
+official-test-adapter sources; neither snapshot is a second maintained compiler.
+External SDK/Babel pins are required. The current working sources may already
+contain the next stage's changes; never use old proof with changed binaries.
+
+All actual accepted .NET/JS execution used `checks/offline/no-network`, which
+denies network socket operations for the process and children. An earlier
+unfiltered verifier attempt was automatically rejected for observed metadata
+endpoint access and has no accepted result. Its exact trigger is unknown; do not
+retry it unfiltered. The network-denying alternative is tested and unblocked.
+
+### Active next stage
+
+Reuse `dotnet-feasibility/out/Korda.Feasibility.Linq.dll`, SHA-256
+`235459dd2e78d8f6ddb179e5364590288972d512ef9d71afc7fd1c61a989fbf5`:
+80 official inputs, 1,462 MethodDefs / 1,436 IL bodies. Its earlier CLR suite is
+not rerun or upgraded to JS. `scale-prep/linq-inventory.json` records physical
+mechanism dependencies; overlap counts cannot be summed as methods or passes.
+Ordinary delegates, variance and public/private provider identity are the first
+shared joins. Managed references/Span, constrained and static-abstract calls,
+nullable/numerics and other real dependency failures follow. Do not hide
+unsupported IL behind runtime feature flags or count repeated cases/contexts as
+1,000 distinct admitted/generated original methods.
+
+Provider/Producer, shared Consumer/Runtime and independent Verifier/fixtures have
+separate owners. Keep public C03 as the only semantic IR. Product task states and
+authorization remain unchanged; do not stop at this first checkpoint when the
+current instruction requires scale integration and then remaining research.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react/platform-bcl-integration-round4.md),
+commit `0190bc7ef2f2c5c480771b31661b2c6ad79490cc`, tree
+`4b7a76af6348b93bf966a8939b8a3dcb11adb563`. The graph and all 75 packets
+bind this revision; historical ledger pins below are preserved.
+
+## Historical feasibility handoff, revision 3.39
+
 ## Current handoff: feasibility decided; research stopped
 
 Revision **3.39**, 2026-12-01 (America/Los_Angeles). **Select the hybrid platform

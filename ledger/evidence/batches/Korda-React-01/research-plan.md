@@ -1,5 +1,75 @@
 # Korda-React-01 research and delivery plan
 
+## Current priority: integrate the accepted platform BCL architecture
+
+Revision **3.40**, 2026-12-01 (America/Los_Angeles). The user has accepted the
+platform-library feasibility decision and authorized continued research,
+experiments, design and implementation planning. This instruction supersedes the
+previous campaign stop below. Product implementation, main merges, deployment
+and mobile-platform research remain outside scope.
+
+First integrate component source providers, type-family identity mapping and
+platform adaptation into the retained Producer / independent Verifier / public
+C03 Consumer / shared runtime. Preserve proven contracts and mechanisms; do not
+develop the standalone feasibility probe into a parallel long-term compiler.
+
+The first complete component gate is now **accepted**: official Stack<T> plus
+Enumerator, all explicit interfaces and two reachable EnumerableHelpers methods
+pass the retained canonical chain. The ordinary SDK-reference fixture and separate
+ordinary C# library have no provider references or special JS attributes. The
+same public C03 describes source and ordinary bodies; the Runtime has no Stack
+algorithm. Twelve official test definitions were explicitly adapted, not credited
+as the unchanged inherited official suite.
+
+| Integrated measurement | Actual result |
+| --- | ---: |
+| Whole publication verified/generated managed bodies | 97 |
+| Whole publication actually invoked MethodDefs / closed contexts | 84 / 126 |
+| Complete Stack/Enumerator family invoked | 33/33 |
+| Source closure invoked / closed contexts | 35/35 / 75 |
+| Ordinary SDK-reference root definitions | 25 |
+| CLR/JS complete observations, each of ordinary and compact output | 113/113 equal |
+| Semantic negative controls with recomputed hashes | 8/8 rejected |
+
+The two output variants total 226 root calls; they do not double distinct methods.
+The numeric Runtime differential passes 3,441 cases after correcting Int32 and
+Int64 minimum-value remainder by minus one. This is direct mechanism evidence,
+not extra canonical-method coverage. Dynamic branch coverage, huge allocation,
+GC/OOM parity, full official tests, browsers/mobile and performance remain open.
+
+Canonical SHA-256 is
+`a787b25ef0e3b2128691f6b4e80d7bfa3de090737b2007e53af484151b9b8713`;
+the static publication is
+`95375cd271d1586d724c4953d78b0d8a5afc4f03f61fa885777db6da0021af4a`.
+The exact source/runtime/proof/input pins and reproduction definitions are in the
+current Design integration record. The accepted checkpoint is frozen before
+larger-component work; no completed Stack suite is repeated without an affected
+mechanism or an acceptance gate requiring it.
+
+Now expand the same mechanisms to LINQ and larger Collections components. Reuse
+the existing 80-input LINQ artifact with 1,436 IL bodies; its prior 110,596 CLR
+assertions remain CLR-only. First connect ordinary delegates and generic variance,
+public provider contracts and private physical identities, then managed-reference,
+Span, constrained/static-abstract and other actual dependency failures. At least
+1,000 distinct original MethodDefs must be independently admitted and generated;
+execution counts remain separate. Runtime feature flags alone cannot bypass
+unverified IL. Then continue the remaining research gaps. Do not return to
+individual-method studies or repeat sufficient experiments.
+
+Keep semantic compiler/runtime layers host-independent with explicit adapters.
+Node is the current execution host; future React Native extension is a design
+boundary only, with no mobile acceptance claim or added research scope.
+
+The 75 product tasks remain planned candidates and implementation authorization
+remains false. Current work is integration research outside the product repository.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/0190bc7ef2f2c5c480771b31661b2c6ad79490cc/docs/korda-react/platform-bcl-integration-round4.md),
+commit `0190bc7ef2f2c5c480771b31661b2c6ad79490cc`, tree
+`4b7a76af6348b93bf966a8939b8a3dcb11adb563`. The graph and all 75 packets
+bind this revision; historical ledger pins below are preserved.
+
+## Historical feasibility outcome, revision 3.39
+
 ## Controlling outcome: scalable platform BCL route selected
 
 Revision **3.39**, 2026-12-01 (America/Los_Angeles). **The rapid feasibility
