@@ -1,14 +1,14 @@
 # Task-06 precompiler acceptance record
 
-The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **94 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
+The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **93 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
 
 | Acceptance packet | Direct | Partial | Open | Total |
 | --- | ---: | ---: | ---: | ---: |
-| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 1 | 16 | 4 | 21 |
+| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 2 | 16 | 3 | 21 |
 | [ORM-PRECOMPILE-FRONTEND](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-FRONTEND.md) | 32 | 33 | 3 | 68 |
 | [ORM-PRECOMPILE-EMIT](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md) | 22 | 27 | 11 | 60 |
 | [ORM-PRECOMPILE-BUILD](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-BUILD.md) | 55 | 0 | 0 | 55 |
-| **Total** | **110** | **76** | **18** | **204** |
+| **Total** | **111** | **76** | **17** | **204** |
 
 **Direct** means the recorded fixture asserts the row's observable behavior. **Partial** means it proves the named subset and the remaining checks are still due. **Open** means there is no recorded proof for the complete case. An open row may already have an implemented subcase. A status describes evidence at the pinned tree and does not imply that work must wait for another task. Each number below takes the prefix in its section heading. The linked packets define the complete inputs, expected outputs and additional unnumbered requirements.
 
@@ -29,7 +29,7 @@ The packet numbers the first 18 rows and then continues at 20. There is no PCOV-
 | 12 | Open | Bind the actual Row9, Row22 and variable-degree API, windows and DDL. Exercise the added seams without a compiler degree cutoff and check distinct DML/DDL endpoints. |
 | 14 | Partial | Provider catalog addition/removal invalidates a same-obj build. Compare affected and unrelated catalog consumers across a real host/catalog cohort change, including stable semantic identities and corpus selection. [Invalidation fixture](https://github.com/IzuSharp/Korda/pull/166) |
 | 16 | Direct | Two native transactions verified ordered locking and immediate conflicts. PostgreSQL 18 returned the expected rows for each MERGE action and preserved the native duplicate-source error. The host distinguishes a fixed single-command or JSON_TABLE refusal (ORMPC009) from a runtime WAIT expression (ORMPC004). Compiled and Off consumers passed on all four engines. [Cases and archive](precompile-binding-work.md#locks-merge-returning-and-document-table-boundaries) |
-| 18 | Open | Prove shared before/dialect/after expansion closure. Reject a post-pass introducing NestedMultisetNode and verify the MariaDB frame Param's fixed template and statically satisfied MySqlConnectorText transport. |
+| 18 | Direct | The shared post-dialect FILTER pass rejects a newly introduced nested multiset with its closure diagnostic. MariaDB executed one fixed Int64 frame placeholder with offsets 0, 1 and 2 through the compiled and Off paths. The same SQL and parameter failed explicit server preparation with 1064/42000, while MySQL prepared it successfully. [Lowering, transport and archive](precompile-binding-work.md#post-dialect-closure-and-mariadb-frame-transport) |
 | 20 | Partial | The inventory detects missing entries. Remove and restore a real Where/function binding, run the mapped Native AOT path under Auto with ORMPC002, and prove Require rejection and restored coverage. [Catalog tests](https://github.com/IzuSharp/Korda/pull/134) |
 | 21, 22 | Partial | Existing diagnostics distinguish selected misses. Check duplicate and wrong-signature ORMPC026 and hard invalid-SQL/generated-code errors (21). Exercise absent optimization candidate, invalid actual profile and unsupported explicit target as three distinct outcomes (22). [Host diagnostics](https://github.com/IzuSharp/Korda/pull/156) |
 
