@@ -496,6 +496,10 @@ The tested candidate `0409b5822c3be667e990d359c16a8e23dddbc8a6` and the integrat
 
 [ORM-PRECOMPILE-VERIFY](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-VERIFY.md) and [ORM-PACKAGE](../../../../docs/korda-orm/tasks/ORM-PACKAGE.md) still need the applicable Auto/Off/Require, transitive import, mapper and Native AOT scenarios on the exact `Korda.Orm` consumer archive. [ORM-INTEGRATION](../../../../docs/korda-orm/tasks/ORM-INTEGRATION.md) owns the complete same-archive four-profile correctness matrix. Its accepted candidate is an input to [ORM-PERFORMANCE](../../../../docs/korda-orm/tasks/ORM-PERFORMANCE.md).
 
+## SELECT set operations
+
+All 18 Q08 declarations have source and physical evidence on the [product topic](https://github.com/IzuSharp/Korda/commit/6a43ff7360f119820b8b147ea138b17038c4f71d). Six explicit DISTINCT overloads share the same verified jOOQ implementation as their default forms. Product integration and the other Task-06 acceptance dependencies remain open. See the [set operation evidence](precompile-binding-work.md#select-set-multiplicities-and-provider-refusals).
+
 ## Q03 VALUES declarations
 
 The 23 fixed and variable degree VALUES table declarations passed exact-package four-engine testing and are available on the [product branch](https://github.com/IzuSharp/Korda/commit/4302707f932e956dccf123b200f20db6ea981b11). Cumulative product integration and the remaining Q03 declarations are pending. [Physical evidence and compiler regression](precompile-binding-work.md#values-tables-with-a-retained-row-shape)
