@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Index and view source declarations
+
+All 317 D04 and D05 declarations passed the exact-package source and four-engine checks. Thirteen specified materialized OR REPLACE forms have no approved profile and have both Auto and hard Require evidence. The combined product inventory, integration, D06 and D07, the remaining source families and formal precompiler acceptance continue independently. [Index and view receipt](precompile-binding-work.md#index-and-view-source-declarations)
+
 ## Schema, catalog, domain and standalone type declarations
 
 D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
