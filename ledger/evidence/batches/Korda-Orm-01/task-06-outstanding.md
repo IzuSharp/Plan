@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Frozen 10,607-source package and normal SDK
+
+The frozen release candidate includes the corrected schema UPDATE capture, both INSERT target-column bindings and the standard SQLite-only DDL checks. The exact package passed 684 compiled sites, 4,791 templates and 685 Off controls on four engines. The local CI plan selected 24 module checks and 67 actions including its independent native SDK worker. See the [verification record](precompile-binding-work.md#frozen-10607-source-product-candidate) for the exact scope and open checks. A later development branch carries the remaining source work.
+
 ## Declared routines, SQL lambdas and composite values
 
 All 51 previously pending E12, E15 and N04 declarations have candidate package evidence. The receipt includes ordinary and compiled record producers, scalar and aggregate native registrations, physical PostgreSQL composites, and the two database engines that support sequences. E13 document sources, ordinary profile capability cells and cumulative product verification remain tracked. [Declared value and routine evidence](precompile-binding-work.md#declared-routines-sql-lambdas-and-composite-values)
@@ -25,6 +29,16 @@ All 317 D04 and D05 declarations passed the exact-package source and four-engine
 ## Schema, catalog, domain and standalone type declarations
 
 D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
+
+## SQL/JSON constructor and model source coverage
+
+The joined development topic admits 10,865 of 11,832 pinned SQL declarations. Its 9,394 primary declarations and 1,471 verified aliases leave 967. All 11,118 public SQL CLR identities resolve. Nine more E13 declarations passed the complete receiver, frontend and package checks. Seventeen E13 declarations await the general SQL/JSON result and outcome matrix. The frozen 10,607-source package passed its combined four-engine run. Its full normal CI checks remain in progress after a frontend diagnostic discrepancy reproduced locally. Hosted Verify and integration are pending. [Joined development topic](https://github.com/IzuSharp/Korda/commit/277e1bbc40655668fb53ba024270a581016ebb80) · [Receiver evidence](precompile-binding-work.md#json-constructor-aggregate-and-policy-model-declarations)
+
+## Direct JSON and JSONB operator sources
+
+The later combined topic has 10,607 of 11,832 source declarations. Its 9,181 primary entries and 1,426 verified aliases leave 1,225 declarations. All 11,118 public SQL CLR identities resolve. The 10,555-source archive passed four physical engines. The subsequent 52 WITH declarations, the SQLite Boolean outcome work and the strict Schema write check are together on the branch being verified by the normal package pipeline. Product integration is pending. [Combined candidate](https://github.com/IzuSharp/Korda/commit/433b77747fb6421fcfe6196dc6871e97abd1a77e) · [Combined physical evidence](precompile-binding-work.md#direct-json-and-jsonb-operators)
+
+The cumulative topic admits 10,440 of 11,832 pinned source declarations, comprising 9,069 primary declarations and 1,371 aliases. The remaining 1,392 include 151 E13 declarations for document constructors, model options and related APIs. All 11,118 public SQL CLR identities resolve. Seven general document-option cells on each of SQLite, MySQL and MariaDB remain pending. Full local package verification and product integration are tracked separately. [Operator source and profile evidence](precompile-binding-work.md#direct-json-and-jsonb-operators) · [Cumulative product commit](https://github.com/IzuSharp/Korda/commit/bfa1a4d162bd0a75495315c82c91216cc8647ef6)
 
 ## Terminal JSON arrays and the 9,541-source successor
 
