@@ -8,7 +8,7 @@ The 70 routine and control declarations are accounted for in R01, R02 and R03. C
 
 The 11,806-source package has independent four-engine results from the combined regression, numeric, text, operator, SQL fragment, temporal, session and implicit foreign-key consumers. All of them restored the same immutable package. The normal CI worker is running its 24 module checks and 70 selected actions. [Shared package evidence](precompile-binding-work.md#frozen-11806-source-package)
 
-The nested raw-field comparison regression has four-engine compiled and Off results and a standard SQLite-only native SDK result. Product integration and the separate outer pagination regression remain open. [Nested comparison evidence](precompile-binding-work.md#captured-raw-comparisons-in-nested-json-queries)
+The nested raw-field comparison regression has four-engine compiled and Off results and a standard SQLite-only native SDK result. The six structural pagination sites also passed the four physical profiles and the standard SQLite-only native SDK. These compiler changes await product integration. [Pagination evidence](precompile-binding-work.md#captured-pagination-on-structural-queries) [Nested comparison evidence](precompile-binding-work.md#captured-raw-comparisons-in-nested-json-queries)
 
 Five of the 17 outstanding E13 source declarations now have four-engine Native AOT evidence for text, JSON, JSONB identity, grouped and windowed results. Binary serialization and bounded text remain to be reconciled. Twelve other E13 declarations still depend on JSON path and outcome behavior. [Detailed results and exact archived candidates](precompile-binding-work.md#sqljson-returning-on-constructed-documents-and-aggregate-windows)
 
