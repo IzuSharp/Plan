@@ -6,6 +6,8 @@ The [combined source candidate](https://github.com/IzuSharp/Korda/commit/e4096b4
 
 ## Typed value and cast declarations
 
+A06 and A07 now have a four-engine candidate for all 309 previously pending source declarations. Its 529 paired queries passed in the same archive. Cumulative product integration, selected CI, and a generated nullable-reference replay warning remain open. A04 Boolean conditions are under physical verification and are excluded from this total. [Pattern and conditional receipts](precompile-binding-work.md#pattern-predicates-and-conditional-expressions)
+
 A02 and A03 have an independently verified candidate for all 210 previously pending source declarations. Two Native AOT consumers cover all four engines and changed-profile SQLite, with 440 compiled and 440 matching ordinary sites. Integration with the later cumulative product candidate and its selected CI remain pending. The front-end, emission, build and coverage packets retain their existing outstanding acceptance items. [Source identities, corrections and exact archive](precompile-binding-work.md#typed-values-defaults-casts-and-coerced-projections)
 
 ## Q02 query and table joins
