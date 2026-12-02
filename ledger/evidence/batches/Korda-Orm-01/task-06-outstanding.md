@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## DDL comment and privilege declarations
+
+D08 and D09 closed all 105 source declarations on their exact four-engine package. The two bare-column comment cases have independent hard Require diagnostics and ordinary database evidence. The 69 D07 implicit-key declarations, the remaining source families, general SQL/JSON cells, cumulative product integration and formal acceptance still have separate gates. [Comment and privilege receipt](precompile-binding-work.md#ddl-comments-and-privileges-on-physical-objects)
+
 ## Sequence and constraint source coverage
 
 D06 closed 130 source declarations and D07 closed 65. Another 69 D07 declarations still require a correct MariaDB target for implicit foreign keys when the caller supplies a bare table or name. The database can silently select a same-named competing unique key. The checked candidate supports declared primary keys with different column names and preserves column order. Four physical engines and a changed SQLite profile passed the 308 paired sites. Product integration, the 69 bare-input cases, the other source families, the general SQL/JSON profile cells and formal node acceptance remain tracked independently. [Sequence, constraint and implicit-key evidence](precompile-binding-work.md#sequences-constraint-models-and-implicit-foreign-keys)
