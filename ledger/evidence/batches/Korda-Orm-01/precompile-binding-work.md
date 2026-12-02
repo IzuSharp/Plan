@@ -80,6 +80,12 @@ Twelve CLR signatures cover whole-row and ordered field results, both collection
 
 The installed Korda.Orm archive with SHA256 `5476a01f95060c65693c57e49e0497a63f4b3f4fd2984131793eb2e7ab17fe4e` emitted 106 templates for 27 compiled sites with 27 Off controls. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 checked concrete result carriers, one-column dynamic records, whole-row physical order, reversed field order, projection replacement, and the target table after each supported mutation or profile refusal. PostgreSQL also performed MERGE RETURNING. The strict catalogue and published metadata check passed. [Host cases](https://github.com/IzuSharp/Korda/blob/279fc146b20846d4045e87d0872e692a8cbc8da7/tests/Orm/Precompile/Frontend/ReturningModelCases.cs)
 
+## Fixed mutation collections and record validation
+
+[The product candidate](https://github.com/IzuSharp/Korda/commit/044ee2cd87a057f0ad4eca20fe42fb7a01c9069b) binds 11 INSERT, keyed MERGE and standard MERGE source overloads. It freezes explicit arrays supplied as collections, ordered boxed scalars and fixed sets of DynamicRecord inputs against the declared physical columns. It checks the shape and type of each record before evaluating the session. Open application collections retain ordinary enumeration. The Roslyn mutation-collections suite checks the physical slots, source rewrites, explicit base receivers and AsInsert completion.
+
+The installed Korda.Orm archive with SHA256 `519d92e07a529208164217914ca9cacf8e2e11d35ab3cd0f17934af3bc7e8675` produced 11 compiled sites, 46 templates and 14 explicit Off controls. The same native executable checked INSERT cardinality, keyed update, MERGE insert, provider refusals, source order, throwing getters, NULL records, wrong record degree and a wrong physical cell type on PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. It checked the stored rows and the session-evaluation trace on both successful and rejected calls.
+
 ## Returned identities and MERGE identity overrides
 
 [The product candidate](https://github.com/IzuSharp/Korda/commit/725fef8370b75dbdf1557b7834219f629420d2ca) binds the typed identity projection for INSERT, UPDATE and the common store receiver, the two MERGE identity overrides, and the one-column keyed MERGE query-source overload. The latter cannot produce a valid update because its sole column is also the required match key. Its negative SDK build reported ORMPC008. All four ordinary provider runs raised KORM-QUERY-002 at KeyedMerge before writing a row.
