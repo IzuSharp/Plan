@@ -1,6 +1,6 @@
 # JS-DEBUG — Preserve C# source origins through maps and real debugger sessions
 
-Design baseline: [1cadc47924bf286b932006fbddedcf795d3e466b](https://github.com/IzuSharp/Korda-Design/tree/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [afd8557956a37921881d46890c6880ccea791e50](https://github.com/IzuSharp/Korda-Design/tree/afd8557956a37921881d46890c6880ccea791e50/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 Platform: Linux only. Design revision: 0.4 candidate; the final immutable Design

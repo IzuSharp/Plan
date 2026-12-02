@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement JS-C03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -382,3 +382,19 @@ first host identity failure executes no target; JS-only recovery retains the
 same admitted publication. The handoff records the accepted33 snapshot of 144
 deployed files and 29 evidence pins; the graph and packets bind the published
 Design revision in the handoff.
+
+## Profile34 writable capability precedes readonly setter ABI
+
+Exact element and lower/upper setters retain their original In receiver ABI,
+while all three shared roles require actual caller writability before readonly
+adaptation. RequiredWrites propagates through original generic callers; a
+readonly Ref location, own/foreign field address or same-owner constructor
+context is not automatically writable. Child-part assignment also requires
+complete actual child descriptor identity.
+
+Five unchanged ordinary controls reject Producer at BORROW_PROVENANCE before
+Verifier/target: direct and cross-wrapper references plus three readonly-field
+contexts. The canonical In-to-Ref mutation separately proves physical signature
+validation and is not counted as permission propagation. Positive live-view,
+value-copy and alias records match across both outputs without weakening
+AsRef, initialization, lifetime or extent rules.

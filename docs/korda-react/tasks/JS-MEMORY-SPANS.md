@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
+Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -622,3 +622,22 @@ source branches. The new family remains unimplemented. Eleven additional
 legal-input scenarios now retain exact Boolean/enum, arithmetic-NaN and
 ordinary-size refusals, with original BitCast and storage-leaf invocation order
 independently observable. Product task state and authorization remain unchanged.
+
+## Profile34 recursive vector storage through live views
+
+One certified recursive codec covers fixed Vector64/128/256/512 and software
+Numerics Vector. Retain the actual UInt64 leaf/half fields, full owner extents,
+array offsets computed from the original element width, ordinary writes visible
+through existing views and complete-store preparation before mutation. Value
+copies, boxing and arrays retain their original storage and identity rules.
+
+Thirty-five storage cases exercise Byte/Double and five legal phantom domains
+per family, including local/array/field replacement and cross-DLL copy
+independence. A vector's UInt64 payload does not authorize raw scalar Boolean,
+enum or arbitrary aggregate codecs. Original managed vector algorithms and
+hardware-disabled branches remain present. Four affected positives and five
+ordinary readonly permission refusals pass; both Runtime boundaries also execute with explicit versioned outcomes.
+The complete root set now stops at original AddByteOffset<Byte>(Byte&,UIntPtr).
+Accepted34 freezes the audited deployed revision, and independent primary and
+boundary audits pass. Continue common byte-address offsets from the existing
+live-location model without weakening the recorded storage limits.

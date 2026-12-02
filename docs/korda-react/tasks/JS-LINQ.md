@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement Design **0.4.0 candidate contracts**, publication pin `afd8557956a37921881d46890c6880ccea791e50`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -393,3 +393,21 @@ needs no repeated whole-root run. The separate bounded Runtime-domain gate
 passes its expected refusals and state observations without granting any
 whole-source publication credit. The handoff records the accepted33 snapshot and
 its published Design binding.
+
+## Profile34 bounded family gate before unchanged-root continuation
+
+The actual Vector128 signature frontier from whole33 motivates one shared
+five-family layout, storage and original-site dependency mechanism. Its bounded
+137-case ordinary gate passes and preserves complete original callers, including
+hardware-disabled branches. The four affected positives remain separate
+publications, not a combined LINQ gate or increase in eligible source methods.
+
+Whole34 executes Producer once with all 1,084 body roots, 184 original PEs,
+five families and 838 unchanged pins. It stops after 28.601 seconds at
+MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY: ICollectionToArray0600012b IL20 ->
+CopyTo060002e4 IL22 -> Span.Fill06001f67 IL14 -> SpanHelpers.Fill06001fa2 IL469
+-> Unsafe.AddByteOffset<Byte>(Byte&,UIntPtr)0600826c. No later stage or target
+executes. Continue one common owned byte-address-offset family using retained
+Unsafe research and live locations, without per-BCL replacement algorithms.
+Campaign014/profile23 retains 1,078 eligible MethodDefs; all task state,
+dependencies, old failures and product authority remain unchanged.

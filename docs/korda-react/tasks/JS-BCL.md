@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1112,3 +1112,22 @@ correction resumes only JS on the original admitted publication. Accepted33
 freezes the same 144 deployed files and 29 evidence pins with those explicit
 refusals. The saved 3.52 archive predates this implementation; the graph and
 packets bind the published Design revision in the handoff.
+
+## Profile34 common vector family integration
+
+Handle four fixed-vector families and the existing Numerics family through one
+physical-certificate/recursive-dependency mechanism. Preserve original Count,
+IsSupported, Vec64 hardware false, Create, public element/part access and AsVector
+algorithms. Exact storage/capability definitions use the shared low-level
+platform roles with independently verified PE identity and metadata.
+
+The five-root ordinary two-DLL gate passes 137 cases / 12,771 integers per
+output, with 178 generated / 94 invoked methods in 706 contexts. The 72 selected
+CoreLib definitions split into 55 original managed bodies and 17 platform
+declarations. The whole publication keeps 35 leaves distinct from managed-body
+credit, and 84 managed bodies remain uninvoked. Four canonical controls, five
+ordinary permission refusals and 168 affected positive cases pass. Both Runtime boundaries pass, while whole34 preserves all original roots
+and stops at Fill IL469 -> AddByteOffset<Byte>(Byte&,UIntPtr), with no later
+stage. Independent boundary auditing passes; accepted34 freezes the same 145 deployed
+files and 52 evidence pins. No new
+source-count union or product authorization is recorded.

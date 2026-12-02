@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [1cadc47924bf286b932006fbddedcf795d3e466b](https://github.com/IzuSharp/Korda-Design/tree/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [afd8557956a37921881d46890c6880ccea791e50](https://github.com/IzuSharp/Korda-Design/tree/afd8557956a37921881d46890c6880ccea791e50/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -439,3 +439,26 @@ preserves 144 exact deployed files and 29 evidence pins with explicit
 byte-domain refusals. The saved 3.52 archive restores all 158
 accepted32/Contracts files and has successful exact-head Design #105 / Plan #604
 CI; neither supplies Profile33 acceptance. See the handoff for pins.
+
+## Profile34 separate physical, semantic and execution accounts
+
+Record the actual primary 137 cases / 12,771 integers, 178 generated / 94
+invoked managed bodies and 706 contexts per output. Independently join five
+physical layouts, 31 ordinary definitions, 478 ordinary calls, 72 selected
+CoreLib definitions, 166 recursive layout-argument proofs at 131 distinct IL
+sites and both generated registration tables. Keep 84 generated-uninvoked bodies and 35 platform
+declarations separate from managed invocation and branch coverage.
+
+Four rehashed canonical controls produce four exact semantic rejections;
+five original readonly controls reject Producer separately. Four fresh affected
+gates pass 168 cases / 9,954 integers using unchanged CLR oracles. Preserve the
+initial build-name failure, first full-C03 Verifier budget refusal and the
+read-only audit enum-selector correction. A minimal immutable identity index
+admits the same full C03 within the unchanged budget; this is one observation,
+not a general speedup claim. Both current-profile Runtime boundaries pass with unchanged original PEs and
+explicit versioned policies; independent boundary auditing joins the current
+proof/module authority and complete per-step records with zero new execution. The one
+838-pin whole34 retry stops at original AddByteOffset<Byte>(Byte&,UIntPtr),
+with no later stage or target. Accepted34 freezes 145 exact deployed files and
+52 evidence pins, with no compiler or target replay. The new same-version Design
+binding remains pending in this draft.

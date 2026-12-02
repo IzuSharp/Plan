@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `1cadc47924bf286b932006fbddedcf795d3e466b`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `afd8557956a37921881d46890c6880ccea791e50`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -257,3 +257,19 @@ refusals, with five generated/four invoked bodies and 24 contexts. Its first
 host failure executes no target; only corrected JS resumes. Accepted33 preserves
 the exact deployed revision with explicit byte-domain refusals; the graph and
 packets bind the published Design revision in the handoff.
+
+## Profile34 shared storage and original vector algorithms
+
+Lower the existing C03 operations through the common owned-location codec and
+ordinary fieldwise value plan. Recursive certified halves extend storage width;
+they do not replace original Count, IsSupported, Create, element/part callers
+or AsVector algorithms with handwritten high-level Runtime code. Both generated
+formats preserve exact managed/platform registrations and original generic
+context ownership.
+
+The five-family publication generates 178 managed bodies and invokes 94 in
+706 contexts while all 137 complete records match. Eighty-four retained bodies
+remain uninvoked, including an original Vector128.ToVector256Unsafe branch.
+Fresh affected outputs cover 168 cases across four separate publications.
+Dynamic branch coverage, arbitrary aggregate layouts and complete source-closure
+acceptance remain outside this bounded result.

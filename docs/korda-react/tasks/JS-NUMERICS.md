@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement JS-C01/03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -387,3 +387,23 @@ now rejects six equal-width Boolean/enum codec cases, four arithmetic-NaN
 bit/identity cases and one ordinary struct at its first sizeof. These exact
 refusals and the completed state observations establish no raw Boolean/enum
 codec or newly computed NaN payload support.
+
+## Profile34 physical widths are independent of arithmetic lanes
+
+Fixed family storage uses exact 8/16/32/64-byte certificates; Numerics remains
+software16 with hardware queries false and native integers fixed at 64 bits.
+Original twelve-type lane checks and full managed Count/IsSupported algorithms
+remain distinct from physical storage. Legal phantom Boolean/Char/enum/reference
+arguments do not authorize corresponding scalar reinterpretation or lane
+arithmetic. Element setters retain the twelve original numeric/native-integer
+domains; part setters instead require the full certified child descriptor.
+
+Existing RawFloat bit-origin payload, value-copy and byte-store rules remain
+unchanged. Newly computed numeric NaN payloads and arbitrary structs retain
+explicit boundaries. The ordinary 137-case family gate and original BitCast,
+SizeOf, query and storage regressions pass; no SIMD execution or broad new
+numeric acceptance is inferred. BitCast's current Runtime boundary retains exact scalar-codec/NaN/size
+refusals. The versioned SizeOf boundary now accepts Vector<Boolean>/Vector<Char>
+as sixteen-byte physical payloads while four aggregate domains still refuse.
+Independent boundary auditing passes with current proofs and complete records;
+accepted34 freezes the same deployed revision with explicit storage limits.

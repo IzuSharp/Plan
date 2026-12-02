@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `afd8557956a37921881d46890c6880ccea791e50`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -730,3 +730,20 @@ eleven-pair Runtime boundary; its exact refusals do not reclassify BitCast as a
 platform leaf. The first host failure and full-file authority repair are
 separate driver evidence. Accepted33 now freezes the exact deployed files; the
 graph and packets bind the published Design revision in the handoff.
+
+## Profile34 existing layout records and exact-site proof
+
+Keep public C03 0.2 unchanged. Original fixed-vector DeclaredSize, readonly
+fields, generic owners and null ByteOffset records describe physical metadata;
+derived storage coordinates remain target policy. Recursive original-site
+TypeShape and field Signature edges cover every child payload, including the
+Vector64 UInt64 leaf. General dependency membership has no authority to replace
+those site origins.
+
+The final Verifier indexes only the existing full-framed consumer/provider/kind
+membership predicate. All original dependency rows, content hashes and exact-site
+checks still run. Four rehashed controls reject forged size, relocated deepest
+field origin, altered physical In signature and wrong Avx role. Product task
+state, dependencies and implementation authorization are unchanged. Accepted34
+freezes the exact deployed revision; the new published Design binding remains
+pending in the handoff.

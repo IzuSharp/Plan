@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
+Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -734,3 +734,22 @@ The separate legal-input boundary executes original BitCast in eleven pairs
 before exact storage/size refusals. The maintained handoff records the
 accepted33 snapshot; the graph and packets bind the published Design revision in
 the handoff.
+
+## Profile34 recursive physical vector families
+
+Import five certified original families through one mechanism, preserving actual
+8/16/32/64 ClassLayout rows and the separate Numerics software16 policy. Match
+original field order/tokens, readonly metadata and exact owner/formal binders;
+retain null physical field offsets. Collect recursive TypeShape and field
+Signature dependencies at each actual generic/layout-consuming IL site, down
+to Vector64._00. No method-header dependency replaces a consuming site.
+
+Original fixed Count, IsSupported, Vector64 hardware false, Create, AsVector and
+public element/part algorithms remain managed IL. Exact capability/storage
+leaves use shared roles with independently checked physical identities. The
+positive audit retains all 31 ordinary definitions and 478 calls. The full-root retry reaches
+original Fill IL469 calling AddByteOffset<Byte>(Byte&,UIntPtr), then stops
+Producer with no later stage. Both bounded Runtime boundaries execute with their
+versioned policies; independent auditing passes and accepted34 freezes 145 deployed files plus
+52 evidence pins.
+No product or complete-LINQ acceptance follows.

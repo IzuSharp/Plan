@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 1cadc47924bf286b932006fbddedcf795d3e466b](https://github.com/IzuSharp/Korda-Design/tree/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at afd8557956a37921881d46890c6880ccea791e50](https://github.com/IzuSharp/Korda-Design/tree/afd8557956a37921881d46890c6880ccea791e50/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -244,6 +244,43 @@ The graph and all 75 task packets bind the published Profile33 Design head
 all 158 accepted32/Contracts files and has separate successful Design #105 and
 Plan #604 remote CI. It does not contain the Profile33 implementation. All 75
 task states, dependencies and product authorization remain unchanged.
+
+## Profile34: one certified vector-layout family mechanism
+
+The retained core now handles original Vector64/128/256/512 and software
+Numerics Vector through shared physical layout certificates, recursive
+original-site dependencies and the existing live byte-view codec. Actual fixed
+sizes are 8/16/32/64; Numerics retains the explicit software16 policy. Original
+field order, readonly flags, generic ownership and null physical offsets remain
+unchanged. Legal phantom type arguments can have reference-free vector payloads
+without becoming supported arithmetic lanes or ordinary scalar byte codecs.
+
+All fixed Count/IsSupported, Vector64's literal-false hardware getter and original
+Create/Get/WithElement/Get/WithLower/Upper/AsVector algorithms remain managed.
+Exact setters preserve In ABI while requiring actual writable permission first.
+The ordinary five-root gate passes 137 cases / 12,771 integers per output,
+with 178 generated / 94 invoked bodies in 706 contexts. The independent audit
+joins all 31 ordinary definitions, 478 calls and five recursive physical layouts.
+Eighty-four generated bodies remain explicitly uninvoked; branch execution is
+not inferred from static retention. Four rehashed semantic controls, five actual
+Producer readonly-write refusals and four affected positive gates totaling
+168 cases / 9,954 integers pass on final source003/deployed003.
+
+The first full Verifier reached its unchanged 120-second budget. A minimal
+full-identity membership index retains all edge/content/origin/site checks and
+admits the exact same 42 MB C03 in 57.466 seconds; no fixture is trimmed and no
+validation is bypassed. That single observation is not a general speedup claim.
+Original build, timeout and read-only audit-selector failures remain preserved.
+Public C03 remains 0.2. Both Runtime boundaries pass current-profile execution:
+BitCast retains eleven exact refusals; SizeOf retains four unsupported aggregate
+domains while certified Vector<Boolean>/Vector<Char> now return 16. The unchanged
+1,084-root/184-PE/five-family retry stops after 28.601 seconds at original
+SpanHelpers.Fill IL469 calling Unsafe.AddByteOffset<Byte>(Byte&,UIntPtr), with
+no later stage or target. Continue common owned byte-address offsets from the
+retained Unsafe census. Independent boundary audits pass, and accepted34 freezes
+the same 145 deployed files plus 52 evidence pins with explicit storage limits.
+The graph and all 75 task packets bind published Profile34 Design afd8557956a37921881d46890c6880ccea791e50.
+All task states, dependencies and product authorization stay unchanged.
 
 ## Read the plan
 

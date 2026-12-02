@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
+Implement JS-C03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -451,3 +451,22 @@ refusals with zero NotSupported-helper calls. Its 22 calls and 66 state integers
 per output remain separate from the managed guards and four canonical controls;
 the original throw body stays generated but uninvoked. Whole-root Vector128
 failure remains Producer-only, with no managed target throw.
+
+## Profile34 original unsupported lanes and element errors
+
+Keep physical storage acceptance separate from original lane-error algorithms.
+The primary query matrix observes 25 typed NotSupported cases across five
+families while all 85 actual vector-size/reference-free-payload queries succeed.
+Twenty fixed-family refusals run original managed guards, the original resource
+switch/getter path and exact explicit-message constructor; Numerics Count keeps
+its existing platform contract. Twenty element-boundary throws preserve the
+original ArgumentOutOfRange path.
+
+Both primary outputs match complete prewritten/CLR records and finish all
+897 EH events with clean frame/EH state. Uninvoked SR getters and the separate
+parameterless NotSupported helper receive no message/throw coverage credit.
+Default/null exception-message support is not inferred. The eleven-scenario BitCast Runtime boundary retains all exact non-managed
+refusals. The revised SizeOf gate retains four refusals and now returns sixteen
+for certified Vector<Boolean>/Vector<Char>, including original post-call state
+stores. Preserve the historical six-refusal result separately. The independent boundary
+artifact audit passes without new compiler, CLR or target execution.

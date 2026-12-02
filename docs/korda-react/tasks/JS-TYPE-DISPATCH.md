@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
+Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -790,3 +790,19 @@ layout-site identity. Do not replace it with an invented nongeneric call. The
 next fixed-vector layout research must distinguish the generic type's physical
 payload certificate from supported lane operations. No wider generic, Vector128
 or product acceptance follows from this bounded positive result.
+
+## Profile34 legal phantom arguments and distinct lane support
+
+Each exact vector-family type formal has flags0 and no constraints. Preserve
+ordinary generic legality independently of the recursive UInt64 payload
+certificate and twelve-type lane-operation domain. Boolean, Char, enum, Object
+and reference-containing struct arguments can be legal phantom arguments even
+when original Count/IsSupported refuses their lanes. The vector payload stays
+reference-free; its actual T need not be reference-free.
+
+Part setters match the complete child descriptor, module identity and actual T,
+not merely a width or name. The audit retains all five physical definitions and
+actual closed contexts; 85 family/type queries and 35 value-storage cases pass.
+This does not widen ordinary Boolean/enum codecs, ref-like generic permission
+or unrelated aggregate type identity. Final Profile34 binding remains pending
+in the maintained handoff.
