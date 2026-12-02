@@ -1,14 +1,14 @@
 # Task-06 precompiler acceptance record
 
-The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **82 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
+The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **81 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
 
 | Acceptance packet | Direct | Partial | Open | Total |
 | --- | ---: | ---: | ---: | ---: |
-| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 2 | 17 | 2 | 21 |
+| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 3 | 17 | 1 | 21 |
 | [ORM-PRECOMPILE-FRONTEND](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-FRONTEND.md) | 39 | 29 | 0 | 68 |
 | [ORM-PRECOMPILE-EMIT](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md) | 26 | 26 | 8 | 60 |
 | [ORM-PRECOMPILE-BUILD](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-BUILD.md) | 55 | 0 | 0 | 55 |
-| **Total** | **122** | **72** | **10** | **204** |
+| **Total** | **123** | **72** | **9** | **204** |
 
 **Direct** means the recorded fixture asserts the row's observable behavior. **Partial** means it proves the named subset and the remaining checks are still due. **Open** means there is no recorded proof for the complete case. An open row may already have an implemented subcase. A status describes evidence at the pinned tree and does not imply that work must wait for another task. Each number below takes the prefix in its section heading. The linked packets define the complete inputs, expected outputs and additional unnumbered requirements.
 
@@ -25,7 +25,7 @@ The packet numbers the first 18 rows and then continues at 20. There is no PCOV-
 | 07, 15 | Partial | The javac AST check rejects fabricated MATCH_RECOGNIZE, commercial PIVOT, QOM.Convert and ConvertDateTime provenance. Reconcile source-unavailable versus absent operations to product translations (07), and verify the disposition and renderer closure of the 173 extra candidates and the 74/124 no-type names (15). [Provenance checks](https://github.com/IzuSharp/Korda/pull/172) |
 | 08, 09, 13, 17 | Partial | Fixtures separate capability, configuration and binding failures. Finish SQLite array versus runtime identifier diagnostics (08), Inline and unknown IN cardinality with explicit transport exceptions (09), version/schema/lowering mismatch before emission without loading user code (13), and the 66-source/68-archive identity, tampering, duplicate/unknown field, catalog hash and profile interval/settings cases (17). [Host diagnostics](https://github.com/IzuSharp/Korda/pull/156) |
 | 10 | Open | Run QUALIFY, DISTINCT ON, FILTER, SEMI and ANTI on all four profiles. Compare Book/Author rows and check the diagnostic where lowering would change the result. |
-| 11 | Open | Run all seven nullable ANY/ALL truth rows in projections, predicates, negations and CASE. On MariaDB exercise derived, simple-correlated and empty inputs, the CASE-based unknown flag and the explicit complex-correlation restriction. |
+| 11 | Direct | Compiled and ordinary scalar and degree-two ANY/ALL queries agreed on all seven truth groups in projections, WHERE, NOT and three-way CASE. Four Native AOT engines returned the specified rows. MariaDB preserved the unknown flag on derived, simple-correlated and empty inputs and rejected the complex correlated derived query with its exact reason. [Queries, archive and outcomes](precompile-binding-work.md#nullable-quantified-comparisons-and-correlated-rows) |
 | 12 | Partial | Native ordinary and compiled windows proved the per-occurrence constraints for one Int64 handle in a direct frame offset, its arithmetic alternative and an ordinary predicate. Complete the packet's Row9/Row22/variable-degree, window/DDL, malformed metadata, fingerprint and endpoint matrix. [Window subset](precompile-binding-work.md#explicit-frame-binding-and-terminal-evaluation-order) |
 | 14 | Partial | Provider catalog addition/removal invalidates a same-obj build. Compare affected and unrelated catalog consumers across a real host/catalog cohort change, including stable semantic identities and corpus selection. [Invalidation fixture](https://github.com/IzuSharp/Korda/pull/166) |
 | 16 | Direct | Two native transactions verified ordered locking and immediate conflicts. PostgreSQL 18 returned the expected rows for each MERGE action and preserved the native duplicate-source error. The host distinguishes a fixed single-command or JSON_TABLE refusal (ORMPC009) from a runtime WAIT expression (ORMPC004). Compiled and Off consumers passed on all four engines. [Cases and archive](precompile-binding-work.md#locks-merge-returning-and-document-table-boundaries) |
