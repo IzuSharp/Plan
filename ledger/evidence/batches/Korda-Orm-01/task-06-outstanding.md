@@ -6,6 +6,11 @@
 
 The merge tree matches the tree locally tested at [3243f226](https://github.com/IzuSharp/Korda/commit/3243f2269856f24256d249242079fa8137e9801f). The local Linux run passed check-index, 120 tooling tests and the selected ORM package job with 23 modules and all 70 actions. The [hosted Linux run](https://github.com/IzuSharp/Korda/actions/runs/46889365296) passed ORM, security and Verify. Product publication was skipped. Source admission and formal node acceptance continue on the successor candidates.
 
+
+## Aggregate operands and the 8,370-source candidate
+
+The 151 aggregate operand declarations passed the four-engine installed-package check. Direct aggregate factories and modifiers account for the remaining 112 declarations in E07 through E09. The new combined candidate admits 8,370 declarations and still needs 3,462 source proofs, 21 general SQL/JSON provider cells and a passing complete product run. The 7,606-source package passed its four-engine corpus but failed the public API and executable-fixture check. The successor fixes both causes and is under exact local verification. [Aggregate evidence, source inventory and pending checks](precompile-binding-work.md#set-statistical-and-collection-aggregate-operands)
+
 ## Admitted scalar predicates and the combined source candidate
 
 The combined topic now admits 7,606 of 11,832 required source declarations. Its 6,390 primary declarations and 1,216 aliases leave 4,226 outstanding. All 11,118 public SQL CLR identities are bound. A04, A05, E11 and E14 have no pending required source declarations on this tree. The branch also includes 328 M04 sources, leaving 112 in M04. Twenty-one general SQL/JSON profile cells remain open, seven each for SQLite, MySQL and MariaDB. The installed package passed all four engines with 1,029 compiled sites, 7,506 templates and 1,030 Off sites. The complete local selection and product integration are pending. The next source candidate has 7,815 admitted declarations and 4,017 pending. [Installed and successor evidence](precompile-binding-work.md#installed-7606-source-package-and-the-next-source-inventory) [Source, engine and CI evidence](precompile-binding-work.md#scalar-predicates-quantified-comparisons-and-sqljson-sequences)
