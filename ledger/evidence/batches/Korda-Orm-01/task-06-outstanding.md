@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Schema, catalog, domain and standalone type declarations
+
+D02 and D03 completed four-engine source verification for all 324 pinned declarations. The topic covers 345 physical scenarios, including 46 with no acceptable profile and an explicit Require diagnostic. Product integration, the cumulative exact-package run, D04 and D05 source proofs and the independent formal precompiler acceptance rows remain tracked separately. [Source receipt](precompile-binding-work.md#schema-catalog-domain-and-standalone-type-declarations)
+
 ## Integrated source inventory after product PR 283
 
 [Product PR 283](https://github.com/IzuSharp/Korda/pull/283) merged into korda-orm at [180001b7](https://github.com/IzuSharp/Korda/commit/180001b77759a7ea9d44af21f20a1fbaa9689e5b). The integration branch now admits 4,638 of the 11,832 initially pending pinned jOOQ declarations, including this PR's 691. Integration still needs 7,194. The separate public CLR inventory remains 11,118 of 11,118. Historical counts below refer to their respective candidate SHAs.
