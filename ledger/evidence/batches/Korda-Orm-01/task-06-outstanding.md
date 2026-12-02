@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Frozen 10,607-source package and normal SDK
+
+The frozen release candidate includes the corrected schema UPDATE capture, both INSERT target-column bindings and the standard SQLite-only DDL checks. The exact package passed 684 compiled sites, 4,791 templates and 685 Off controls on four engines. The local CI plan selected 24 module checks and 67 actions including its independent native SDK worker. See the [verification record](precompile-binding-work.md#frozen-10607-source-product-candidate) for the exact scope and open checks. A later development branch carries the remaining source work.
+
 ## DDL comment and privilege declarations
 
 D08 and D09 closed all 105 source declarations on their exact four-engine package. The two bare-column comment cases have independent hard Require diagnostics and ordinary database evidence. The 69 D07 implicit-key declarations, the remaining source families, general SQL/JSON cells, cumulative product integration and formal acceptance still have separate gates. [Comment and privilege receipt](precompile-binding-work.md#ddl-comments-and-privileges-on-physical-objects)
@@ -20,7 +24,7 @@ D02 and D03 completed four-engine source verification for all 324 pinned declara
 
 ## SQL/JSON constructor and model source coverage
 
-The joined topic admits 10,732 of 11,832 pinned declarations. Its newest 125 source entries cover document constructors, aggregates and option models. The installed four-provider package also exercised the other 26 E13 entries. Seventeen still depend on the general SQL/JSON option cells. Two predicate accessors and seven RETURNING models still need precise receiver routing before admission. Full-product integration and the complete normal SDK run remain pending. [Source and package evidence](precompile-binding-work.md#json-constructor-aggregate-and-policy-model-declarations)
+The later joined topic admitted 10,809 of 11,832 pinned declarations. Its 9,347 primary entries and 1,462 checked forwarding aliases leave 1,023. All 11,118 public SQL CLR identities resolve. Within the remaining 26 E13 declarations, nine have four-engine receiver evidence on a component branch and await its complete frontend regression. The other 17 require the general option matrix. The frozen 10,607-source package has completed its combined four-engine run. Its normal local CI worker, hosted Verify and product integration remain open. [Source and package evidence](precompile-binding-work.md#json-constructor-aggregate-and-policy-model-declarations)
 
 ## Direct JSON and JSONB operator sources
 
