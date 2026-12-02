@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at 349286d96ae679030752564401c1cdec32d37701](https://github.com/IzuSharp/Korda-Design/tree/349286d96ae679030752564401c1cdec32d37701/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at b4bd59c639f7db5ac36876c1c642ca3b407e263b](https://github.com/IzuSharp/Korda-Design/tree/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -99,6 +99,32 @@ execution. Continue its common no-write/out and owned-storage/view mechanisms
 with the original loops and full dependency closure. General vector operations
 and complete LINQ remain unaccepted. Campaign014's 1,078 eligible source methods,
 all task states and product implementation authority remain unchanged.
+
+## Profile30 SkipInit continuation
+
+The exact original Unsafe.SkipInit<T>(out T) now uses the shared platform
+intrinsic with its physical AllowByRefLike formal. Original address evaluation
+and writable-location requirements remain; the leaf performs no referent read,
+write, default, copy or retention. Its throwing placeholder is provenance and
+earns no generated managed-body credit. Ordinary generic wrappers, Span aliases
+and caller-owned borrows retain their original bodies and state.
+
+The 13-case gate passes all 147 Int32 observations per output: 21 managed bodies
+generated, 18 invoked in 24 contexts, and 44 Runtime SkipInit invocations.
+Three original Span throw helpers remain generated but uninvoked. Four canonical
+semantic controls reject in four attempts. Three separate ordinary readonly
+permission inputs stop Producer before Verifier or target execution, including
+the writable requirement propagated through a Ref wrapper. Required permission
+does not mean an actual memory write. The affected 21-case array/null gate also
+passes, and all evidence uses the same frozen core revision.
+
+The unchanged 1,084-root/184-PE/five-family retry advances to original
+Vector<T>.CopyTo calling Unsafe.WriteUnaligned<Vector<T>>, then stops with zero
+later stages or target execution. Live byte views and owned vector storage remain
+an unimplemented common mechanism. Full original closure and campaign014's
+1,078 eligible source count are preserved; task states and product authority
+remain unchanged. The saved 3.49 recovery increment covers Profile29 and
+explicitly predates these Profile30 results.
 
 ## Read the plan
 

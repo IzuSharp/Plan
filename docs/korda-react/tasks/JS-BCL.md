@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1037,3 +1037,20 @@ mechanisms with original loops and full closure; a false hardware flag does not
 permit branch deletion. No full Vector/LINQ acceptance or additional campaign014
 source count follows. Exact evidence and negative-attempt boundaries are in the
 maintained handoff; task state and product authority remain unchanged.
+
+## Profile30 exact SkipInit continuation
+
+The common platform boundary now supplies exact Unsafe.SkipInit<T>(out T),
+including its physical AllowByRefLike formal. Original address evaluation and
+writable-location requirements remain; the leaf preserves existing referent
+contents and borrow identity without a read, write, default, copy or retention.
+Its throwing intrinsic placeholder remains provenance, not a generated body.
+The ordinary 13-case gate and unchanged affected array/null gate pass; four
+canonical controls and three separate Producer permission refusals retain their
+own evidence categories in the maintained handoff.
+
+The unchanged 1,084-root retry advances to original Vector<T>.CopyTo calling
+Unsafe.WriteUnaligned<Vector<T>>. No later stage or target follows. Continue
+shared live byte views and owned storage with original algorithms and full
+closure. General Unsafe/Vector behavior and the campaign014 source count remain
+unchanged; this adds no product implementation authority.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
+Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -551,3 +551,19 @@ an intrinsic placeholder, not an executable no-op implementation. A false
 hardware flag cannot justify pruning source branches. Keep read/write effects,
 borrow provenance, copy isolation and supported element/width checks explicit;
 existing Span and InlineArray evidence retains its original bounded scope.
+
+## Profile30 no-write state and writable permissions
+
+Exact SkipInit preserves initialized scalar/reference/struct cells and embedded
+Span borrows through ordinary generic wrappers. It does not read, zero, copy,
+write, escape or retain the referent. Valid typed-null and existing one-past
+locations pass without dereference; existing origin, type, lifetime and writable
+Out checks remain mandatory. Main observations preserve caller-owned returned
+references and array-backed Span aliases after the callee frame has ended.
+
+RequiredWrites/RequiresWritable is a permission precondition, while Writes is a
+state delta. Two readonly-Out inputs and a third readonly AsRef-to-Ref wrapper
+input refuse at Producer; the latter specifically observes summary propagation
+without any actual store. This accepts no privilege increase, unspecified
+uninitialized contents, arbitrary pointer arithmetic or physical vector layout.
+The next WriteUnaligned<Vector<T>> storage/view contract remains unimplemented.

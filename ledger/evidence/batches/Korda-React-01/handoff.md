@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.49**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.50**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -567,6 +567,105 @@ stage. Pair `fixture/cases-software-001.json` with
 calibration. Resume from these exact source/tools and ordinary two-DLL inputs,
 not from a subsequent live compiler revision or a substituted expected width.
 
+### Profile30: exact SkipInit intrinsic and writable-address requirements
+
+Profile30 maps exactly physical Unsafe.SkipInit<T>(out T), MethodDef06008289,
+to `borrow.skip-init`. Preserve the original static signature, Out parameter,
+method-owned AllowByRefLike formal and exact modifiers/attributes. The physical
+IL is `730f1d00067a`, a newobj/throw placeholder. Its no-write semantics derive
+from fixed official Unsafe/JIT source, independently tied to the original PE's
+build; the placeholder is provenance, not a generated managed body or a replacement
+ret body. Ordinary wrappers and their original IL remain the implementation of
+their caller algorithms. Public C03 0.2 and platform ABI 0.3 are unchanged.
+
+The normal call path validates the exact typed Out location and writable rights
+without reading its referent. SkipInit then returns void without a referent
+read, store, zero/default, copy, initialization, escape or retention. Preserve
+embedded Span/reference provenance through original cross-DLL generic summaries
+and after a callee frame ends. Typed-null and existing one-past handles can pass
+without dereference; this grants no new pointer arithmetic or invalid-location
+construction. Address evaluation still occurs once in original order, including
+mutation, throws and static-field initialization. No placeholder exception or
+new Unsafe-owner initializer is imported as the leaf's behavior.
+
+Final build001 compares all 13 cases and 147 Int32 observations in each output.
+There are 21 generated managed MethodDefs, 18 invoked MethodDefs and 24 closed
+contexts. The 44 SkipInit Runtime invocations have no generated original body.
+The audit joins 15 original fixture definitions and 16 SkipInit IL sites;
+Bridge.Preserve executes 21 times in seven contexts. Three original Span
+ThrowHelper bodies remain generated but uninvoked, preserving their original
+bounds/covariance branches. Method/context counts do not establish branch coverage.
+
+The positive corpus observes initialized Int32/Int64/Boolean/Char, reference and
+managed-string identity, ordinary struct fields and shared references, Span
+windows and aliases, returned caller-owned references, typed-null and one-past
+handles, and address evaluation before the no-write leaf. Each output records
+66 EH events, seven complete finally traces, two caught InvalidOperationExceptions
+from argument evaluation and two caught TypeInitializationExceptions, with no active
+frames left. StrictStorage
+and FailedStorage initializers each run once. The static-address case does not
+read either addressed field afterward, so a missing address-formation initializer
+cannot be hidden by a later field read. No test observes unspecified uninitialized
+CLR storage. The affected array/null publication passes 21/21 with all 12 bodies
+invoked in 18 contexts per output.
+
+Four distinct semantic mutations each run once after canonical rehashing and
+reject at PHYSICAL_PARAMETER_SIGNATURE, PHYSICAL_GENERIC_PARAMETER,
+MISSING_DEPENDENCY and PLATFORM_MEMBER_PHYSICAL_DEFINITION. There are no driver
+errors, invalid publications or invalid target executions. Preserve these exact
+SkipInit controls independently from the earlier Vector controls.
+
+The two readonly-Out policy inputs are ordinary legal C# assemblies, not
+malformed canonical mutations. Direct SkipInit and the cross-DLL Out wrapper
+both stop Producer at BORROW_PROVENANCE, with zero Verifier or target execution.
+A third legal input calls the Ref wrapper through Unsafe.AsRef(in value) and
+discards its returned alias. Its original inner SkipInit requirement propagates
+through the wrapper summary: Analyze line536 reaches RequireWrite line216 and
+refuses the readonly origin. This is a required permission, not evidence of a
+referent store. Keep RequiredWrites/RequiresWritable separate from Writes;
+the helper's conservative effect envelope is also distinct from its precise
+memory-state summary. Ref-bindable does not authorize an Out operation.
+
+All positive gates, four canonical controls, three Producer permission refusals
+and the whole-root retry use unchanged initial-source001/deployed001 core bytes.
+The accepted checkpoint has 137 source/tool files and 14 evidence pins, with
+status ACCEPTED_EXACT_SKIP_INIT_NO_WRITE_INTRINSIC. The original read-only
+proposal retains its historical unimplemented status; it is not itself execution
+evidence. The accepted gate and independent audit establish the later bounded result.
+
+The fresh whole-source attempt keeps all 1,084 roots, 184 PEs, five families and
+560 frozen pin records. Producer exits 2 after 34.957 seconds at
+MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY. The original chain is
+ToArray0600012a IL18 -> iterator ToArray060002c1 IL25 ->
+FillIncrementing060000e0 IL73 -> CoreLib Vector<T>.CopyTo0600abf1 IL36 ->
+Unsafe.WriteUnaligned06008280 with Vector<T>. No Verifier, Consumer, combined
+publication or target execution follows. Retain all source branches even when
+the target hardware flag is false. The next live byte-view/owned-storage proposal
+is read-only and unimplemented; it does not accept physical vector storage,
+arbitrary ref reinterpretation, general Unsafe operations or complete LINQ.
+Campaign014/profile23 remains the last complete source batch at 1,078 eligible
+original MethodDefs. Preserve both the prior SkipInit failure and this new frontier.
+
+Exact paths relative to the research root:
+
+| Evidence | Path | SHA-256 |
+| --- | --- | --- |
+| Accepted source/tools | `checks/accepted-skip-init-v30-source/manifest.json` | `3c4eda4d178dd122380e99d608325534077363efbc850e57ac34fde0d690b332` |
+| Main gate | `checks/skip-init-stage/gate-001/result.json` | `6b63db77490e04537c5dfd7402dacf2555f595249b3725d985def22a39f5ea22` |
+| Artifact audit | `checks/skip-init-stage/fixture/artifact-audit-001.json` | `2b672962bd5d4880aa1aab6f94afa8c97560c9f52fb569e08818c45a26c7bc3d` |
+| Independent review | `checks/skip-init-stage/independent-core-review-001.json` | `4105cfe4ce391efa12ec0ea0f185154551b6e895f9aa0d096aafdb9bac02fa5c` |
+| Semantic controls | `checks/skip-init-stage/semantic-controls-index-001.json` | `0a203e8367ff48d1c61f49cb39859737618d5d2f6b2ec005f0a7fe939d8dc665` |
+| Two Out policy refusals | `checks/skip-init-stage/readonly-out-controls-001/result.json` | `4d5877625742c628394699b5fe0023a81268865b9137826839fc8f33b35add42` |
+| Ref-summary policy refusal | `checks/skip-init-stage/readonly-summary-control-001/result.json` | `ba947c69cb9e99955b0288b2ffecda1877956a17be66b619a9acfe3cc1716c92` |
+| Whole-root retry | `checks/static-abstract-stage/whole-source-closure/profile30-retry/result.json` | `0afd5133d52589ff3b6e8fa4a12eac3a0b627ef84fa3f96a60f88582172c7c8a` |
+| Original first failure | `checks/static-abstract-stage/whole-source-closure/profile30-retry/producer-002/producer-failure.json` | `5e2e7e2d13a5baa395b2b70ad551dff716c444ebb05f70ad90e7f4c001e1db98` |
+
+Use the stage's original ordinary fixture and separate library, its cases/CLR
+records and deployed001 tools together. Reuse the frozen accepted checkpoint;
+do not combine old proofs with a later live compiler or rerun a completed gate
+solely to refresh a document. Runtime calls, source-body generation and permission
+refusals remain distinct evidence categories.
+
 ### Remaining common mechanisms and retained evidence
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -774,9 +873,24 @@ full Git repositories and profile29 fixtures/results; its only vector evidence
 is the earlier read-only contract. Recover maintained documents from the pinned
 formal repositories rather than treating this archive as a new document source.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/349286d96ae679030752564401c1cdec32d37701/docs/korda-react/platform-bcl-integration-round4.md),
-commit `349286d96ae679030752564401c1cdec32d37701`, tree
-`44527b8eba46f43c68d241135455423ec6009ae1`. The graph and all 75 packets
+Evidence increment `Korda_IntegratedCompiler_Evidence_3_49.zip` is complete and
+saved: 6,528,827 bytes, SHA-256
+`d851ffc62262cbf5a2201ea3968fabb1b9d390c09349cf86be8d287beb429199`;
+its manifest SHA-256 is
+`bf3baddaf1b1e92d7f37e72a0b52391efb0223ced00df9a116aabd319bd8a201`.
+It preserves all 524 Vector-stage files, the initial and accepted 137-file deployments,
+source snapshots, controls, blocked preparation and the unchanged profile29
+retry. Its direct base is the pinned 3.48 archive, with the same three older
+transitive bases. Verification hashes all 190 new payload members and supplied
+dependencies; an actual accepted29 restore matches all 137 snapshot files plus
+16 shared Contracts sources, 153 files total, with zero compiler/target execution.
+Inherited profile28 intermediate-binary gaps remain explicit; accepted29 has no
+missing required byte. Formal documents are Git pins only. This archive predates
+Profile30 and contains no SkipInit implementation or Profile30 acceptance evidence.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `b4bd59c639f7db5ac36876c1c642ca3b407e263b`, tree
+`55e539aebc52f61193c3c03f9f52de50993f8fe9`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 Design PR25 is open and unmerged at this commit. Local diff-selected Design CI
 selected zero checks and completed successfully for these prose changes. Remote

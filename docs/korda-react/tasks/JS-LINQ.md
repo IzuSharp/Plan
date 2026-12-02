@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `349286d96ae679030752564401c1cdec32d37701`,
+Implement Design **0.4.0 candidate contracts**, publication pin `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -316,3 +316,19 @@ software loops, all roots and all dependency branches. Platform Count/HW leaves
 are not original managed-body generation. Campaign014 remains at 1,078 eligible
 source MethodDefs; this advance does not accept complete LINQ, HashSet or
 IntersectBy and changes no task state or implementation authority.
+
+## Profile30 unchanged-root WriteUnaligned frontier
+
+The exact no-write SkipInit intrinsic closes the previous first refusal. A fresh
+single-publication retry retains all 1,084 roots, 184 physical inputs, five
+families and 560 frozen pins. Producer exits 2 after 34.957 seconds at
+BORROW_INTRINSIC_BOUNDARY: ToArray0600012a IL18 -> ToArray060002c1 IL25 ->
+FillIncrementing060000e0 IL73 -> Vector<T>.CopyTo0600abf1 IL36 ->
+Unsafe.WriteUnaligned06008280 with Vector<T>. No Verifier, Consumer, publication
+or target execution follows.
+
+Keep this real failure and all prior frontiers. The next live byte-view and
+owned-storage proposal is unimplemented; preserve original vector/scalar loops
+and every dependency branch even with hardware-false. Neither the bounded
+SkipInit gate nor a new frontier accepts complete LINQ or adds MethodDefs to
+campaign014's existing 1,078 eligible source bodies.

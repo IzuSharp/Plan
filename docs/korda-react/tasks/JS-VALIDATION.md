@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [349286d96ae679030752564401c1cdec32d37701](https://github.com/IzuSharp/Korda-Design/tree/349286d96ae679030752564401c1cdec32d37701/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [b4bd59c639f7db5ac36876c1c642ca3b407e263b](https://github.com/IzuSharp/Korda-Design/tree/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -348,3 +348,19 @@ mutation is unexecuted static preparation and has zero semantic credit. Keep
 initialization22's build001 evidence at that version; do not relabel it as a
 final-build rerun. Preserve whole29's actual SkipInit failure and zero later-stage
 or target execution, without adding any campaign014 source MethodDefs.
+
+## Profile30 separate behavior, permission and semantic evidence
+
+The ordinary two-DLL gate passes 13 cases and 147 Int32 observations per output:
+21 managed MethodDefs generated, 18 invoked in 24 contexts and 44 SkipInit
+Runtime invocations. Preserve the three generated but uninvoked original Span
+throw helpers. The independent audit joins 15 fixture definitions and 16 original
+call sites; neither Runtime calls nor closed contexts increase method counts.
+The unchanged affected array/null gate passes 21/21 with all 12 bodies invoked.
+
+Four rehashed canonical controls reject in four attempts without driver errors.
+Three separate legal ordinary readonly inputs refuse at Producer, including the
+Ref-wrapper writable-summary case; they have zero Verifier or target execution.
+All use the same frozen source/tools. Keep the actual whole30 WriteUnaligned
+failure, zero later stages and unchanged campaign014 count explicit. The saved
+3.49 archive excludes these Profile30 results and cannot supply their recovery.

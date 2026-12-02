@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `349286d96ae679030752564401c1cdec32d37701`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -187,3 +187,19 @@ The whole-source attempt next refuses Unsafe.SkipInit in original Vector Indices
 Continue exact no-write/out behavior and owned storage/views without zeroing an
 existing location or translating the high-level caller by hand. Hardware-false
 must not remove original dependency branches or widen the accepted Vector scope.
+
+## Profile30 no-op after original address evaluation
+
+For exact SkipInit, evaluate the original address once and use the normal typed
+Out-location validation before returning void. Preserve the location's exact
+closed referent, writable rights, provenance and lifetime; perform no referent
+read, store, default, copy or retention. A valid typed-null or existing one-past
+handle needs no null/bounds dereference. Do not turn a no-write operation into
+zero-initialization or discard the address expression because no store follows.
+
+The 13-case gate observes scalar/reference/struct/Span preservation, caller-owned
+returned aliases, argument side effects and static-address initialization with
+failure caching. The exact Unsafe owner adds no initializer or placeholder
+exception. The 44 platform invocations per output do not count as managed bodies.
+Keep physical vector storage and other Unsafe members outside this bounded
+acceptance until their shared mechanisms have their own evidence.

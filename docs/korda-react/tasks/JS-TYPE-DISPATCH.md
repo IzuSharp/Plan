@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
+Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -725,3 +725,17 @@ replacing the platform declaration with a managed body rejects at the independen
 physical-definition guard. This scope adds no instance-field layout, vector
 receiver copying, default value hashing or dispatch fallback. Preserve existing
 receiver/initialization contracts and all task states and dependencies.
+
+## Profile30 exact method generic permission
+
+Preserve SkipInit's original method-owned generic formal and physical
+AllowByRefLike flag together with its exact Out referent. Ordinary `allows ref
+struct` wrappers and Span arguments use the existing binder/summary machinery;
+do not replace this permission with flags zero, a struct constraint or an
+unmanaged restriction. The independent physical-generic mutation rejects.
+
+The platform declaration stays bodyless; ordinary wrappers retain their managed
+bodies, alias results and callable permission summaries. Required writable
+permission propagates through a Ref wrapper even when SkipInit performs no
+memory write. This adds no general receiver layout, implicit boxing or dispatch
+fallback, and no new task state, authorization or dependency edge.

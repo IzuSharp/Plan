@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `349286d96ae679030752564401c1cdec32d37701`.
+Implement the proposed 0.4.0 declaration contracts from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -662,3 +662,19 @@ implementation or replacing the whole caller. The next common mechanism must
 supply the precise no-write/out and storage/view contract. Keep every original
 branch, including hardware-guarded paths; no root, source algorithm or task
 state changes to obtain acceptance.
+
+## Profile30 physical SkipInit and ordinary callers
+
+Bind only original MethodDef06008289 with the exact static generic signature,
+Out parameter and AllowByRefLike formal. Its physical newobj/throw placeholder
+is provenance. Fixed official Unsafe/JIT source supplies the intrinsic semantics;
+do not import the placeholder as useful behavior or manufacture a managed ret
+body. Keep the platform declaration bodyless and the ordinary generic wrappers,
+address expressions, initialization dependencies and EH regions unchanged.
+
+Independent PE auditing joins 15 fixture definitions and 16 original SkipInit
+call sites. The main gate generates 21 managed bodies and invokes 18; three
+original Span throw helpers retain uninvoked branches. The unchanged full-root
+retry next refuses WriteUnaligned<Vector<T>>. Preserve its original physical
+callee and caller chain instead of replacing Vector.CopyTo or pruning guarded
+source branches. No source-generation credit belongs to the SkipInit leaf.

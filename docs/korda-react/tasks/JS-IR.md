@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `349286d96ae679030752564401c1cdec32d37701`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -659,3 +659,20 @@ A separate copied-Runtime resource mutation was statically blocked by the fixed
 trust path. No canonicalizer or Verifier ran and no rejection was observed; it
 is an unexecuted resource-control gap, not semantic credit. Public C03 and this
 task's authorization remain unchanged.
+
+## Profile30 independent no-write intrinsic contract
+
+Independently recover the physical SkipInit Out signature, exact method generic
+formal and AllowByRefLike flag, caller-site identity and RuntimeAbi dependency.
+Require a bodyless platform declaration. Four canonical mutations reject in four
+attempts at PHYSICAL_PARAMETER_SIGNATURE, PHYSICAL_GENERIC_PARAMETER,
+MISSING_DEPENDENCY and PLATFORM_MEMBER_PHYSICAL_DEFINITION, with no invalid
+publication or target execution.
+
+Retain the existing conservative Read/Write/Allocate/Throw/TypeInitialization
+platform effect envelope as an upper bound. The exact borrow summary still has
+no referent read/write/retention; it records only required writable permission.
+Producer and Verifier reconstruct that permission independently from original
+IL. The third readonly Ref-wrapper refusal observes propagation of the inner
+Out requirement, not a memory write. Public C03 0.2 and the original task state,
+authority and dependency edges remain unchanged.

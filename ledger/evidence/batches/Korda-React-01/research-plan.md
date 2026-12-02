@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.49**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.50**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -426,6 +426,59 @@ does not authorize pruning the complete original closure. General vector
 operations, physical struct layout and complete LINQ remain unaccepted, and
 campaign014 stays at 1,078 eligible original source MethodDefs.
 
+### Profile30: exact SkipInit with preserved location state
+
+The common platform boundary now binds only the original
+Unsafe.SkipInit<T>(out T) MethodDef06008289 to `borrow.skip-init`. Its exact
+method-owned generic formal retains AllowByRefLike; ordinary callers with
+`allows ref struct` use the same compiler path. The original PE body is a
+newobj/throw intrinsic placeholder. Fixed official Unsafe/JIT source establishes
+the no-write operation; the placeholder remains provenance, never a generated
+managed no-op body. Public C03 0.2 and platform ABI 0.3 remain unchanged.
+
+Evaluate the original address expression once, then require a valid typed,
+writable managed location with its existing provenance and lifetime. The leaf
+does not read, write, default, copy, initialize, retain or escape its referent.
+Existing scalar values, reference identities, struct fields and embedded
+ref-like borrows survive unchanged. A valid typed-null or existing one-past
+reference is not dereferenced. Address formation retains its own mutation,
+exception and static-initializer behavior; the exact Unsafe owner adds no
+initializer or placeholder exception. The existing conservative platform effect
+envelope remains an upper bound, separate from the precise no-write summary.
+
+Final build001 passes all 13 ordinary cases and 147 Int32 observations per output.
+It generates 21 managed MethodDefs, invokes 18 in 24 closed contexts, and makes
+44 Runtime SkipInit calls. Three original Span throw helpers remain generated
+but uninvoked; their branches are retained. The independent audit reconstructs
+15 fixture definitions and 16 original SkipInit sites. Cases cover initialized
+scalars/references/structs, Span aliases and returned borrows, typed-null and
+one-past handles, address side effects, finally order and static-field failure
+caching. No unspecified uninitialized CLR contents are read. The affected
+array/null gate passes its unchanged 21 cases with all 12 generated bodies
+invoked in each output.
+
+Four distinct rehashed controls reject in four Verifier attempts at physical
+parameter signature, physical generic formal, RuntimeAbi dependency and bodyless
+platform-declaration rules. Separately, two ordinary readonly-to-Out inputs fail
+Producer at BORROW_PROVENANCE. A third ordinary input passes the readonly AsRef
+bridge through a Ref wrapper and fails where the inner writable-address
+requirement propagates through its summary. RequiredWrites is a permission
+precondition, not a memory-state write; Ref-bindable does not mean writable.
+All three policy refusals stop before Verifier or target execution and remain
+separate from malformed-canonical semantic controls. Source/tools are unchanged
+across the positives, four semantic controls, three permission refusals and retry.
+
+The accepted source/tool checkpoint contains 137 files. The unchanged whole-root
+retry retains 1,084 roots, 184 PEs, five families and 560 frozen pins. Producer
+stops after 34.957 seconds at MANAGED_MEMORY / BORROW_INTRINSIC_BOUNDARY:
+ToArray0600012a IL18 -> ToArray060002c1 IL25 -> FillIncrementing060000e0 IL73 ->
+Vector<T>.CopyTo0600abf1 IL36 -> Unsafe.WriteUnaligned06008280 with Vector<T>.
+No later stage, combined publication or target follows. Continue the shared live
+byte-view/owned-storage contract with original algorithms and full dependency
+closure; the new read-only proposal is unimplemented. Passing SkipInit grants
+no arbitrary reinterpretation, physical vector storage or general Unsafe access.
+Campaign014 remains at 1,078 eligible original source MethodDefs.
+
 ### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -454,9 +507,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/349286d96ae679030752564401c1cdec32d37701/docs/korda-react/platform-bcl-integration-round4.md),
-commit `349286d96ae679030752564401c1cdec32d37701`, tree
-`44527b8eba46f43c68d241135455423ec6009ae1`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/b4bd59c639f7db5ac36876c1c642ca3b407e263b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `b4bd59c639f7db5ac36876c1c642ca3b407e263b`, tree
+`55e539aebc52f61193c3c03f9f52de50993f8fe9`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

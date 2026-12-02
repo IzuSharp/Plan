@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
+Implement JS-C03/05 version 0.2.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -382,3 +382,20 @@ resource-value mutation remains statically blocked at the trusted Runtime path:
 no canonicalizer, Verifier, target or actual path rejection ran. This cannot be
 credited as message coverage or a resource semantic refusal. Prior default/null
 Message failures and broader exception obligations remain unresolved.
+
+## Profile30 address effects before SkipInit
+
+SkipInit itself has no referent dereference or placeholder managed failure, but
+its original address expression still evaluates once and may mutate, throw or
+initialize static state. Preserve original catch/finally order and cached owner
+failure even when the addressed field is never read afterward. The main gate
+records 66 EH events, seven complete finally traces, two caught exceptions from
+argument evaluation and two caught TypeInitializationExceptions per output;
+StrictStorage and FailedStorage initializers each run once, with no active frames
+left at completion.
+
+Do not import the physical PlatformNotSupportedException placeholder as the
+intrinsic's Runtime behavior or drop address-site exception/initializer duties.
+Readonly permission refusals occur in Producer before Verifier or target and are
+not runtime exception positives. Three original Span throw helpers remain
+uninvoked branches; these finite observations establish no general EH coverage.

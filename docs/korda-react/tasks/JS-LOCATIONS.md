@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `349286d96ae679030752564401c1cdec32d37701`,
+Implement JS-C03/05 version 0.2.0 from Design `b4bd59c639f7db5ac36876c1c642ca3b407e263b`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -310,3 +310,20 @@ fields use the existing static-state mechanism and original readonly cctor store
 rules. They do not change primitive instance layout, scalar copying, typed this,
 box isolation, ref lifetime or the existing raw-field exclusions. Reuse the
 final build002 artifacts identified in the handoff rather than older proofs.
+
+## Profile30 writable address without a memory write
+
+Treat SkipInit's original Out ABI as requiring an exact typed writable managed
+location even though the operation does not access or modify the referent.
+Preserve origin, lifetime and embedded aliases; distinguish RequiredWrites
+permission from Writes state changes. Readonly AsRef can make a location
+Ref-bindable without granting writable rights. The third ordinary permission
+control carries that bridge through a Ref wrapper and fails when its inner
+SkipInit requirement propagates through the borrow summary.
+
+Evaluate address expressions once before the leaf. Existing typed-null and
+one-past handles pass without dereference, while their formation retains current
+bounds/provenance rules. Static-field address formation retains its initializer
+and failure state. Positive cases use initialized cells and preserve caller-owned
+returned references; they do not authorize observing unspecified CLR storage,
+foreign locations or expired-frame references.
