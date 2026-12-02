@@ -1,14 +1,14 @@
 # Task-06 precompiler acceptance record
 
-The numbered evidence below covers the merged product slices linked in each row. **135 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
+The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **134 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
 
 | Acceptance packet | Direct | Partial | Open | Total |
 | --- | ---: | ---: | ---: | ---: |
 | [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 0 | 16 | 5 | 21 |
 | [ORM-PRECOMPILE-FRONTEND](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-FRONTEND.md) | 5 | 49 | 14 | 68 |
-| [ORM-PRECOMPILE-EMIT](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md) | 9 | 32 | 19 | 60 |
+| [ORM-PRECOMPILE-EMIT](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md) | 10 | 32 | 18 | 60 |
 | [ORM-PRECOMPILE-BUILD](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-BUILD.md) | 55 | 0 | 0 | 55 |
-| **Total** | **69** | **97** | **38** | **204** |
+| **Total** | **70** | **97** | **37** | **204** |
 
 **Direct** means the recorded fixture asserts the row's observable behavior. **Partial** means it proves the named subset and the remaining checks are still due. **Open** means there is no recorded proof for the complete case. An open row may already have an implemented subcase. A status describes evidence at the pinned tree and does not imply that work must wait for another task. Each number below takes the prefix in its section heading. The linked packets define the complete inputs, expected outputs and additional unnumbered requirements.
 
@@ -101,7 +101,7 @@ For PCOV acceptance, reproduce each remaining source/variant on the stated provi
 | 43, 46, 47, 48 | Open | Validate fixed and zero-list type/count before occurrences (43). Check frame guards per use/variant, including unrestricted arithmetic children and removed frames (46). Compare bad bound value, missing codec and pre-cancel precedence (47). Require a successful empty-binding marker and reject default/unvalidated Args (48). |
 | 49, 50, 51 | Partial | Local exact-profile hits, frozen replay and unsupported candidate diagnostics have fixtures. On the packet's real-profile routes compare original versus rewritten results, event traces, exceptions and counters for hit (49), valid miss without resnapshot (50), and unsupported actual capability without retry after execution (51). [Hits](https://github.com/IzuSharp/Korda/pull/148) · [Misses](https://github.com/IzuSharp/Korda/pull/145) · [Diagnostics](https://github.com/IzuSharp/Korda/pull/156) |
 | 53, 54 | Partial | Exercise a failing snapshot suppressing later values (53) and unused finite-branch values remaining unobserved (54). Compare both source traces and outcomes. [Captures](https://github.com/IzuSharp/Korda/pull/160) · [Branches](https://github.com/IzuSharp/Korda/pull/170) |
-| 55 | Open | Corrupt a static identity and compare the hard failure and trace. No retry or command execution may conceal template/factory/layout corruption. |
+| 55 | Direct | The host rejects a crossed template and factory identity with ORMPC022. The unrelated SQLite Native AOT consumer changes one hex digit in the generated query and mutation identities after rebind. Both paths preserve the value/session trace, throw ORMPC022 before execution, and leave the physical table empty. The complete Emission suite passed at the [product candidate](https://github.com/IzuSharp/Korda/commit/430b0b15636c48e60290e13c29426d03fd1c1a69). Product integration remains pending. |
 | 56 | Partial | Scalar explicit handles have a real binding fixture. Verify explicit tokens, empty versus default lists and zero-list shapes on profile replay, including original validation and no second capture. [Binding cases](https://github.com/IzuSharp/Korda/pull/150) |
 | 57 | Open | Compile a generated factory in an unrelated assembly and exercise both command targets through the protected/public writer surface. |
 | 58 | Partial | Eight default-mapper cardinality endpoints have a single-use explicit scalar fixture. Complete the typed result/mapping variants and compare required NULL, cardinality failures and synchronous preflight for the resolved endpoints. [Bound terminals](https://github.com/IzuSharp/Korda/pull/178) |
