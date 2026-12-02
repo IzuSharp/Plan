@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Window declarations and analytic aggregates
+
+The E00, E10 and Q07 candidate accounts for all 264 previously outstanding source declarations in those three families. PostgreSQL NTILE and the MySQL-family integer window extrema now have exact-package wire results. Two value modifiers retain a documented profile refusal and 58 invalid frame cases retain source diagnostics. The cumulative product inventory, remaining advanced sources and profile cells, selected CI, and formal coverage and frontend acceptance are still due. [Source, driver and diagnostic results](precompile-binding-work.md#window-declarations-and-analytic-aggregates)
+
 ## DDL comment and privilege declarations
 
 D08 and D09 closed all 105 source declarations on their exact four-engine package. The two bare-column comment cases have independent hard Require diagnostics and ordinary database evidence. The 69 D07 implicit-key declarations, the remaining source families, general SQL/JSON cells, cumulative product integration and formal acceptance still have separate gates. [Comment and privilege receipt](precompile-binding-work.md#ddl-comments-and-privileges-on-physical-objects)
