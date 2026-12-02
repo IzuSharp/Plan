@@ -1,14 +1,14 @@
 # Task-06 precompiler acceptance record
 
-The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **26 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
+The numbered evidence below covers the linked product commits and identifies candidate evidence awaiting product integration. **25 of 204 conditions still need evidence.** The integration uses Linux x64 and SDK 11.0.100. The packet baseline is [Plan 6e5ac05](https://github.com/IzuSharp/Plan/commit/6e5ac051443e7c84a9bca570628b2e7321f508de) and [Design c86b56f](https://github.com/IzuSharp/Korda-Design/commit/c86b56fa1029cb012b93892d0651773201f1e567).
 
 | Acceptance packet | Direct | Partial | Open | Total |
 | --- | ---: | ---: | ---: | ---: |
-| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 19 | 2 | 0 | 21 |
+| [ORM-PRECOMPILE-COVERAGE](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md) | 20 | 1 | 0 | 21 |
 | [ORM-PRECOMPILE-FRONTEND](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-FRONTEND.md) | 64 | 4 | 0 | 68 |
 | [ORM-PRECOMPILE-EMIT](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-EMIT.md) | 40 | 17 | 3 | 60 |
 | [ORM-PRECOMPILE-BUILD](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-BUILD.md) | 55 | 0 | 0 | 55 |
-| **Total** | **178** | **23** | **3** | **204** |
+| **Total** | **179** | **22** | **3** | **204** |
 
 **Direct** means the recorded fixture asserts the row's observable behavior. **Partial** means it proves the named subset and the remaining checks are still due. **Open** means there is no recorded proof for the complete case. An open row may already have an implemented subcase. A status describes evidence at the pinned tree and does not imply that work must wait for another task. Each number below takes the prefix in its section heading. The linked packets define the complete inputs, expected outputs and additional unnumbered requirements.
 
@@ -38,7 +38,7 @@ The packet numbers the first 18 rows and then continues at 20. There is no PCOV-
 | 18 | Direct | The shared post-dialect FILTER pass rejects a newly introduced nested multiset with its closure diagnostic. MariaDB executed one fixed Int64 frame placeholder with offsets 0, 1 and 2 through the compiled and Off paths. The same SQL and parameter failed explicit server preparation with 1064/42000, while MySQL prepared it successfully. [Lowering, transport and archive](precompile-binding-work.md#post-dialect-closure-and-mariadb-frame-transport) |
 | 20 | Direct | Auto identified the removed scalar overload and source span, preserved its original implementation, and executed it alongside the compiled field overload and an Off control. Require rejected the incomplete catalogue at the site. Restoring the row made Require compile the adjacent overloads and the binding-only completeness command pass. [Installed package and native evidence](precompile-binding-work.md#a-missing-scalar-overload-in-an-installed-compiler-cohort) |
 | 21 | Direct | Malformed binding archives, an invalid SQL block and a generated C# type collision fail in Auto and Require. Neither mixed cohort replaced sources, published a generation or changed the retained plans for its two valid neighbours. [Installed binding faults](precompile-binding-work.md#a-missing-scalar-overload-in-an-installed-compiler-cohort) · [Installed SQL and rebind controls](precompile-binding-work.md#mixed-invalid-sql-and-generated-csharp) |
-| 22 | Partial | Exercise the absent optimization candidate, invalid actual profile and unsupported explicit target as three distinct outcomes. [Host diagnostics](https://github.com/IzuSharp/Korda/pull/156) |
+| 22 | Direct | Without a candidate Auto ran the original site and Require reported ORMPC027. With a real optional catalogue the host omitted only the unsupported math site and explained why. An explicit unsupported target failed with ORMPC009. Actual SQLite sessions verified the build option and rejected a false opt-in with KORM-EXEC-001. [Installed host and Native AOT controls](precompile-binding-work.md#absent-optional-and-required-profiles) |
 
 The MySQL-family SQL Boolean reader integrated at `47f11479`. One four-engine Native AOT archive exercised all nine TRUE/FALSE/NULL XOR operand pairs on each compiled and Off path, observing zero and 18 runtime allocations. This resolves the physical reader defect for the A04 Boolean fixtures. Per-signature compiler coverage and full release archive verification have separate entries. [Product receipt](https://github.com/IzuSharp/Korda/pull/226) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46630095845/job/142593855475)
 
