@@ -1,5 +1,7 @@
 # Task-06 outstanding precompiler work
 
+[Product PR #279](https://github.com/IzuSharp/Korda/pull/279) adds 256 bindings beyond #278 and brings 10,973 of 11,118 SQL signatures into product review. Its [joint package](precompile-binding-work.md#four-engine-archive-for-10973-bound-signatures) passed four physical databases and both companion programs. The independent successor has 11,025 distinct bindings and 93 missing. The accepted integration baseline remains 10,170 until the product checks and merges finish. [Successor source](https://github.com/IzuSharp/Korda/commit/3454258f61743544bee99df4f274f476192fa364)
+
 The [31 default profile cells](precompile-acceptance.md#open-default-profile-cells) have an operation-by-operation accounting of the PostgreSQL registration, SQLite JSON, MySQL/MariaDB SQL/JSON and VALUES boundaries. The strict source at `db94cc57` still requires 97 CLR bindings. [Candidate](https://github.com/IzuSharp/Korda/commit/db94cc57906b1f4f50195c70739d67cc240d23b9)
 
 The [generator and binding component](precompile-binding-work.md#generator-contexts-and-registered-field-bindings) adds 22 A01 signatures to the previously recorded 10,955-signature source. Its cumulative candidate `0c0f5422` has **10,977 bound / 141 missing**, with the 11 A01 foreign-key record-navigation signatures still open at that SHA. Four-engine Native AOT and single-provider Require passed. [Candidate](https://github.com/IzuSharp/Korda/commit/0c0f542267cb49d2ca69a74c99c98e118c39839d)
