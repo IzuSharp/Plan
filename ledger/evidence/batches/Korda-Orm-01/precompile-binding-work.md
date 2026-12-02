@@ -80,6 +80,12 @@ Twelve CLR signatures cover whole-row and ordered field results, both collection
 
 The installed Korda.Orm archive with SHA256 `5476a01f95060c65693c57e49e0497a63f4b3f4fd2984131793eb2e7ab17fe4e` emitted 106 templates for 27 compiled sites with 27 Off controls. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 checked concrete result carriers, one-column dynamic records, whole-row physical order, reversed field order, projection replacement, and the target table after each supported mutation or profile refusal. PostgreSQL also performed MERGE RETURNING. The strict catalogue and published metadata check passed. [Host cases](https://github.com/IzuSharp/Korda/blob/279fc146b20846d4045e87d0872e692a8cbc8da7/tests/Orm/Precompile/Frontend/ReturningModelCases.cs)
 
+## Returned identities and MERGE identity overrides
+
+[The product candidate](https://github.com/IzuSharp/Korda/commit/725fef8370b75dbdf1557b7834219f629420d2ca) binds the typed identity projection for INSERT, UPDATE and the common store receiver, the two MERGE identity overrides, and the one-column keyed MERGE query-source overload. The latter cannot produce a valid update because its sole column is also the required match key. Its negative SDK build reported ORMPC008. All four ordinary provider runs raised KORM-QUERY-002 at KeyedMerge before writing a row.
+
+The installed Korda.Orm archive with SHA256 `86a087534a3b60e604489672029d55acb3e510f0f39d3689ca8d9249fca1057d` produced five compiled sites, 14 profile templates and seven explicit Off controls. The Linux native executable compared returned identities, physical values and precise provider refusals on PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10. PostgreSQL returned the explicitly supplied key 27 for the system override and allocated key 100 for the user override. The Roslyn mutation-identity suite also rejects an identity from a different table and repeated overrides.
+
 ## Bounded UPDATE and DELETE
 
 Eight signatures accept an Int32 or Int64 count or its previously captured token on UPDATE and DELETE. The generated consumer validates the count when C# evaluates the builder, including a negative number or an uninitialized token. Each supported SQL template retains the nonnegative parameter constraint and the original carrier. The all-family public API check resolved the pinned 11,118 SQL identities and validated the checked replay helpers as host boundaries. [Compiler, replay and host tests](https://github.com/IzuSharp/Korda/commit/bf6b9254cf7b52402d35bf611f14973d9e942576)
