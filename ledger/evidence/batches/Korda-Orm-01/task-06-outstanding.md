@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## A01 source declarations
+
+The [names and field metadata tranche](precompile-binding-work.md#a01-names-declarations-and-field-metadata) verified 297 of the 473 pending A01 declarations on product candidate `ad02c3b7fd45c7a336d8e8f27b04e91e4f8eb8eb`. The remaining 176 include SQL type traits, physical table and relation metadata, foreign-key navigation and variable-degree row fields. Each pending declaration still needs its exact ordinary CLR entry, source disposition and matching profile evidence. The four precompile nodes retain their outstanding integration and acceptance requirements.
+
 The original coverage packet tracks both public C# method bindings and the full signatures of the pinned jOOQ source. Several source overloads can map to one CLR method. The two inventories have different totals. [Original coverage packet, source denominator](../../../../docs/korda-orm/tasks/ORM-PRECOMPILE-COVERAGE.md#source-denominator-and-non-negotiable-classifications)
 
 | Inventory on December 2 at 18:35 CST (joint source candidate) | Integrated | Additional in open product PRs | Additional on the joint source candidate | Still outstanding after the successor |
