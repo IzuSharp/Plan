@@ -7,7 +7,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independent
 inventoried stable C# language determines the language scope. React has one
 strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at e548e95104b33f670cf9cb7242e44a47b1fc0c0f](https://github.com/IzuSharp/Korda-Design/tree/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react),
+Design baseline: [IzuSharp/Korda-Design at 1cadc47924bf286b932006fbddedcf795d3e466b](https://github.com/IzuSharp/Korda-Design/tree/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react),
 contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
 must carry that immutable revision before publication. Historical ORM/database
 task identities and accepted states remain unchanged.
@@ -201,6 +201,49 @@ mechanism. No later stage or combined publication follows, and campaign014's
 1,078 eligible source count and all task states remain unchanged. The graph and
 all 75 task packets bind the published Profile32 Design revision. The maintained
 handoff records artifacts, recovery and publication boundaries.
+
+## Profile33 portable managed-body continuation
+
+One shared physical-body classifier now admits the two proven portable Unsafe
+bodies, SizeOf and BitCast, through the ordinary managed pipeline. Producer and
+Verifier independently check exact physical signatures, generic metadata,
+annotations and original IL. BitCast's actual 66-byte fallback retains its
+size/type tests, original throw branch and existing As/ReadUnaligned operations.
+There is no new Runtime BitCast algorithm or public C03 change; unmodeled Unsafe
+placeholders and native-pointer domains remain excluded.
+
+The ordinary two-DLL gate passes 91 cases and 6,516 complete integers per output:
+116 managed bodies generated, 25 invoked in 409 closed contexts. Original
+BitCast runs 357 times across 84 closed pairs with zero Runtime BitCast leaf
+calls. The independent audit preserves 245 original ordinary sites as 244
+selected plus one unselected constructor site, and BitCast's seven physical
+calls as five C03 Calls plus two TypeOf projections. Ninety-one generated bodies
+remain uninvoked. Four canonical controls reject at their exact semantic rules
+in four attempts; the unchanged 41-case SizeOf fixture also passes a fresh
+Profile33 chain without a CLR rerun.
+
+The one unchanged-root retry keeps 1,084 roots, 184 PEs, five families and 835
+pins, then stops Producer after 30.058 seconds at a real Vector128 signature
+layout in SpanHelpers.Fill IL323. Its physical declared size is sixteen; the
+old diagnostic's Size 1 wording describes an admission policy. No later stage
+or combined publication follows. The next work is a common fixed-vector layout
+family with independent physical-storage and element-operation proofs.
+
+A separate support-domain gate now performs eleven profile refusals and eleven
+generated state observations per output, 22 entry calls and 66 integers. Five
+bodies are generated, four execute in 24 contexts and original BitCast runs in
+eleven pairs with no Runtime BitCast leaf. Equal-width Boolean/enum codecs,
+unknown arithmetic-NaN bits and a first-sizeof ordinary aggregate retain exact
+Runtime refusals. The first host attempt failed before any target; the corrected
+host rebuilds full request-specific Runtime bytes from the same verified
+template and resumes only JS on the retained publication. The independent audit
+passes. Accepted33 freezes the same 144 deployed files and 29 evidence pins,
+with explicit byte-domain refusals; its manifest is recorded in the handoff.
+The graph and all 75 task packets bind the published Profile33 Design head
+1cadc47924bf286b932006fbddedcf795d3e466b. Product authorization is unchanged. The saved 3.52 increment restores
+all 158 accepted32/Contracts files and has separate successful Design #105 and
+Plan #604 remote CI. It does not contain the Profile33 implementation. All 75
+task states, dependencies and product authorization remain unchanged.
 
 ## Read the plan
 

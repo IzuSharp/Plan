@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement JS-C03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -361,3 +361,24 @@ confirms the complete state and clean frames. Their admitted generic formals
 are not evidence of a usable address layout. Existing primitive/Vector storage
 regressions pass without new CLR runs or replacement expectations. Preserve the
 finite query contract separately from future BitCast storage research.
+
+## Profile33 private by-value storage and readonly origins
+
+The original BitCast source parameter is by value. Preserve its private argument
+copy, typed ldarga0 cell, existing As/ReadUnaligned operations and copied
+return. The ordinary FromReadonly wrapper performs ldobj before calling it; this
+reads a value without upgrading the caller's readonly origin. Caller locations,
+lifetimes and writable capabilities remain governed by the shared borrow model.
+No BitCast Runtime algorithm or new aliasing privilege is introduced.
+
+The independent audit joins those original instructions and the actual generic
+Vector layout dependencies at IL101. Complete scalar/raw-float/Vector
+observations retain source independence when a result is changed. Original
+managed guards and argument evaluation preserve their own execution order and
+cleanup. Do not infer live payload access for unadmitted aggregate layouts or
+reference types. The separate boundary preserves pre-call stores through eleven
+exact Runtime refusals and checks 66 state integers in 22 calls per output. Its
+first host identity failure executes no target; JS-only recovery retains the
+same admitted publication. The handoff records the accepted33 snapshot of 144
+deployed files and 29 evidence pins; the graph and packets bind the published
+Design revision in the handoff.

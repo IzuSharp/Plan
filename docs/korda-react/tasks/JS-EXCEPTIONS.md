@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement JS-C03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -434,3 +434,20 @@ in fourteen contexts, with original SizeOf invoked six times and no Runtime
 leaf calls. Every refusal and subsequent observation leaves clean frame/EH
 state. Keep these counts separate from the positive gate, four canonical
 controls and the whole-root Producer stop at original BitCast.
+
+## Profile33 original managed guard and EH evidence
+
+Preserve BitCast's original unequal-size/value-type guard and its original
+NotSupported throw helper. Fourteen ordinary managed-guard cases execute that
+helper 28 times per output. The complete positive records contain 325 audited EH
+events, with all frame/EH state clean. They include actual argument-evaluation
+behavior; no replacement helper or default exception-message algorithm is added.
+
+The 91 generated but uninvoked bodies comprise four ThrowHelpers, 83 SR getters
+and four other SR bodies including initialization. Retaining them proves
+closure, not execution of their errors, messages or resources. The separate
+eleven-scenario Runtime boundary now executes exact non-managed codec/NaN/size
+refusals with zero NotSupported-helper calls. Its 22 calls and 66 state integers
+per output remain separate from the managed guards and four canonical controls;
+the original throw body stays generated but uninvoked. Whole-root Vector128
+failure remains Producer-only, with no managed target throw.

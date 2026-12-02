@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
+Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -774,3 +774,19 @@ in the shared runtime. Flags32 permits those legal type arguments; it does not
 provide arbitrary physical layout. Keep original value/reference distinctions,
 finite-layout policy and byte-codec permission separate. The handoff retains
 complete binder, source and execution audits without broadening task authority.
+
+## Profile33 original generic pairs and value checks
+
+Keep BitCast's two distinct method-owned flags32 formals and actual closed
+source/destination arguments. Original sizeof and IsValueType checks decide the
+managed guard path; AllowByRefLike is a legal-binder fact, not arbitrary size,
+storage-codec or reference-reinterpretation permission. The positive publication
+invokes original BitCast in 84 closed pairs, 357 times per output, with no
+Runtime BitCast leaf. Ordinary readonly inputs reach a by-value private copy.
+
+The real VectorCopy06000012 IL101 argument pair is Vector<!!0>,Vector<Byte>. Its
+first element remains a formal; preserve complete physical generic and
+layout-site identity. Do not replace it with an invented nongeneric call. The
+next fixed-vector layout research must distinguish the generic type's physical
+payload certificate from supported lane operations. No wider generic, Vector128
+or product acceptance follows from this bounded positive result.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
+Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -603,3 +603,22 @@ Vector-query and Vector-storage gates pass 74 cases per output. The unchanged
 whole closure reaches original BitCast in SpanHelpers.Fill at IL83. Continue
 shared storage/type mechanisms from its real managed body, preserving all source
 branches and the current raw floating-bit and readonly/lifetime contracts.
+
+## Profile33 original BitCast over common storage primitives
+
+Retain BitCast's original managed composition of sizeof, value-type guards,
+private source address, As and ReadUnaligned. Both generic formals preserve
+flags32; supported physical size and a legal generic argument still do not imply
+a byte codec. Existing thirteen-scalar and bounded software Vector storage,
+readonly origins, active-frame checks, extents and value-copy rules remain the
+shared authority. No new Runtime BitCast leaf or pointer domain is added.
+
+The 91-case gate invokes the original body 357 times across 84 pairs per output.
+Its real VectorCopy IL101 consumer retains original TypeShape and field
+Signature site edges. Whole33 advances to Vector128's physical declared-size
+boundary; continue an exact recursive fixed-vector payload/layout family,
+separating reference-free storage from lane support and retaining all original
+source branches. The new family remains unimplemented. Eleven additional
+legal-input scenarios now retain exact Boolean/enum, arithmetic-NaN and
+ordinary-size refusals, with original BitCast and storage-leaf invocation order
+independently observable. Product task state and authorization remain unchanged.

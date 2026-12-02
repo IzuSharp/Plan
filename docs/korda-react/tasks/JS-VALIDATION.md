@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [e548e95104b33f670cf9cb7242e44a47b1fc0c0f](https://github.com/IzuSharp/Korda-Design/tree/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [1cadc47924bf286b932006fbddedcf795d3e466b](https://github.com/IzuSharp/Korda-Design/tree/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -412,3 +412,30 @@ then stops at BitCast after 30.741 seconds with no later stage. The saved 3.51
 archive restores all 156 accepted31/Contracts files and has separate successful
 Design/Plan remote CI; it predates Profile32. Refer to the handoff for exact
 hashes and preserve all task states, dependencies and product authority.
+
+## Profile33 complete records, physical joins and explicit boundaries
+
+Record 91 cases / 6,516 integers, 116 generated / 25 invoked MethodDefs and 409
+contexts per output. Original BitCast contributes 357 calls / 84 closed pairs,
+zero Runtime BitCast calls. Audit 245 ordinary sites as 244 selected plus one
+unselected constructor site; seven original BitCast calls become five C03 Calls
+and two TypeOf projections. Keep 91 uninvoked bodies explicit: four
+ThrowHelpers, 83 SR getters and four other SR bodies. Fourteen guards, 28
+original managed NotSupported throws and 325 EH events have complete
+observations and clean state.
+
+Four rehashed controls produce four exact semantic rejections with no driver
+expectation mismatch, invalid publication or target. The affected 41-case SizeOf
+gate passes freshly on Profile33 with zero CLR rerun. The single whole33 attempt
+keeps 835 pins and all 1,084 roots / 184 PEs / five families, stopping after
+30.058 seconds at actual Vector128 signature layout with no later stage.
+Candidate source 109 / deployed 144 and proof bindings are checked. The separate
+boundary makes 22 calls / 66 integers, with eleven exact non-managed refusals,
+five generated/four invoked bodies and 24 contexts per output. Preserve the
+first pre-import authority-driver failure with zero target and the JS-only
+recovery; no P/V/C or CLR repeats. Its independent artifact audit passes; the
+retained static-audit selector correction adds no target replay. Accepted33
+preserves 144 exact deployed files and 29 evidence pins with explicit
+byte-domain refusals. The saved 3.52 archive restores all 158
+accepted32/Contracts files and has successful exact-head Design #105 / Plan #604
+CI; neither supplies Profile33 acceptance. See the handoff for pins.

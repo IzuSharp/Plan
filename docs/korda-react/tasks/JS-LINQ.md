@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement Design **0.4.0 candidate contracts**, publication pin `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -369,3 +369,27 @@ Profile32 whole attempt. No Verifier, Consumer, combined publication or target
 follows. BitCast has a real 66-byte managed fallback, not the placeholder implied
 by the inherited guard text. Its common type/layout dependencies are the next
 research item; no BitCast or complete-source success is forecast.
+
+## Profile33 unchanged-root fixed-vector frontier
+
+The shared portable-body classifier imports the exact original SizeOf and
+BitCast definitions without replacing their algorithms. Its bounded ordinary
+91-case BitCast gate and affected 41-case SizeOf regression do not establish
+whole LINQ acceptance. Keep every original root, dependency and
+hardware-disabled branch; campaign014/profile23 remains the complete partitioned
+checkpoint with 1,078 eligible original MethodDefs.
+
+Whole33 performs one wrapped Producer execution on 1,084 body roots, 184 PEs,
+five families and 835 pins. It exits 2 after 30.058 seconds at UNKNOWN /
+PROFILE_REFUSED: ICollectionToArray0600012b IL20 ->
+RepeatIterator<T>.CopyTo060002e4 IL22 -> Span<T>.Fill06001f67 IL14 ->
+SpanHelpers.Fill<T>06001fa2 IL323 -> BitCast<T,Vector128<Byte>>0600826e. The
+signature's actual Vector128 declared size is sixteen; Size 1 in the guard's
+diagnostic names an old policy allowance. No Verifier, Consumer, publication or
+target follows, and earlier method checks are not body-generation credit.
+Continue one exact fixed-vector layout family with recursive payload/site
+proofs, not individual helper replacements. The same unchanged final001 core
+needs no repeated whole-root run. The separate bounded Runtime-domain gate
+passes its expected refusals and state observations without granting any
+whole-source publication credit. The handoff records the accepted33 snapshot and
+its published Design binding.

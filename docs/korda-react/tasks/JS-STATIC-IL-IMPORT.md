@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`.
+Implement the proposed 0.4.0 declaration contracts from Design `1cadc47924bf286b932006fbddedcf795d3e466b`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -713,3 +713,24 @@ times across forty T domains per positive output. The next whole-root frontier
 is BitCast0600826e, whose actual 66-byte managed fallback must be preserved in
 future shared-mechanism research. The inherited placeholder diagnostic is not
 its physical body. See the maintained handoff for artifacts and failure history.
+
+## Profile33 shared portable-body classification
+
+Use one physical matcher for the evidence-backed original SizeOf and BitCast
+entries, with independent Verifier reconstruction. Exact owner, signature,
+flags32 formals, parameter/return metadata, attributes, header and body checks
+permit ordinary managed import; they do not supply per-method algorithms.
+Unmodeled Unsafe placeholders, recursion and pointer boundaries remain intact.
+Preserve BitCast0600826e's real 66-byte body, both sizeof operands, type checks,
+throw branch and existing As/ReadUnaligned operations. Runtime BitCast is
+absent.
+
+The independent positive audit joins 245 ordinary call sites as 244 selected
+plus one unselected constructor call. BitCast's seven physical calls project to
+five C03 Calls and two existing TypeOf expressions. Its 357 invocations in 84
+closed pairs remain original managed-body evidence. The complete root set now
+stops at actual Vector128 signature layout, not a BitCast admission predicate.
+The separate legal-input boundary executes original BitCast in eleven pairs
+before exact storage/size refusals. The maintained handoff records the
+accepted33 snapshot; the graph and packets bind the published Design revision in
+the handoff.

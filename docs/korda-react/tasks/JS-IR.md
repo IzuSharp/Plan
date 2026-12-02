@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -710,3 +710,23 @@ storage Signature and a header-origin Vector field edge. Original SizeOf remains
 a generated managed body, and runtime finite-domain failure does not change
 its execution identity into a platform leaf. No public C03 0.2 schema, task
 state, product authorization or existing dependency edge changes.
+
+## Profile33 portable bodies retain original operations and origins
+
+No public C03 schema extension represents BitCast. Its original body retains
+both sizeof operands with different MVAR ordinals, the existing TypeOf
+projections, ordinary calls/branches/EH, private value-copy cell and copied
+return. Exact generic-formal flags and layout dependencies derive independently
+from physical metadata and original consuming IL. The true VectorCopy site is
+IL101 with Vector<!!0>,Vector<Byte>, not a fabricated closed call.
+
+Four actual semantic controls reject swapped sizeof operands, deleted flags32, a
+field Signature relocated to a header and bodyless Runtime reclassification.
+Their earliest rules are VALUE_SIZEOF_PHYSICAL_OPERAND,
+PHYSICAL_GENERIC_PARAMETER, GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY and
+DISPATCH_REQUIRED_ORIGINAL_BODY. All four are rehashed semantic refusals with
+zero invalid-target execution. Original body identity also survives the separate
+eleven-pair Runtime boundary; its exact refusals do not reclassify BitCast as a
+platform leaf. The first host failure and full-file authority repair are
+separate driver evidence. Accepted33 now freezes the exact deployed files; the
+graph and packets bind the published Design revision in the handoff.

@@ -2,7 +2,7 @@
 
 ## Current priority: integrate the accepted platform BCL architecture
 
-Revision **3.52**, 2026-12-02 (America/Los_Angeles). The user has accepted the
+Revision **3.53**, 2026-12-02 (America/Los_Angeles). The user has accepted the
 platform-library feasibility decision and authorized continued research,
 experiments, design and implementation planning. This instruction supersedes the
 previous campaign stop below. Product implementation, main merges, deployment
@@ -704,6 +704,143 @@ The saved 3.51 recovery increment and its successful exact-head Design/Plan CI
 remain separate prior evidence, detailed in the maintained handoff; that archive
 predates this Profile32 increment.
 
+### Profile33: shared portable managed bodies and original BitCast
+
+This continuation replaces the separate SizeOf admission predicate with one
+maintainable physical-body classifier in Producer and an independent classifier
+in Verifier. Its two evidence-backed entries are original Unsafe.SizeOf and
+Unsafe.BitCast. They share owner, signature, generic-formal, parameter, annotation,
+method-header and original-body checks. Recognition does not replace their IL,
+create per-method lowering or add a Runtime BitCast leaf. Unmodeled Unsafe
+placeholders, recursive intrinsics and native-pointer domains remain excluded.
+Public C03 0.2 and the existing runtime algorithms are unchanged; the private
+transport/proof revision is 33-managed-bitcast.
+
+The original BitCast0600826e is a 66-byte managed fallback with two actual
+method-owned formals, each flags32 and no constraints. Its source parameter is
+by value. Preserve both sizeof operands, the value-type checks, original
+ThrowNotSupportedException branch, private parameter address, As and
+ReadUnaligned operations, and copied return value. The formal permission to
+instantiate ref-like types does not promise a physical size or byte codec.
+Loading a readonly caller value into this private copy grants no writable
+capability over the caller's location. SizeOf's accepted behavior and raw
+floating-bit, extent, alias and lifetime rules remain unchanged.
+
+The ordinary two-DLL fixture freezes expectations before its SDK compilations
+and software-mode CLR calibration. The five roots cover 47 equal-width scalar
+pairs, sixteen raw-floating cases, twelve software Vector element domains,
+fourteen original managed-guard cases and two argument-evaluation cases.
+Each generated output passes all 91 cases and 6,516 complete Int32 observations.
+The publication generates 116 managed MethodDefs and invokes 25 in 409 closed
+contexts. Original BitCast executes 357 times across 84 closed source/destination
+pairs, with zero Runtime BitCast leaf calls. These are separate counts, not
+additional source-library API or branch-coverage credit.
+
+The independent original-PE audit joins all 245 ordinary fixture call sites as
+244 selected sites plus the unselected Marker constructor's Object.ctor call.
+BitCast's seven physical call instructions become five C03 Call expressions and
+two existing TypeOf projections for GetTypeFromHandle. The two sizeof operands
+retain distinct MVAR0/MVAR1 identity. The actual Vector layout consumer is
+Operations.VectorCopy06000012 IL101, BitCast<Vector<!!0>,Vector<Byte>>; its
+TypeShape and original field Signatures remain at that generic call site.
+There is no fabricated nongeneric Vector<int>-to-Vector<byte> BitCast site.
+
+Ninety-one generated bodies remain uninvoked: four ThrowHelper bodies, 83 SR
+getters and four other SR bodies including initialization. The fourteen managed
+guard cases execute the original NotSupported throw helper 28 times. All 325
+EH events per output and every final frame/EH state are audited. This does not
+establish default exception-message behavior or execution of uninvoked resource
+wrappers. Generated body presence and actual invocation remain distinct.
+
+Four canonical controls recompute dependency/catalog hashes and reject in four
+independent Verifier attempts. Swapped original sizeof formal operands reject at
+VALUE_SIZEOF_PHYSICAL_OPERAND; deleted destination flags32 at
+PHYSICAL_GENERIC_PARAMETER; a Vector field Signature moved from the real IL101
+site to a method header at GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY; and the
+original BitCast body reclassified as bodyless Runtime code at
+DISPATCH_REQUIRED_ORIGINAL_BODY. All expectations match the actual earliest
+semantic rules. No invalid publication or target executes. The unchanged
+41-case SizeOf fixture also passes a fresh Profile33 pipeline: 630 integers,
+ten generated/invoked bodies and 321 contexts per output, with no CLR rerun.
+
+A separate two-DLL Runtime boundary now executes eleven legal source scenarios
+as 22 alternating Probe/Observe entry calls in each output. All eleven expected
+non-ManagedError refusals occur, and the eleven generated Observe returns match
+all 66 prewritten integers. Six equal-width Boolean/enum source, destination and
+identity pairs refuse at the existing EXACT_SOFTWARE_VECTOR_BYTE_LAYOUT codec
+guard; this diagnostic does not identify those values as vectors. Four arithmetic
+Single/Double NaN-to-bits or same-type transfers refuse at
+FLOAT_NUMERIC_NAN_BITS_PROFILE. An initialized SmallStruct-to-Byte call refuses
+at the first original sizeof with SIZEOF_CLOSED_LAYOUT_PROFILE, before size
+comparison, type checks or byte operations. Thus even the original NotSupported
+branch requires both size queries to succeed first.
+
+This boundary generates five bodies, invokes four in 24 contexts and invokes
+original BitCast eleven times in eleven exact pairs per output, with zero
+Runtime BitCast calls or managed NotSupported-helper invocations. As, ReadUnaligned
+and IsValueType run 10, 6 and 20 times respectively. One fresh Runtime per output
+retains Attempts, LastInput and Phase from before each refusal; Completed remains
+zero and the Phase99 continuation never runs. Numeric NaN comparison still
+observes NaN for the four arithmetic cases. All calls finish with clean frame/EH
+state. This is a target support-domain gate, with no CLR error/raw-payload
+oracle, canonical-negative credit or Producer-permission credit.
+
+Preserve the first host-driver failure: request, Producer, Verifier and Consumer
+passed, then a pre-import authority check compared two entire published Runtime
+files that embedded different request-specific recipes. It failed before any
+generated module or target ran. The corrected host reconstructs both complete
+files from their same proof-bound template, exact recipes and fixed Babel
+formatting; all bytes must match and the original expectations stay unchanged.
+Only JS resumes, reusing the already admitted canonical/publication and both
+original DLLs. No compilation, CLR, request, Producer, Verifier or Consumer step
+is repeated. The independent boundary artifact audit passes. A separate static
+audit selector initially expected a later range-check frame for a destination
+codec refusal; the retained Runtime checks destination width first. Correcting
+that audit selector changes no expectation, Runtime byte or target result and
+executes no target again.
+
+Candidate001 freezes 109 source files and 144 deployed source/tool files. Relative
+to accepted32, six source files change and two shared-classifier files are added;
+Runtime bytes are unchanged. The positive, affected and boundary proofs and
+publications bind this exact revision. The accepted33 snapshot now preserves
+exactly those 144 deployed files and 29 existing evidence pins, with status
+ACCEPTED_BOUNDED_PROFILE33_WITH_EXPLICIT_BYTE_DOMAIN_REFUSALS. Its manifest SHA-256
+is 14537ad0b88eafebffb0bc33754847b83906ddb5bad79dfe9df82f3ae0d3f4cb.
+The copy and final independent identity check execute no compiler or target.
+The graph and all 75 packets now bind published Design commit
+1cadc47924bf286b932006fbddedcf795d3e466b, tree
+19cdb5b1a4b7eac19bc1bd09d97a2b1a0327126e, with no task-state, dependency or
+product-authorization change.
+
+The one Profile33 whole-root retry retains all 1,084 original body roots,
+184 PE inputs and five source families, with 835 frozen pins. Producer stops
+with exit 2 after 30.058 seconds at UNKNOWN / PROFILE_REFUSED:
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL323 ->
+BitCast<T,Vector128<Byte>>0600826e. The refusal occurs while checking the actual
+Vector128 signature layout. Its physical declared size is sixteen bytes; the
+diagnostic's Size 1 wording describes the old permitted empty-value policy.
+It is not the actual Vector128 size. No Verifier, Consumer, combined publication
+or target follows. Passing earlier method checks is not body-generation credit.
+The same final001 core needs no duplicate whole-root rerun.
+
+Continue the common fixed-vector layout family: exact physical payload,
+reference-freedom, finite size, live byte representation and original-site
+recursive field dependencies must be proved together. Keep element-operation
+support separate from a physical storage certificate, preserve all original
+hardware branches and algorithms, and do not replace helpers one by one.
+This is the next research boundary, not accepted Vector128/256/512 behavior.
+Campaign014/profile23 remains the complete partitioned-source checkpoint with
+1,078 eligible original MethodDefs. Task IDs, states, dependencies and product
+implementation authorization remain unchanged.
+
+The completed 3.52 recovery increment restores all 142 accepted32 files and
+sixteen shared Contracts sources, with zero compiler or target execution.
+Its exact published Design and Plan heads have successful remote Documentation
+CI #105 and Document CI #604 respectively. The handoff records the saved ZIP,
+manifest and publication identities. That archive predates this Profile33
+implementation and supplies no accepted33 checkpoint.
+
 ### Remaining common mechanisms
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -732,9 +869,9 @@ boundary only, with no mobile acceptance claim or added research scope.
 The 75 product tasks remain planned candidates and implementation authorization
 remains false. Current work is integration research outside the product repository.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, tree
-`2b0cd2e14bae290b5903aa88af86d89669a49a49`. The graph and all 75 packets
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `1cadc47924bf286b932006fbddedcf795d3e466b`, tree
+`19cdb5b1a4b7eac19bc1bd09d97a2b1a0327126e`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
 
 ## Historical feasibility outcome, revision 3.39

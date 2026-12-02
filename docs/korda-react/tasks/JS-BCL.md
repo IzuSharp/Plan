@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1090,3 +1090,25 @@ BitCast0600826e after reaching SpanHelpers.Fill IL83; its original body is a rea
 mechanisms without replacing its algorithm or pruning source branches. No
 complete LINQ publication, campaign014 source-count increase or product task
 authorization follows. The maintained handoff records recovery and exact pins.
+
+## Profile33 portable original bodies through one classifier
+
+SizeOf and BitCast use two exact physical entries in one shared managed-body
+classification mechanism, independently rebuilt by Verifier. Preserve original
+IL rather than implementing another BCL algorithm in Runtime or handwritten
+lowering. Unsafe throwing/recursive placeholders and native-pointer operations
+remain outside this admission. The original BitCast body actually runs 357 times
+in 84 closed pairs per output; no Runtime BitCast leaf exists.
+
+The ordinary two-DLL gate passes 91 cases / 6,516 integers, four rehashed
+controls reject and the affected 41-case SizeOf gate passes on the same
+Profile33 tools. Keep 116 generated / 25 invoked methods and 91 uninvoked
+closure bodies distinct. The one full-root retry stops at actual Vector128
+signature layout after 30.058 seconds, with no later stage, complete LINQ
+publication or new eligible source count. Continue the common fixed-vector
+family, not a per-helper campaign. A separate eleven-scenario Runtime boundary
+retains exact codec/NaN/size refusals with complete state observations; the host
+correction resumes only JS on the original admitted publication. Accepted33
+freezes the same 144 deployed files and 29 evidence pins with those explicit
+refusals. The saved 3.52 archive predates this implementation; the graph and
+packets bind the published Design revision in the handoff.

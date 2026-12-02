@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `1cadc47924bf286b932006fbddedcf795d3e466b`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -237,3 +237,23 @@ state updates before each call survive, its Phase99 continuation never runs,
 and follow-up generated observations leave frame/EH state clean. Preserve these
 ordinary execution and finite-domain distinctions; arbitrary layout and the
 next original BitCast body remain outside this accepted size contract.
+
+## Profile33 ordinary lowering of portable managed bodies
+
+Generate original BitCast through the same sizeof, TypeOf, call, branch,
+exception, copy and typed-location lowering as ordinary methods. Its seven
+physical calls project to five C03 Calls plus two established TypeOf operations.
+The source argument receives an ordinary private value copy; ldarga exposes that
+cell to existing As/ReadUnaligned, and the return value is copied. No BitCast
+Runtime leaf, high-level replacement algorithm or new public C03 shape is
+introduced. Runtime bytes remain identical to accepted32.
+
+The positive gate generates 116 bodies and invokes 25 in 409 contexts; original
+BitCast supplies 357 calls in 84 pairs. Four rehashed controls retain physical
+operand, binder, layout-site and managed-body identity. The existing 41-case
+SizeOf fixture passes a fresh Profile33 chain with its frozen CLR oracle. The
+separate boundary executes eleven original BitCast pairs before exact Runtime
+refusals, with five generated/four invoked bodies and 24 contexts. Its first
+host failure executes no target; only corrected JS resumes. Accepted33 preserves
+the exact deployed revision with explicit byte-domain refusals; the graph and
+packets bind the published Design revision in the handoff.

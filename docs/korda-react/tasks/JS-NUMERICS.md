@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`,
+Implement JS-C01/03/05 version 0.2.0 from Design `1cadc47924bf286b932006fbddedcf795d3e466b`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -366,3 +366,24 @@ raw-bit/finite-write behavior, while the 22-case Vector-query regression retains
 its own scope. Unknown numeric-NaN byte observation and unsupported aggregate
 size boundaries remain explicit. The next BitCast managed fallback is research
 work and establishes no new raw-bit or general numeric acceptance yet.
+
+## Profile33 bit-preserving managed value copies
+
+Original BitCast composes existing finite sizeof and owned byte codecs; it
+introduces no numeric conversion algorithm. The ordinary positive fixture covers
+47 equal-width scalar pairs, sixteen raw-floating cases and twelve supported
+software Vector element domains, together with original guards and argument
+evaluation. Preserve RawFloat bit-origin payloads through private argument,
+return and ordinary value copies. Readonly caller values are loaded by value; no
+writable caller alias is created.
+
+Fourteen managed guards follow original size/type checks, while unmodeled codec
+and numeric-NaN boundaries retain separate status. Boolean/enum size permission
+does not imply byte reinterpretation. Runtime bytes and prior size semantics are
+unchanged, and the affected 41-case SizeOf gate passes on Profile33. The next
+exact fixed-vector storage/layout family remains research, not new lane
+arithmetic, SIMD execution or general numeric acceptance. The separate boundary
+now rejects six equal-width Boolean/enum codec cases, four arithmetic-NaN
+bit/identity cases and one ordinary struct at its first sizeof. These exact
+refusals and the completed state observations establish no raw Boolean/enum
+codec or newly computed NaN payload support.

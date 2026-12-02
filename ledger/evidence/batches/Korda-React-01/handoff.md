@@ -2,7 +2,7 @@
 
 ## Current instruction: accepted architecture, canonical integration research
 
-Revision **3.52**, 2026-12-02 (America/Los_Angeles). The user accepted official
+Revision **3.53**, 2026-12-02 (America/Los_Angeles). The user accepted official
 shared BCL source + JS platform implementations + a common runtime + one static
 IL/IR compiler, and explicitly resumed research. The earlier feasibility stop
 below is historical. Do not ask again for authority to perform these research
@@ -1000,6 +1000,181 @@ expectations, original CLR records and both output formats; do not replace the
 whole request with the bounded positive fixture. The 3.51 recovery increment
 described below predates this work and supplies neither accepted32 nor its gates.
 
+### Profile33: portable managed classification and actual BitCast execution
+
+Use one physical-body classification mechanism for the two proven portable
+Unsafe definitions, SizeOf and BitCast. Producer and independent Verifier each
+check the exact physical owner, method identity, complete signature, generic
+formals, parameter/return metadata, attributes, method header and original IL.
+The entries are physical facts, not substitute algorithms. Ordinary signature,
+borrow, original-IL and dependency verification still applies. Unmodeled Unsafe
+placeholders, recursive intrinsics and native-pointer operations retain their
+existing boundary. Public C03 0.2 is unchanged; the private profile is
+33-managed-bitcast. The Runtime is byte-identical to accepted32.
+
+Original BitCast MethodDef0600826e has raw signature 1002011e011e00 and a real
+66-byte managed body. Both method formals have flags32 and no constraints; the
+source parameter is by value. Keep the two original sizeof instructions at IL0
+and IL6, exact MVAR0/MVAR1 binding, original value-type tests and NotSupported
+throw branch, then ldarga0 at IL53, As at IL55, ReadUnaligned at IL60 and copied
+return. The ordinary readonly wrapper loads a value before the call; BitCast
+works on its private argument copy and does not acquire write permission to
+the caller's readonly location. Existing raw-bit, copy, extent and lifetime
+semantics supply the storage operations without a new Runtime BitCast role.
+
+| Actual Profile33 gate, each output | Cases | Complete Int32 observations | Generated / invoked MethodDefs | Closed contexts |
+| --- | ---: | ---: | ---: | ---: |
+| Original BitCast ordinary two-DLL fixture | 91 | 6,516 | 116 / 25 | 409 |
+| Affected original managed SizeOf | 41 | 630 | 10 / 10 | 321 |
+
+The five positive roots contain 47 equal-width scalar pairs, sixteen raw-float
+cases, twelve software Vector element domains, fourteen managed-guard cases and
+two argument-evaluation cases. Original BitCast runs 357 times in 84 closed
+pairs per output, with zero Runtime BitCast leaf calls. Full records match the
+prewritten expectations and retained software-mode CLR oracle. The affected
+SizeOf gate uses its original fixture and oracle with fresh Profile33
+Producer, Verifier, Consumer and both output executions; there is no CLR rerun.
+
+The independent artifact audit reconstructs 245 ordinary physical call sites:
+244 selected sites and one unselected Marker default-constructor Object.ctor
+call. All seven original BitCast call instructions are preserved as five C03
+Call expressions plus two existing TypeOf projections for GetTypeFromHandle.
+It checks the private parameter copy/address and copied return, ordinary
+readonly value load, both sizeof binders, generic substitutions and original
+layout-site dependencies. The Vector site is Operations.VectorCopy06000012
+IL101, whose actual call is BitCast<Vector<!!0>,Vector<Byte>>. Its source element
+is a method formal; do not invent a nongeneric Vector<int> BitCast instruction.
+
+The 91 generated but uninvoked bodies are four ThrowHelper bodies, 83 SR getters
+and four other SR bodies including initialization. They are retained closure,
+not execution credit. The fourteen original managed guards invoke the actual
+NotSupported throw helper 28 times per output. Both outputs contain 325 audited
+EH events and finish all records with clean frames and EH state. This does not
+claim default exception-message support, executed resource-wrapper behavior or
+dynamic branch coverage.
+
+| Rehashed canonical control | Actual earliest independent rule |
+| --- | --- |
+| Swap original BitCast sizeof MVAR0 and MVAR1 operands | VALUE_SIZEOF_PHYSICAL_OPERAND |
+| Delete the physical destination formal's flags32 consistently | PHYSICAL_GENERIC_PARAMETER |
+| Move a real Vector IL101 field Signature edge to method-header origin | GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY |
+| Replace original managed BitCast identity/body with a bodyless Runtime declaration | DISPATCH_REQUIRED_ORIGINAL_BODY |
+
+All four controls run once: four canonicalizers and four Verifiers, four exact
+semantic rejections, no expectation mismatch, no invalid publication and no
+target execution. Hash/profile failures do not supply any of this credit.
+Candidate001 source and deployed snapshots retain 109 and 144 files respectively;
+six old source files change and two physical-classifier files are added against
+accepted32. Independent prechecking rehashes both proof artifact sets and the
+publication/request links against this same revision. Its archive helper will
+select exactly the 144 deployed files; accepted33 now preserves that exact set.
+
+The separate ordinary support-domain boundary now passes its actual runtime
+contract. Each output performs eleven Probe calls and eleven subsequent Observe
+calls, 22 entry calls total, with eleven exact non-managed profile refusals and
+66 complete observation integers. Six equal-size Boolean/enum source,
+destination and identity cases reject EXACT_SOFTWARE_VECTOR_BYTE_LAYOUT; that
+inherited code names a codec guard, not the physical type of Boolean/enum.
+Four arithmetic Single/Double NaN transfers, including same-type BitCast, reject
+FLOAT_NUMERIC_NAN_BITS_PROFILE. One initialized SmallStruct-to-Byte case fails
+SIZEOF_CLOSED_LAYOUT_PROFILE at BitCast's first sizeof, before its size/type
+guards and storage leaves. This preserves the actual failure order instead of
+claiming that every unsupported argument reaches NotSupportedException.
+
+Five managed bodies are generated and four execute in 24 contexts per output.
+The retained ThrowNotSupportedException body is uninvoked. Original BitCast and
+the cross-DLL wrapper each execute eleven times in eleven exact closed pairs;
+BitCast Runtime calls are zero. As/ReadUnaligned/IsValueType execute 10/6/20 times.
+The generated observations are exactly
+[input, 10 + input, input + 1, 0, input, nanFlag], where nanFlag is one only for
+the four arithmetic-NaN scenarios. Attempts and LastInput advance before the
+refusal, Completed stays zero and Phase99 never executes. All 22 calls leave
+clean frame/EH state. There is no CLR error/raw-payload oracle, canonical
+semantic-control credit or Producer permission-refusal credit from this gate.
+
+Retain the real first host failure separately. Gate001 completes request,
+Producer, Verifier and Consumer, but its host requires whole generated-Runtime
+byte equality with the positive publication. Different request hashes change
+three recipe/fingerprint lines, so EXACT_PREWRITTEN_RUNTIME_AUTHORITY fails
+before importing generated Runtime/modules or invoking a target. Original
+39-file preparation, the old host, expectations and failure remain preserved.
+Harness002 verifies both proofs' common exact Runtime template and reconstructs
+each complete publication with its own recipe, the two actual Consumer
+substitutions and fixed Babel formatting. It strips no text and requires exact
+whole-file equality. Only JS002 executes using publication001; no fixture,
+CLR, request, Producer, Verifier or Consumer step repeats. The joined gate
+records both attempts and the actual successful boundary observations. Its
+independent artifact audit passes. Preserve the separate static-audit selector
+error as well: destination codec failure occurs during ownedByteLocation width
+validation, before the later ownedByteRange call. The corrected selector verifies
+that original source order; expectations, Runtime and target results stay
+unchanged, with no target replay.
+
+Accepted33 is frozen with status
+ACCEPTED_BOUNDED_PROFILE33_WITH_EXPLICIT_BYTE_DOMAIN_REFUSALS: 144 files exactly
+match deployed001, and 29 existing evidence pins match their retained bytes.
+The final independent manifest/identity review adds no toolchain or target run.
+Published Profile33 Design commit 1cadc47924bf286b932006fbddedcf795d3e466b, tree
+19cdb5b1a4b7eac19bc1bd09d97a2b1a0327126e, is the same-version authority for the
+graph and all 75 task packets. Earlier accepted32/CI evidence does not validate
+this new revision. Task states, dependencies and product authorization remain
+unchanged.
+
+The generic retained-source coordinator performs one wrapped Producer retry
+with the original 1,084 body roots, 184 PE inputs and five families. Only Scope
+and MechanismRevision change in this request; the Runtime pin stays identical.
+All 835 frozen pins are preserved. Producer exits 2 after 30.058 seconds at
+UNKNOWN / PROFILE_REFUSED. The exact chain is
+ICollectionToArray0600012b IL20 -> RepeatIterator<T>.CopyTo060002e4 IL22 ->
+Span<T>.Fill06001f67 IL14 -> SpanHelpers.Fill<T>06001fa2 IL323 ->
+Unsafe.BitCast<T,Vector128<Byte>>0600826e. ValueTypes rejects the signature's
+Vector128 layout before a complete imported body/publication exists. Original
+Vector128 has declared size sixteen; Size 1 in the refusal text describes the
+old empty-value allowance, not the physical Vector128 metadata. Earlier method
+checks passing do not count as generated/executed bodies. There is no later
+Verifier, Consumer, combined publication or target and no reason to rerun this
+unchanged final001 core. Campaign014/profile23 remains the complete partitioned
+source batch with 1,078 eligible original MethodDefs.
+
+The next work concerns a shared fixed-vector layout certificate and its actual
+recursive payload, size, byte codec and original-site dependencies. Retain all
+original algorithms and hardware-disabled branches. Physical storage and lane
+operation support need distinct proofs; no general aggregate or Vector128/256/512
+acceptance follows from this checkpoint. Continue common mechanisms instead of
+adding a per-helper implementation or test campaign.
+
+Exact paths relative to the research root:
+
+| Evidence | Path | SHA-256 |
+| --- | --- | --- |
+| Candidate source | `checks/bitcast-stage/initial-source-001/manifest.json` | `40a0afe052cce9527c21092006c15eb2e62f35c3c6646a3003ee2a7251f35f28` |
+| Candidate deployed tools | `checks/bitcast-stage/initial-deployed-001/manifest.json` | `ed4d735dfa87289ed6ead959446607dce8d2e0051a2fc6fd8b85fb5e6a159e34` |
+| Positive and affected gates | `checks/bitcast-stage/positive-and-affected-result-001.json` | `8f0ca3a67a01adb918ae9eb6eb908448ec9427a62fd1a80ff177e788bf0128fb` |
+| Independent positive artifact audit | `checks/bitcast-stage/fixture/artifact-audit-001.json` | `38010c9523d5fddb6e2ec79e78e0d8b513e17a4a761715fed044c49e2f4a4218` |
+| Four canonical semantic controls | `checks/bitcast-stage/negatives-001/result.json` | `ccb925bd6ce8f51c2f784f514be51bc9d0815c3427f17e9f642077ededef3db4` |
+| Whole-root retry | `checks/static-abstract-stage/whole-source-closure/profile33-retry/result.json` | `e8f2aa09abf3c5998da7b3747d3b7318abb1a1e2aed537b7ecf52624d1bf1781` |
+| Actual Vector128 signature-layout refusal | `checks/static-abstract-stage/whole-source-closure/profile33-retry/producer-001/producer-failure.json` | `974f093da25d3e0a9e82ae49dd41f399a063612db080b65666f184de7070d6f5` |
+| Accepted33 checkpoint: 144 files, 29 evidence pins | `checks/accepted-managed-bitcast-v33-source/manifest.json` | `14537ad0b88eafebffb0bc33754847b83906ddb5bad79dfe9df82f3ae0d3f4cb` |
+| Boundary joined gate, preserving the first host failure | `checks/bitcast-stage/boundary/gate-join-001.json` | `39334cc2fd1905cca950f4b59d7b725dc2c5bfd355b49b0fd8e26c0b5eb9fcda` |
+| Boundary actual JS002 records | `checks/bitcast-stage/boundary/js-002/result.json` | `e199be6825a6b33999a329df8ebb804130c649c85de6e27e6870bb507496ae8d` |
+| Boundary independent artifact audit | `checks/bitcast-stage/fixture/boundary/artifact-audit-001.json` | `c96f4ea90ffca9b8cf59c431c8e78bd866aaa197e7e9c9f2d38cb0e56bcde52e` |
+
+Reuse the actual positive request, producer, admission, publication and js
+round001 directories under checks/bitcast-stage/positive, plus affected-sizeof
+round001. Ordinary sources, two DLLs, case/expected records and original CLR
+observations are pinned by fixture/handoff-001.json; the raw metadata and
+instruction-contract-001.json retain the physical call sites. The semantic
+runner's accepted inputs and exact used bytes are preserved in negatives-001.
+The common whole-source coordinator retains its preparation, original request,
+runner-used.py, complete structured first failure and unchanged source/tool pins.
+Recover these exact inputs and dependencies; no fresh fixture compilation,
+original-oracle replay or completed whole-root replay is needed for this checkpoint.
+The boundary uses request/producer/admission/publication001 and js002 under
+checks/bitcast-stage/boundary. Its fixture/boundary/handoff-002.json pins the
+JS-only recovery, unchanged source001 expectations and exact authority rebuild.
+The saved 3.52 increment below predates Profile33 and supplies neither its new
+implementation nor its accepted checkpoint.
+
 ### Remaining common mechanisms and retained evidence
 
 A real selector-Sum continuation passes 16 CLR cases but its one Producer attempt
@@ -1262,15 +1437,42 @@ neither establishes CI or publication for the subsequent 3.52 Plan revision.
 Design PR25 and Plan PR42 were open and unmerged at that recorded checkpoint. Document CI and
 research compiler/runtime acceptance remain separate.
 
-Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/e548e95104b33f670cf9cb7242e44a47b1fc0c0f/docs/korda-react/platform-bcl-integration-round4.md),
-commit `e548e95104b33f670cf9cb7242e44a47b1fc0c0f`, tree
-`2b0cd2e14bae290b5903aa88af86d89669a49a49`. The graph and all 75 packets
+Evidence increment `Korda_IntegratedCompiler_Evidence_3_52.zip` is complete and
+saved: 9,293,292 bytes, SHA-256
+`1ae5ab49423d51818bf3c03596f9d0336287b2a255a0622e8624f0aff58518ad`;
+its manifest SHA-256 is
+`4792445b26f00b98ffc73fcc7b2221a010b055047cdfe9c07bccaf8d74a19568`.
+Its 1,058 logical files use 352 new payloads and pinned prior archive dependencies.
+Actual restoration hash-matches all 142 accepted32 snapshot files plus sixteen
+shared Contracts sources, 158 files total, with zero compiler or target
+execution. There is no missing current accepted byte; inherited profile28
+intermediate-binary gaps retain their original labels. Formal documents are
+exact Git pins, and all 75 packets preserve their prior prefixes, task states,
+dependencies and product authorization. This increment contains only the five
+read-only next-frontier contract files; it excludes mutable Profile33 sources,
+its common whole-source coordinator and its later acceptance evidence.
+
+Published 3.52 Design commit e548e95104b33f670cf9cb7242e44a47b1fc0c0f, tree
+2b0cd2e14bae290b5903aa88af86d89669a49a49, has successful
+[Documentation CI #105, run 46965737744](https://github.com/IzuSharp/Korda-Design/actions/runs/46965737744).
+Published Plan commit 5035df169de9d1878fafc2586d55522f8208a2a1, tree
+a50daaad2345c49da8fd11498b052fe6f085c28f, has successful
+[Document CI #604, run 46967119682](https://github.com/IzuSharp/Plan/actions/runs/46967119682).
+The equivalent checked local Plan tree passed seven document checks and 54 CI
+self-tests in 29.223 seconds. These are the actual prior publication outcomes;
+they do not establish CI or publication for revision 3.53. Its accepted compiler
+checkpoint is recorded above. Research evidence remains separate from document CI.
+
+Current Design: [canonical integration checkpoint](https://github.com/IzuSharp/Korda-Design/blob/1cadc47924bf286b932006fbddedcf795d3e466b/docs/korda-react/platform-bcl-integration-round4.md),
+commit `1cadc47924bf286b932006fbddedcf795d3e466b`, tree
+`19cdb5b1a4b7eac19bc1bd09d97a2b1a0327126e`. The graph and all 75 packets
 bind this revision; historical ledger pins below are preserved.
-Design PR25 is open and unmerged at this published commit. The equivalent local
-Design test commit has the same tree; its normal diff-selected document CI
-routed zero checks and exited 0 in 0.127 seconds. Remote
-[Documentation CI #105, run 46965737744](https://github.com/IzuSharp/Korda-Design/actions/runs/46965737744)
-completed successfully for this exact published e548e951 head. This Design run
+Design PR25 is open and unmerged at this published commit, whose parent is the
+Profile32 head e548e95104b33f670cf9cb7242e44a47b1fc0c0f. The checked equivalent
+local commit 313486451f93f6eb0305aca692c08df0954eea74 has the same tree; its
+diff-selected document CI routed zero checks and exited 0 in 0.123 seconds.
+[Documentation CI #106, run 46977991551](https://github.com/IzuSharp/Korda-Design/actions/runs/46977991551)
+completed successfully for this exact published 1cadc479 head. This Design run
 does not establish Plan CI: check Plan against its own exact published head.
 Research compiler evidence remains separate from document CI.
 
