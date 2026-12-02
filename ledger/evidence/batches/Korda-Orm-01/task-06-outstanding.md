@@ -22,6 +22,10 @@ D02 and D03 completed four-engine source verification for all 324 pinned declara
 
 The successor admits 8,263 primary sources and 1,278 verified aliases, leaving 2,291 of 11,832. All 11,118 public SQL CLR identities resolve. Since the 9,393-source candidate, the four-engine evidence covers 104 WHERE/HAVING/QUALIFY declarations and 44 UPDATE/DELETE declarations. The seven general SQL/JSON cells on each of SQLite, MySQL and MariaDB remain open. Combined product integration and full local verification continue. [Combined source commit](https://github.com/IzuSharp/Korda/commit/f5ad849f2f6357c8f03bd4f609b80c563fba014e) [Retained write evidence](https://github.com/IzuSharp/Plan/pull/443) [SQL/JSON and candidate evidence](precompile-binding-work.md#terminal-json-array-paths-and-inverse-key-metadata)
 
+## Q05 WITH mutation targets
+
+All 52 WITH-prefixed write declarations have [four-engine and single-provider evidence](precompile-binding-work.md#with-prefixed-insert-update-delete-and-merge-targets) on the [product topic](https://github.com/IzuSharp/Korda/commit/894cab097c30e2722b5852b482ad1ee3ef29bb0e). The eight model declarations, six SELECT FROM declarations, product integration and full node acceptance are tracked separately.
+
 ## Retained WITH mutations and the 9,393-source candidate
 
 The [combined product topic](https://github.com/IzuSharp/Korda/commit/d50ae4ff9938b738a1f976dab85ee7aad599a7d1) admits 8,119 primary and 1,274 alias declarations. The strict pinned-source audit leaves 2,439 of 11,832 still to establish. All 11,118 CLR identities resolve. The increase from 8,924 consists of the remaining 45 Q02 declarations, 107 M05 declarations, and 317 D04/D05 declarations. Seven general SQL/JSON capabilities remain open on each of SQLite, MySQL and MariaDB. [JOIN source receipt](https://github.com/IzuSharp/Plan/pull/440) · [Returning and delta-table receipt](https://github.com/IzuSharp/Plan/pull/439) · [Index and view receipt](https://github.com/IzuSharp/Plan/pull/441)
