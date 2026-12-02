@@ -24,7 +24,7 @@ The successor admits 8,263 primary sources and 1,278 verified aliases, leaving 2
 
 ## Q05 WITH mutation targets
 
-All 52 WITH-prefixed write declarations have [four-engine and single-provider evidence](precompile-binding-work.md#with-prefixed-insert-update-delete-and-merge-targets) on the [product topic](https://github.com/IzuSharp/Korda/commit/894cab097c30e2722b5852b482ad1ee3ef29bb0e). The eight model declarations, six SELECT FROM declarations, product integration and full node acceptance are tracked separately.
+All 52 WITH-prefixed write declarations have [four-engine and single-provider evidence](precompile-binding-work.md#with-prefixed-insert-update-delete-and-merge-targets) on the [product topic](https://github.com/IzuSharp/Korda/commit/894cab097c30e2722b5852b482ad1ee3ef29bb0e). The [Q05 successor](https://github.com/IzuSharp/Korda/commit/bcbeef52e0de49635f0ea610121773a21d99f72d) also verifies the eight model declarations and six SELECT FROM declarations across four physical engines. All 524 Q05 declarations have source evidence on the topic. Product integration and full node acceptance remain outstanding.
 
 ## Retained WITH mutations and the 9,393-source candidate
 
