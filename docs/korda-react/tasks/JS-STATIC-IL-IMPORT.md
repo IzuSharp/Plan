@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
+Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -753,3 +753,17 @@ Producer with no later stage. Both bounded Runtime boundaries execute with their
 versioned policies; independent auditing passes and accepted34 freezes 145 deployed files plus
 52 evidence pins.
 No product or complete-LINQ acceptance follows.
+
+## Profile35 physical byte offsets and ordinary enum access
+
+Resolve AddByteOffset UIntPtr 0600826c and IntPtr 06008281 by exact fixed PE,
+MVID, owner, MethodDef, signature, Param and method-formal metadata. Both use
+ref T source/result; actual T may be ref-like where the original flags allow it.
+Register one borrow.add-byte-offset role with distinct native descriptors.
+Preserve original calls and all four Fill sites. Tokenless scalar enum opcodes
+use validated value__ storage only for classification, retaining nominal
+locations, stack conversion and token-bearing checks. The Tiny : Byte ldind.u1
+case at IL 191 establishes that actual domain, not an eight-underlying-type
+execution matrix or raw enum codec. For the current get_Primes IL 0 refusal,
+inspect the exact token operand, original data and immediate consumers before
+extending import; do not substitute a typeof projection or invented constant.

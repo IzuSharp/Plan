@@ -1,286 +1,67 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**. **75 planned candidate tasks; product implementation
-is not authorized.** Current operating-system scope is **Linux only**. Browser,
-Node, worker and server-rendering capabilities retain separate declared profiles.
-Kotlin/JS plus Kotlin Wrappers is the minimum product reference; the independently
-inventoried stable C# language determines the language scope. React has one
-strongly typed declarative Props API.
+Direction: **Korda-React-01**, maintained Plan **3.55**. **75 planned candidate
+tasks; product implementation is not authorized.** The operating-system scope
+is **Linux only**. Browser, Node, worker and server-rendering capabilities have
+separate declared profiles. Kotlin/JS plus Kotlin Wrappers is the minimum product
+reference; the independent stable C# inventory determines language scope. React
+has one strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at afd8557956a37921881d46890c6880ccea791e50](https://github.com/IzuSharp/Korda-Design/tree/afd8557956a37921881d46890c6880ccea791e50/docs/korda-react),
-contracts JS-C01–JS-C15, candidate version 0.4.0. The graph and every task packet
-must carry that immutable revision before publication. Historical ORM/database
-task identities and accepted states remain unchanged.
+Design baseline: [IzuSharp/Korda-Design at d48d1b88375e2018b77c16e8fd896f5fe0670c5a](https://github.com/IzuSharp/Korda-Design/tree/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react),
+tree `1e876babd3090ac055f7b752838ad9afa99f7df7`, contracts JS-C01–JS-C15,
+candidate version 0.4.0. The graph and all 75 task packets bind that exact commit.
+Task identities, dependencies, owned paths and authorization are unchanged.
 
-The user has accepted the platform standard-library architecture: official
-shared BCL source, JavaScript platform implementations, a general Runtime and
-one static IL/IR pipeline for libraries and ordinary C# assemblies. The current
-research priority is actual integration into the retained canonical Producer,
-independent Verifier, public-C03 Consumer and shared Runtime. Read the pinned
-Design's `platform-bcl-integration-round4.md`, then the current research-plan and
-handoff entries before historical stop instructions.
+## Current research and accepted contract
 
-The complete Stack component and the first original LINQ closure now pass that
-chain with ordinary SDK-reference consumers and a separate ordinary library.
-The latest complete profile23 batch independently admits/emits **1,078** eligible
-official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
-563 partitions run freshly with zero reused outcomes; independent auditing checks
-2,076 emitted module files. This is a partitioned same-compiler union. The further
-single-publication check retains all 1,084 source roots together. Shared repairs
-now cover typed Boolean indirect reads, per-site complete generic constraints,
-ordinary empty values and same-width IEEE unordered comparisons. Profile27
-integrates typed scalar instance receivers and exact Object hash dispatch: 45/45
-complete ordinary cases per output, all 35 generated bodies invoked, five
-independently rehashed semantic controls, and a separate 2/2 array identity gate.
-Original Int32/Int64/Char hash algorithms and the original Object body execute;
-only the exact RuntimeHelpers identity-hash leaf is platform-provided. Existing
-constrained28 and primitive-static221 cases also pass on that profile.
-Profile28 now integrates exact scalar static fields and original initializers,
-strict initialization of actual value-instance targets, and initialization when
-an ordinary static field address is formed. Its final main gate passes 22/22 per
-output (30 generated, 29 invoked bodies); Boolean reverse-order and hash-only
-gates each pass 2/2, exception observation 4/4 and the supplemental gate 12/12.
-Seven distinct rehashed semantic controls reject across eight Verifier attempts;
-the preserved first driver round had one incorrect expected guard and was incomplete.
-The exact exception getter and static ordinal-string leaves preserve original
-managed callers. Two legal default/null exception-message inputs each execute
-and fail at the explicit Runtime boundary; they remain unsupported behavior.
-Default ValueType hash and raw scalar instance storage remain separate gaps.
-The unchanged 1,084-root profile28 retry, with all 184 PE inputs and five source
-families, still stops at SIZEOF_SCALAR_PROFILE in original Vector<T>.get_Count.
-There is no combined publication or complete-LINQ/thousand-method execution
-claim, and the last complete batch remains campaign014/profile23.
-Original Span/InlineArray and all 780 ordinary
-LINQ composition observations retain their exact prior execution scope. Shared
-pooling now lets original ToArray pass 27/27 observations in both JS outputs;
-21 source methods are generated and 15 invoked. Ordinary fixed-64-bit native
-integers pass 863/863, with a separate 26/26 mixed-width raw-IL calibration,
-semantic negative controls and affected Span/InlineArray/ToArray replay.
-Exact delegate descriptor dependencies fix a shared integration omission without
-weakening admission. Source-generation, actual invocation and case counts remain
-separate; neither historical revisions nor separate publications are added.
-Static interface dispatch now passes 30 ordinary and 24 original InfiniteSequence
-observations per output, with 12 independent rehashed semantic refusals. The
-source gate generates nine and invokes seven source methods in 21 contexts.
-Fresh complete profile23 replay adds 55 distinct source bodies and loses none.
-Selector Sum has a preserved real refusal at checked floating-to-integral
-conversion; vector size/representation, default-value hash, default exception
-messages, comparer construction and RVA data also remain
-open common mechanisms. Continue the remaining research through this compiler.
-The former feasibility stop is historical.
-The 75 task states and product implementation authorization flags are unchanged.
-The compiler and Runtime keep explicit host seams; mobile research is excluded
-from this round.
+Continue official shared BCL algorithms, exact JavaScript platform contracts and
+one retained Producer → independent Verifier → public C03 Consumer → shared
+Runtime pipeline. Ordinary SDK-reference assemblies use that same compiler.
+The current Design contract is
+[owned byte-address formation and nominal enum access](https://github.com/IzuSharp/Korda-Design/blob/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react/platform-bcl-integration-round4.md#31-owned-byte-address-formation-and-nominal-enum-indirect-access).
 
-## Profile29 software-vector continuation
+Accepted Profile35 preserves native64 byte arithmetic, source ownership,
+lifetime, write rights and full-width access checks. Zero displacement returns
+the same typed reference without a codec. Nonzero formation stays within the
+owned region, including one-past. Ordinary enum indirect access retains nominal
+identity and does not grant an enum byte codec. Original wrappers and complete
+Span.Fill algorithms remain managed IL.
 
-The latest bounded mechanism uses an explicit 16-byte software-vector,
-hardware-false, native64 target policy. Exact original Vector Count and hardware
-capability getters are platform leaves; their original IL is provenance, not
-generated managed-body credit. Original Vector<T>.IsSupported and
-Scalar<T>.IsSupported remain managed source bodies. All 22 ordinary cases and
-462 Int32 observations pass per final build002 output, with all nine generated
-managed bodies invoked in 135 closed contexts. Twelve supported and ten legal
-unsupported type arguments retain exact support/refusal behavior. The actual
-hardware-disabled CLR supplies the matching 16-byte/hardware-false oracle;
-the default CLR's 32-byte/hardware-true results are separate calibration.
+| Accepted Profile35 evidence, per output | Actual result |
+| --- | --- |
+| Positive ordinary corpus | 58 cases; 3,945 complete Int32 observations |
+| Managed definitions and closed contexts | 148 generated; 30 invoked; 147 contexts |
+| Exact AddByteOffset invocations | Signed 35; unsigned 34; original Fill sites 0 |
+| Separate Runtime-domain corpus | 9 refusals + 9 Observe calls; 180 integers; 6/6 methods; 10 contexts |
+| Rehashed semantic controls | 4 exact independent Verifier refusals; no target execution |
 
-The initial resource-verification gap and complete 137-file candidate snapshot
-are preserved. Final build002 activates original resource validation for the
-exact Count leaf. The affected initialization22 gate passed on build001, before
-that Verifier-only correction; it is not relabeled as a final-build rerun.
-Four distinct semantic controls reject across five preserved Verifier attempts.
-The separate resource mutation remains unexecuted static preparation and earns
-no resource-semantic rejection credit.
+Four ordinary readonly/escape refusals were executed on initial001. Their reuse
+for source002 is supported by independent source-impact review; they are not
+four fresh source002 executions. The recorded partitioned LINQ baseline remains
+1,078 eligible source MethodDefs plus six resource adapters. These measurements
+do not establish a combined publication or execution of the full source set.
 
-The unchanged 1,084-root/184-PE/five-family retry passes Count and stops in
-original Vector<T>.get_Indices at Unsafe.SkipInit, with no later stage or target
-execution. Continue its common no-write/out and owned-storage/view mechanisms
-with the original loops and full dependency closure. General vector operations
-and complete LINQ remain unaccepted. Campaign014's 1,078 eligible source methods,
-all task states and product implementation authority remain unchanged.
+## Current diagnostic continuation
 
-## Profile30 SkipInit continuation
+The Profile36 candidate builds and makes one Producer-only attempt on the same
+1,084 roots, 184 PEs and five provider families. It advances past Profile35's
+Int64 argument-guard refusal and stops at
+`MANAGED_MEMORY/UNSUPPORTED_TOKEN_HANDLE`, original
+`HashHelpers.get_Primes` MethodDef `0600a059`, IL 0. No Verifier, Consumer, CLR or
+JavaScript target runs for that attempt. Profile36 is a diagnostic candidate,
+not another accepted behavioral profile.
 
-The exact original Unsafe.SkipInit<T>(out T) now uses the shared platform
-intrinsic with its physical AllowByRefLike formal. Original address evaluation
-and writable-location requirements remain; the leaf performs no referent read,
-write, default, copy or retention. Its throwing placeholder is provenance and
-earns no generated managed-body credit. Ordinary generic wrappers, Span aliases
-and caller-owned borrows retain their original bodies and state.
+The next work is the original token-handle/data-to-ReadOnlySpan dependency and
+its common physical, metadata and owned-storage contract. Preserve the original
+HashHelpers and collection algorithms. Continue the candidate's finite semantic
+validation before assigning acceptance to its managed numeric guards.
 
-The 13-case gate passes all 147 Int32 observations per output: 21 managed bodies
-generated, 18 invoked in 24 contexts, and 44 Runtime SkipInit invocations.
-Three original Span throw helpers remain generated but uninvoked. Four canonical
-semantic controls reject in four attempts. Three separate ordinary readonly
-permission inputs stop Producer before Verifier or target execution, including
-the writable requirement propagated through a Ref wrapper. Required permission
-does not mean an actual memory write. The affected 21-case array/null gate also
-passes, and all evidence uses the same frozen core revision.
-
-The unchanged 1,084-root/184-PE/five-family retry advances to original
-Vector<T>.CopyTo calling Unsafe.WriteUnaligned<Vector<T>>, then stops with zero
-later stages or target execution. Live byte views and owned vector storage remain
-an unimplemented common mechanism. Full original closure and campaign014's
-1,078 eligible source count are preserved; task states and product authority
-remain unchanged. The saved 3.49 recovery increment covers Profile29 and
-explicitly predates these Profile30 results.
-
-## Profile31 live byte views and software Vector storage
-
-The common compiler and Runtime now preserve live typed byte views over owned
-primitive cells and exact software Vector16 storage. Original local, field,
-array, value-copy and boxed identities remain authoritative. Exact byref
-As/ReadUnaligned/WriteUnaligned use one shared codec; original Vector
-constructors, indexing, CopyTo, Create and WithElement keep their managed bodies.
-The precise SetElementUnsafe leaf retains its original In signature while
-requiring the caller's actual writable capability before readonly ABI adaptation.
-No general readonly-to-write upgrade or arbitrary aggregate layout follows.
-
-Two ordinary two-DLL positives match **52 cases / 3389 Int32 observations per
-output**. Primitive views generate and invoke 38 bodies in 88 contexts; Vector
-generates 136 and invokes 52 in 316 contexts. Its 84 uninvoked bodies are three
-ThrowHelpers and 81 resource getters retained by original branches. All 12 Vector
-scalar domains use the explicit software CLR oracle, observing 16 bytes and
-hardware acceleration false. Known Single/Double bit patterns survive copies,
-boxing, partial stores and unary negation; finite numeric writes remain visible
-through old views. Arithmetic-produced NaN payload parity is not claimed.
-
-Four rehashed canonical controls reject; one earlier selector-driver failure
-executed neither canonicalizer nor Verifier. Five ordinary readonly-write inputs
-separately stop Producer before target execution. A distinct numeric-NaN boundary
-uses four scenarios and seven calls per output: three explicit Runtime profile
-refusals, four managed observation returns and 18 integers, with zero CLR runs.
-The six affected regression gates pass 446 cases per output. Seven final-003
-Producer replays preserve exact canonical bytes and 741 frozen pins. Downstream
-results produced by deployment002 are explicitly reused, with no fresh-execution
-credit.
-
-The unchanged 1,084-root whole-closure retry reaches generic sizeof in original
-SpanHelpers.Fill<T> and stops Producer with SIZEOF_SCALAR_PROFILE. No Verifier,
-combined publication or target follows. This preserves the full original
-closure and campaign014's 1,078 eligible source count. Task states, dependencies
-and product implementation authority remain unchanged.
-
-## Profile32 original managed SizeOf and finite closed layouts
-
-The common type-size operation now resolves the actual closed generic operand
-and retains original Unsafe.SizeOf<T>06008265 as a generated and invoked managed
-body. Its physical IL is sizeof !!0; ret. It is not a new platform leaf. The
-finite target contract covers fourteen scalars, eight enum underlying types,
-six reference categories as eight-byte reference slots, and all twelve supported
-software Vector<T> domains at sixteen bytes. Size queries do not allocate,
-access a location or initialize a type. Boolean size does not grant a Boolean
-byte codec, and reference-slot size does not measure an object's fields.
-
-The ordinary two-DLL positive gate passes 41 cases and 630 complete Int32
-observations per output, with 10 managed bodies generated and invoked in 321
-closed contexts. Original SizeOf runs 571 times across all 40 closed T domains.
-The independent audit retains type-owned and method-owned ordinal-zero binders,
-the actual concrete Vector sizeof instruction, folded concrete enum constants,
-and a strict class initializer observed at zero before explicit Touch and one
-after it. The CLR oracle explicitly uses software-vector mode.
-
-Four rehashed canonical controls reject in four Verifier attempts. Three
-affected gates pass 74 cases per output using their unchanged CLR evidence.
-A separate legal-input Runtime boundary covers sequential struct, InlineArray,
-Nullable<int>, ref struct, Vector<bool> and Vector<char>. Each output makes
-twelve generated entry calls: six exact non-managed SIZEOF_CLOSED_LAYOUT_PROFILE
-refusals and six state observations returning thirty integers. It generates and
-invokes four managed bodies in fourteen contexts, including six calls to the
-original SizeOf body; there is no CLR size oracle or Runtime SizeOf leaf credit.
-
-The accepted32 manifest freezes 142 source/tool files identical to deployed002
-and 21 evidence pins. The initial blanket Unsafe admission refusal, its exact
-original-method repair and two independent Python audit-reader corrections
-remain preserved. Final whole-root002 retains the same 1,084 roots, 184 PEs,
-five families and request bytes. Producer stops after 30.741 seconds with 834
-frozen pins at original BitCast0600826e from SpanHelpers.Fill<T> IL83. That method
-has a real 66-byte managed fallback; it remains the next unsupported shared
-mechanism. No later stage or combined publication follows, and campaign014's
-1,078 eligible source count and all task states remain unchanged. The graph and
-all 75 task packets bind the published Profile32 Design revision. The maintained
-handoff records artifacts, recovery and publication boundaries.
-
-## Profile33 portable managed-body continuation
-
-One shared physical-body classifier now admits the two proven portable Unsafe
-bodies, SizeOf and BitCast, through the ordinary managed pipeline. Producer and
-Verifier independently check exact physical signatures, generic metadata,
-annotations and original IL. BitCast's actual 66-byte fallback retains its
-size/type tests, original throw branch and existing As/ReadUnaligned operations.
-There is no new Runtime BitCast algorithm or public C03 change; unmodeled Unsafe
-placeholders and native-pointer domains remain excluded.
-
-The ordinary two-DLL gate passes 91 cases and 6,516 complete integers per output:
-116 managed bodies generated, 25 invoked in 409 closed contexts. Original
-BitCast runs 357 times across 84 closed pairs with zero Runtime BitCast leaf
-calls. The independent audit preserves 245 original ordinary sites as 244
-selected plus one unselected constructor site, and BitCast's seven physical
-calls as five C03 Calls plus two TypeOf projections. Ninety-one generated bodies
-remain uninvoked. Four canonical controls reject at their exact semantic rules
-in four attempts; the unchanged 41-case SizeOf fixture also passes a fresh
-Profile33 chain without a CLR rerun.
-
-The one unchanged-root retry keeps 1,084 roots, 184 PEs, five families and 835
-pins, then stops Producer after 30.058 seconds at a real Vector128 signature
-layout in SpanHelpers.Fill IL323. Its physical declared size is sixteen; the
-old diagnostic's Size 1 wording describes an admission policy. No later stage
-or combined publication follows. The next work is a common fixed-vector layout
-family with independent physical-storage and element-operation proofs.
-
-A separate support-domain gate now performs eleven profile refusals and eleven
-generated state observations per output, 22 entry calls and 66 integers. Five
-bodies are generated, four execute in 24 contexts and original BitCast runs in
-eleven pairs with no Runtime BitCast leaf. Equal-width Boolean/enum codecs,
-unknown arithmetic-NaN bits and a first-sizeof ordinary aggregate retain exact
-Runtime refusals. The first host attempt failed before any target; the corrected
-host rebuilds full request-specific Runtime bytes from the same verified
-template and resumes only JS on the retained publication. The independent audit
-passes. Accepted33 freezes the same 144 deployed files and 29 evidence pins,
-with explicit byte-domain refusals; its manifest is recorded in the handoff.
-The graph and all 75 task packets bind the published Profile33 Design head
-1cadc47924bf286b932006fbddedcf795d3e466b. Product authorization is unchanged. The saved 3.52 increment restores
-all 158 accepted32/Contracts files and has separate successful Design #105 and
-Plan #604 remote CI. It does not contain the Profile33 implementation. All 75
-task states, dependencies and product authorization remain unchanged.
-
-## Profile34: one certified vector-layout family mechanism
-
-The retained core now handles original Vector64/128/256/512 and software
-Numerics Vector through shared physical layout certificates, recursive
-original-site dependencies and the existing live byte-view codec. Actual fixed
-sizes are 8/16/32/64; Numerics retains the explicit software16 policy. Original
-field order, readonly flags, generic ownership and null physical offsets remain
-unchanged. Legal phantom type arguments can have reference-free vector payloads
-without becoming supported arithmetic lanes or ordinary scalar byte codecs.
-
-All fixed Count/IsSupported, Vector64's literal-false hardware getter and original
-Create/Get/WithElement/Get/WithLower/Upper/AsVector algorithms remain managed.
-Exact setters preserve In ABI while requiring actual writable permission first.
-The ordinary five-root gate passes 137 cases / 12,771 integers per output,
-with 178 generated / 94 invoked bodies in 706 contexts. The independent audit
-joins all 31 ordinary definitions, 478 calls and five recursive physical layouts.
-Eighty-four generated bodies remain explicitly uninvoked; branch execution is
-not inferred from static retention. Four rehashed semantic controls, five actual
-Producer readonly-write refusals and four affected positive gates totaling
-168 cases / 9,954 integers pass on final source003/deployed003.
-
-The first full Verifier reached its unchanged 120-second budget. A minimal
-full-identity membership index retains all edge/content/origin/site checks and
-admits the exact same 42 MB C03 in 57.466 seconds; no fixture is trimmed and no
-validation is bypassed. That single observation is not a general speedup claim.
-Original build, timeout and read-only audit-selector failures remain preserved.
-Public C03 remains 0.2. Both Runtime boundaries pass current-profile execution:
-BitCast retains eleven exact refusals; SizeOf retains four unsupported aggregate
-domains while certified Vector<Boolean>/Vector<Char> now return 16. The unchanged
-1,084-root/184-PE/five-family retry stops after 28.601 seconds at original
-SpanHelpers.Fill IL469 calling Unsafe.AddByteOffset<Byte>(Byte&,UIntPtr), with
-no later stage or target. Continue common owned byte-address offsets from the
-retained Unsafe census. Independent boundary audits pass, and accepted34 freezes
-the same 145 deployed files plus 52 evidence pins with explicit storage limits.
-The graph and all 75 task packets bind published Profile34 Design afd8557956a37921881d46890c6880ccea791e50.
-All task states, dependencies and product authorization stay unchanged.
+The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
+defines the current work sequence; the
+[handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) records actual
+results and current recovery inputs. Recovery uses the current keep inventory
+and a single self-contained package, without a chain of old experimental ZIPs.
+Earlier document versions remain in ordinary Git history.
 
 ## Read the plan
 
@@ -302,8 +83,8 @@ acceptance commands, not document-repository test results.
 
 Every packet gives exact inputs/outputs, source pins and named functions,
 implementation sequence, negative behavior, tests, costs and exclusive files.
-The original 48 tasks were not a ceiling. New nodes separate real algorithms or
-public boundaries, and their parents have narrower integration/facade scopes.
+Nodes separate real algorithms and public boundaries; their parents retain
+explicit integration and facade scopes.
 
 | Group | Count | Task packets |
 | --- | ---: | --- |
@@ -344,15 +125,13 @@ origin projection; DEBUG owns actual sessions and variable storage views.
 
 There are **74 start edges**. Every task after Foundation can begin from
 its accepted types, project seams and fixtures. This is potential preparation
-parallelism, not a claim that 74 workers ran. Four research owners worked
-concurrently under disjoint ownership.
+parallelism, not a claim that 74 workers ran.
 
 Foundation instantiates the already determined **16 complete declaration files**
 in one pure `Korda.JavaScript.Contracts` assembly. Candidate 0.4.0 has 807 public
-types; the historical 0.3.0 corpus contains 116 bounded observations. Preserve
-those fixtures and add the new C07 alias/scope controls; they are separate from
-the targeted new C03/C07 producer-consumer executions. It does not design missing
-interfaces or install success-returning production stubs. Its packet records the
+types. The current C03/C07 producer-consumer and alias/scope contracts require
+real observations. Foundation does not design missing interfaces or install
+success-returning production stubs. Its packet records the
 single final owner of every file. React authoring facades and provider algorithms
 are separate projects, and providers depend on the contract assembly.
 
@@ -410,8 +189,8 @@ release, public package publication, deployment, main push or merge is implied.
 
 The React direction uses the existing IndependentGraph registration and unchanged
 shared schema/checker/router mechanisms. A React graph/task change selects React
-consumers; ordinary prose selects zero checks. Full branch CI includes existing
-infrastructure changes and the currently registered content checks. Document CI
+consumers; ordinary prose selects zero checks. Route checks from the actual
+current diff and registered dependencies. Document CI
 never runs compiler/product suites or uploads temporary experiment artifacts.
 
 ```bash

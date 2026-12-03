@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
+Implement JS-C03/05 version 0.2.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -470,3 +470,16 @@ refusals. The revised SizeOf gate retains four refusals and now returns sixteen
 for certified Vector<Boolean>/Vector<Char>, including original post-call state
 stores. Preserve the historical six-refusal result separately. The independent boundary
 artifact audit passes without new compiler, CLR or target execution.
+
+## Profile35 Runtime-domain refusals and cleanup remain distinct
+
+Preserve original managed evaluation and initialization exceptions. The nine
+separate address probes exercise explicit Runtime-profile boundaries: nonzero
+typed null, out-of-region formation, unsupported nonzero storage and one-past
+full-width access. Do not invent CLR exception results or execute those probes
+on CLR. Each failed generated Probe is followed by generated Observe checking
+phase and complete storage; require clean managed/EH state before and after
+each call. Each output matches nine exact non-Managed refusals and 180 integers.
+This does not implement the wider native-address domain or default exception
+messages. The active36 import refusal is a separate compiler outcome, not a
+managed exception or a generated target test.

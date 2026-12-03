@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `afd8557956a37921881d46890c6880ccea791e50`, `docs/korda-react/compiler-ir.md` and
+Korda-Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -273,3 +273,15 @@ remain uninvoked, including an original Vector128.ToVector256Unsafe branch.
 Fresh affected outputs cover 168 cases across four separate publications.
 Dynamic branch coverage, arbitrary aggregate layouts and complete source-closure
 acceptance remain outside this bounded result.
+
+## Profile35 preserve callers and observe actual leaf execution
+
+Emit the independently verified borrow.add-byte-offset role in the common
+Runtime. Preserve source/offset evaluation order, original exceptions, static
+initialization and cross-DLL ref returns. Keep wrappers, Fill and its hardware
+guard. Use the same admitted publication for ordinary and compact output and
+join per-root Runtime calls to exact physical definitions and aggregate counts.
+Each OriginalFill record contains 88 integers and zero byte-offset invocations.
+Retained hardware paths have no branch-execution credit. A failed active36
+Producer attempt supplies no Consumer or JavaScript acceptance. Keep one
+compiler and the original managed algorithms.

@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `afd8557956a37921881d46890c6880ccea791e50`,
+Implement JS-C03 v0.2.0 candidate from Korda-Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -745,5 +745,18 @@ membership predicate. All original dependency rows, content hashes and exact-sit
 checks still run. Four rehashed controls reject forged size, relocated deepest
 field origin, altered physical In signature and wrong Avx role. Product task
 state, dependencies and implementation authorization are unchanged. Accepted34
-freezes the exact deployed revision; the new published Design binding remains
-pending in the handoff.
+freezes the exact deployed revision. Its Design binding completed; the current
+leading binding identifies the maintained contract.
+
+## Profile35 unchanged public C03 and independent byte-address proof
+
+Retain C03 0.2 and the accepted35 research boundary. Represent exact platform
+members with existing RuntimeAbi, Ref result, method-formal flags, native
+primitives and original-site dependencies. Transfer source provenance,
+permissions and lifetime; zero is not permission escalation. Vector arguments
+retain their complete recursive TypeShape/field Signature obligations at the
+consuming IL site. Independent verification reconstructs physical signatures
+and enum storage rather than trusting Producer classification. Token-bearing
+operations retain nominal identity; scalar opcodes retain width/signedness
+checks. Any token/data/span extension must prove its own original physical and
+metadata contract; the active36 Producer refusal is not accepted C03 evidence.

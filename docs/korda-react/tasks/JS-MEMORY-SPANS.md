@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
+Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -641,3 +641,18 @@ The complete root set now stops at original AddByteOffset<Byte>(Byte&,UIntPtr).
 Accepted34 freezes the audited deployed revision, and independent primary and
 boundary audits pass. Continue common byte-address offsets from the existing
 live-location model without weakening the recorded storage limits.
+
+## Profile35 one byte-displacement engine over existing owned storage
+
+Use requireLocation and exact native64 ABI validation. Normalize displacement
+to unsigned64 bits; zero returns the original reference and nonzero typed null
+refuses. Obtain the existing BigInt origin/length, compute
+unsigned64(origin + offsetBits), and require a coordinate in [0,length]. Retain
+the original T: movement is by bytes, independent of sizeof(T). Actual access
+uses existing complete-width checks and all-cell write preflight, including
+live replacement and partial writes. Add no ordinary Boolean, enum, reference
+or arbitrary-struct byte codec. Accepted35 covers thirteen scalar codecs, five
+vector families, ten zero domains, ownership/order and original Fill. Its nine
+separate Runtime-domain cases compare 180 integers per output without CLR
+execution. The active token/data/ReadOnlySpan path needs an exact original
+backing/extent/lifetime contract before admission.

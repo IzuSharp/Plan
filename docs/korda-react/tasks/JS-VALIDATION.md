@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [afd8557956a37921881d46890c6880ccea791e50](https://github.com/IzuSharp/Korda-Design/tree/afd8557956a37921881d46890c6880ccea791e50/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [d48d1b88375e2018b77c16e8fd896f5fe0670c5a](https://github.com/IzuSharp/Korda-Design/tree/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -460,5 +460,20 @@ explicit versioned policies; independent boundary auditing joins the current
 proof/module authority and complete per-step records with zero new execution. The one
 838-pin whole34 retry stops at original AddByteOffset<Byte>(Byte&,UIntPtr),
 with no later stage or target. Accepted34 freezes 145 exact deployed files and
-52 evidence pins, with no compiler or target replay. The new same-version Design
-binding remains pending in this draft.
+52 evidence pins, with no compiler or target replay. Its Design binding completed;
+the current leading binding identifies the maintained contract.
+
+## Profile35 complete observations and current candidate validation
+
+Reuse the unchanged two ordinary DLLs and prewritten 58-case/3,945-integer oracle.
+Join 240 original calls, 593 closure Call/New nodes, 104 TypeOf projections and
+four RVA initializers to the actual PE/C03/proof and both outputs. Verify 148
+generated bodies, 30 invoked definitions, 147 contexts and 118 uninvoked bodies;
+source-component credit remains zero. Keep Fill's four static offset sites and
+zero dynamic calls distinct. Canonical mutations use independent rehash and
+Verifier only; ordinary readonly/escape controls retain their actual revision.
+Runtime boundaries require exact non-Managed errors, complete following state
+and clean frames/EH. The active36 build and Producer-only frontier establish no
+positive behavioral pass. Choose new finite guard/token/storage cases and
+affected regressions from the actual diff. Current package/CI checks prove
+neither language coverage nor product authorization.

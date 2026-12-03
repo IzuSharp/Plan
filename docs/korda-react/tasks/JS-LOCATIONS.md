@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
+Implement JS-C03/05 version 0.2.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -398,3 +398,17 @@ contexts. The canonical In-to-Ref mutation separately proves physical signature
 validation and is not counted as permission propagation. Positive live-view,
 value-copy and alias records match across both outputs without weakening
 AsRef, initialization, lifetime or extent rules.
+
+## Profile35 zero, one-past and actual writable capability
+
+Validate the exact branded reference and live owner frame before handling zero.
+Return the same handle for zero native64 displacement, preserving typed null,
+readonly/Ref ABI authority, caller ownership and embedded borrows without cell
+access. Nonzero movement reuses the owned region and carries root, path, owner,
+rights and Ref ABI provenance. One-past formation and in-range retreat are valid;
+actual full-width accesses refuse at one-past. A field cannot traverse its
+neighbor. Pure displacement grants no write permission; actual downstream
+writes propagate RequiredWrites through ordinary wrappers. Continue rejecting
+direct/cross-DLL readonly writes and local/by-value-argument escapes. The four
+recorded initial001 refusals retain that execution identity and their source002
+impact review; no new run or historical-archive restore is implied.

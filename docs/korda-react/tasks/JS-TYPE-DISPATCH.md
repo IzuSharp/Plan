@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `afd8557956a37921881d46890c6880ccea791e50`.
+Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -804,5 +804,18 @@ Part setters match the complete child descriptor, module identity and actual T,
 not merely a width or name. The audit retains all five physical definitions and
 actual closed contexts; 85 family/type queries and 35 value-storage cases pass.
 This does not widen ordinary Boolean/enum codecs, ref-like generic permission
-or unrelated aggregate type identity. Final Profile34 binding remains pending
-in the maintained handoff.
+or unrelated aggregate type identity. Profile34 binding completed at the recorded Design commit; the maintained
+handoff carries the current later revision.
+
+## Profile35 zero displacements retain admitted type identity
+
+Pure formation must not unconditionally demand Storage(T): zero preserves an
+admitted Boolean, enum, value, reference, ref-like or typed-null location without
+raw access. Normal type admission and generic constraints still apply. Nonzero
+movement uses existing scalar codecs or exact vector certificates and retains
+explicit unsupported-layout boundaries. Enum opcode classification validates
+the actual integral field while nominal identity governs locations, tokens and
+casts. Vector phantom arguments and lane support keep their existing separate
+contracts. Names, equal widths and unrelated handles cannot replace complete
+physical/module identity. A newly encountered token handle requires its own
+verified semantic contract.

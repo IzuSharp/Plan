@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `afd8557956a37921881d46890c6880ccea791e50`,
+Implement Design **0.4.0 candidate contracts**, publication pin `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -411,3 +411,16 @@ executes. Continue one common owned byte-address-offset family using retained
 Unsafe research and live locations, without per-BCL replacement algorithms.
 Campaign014/profile23 retains 1,078 eligible MethodDefs; all task state,
 dependencies, old failures and product authority remain unchanged.
+
+## Profile35 retained Fill and the active complete-root frontier
+
+Keep original SpanHelpers.Fill and its four AddByteOffset sites. The software
+policy reaches none of those sites; separate ordinary wrappers establish the
+byte-offset behavior. The full request retains 1,084 roots, 184 PEs and five
+provider families. The active36 candidate's one Producer attempt takes 27.429
+seconds and stops at MANAGED_MEMORY/UNSUPPORTED_TOKEN_HANDLE in original
+HashHelpers.get_Primes 0600a059 IL 0, reached through Aggregate, enumeration and
+collection/GetPrime dependencies. No later stage or source-method credit
+follows. The recorded partitioned baseline remains 1,078 eligible source
+MethodDefs plus six adapters. Continue the common token/data/span mechanism
+without dropping a root or substituting a LINQ or collection algorithm.

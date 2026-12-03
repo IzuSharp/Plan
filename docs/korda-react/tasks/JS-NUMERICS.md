@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `afd8557956a37921881d46890c6880ccea791e50`,
+Implement JS-C01/03/05 version 0.2.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -407,3 +407,16 @@ refusals. The versioned SizeOf boundary now accepts Vector<Boolean>/Vector<Char>
 as sixteen-byte physical payloads while four aggregate domains still refuse.
 Independent boundary auditing passes with current proofs and complete records;
 accepted34 freezes the same deployed revision with explicit storage limits.
+
+## Profile35 native64 displacement and active managed-guard research
+
+Keep IntPtr/UIntPtr exact nominal ABIs with BigInt carriers. Normalize native
+address arithmetic modulo 2^64, then enforce the finite owned extent.
+UIntPtr.MaxValue from coordinate one reaches zero; IntPtr(-1) has the same bits
+while retaining its different physical overload. High bits never round through
+Number; host indices are formed only after finite bounds checks. Profile35's
+whole-root result stopped at original ThrowIfNegative<Int64>. The active36
+managed-guard candidate advances to get_Primes' token-handle boundary in one
+Producer attempt, with no new behavioral acceptance. Validate the original
+generic guard bodies and numeric boundaries through the same pipeline. Earlier
+checked floating-to-integral conversion remains a separate unresolved domain.
