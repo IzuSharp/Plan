@@ -1,5 +1,22 @@
 # Task-06 parallel signature work
 
+## Captured member and array paths, and filters on physical JSON columns
+
+The installed four-provider Korda.Orm archive for commit `e4bf89dd1e68842907ea4ca8059c2d31d48aa475` has SHA256 `bd395ebeed76a186bc51816c46d6e41755e8d66e39994bef1a00d4ba9e2abc02`. It compiled all 189 source calls to 1,512 templates and retained the 189 explicitly Off calls. The nine path forms include a captured ASCII member and array-index path. The fixture checks the document, path and session getters and compares every result or exception with the PostgreSQL 18.7 reference. [Source, profile checks and runner](https://github.com/IzuSharp/Korda/tree/e4bf89dd1e68842907ea4ca8059c2d31d48aa475/tests/Orm/Precompile/Corpus)
+
+| Physical engine | Compiled hits | Values including nulls | Expected errors | Mismatches |
+| --- | ---: | ---: | ---: | ---: |
+| PostgreSQL 18.7 | 4,158 | 3,800 | 358 | 0 |
+| SQLite 3.45.3 | 4,158 | 3,800 | 358 | 0 |
+| MySQL 8.4.11 | 4,158 | 3,800 | 358 | 0 |
+| MariaDB 11.8.10 | 4,158 | 3,800 | 358 | 0 |
+
+A second run on SQLite with a changed parameter limit replayed all 4,158 sites and returned the same outcomes. With only MySQL or only MariaDB selected, both Auto and Require compiled all 189 original sites. A separate probe passed the path from a physical text column and received ORMPC009 at that source position. The captured lowering parses the checked path as data. Directly preparing a path marker in JSON_TABLE on both servers fails with SQLSTATE 42000. The ordinary prepared corpus passed 1,462 MySQL and 1,877 MariaDB assertions, and its low-packet cases also passed. MariaDB originally raised 4038 for an empty object in the captured member walk. Testing key presence before JSON_OBJECT_TO_ARRAY restores the selected ON EMPTY outcome. [Captured path implementation and regression](https://github.com/IzuSharp/Korda/commit/e4bf89dd1e68842907ea4ca8059c2d31d48aa475)
+
+A separate four-provider archive from `030a4c865bd7f486879eae8283248750a7045a09`, SHA256 `acdd7f075bfc6eb60c52fb11cfb780cee9433d764dba40d87cf56dc82c15e82c`, executed four compiled queries, 32 templates and four Off controls against the same 13 physical rows on each engine. The queries check lax, strict, negated and JSON-null predicates in an ordered wrapped JSON_QUERY. Repeated JSON documents retain separate database row identities. A SQL NULL input, duplicate member names, missing fields and arrays containing both false and true match the independently evaluated reference. SQLite also completed the changed-profile rerun. MySQL previously returned SQL NULL from a correlated member predicate inside JSON_TABLE. The correction keeps the parent row and array ordinal visible together. Both MySQL-family emitters verified the generated prepared SQL, with 1,482 and 1,896 results respectively. [Physical column regression](https://github.com/IzuSharp/Korda/commit/030a4c865bd7f486879eae8283248750a7045a09)
+
+The successor contains both verified heads. Its source inventory remains 11,813 of 11,832 required declarations. The remaining 12 generic E13 source declarations and the seven general SQL/JSON cells on each of SQLite, MySQL and MariaDB still require receiver and profile acceptance. [Combined product head](https://github.com/IzuSharp/Korda/commit/be05816f5f449991dc89cad1e4e70b2b4b568163)
+
 ## SQL/JSON fixed predicates and bound outcome defaults across four engines
 
 The positive SQL/JSON filter compares a current item or a named member with JSON true, false or null. It preserves the order of candidates, unwraps arrays in lax mode, and keeps SQL NULL, JSON null and missing members distinct. On MySQL 8.4.11 a correlated inner test originally lost the second member when `ok` held `[false,true]`. MariaDB 11.8.10 resolves duplicate and escaped member names before comparing the selected value. The Native AOT emitter and the databases verified 1,423 MySQL and 1,832 MariaDB prepared outcomes on the correction. [Filter implementation and original expressions](https://github.com/IzuSharp/Korda/commit/6ed480159e01be03f2fa2f3986c6985716431ecd)
