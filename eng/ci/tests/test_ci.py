@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import importlib.util
 import os
 from pathlib import Path
 import shutil
@@ -11,10 +12,21 @@ import tempfile
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[3]
+# Exercise every registered direction using small fixtures, rather than copying
+# the current production graph or assuming the registry has only one consumer.
+_spec = importlib.util.spec_from_file_location("plan_ci_test_registry", SOURCE / "eng/ci/registry.py")
+_registry = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _registry
+_spec.loader.exec_module(_registry)
+INDEPENDENT_GRAPHS = _registry.INDEPENDENT_GRAPHS
 ORM_GRAPH = "docs/korda-orm/implementation-graph.json"
 ORM_SCHEMA = "schemas/independent-graph-v1.schema.json"
 ORM_CHECKS = ["orm-graph-schema", "orm-task-links"]
-ALL_CHECKS = ["ci-self-test", "graph-schema", *ORM_CHECKS, "task-links"]
+REACT_GRAPH = "docs/korda-react/implementation-graph.json"
+REACT_CHECKS = ["react-graph-schema", "react-task-links"]
+ALL_CHECKS = sorted(_registry.CHECKS)
+INDEPENDENT_CHECKS = sorted(check for graph in INDEPENDENT_GRAPHS
+                            for check in (f"{graph.key}-graph-schema", f"{graph.key}-task-links"))
 
 
 class DocumentCI(unittest.TestCase):
@@ -30,24 +42,27 @@ class DocumentCI(unittest.TestCase):
             shutil.copy2(SOURCE / filename, self.root / filename)
         # A small independent fixture isolates routing tests from live task count
         # and in-progress authoring. This pin is synthetic; CI does not fetch it.
-        independent = {
-            "schema_version": "1.0.0", "direction": "Korda-Orm-01", "task_prefix": "ORM-",
-            "implementation_authorized": False,
-            "design": {"repository": "IzuSharp/Korda-Design", "commit": "1" * 40,
-                       "contracts": [f"ORM-C{i:02}" for i in range(1, 7)]},
-            "nodes": [],
-        }
-        for task, dependencies in (("ORM-FOUNDATION", []), ("ORM-TYPES", ["ORM-FOUNDATION"])):
-            packet = f"docs/korda-orm/tasks/{task}.md"
-            independent["nodes"].append({
-                "id": task, "title": task + " fixture", "status": "planned_candidate",
-                "track": "primary", "owner_role": "fixture-owner",
-                "start_dependencies": dependencies, "acceptance_dependencies": dependencies,
-                "contracts": ["ORM-C01"], "packet": packet,
-                "write_scopes": ["src/Orm/Fixture/**"], "validation": ["Native consumer fixture"],
-            })
-            self.write(packet, f"# {task}: Fixture\n\nStatus: planned_candidate.\n")
-        self.write(ORM_GRAPH, json.dumps(independent, indent=2) + "\n")
+        for graph in INDEPENDENT_GRAPHS:
+            prefix = graph.task_prefix
+            independent = {
+                "schema_version": "1.0.0", "direction": graph.direction, "task_prefix": prefix,
+                "implementation_authorized": False,
+                "design": {"repository": "IzuSharp/Korda-Design", "commit": "1" * 40,
+                           "contracts": [f"{prefix}C{i:02}" for i in range(1, 7)]},
+                "nodes": [],
+            }
+            for task, dependencies in ((prefix + "FOUNDATION", []),
+                                        (prefix + "TYPES", [prefix + "FOUNDATION"])):
+                packet = f"{graph.packet_directory}/{task}.md"
+                independent["nodes"].append({
+                    "id": task, "title": task + " fixture", "status": "planned_candidate",
+                    "track": "primary", "owner_role": "fixture-owner",
+                    "start_dependencies": dependencies, "acceptance_dependencies": dependencies,
+                    "contracts": [prefix + "C01"], "packet": packet,
+                    "write_scopes": [f"src/{graph.key}/Fixture/**"], "validation": ["Consumer fixture"],
+                })
+                self.write(packet, f"# {task}: Fixture\n\nStatus: planned_candidate.\n")
+            self.write(graph.path, json.dumps(independent, indent=2) + "\n")
         (self.root / "eng/ci/tests").mkdir(parents=True)
         for filename in ("run.py", "registry.py", "checks.py", "requirements.txt"):
             shutil.copy2(SOURCE / "eng/ci" / filename, self.root / "eng/ci" / filename)
@@ -375,8 +390,66 @@ class DocumentCI(unittest.TestCase):
     def test_independent_schema_revalidates_only_its_users(self):
         self.mutate(ORM_SCHEMA, lambda value: value["required"].append("new_required_field"))
         self.commit("independent schema requirement")
-        self.assertEqual(self.selected()["checks"], ORM_CHECKS)
+        self.assertEqual(self.selected()["checks"], INDEPENDENT_CHECKS)
         self.assertIn("new_required_field", self.execute(expected=1).stderr)
+
+    def test_second_direction_graph_addition_selects_only_its_consumers(self):
+        self.mutate(REACT_GRAPH, lambda value: value["nodes"].append({
+            **value["nodes"][1], "id": "JS-EXTRA", "title": "New independent leaf",
+            "packet": "docs/korda-react/tasks/JS-EXTRA.md",
+        }))
+        self.write("docs/korda-react/tasks/JS-EXTRA.md", "# JS-EXTRA: New independent leaf\n")
+        self.commit("new second-direction task and packet")
+        self.assertEqual(self.selected()["checks"], REACT_CHECKS)
+        result = self.execute()
+        self.assertEqual(result.stdout.count("PASS react-task-links"), 1)
+        self.assertNotIn("PASS orm-", result.stdout)
+        self.assertNotIn("PASS task-links", result.stdout)
+
+    def test_second_direction_prose_selects_zero(self):
+        self.write("docs/korda-react/notes.md", "# Research conclusion\n")
+        self.commit("second-direction prose")
+        self.assertEqual(self.selected()["checks"], [])
+        self.execute()
+
+    def test_second_direction_packet_change_and_delete_are_isolated(self):
+        packet = "docs/korda-react/tasks/JS-TYPES.md"
+        self.write(packet, "# JS-TYPES: Updated independent packet\n")
+        self.commit("second-direction packet")
+        self.assertEqual(self.selected()["checks"], ["react-task-links"])
+        self.execute()
+        base = self.git("rev-parse", "HEAD")
+        (self.root / packet).unlink()
+        self.commit("delete second-direction packet")
+        self.assertEqual(self.selected(base=base)["checks"], ["react-task-links"])
+        self.assertIn("task packet", self.execute(base=base, expected=1).stderr)
+
+    def test_second_direction_rename_checks_surviving_reference(self):
+        self.git("mv", "docs/korda-react/tasks/JS-TYPES.md", "docs/korda-react/archived.md")
+        self.commit("rename second-direction packet to prose")
+        selection = self.selected()
+        self.assertEqual(selection["checks"], ["react-task-links"])
+        self.assertIn("docs/korda-react/tasks/JS-TYPES.md", selection["changed_paths"])
+        self.assertIn("docs/korda-react/archived.md", selection["changed_paths"])
+        self.execute(expected=1)
+
+    def test_second_direction_cannot_reference_another_graph(self):
+        self.mutate(REACT_GRAPH, lambda value: value["nodes"][1].update(start_dependencies=["ORM-FOUNDATION"]))
+        self.commit("cross-direction dependency")
+        self.assertEqual(self.selected()["checks"], REACT_CHECKS)
+        self.assertIn("foreign task reference", self.execute(expected=1).stderr)
+
+    def test_unrelated_direction_is_not_revalidated_until_shared_input_changes(self):
+        self.mutate(ORM_GRAPH, lambda value: value["nodes"][0].pop("owner_role"))
+        base = self.commit("pre-existing unrelated invalid fixture")
+        self.mutate(REACT_GRAPH, lambda value: value["nodes"][0].update(title="Independent edit"))
+        self.commit("second direction only")
+        self.assertEqual(self.selected(base=base)["checks"], REACT_CHECKS)
+        self.execute(base=base)
+        self.mutate(ORM_SCHEMA, lambda value: value.update(description="Shared schema metadata"))
+        self.commit("shared schema change")
+        self.assertEqual(self.selected(base=base)["checks"], INDEPENDENT_CHECKS)
+        self.assertIn("owner_role", self.execute(base=base, expected=1).stderr)
 
     def test_independent_schema_is_validated_by_standard_validator(self):
         self.mutate(ORM_SCHEMA, lambda value: value.update(type="not-a-type"))

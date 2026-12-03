@@ -6,6 +6,8 @@ live in [Korda-Design](https://github.com/IzuSharp/Korda-Design).
 
 ## Current records
 
+- [Korda JavaScript and React implementation plan](docs/korda-react/README.md): Kotlin/JS capability parity, one typed Props API, native npm and shared C#; planned candidates, no product authorization
+- [Korda-React-01 research and handoff](ledger/evidence/batches/Korda-React-01/handoff.md)
 - [Korda.Orm independent implementation plan](docs/korda-orm/README.md): transparent AOT, natural Raw SQL and mature execution extensions; 39 planned candidates, no product authorization
 - [Korda-Orm-01 research and Linux handoff](ledger/evidence/batches/Korda-Orm-01/handoff-linux.md)
 - [Current phase and historical boundaries](CURRENT-PHASE.md)
