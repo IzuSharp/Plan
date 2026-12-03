@@ -1,5 +1,15 @@
 # Task-06 parallel signature work
 
+## MariaDB SQL/JSON NULL and ERROR outcomes
+
+The MariaDB 11.8 profile declares `document.null-on-empty`, `document.error-on-empty`, `document.null-on-error` and `document.error-on-error` as dialect emulations for grouped scalar and document paths. The renderer looks up the selected rule and phase at each explicit outcome. Its fixtures replace each rule on the scalar, document, integer, bounded text and wrapped-document paths, then check the operation-specific rejection. [Product candidate](https://github.com/IzuSharp/Korda/commit/9b9e1c83fab15274bdf8bb85a16fe399f9a70bfb).
+
+The exact installed package `c66852776ff1a730b621f4cb88b564fb6ae82476d3f1947f8eac7c1c9a67630d` produced the same 6,044 values and 382 expected errors on PostgreSQL, SQLite and MariaDB. The separate MySQL result still had 112 differences on the two document receivers. Its general cells retain their previous state in this candidate.
+
+The installed 11.8.10 driver matched PostgreSQL 18.7 on all 6,426 outcomes across 34 input documents, 189 compiled calls, 1,512 templates and 189 ordinary calls. The declaration audit covered 306 results per scalar outcome and 612 per document outcome across the ordinary and wrapped receivers. ERROR ON EMPTY produced 87 scalar errors and 174 document errors. ERROR ON ERROR produced 80 and 41, respectively. Both NULL policies returned matched results for every input. The corpus includes JSON booleans, strings with the corresponding text, decimal scale, negative zero, scientific notation and integers with 23 digits. [Four-engine executable and per-declaration audit](https://github.com/IzuSharp/Plan/pull/535).
+
+The candidate resolves all 11,121 published language signatures against the pinned 15,326 Java declarations. It still has 19 required source declarations across all profiles. The remaining general cells comprise three MariaDB entries for the two staged defaults and RETURNING, seven MySQL entries and one SQLite RETURNING entry. PostgreSQL has zero.
+
 ## Constructed SQL/JSON scalar character and binary results
 
 The installed four-provider Korda.Orm package for `2d456a60eec85343f4c2cdfbecd57591ede15d7a` had SHA256 `f0e4d19dffb6153dff83baa90178f03b7cac79a10a30da3202192561c0ac5951`. Its Native AOT consumer compiled 20 queries to 140 templates and executed 20 explicit Off controls. PostgreSQL 18.7 with UTF-8, MySQL 8.4.11 and MariaDB 11.8.10 each agreed on 100 ordinary and compiled cases. These use a typed captured scalar in a constructed object or array, a fixed member or index, and a bounded character or UTF-8 binary result. The comparisons include Boolean text, SQL NULL, supplementary characters, character-count truncation, trailing spaces and JSON_QUERY wrappers. SQLite 3.45.3 on this earlier package returned its recorded target or evaluation refusal at all 100 cases, including on changed-profile replay. [Product and regression fixtures](https://github.com/IzuSharp/Korda/commit/2d456a60eec85343f4c2cdfbecd57591ede15d7a)
