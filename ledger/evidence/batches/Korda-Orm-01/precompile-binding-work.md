@@ -52,6 +52,14 @@ PostgreSQL 18.7 supplied 1,064 independent binary results for 28 receiver, resul
 
 The registered Documents fixture passed with SQLite 3.45.3 and PostgreSQL 18.7 with XML support. The ordinary SDK Require and Auto fixture and the installed native consumer also exercise the two new floating projections, including a Float32 halfway value and a negative decimal below zero. The package adds 32 receiver-specific availability rows. General profile and pinned declaration totals retain their preceding counts.
 
+## SQLite JSON_QUERY text serialization
+
+PostgreSQL 18.7 supplied 162 exact text results for 27 documents and six path and wrapper combinations. JSON_QUERY returning SQL text preserves numeric scale, expands exponents and serializes sorted object members with the last value of a duplicate key. A quoted JSON string stays quoted. Its representation differs from an SQL text fallback selected on an empty path or an error.
+
+The previous installed SQLite package produced 56 differences in those 162 results for each of UTF-8, UTF-16LE and UTF-16BE. The [renderer candidate](https://github.com/IzuSharp/Korda/commit/2030c23095c8940102feda5b87b165dcee62dbad) reads number lexemes before SQLite can convert them to REAL and orders keys by the reference UTF-8 order under all three database encodings. Its single installed Korda.Orm archive has SHA256 `3f78fadf2296a1f004387d070e2549ba57276997f43ec7ed2708630e43274c14`. The SQLite 3.45.3 Linux x64 Native AOT executable compiled six sites into six templates, with six Off controls. All 486 matching-profile and 486 changed-profile comparisons matched the reference text exactly. A separate projected JSON result still uses its JSON representation.
+
+The [registered SDK consumer](https://github.com/IzuSharp/Korda/commit/edbe57b783482ba1faecd72f9222716543dd288f) checks nested decimals and duplicate escaped names alongside its default outcomes. The complete Documents fixture passed against SQLite 3.45.3 and PostgreSQL 18.7. The two generic RETURNING sources still require the remaining descriptor and provider evidence.
+
 ## SQL/JSON fixed predicates and bound outcome defaults across four engines
 
 The positive SQL/JSON filter compares a current item or a named member with JSON true, false or null. It preserves the order of candidates, unwraps arrays in lax mode, and keeps SQL NULL, JSON null and missing members distinct. On MySQL 8.4.11 a correlated inner test originally lost the second member when `ok` held `[false,true]`. MariaDB 11.8.10 resolves duplicate and escaped member names before comparing the selected value. The Native AOT emitter and the databases verified 1,423 MySQL and 1,832 MariaDB prepared outcomes on the correction. [Filter implementation and original expressions](https://github.com/IzuSharp/Korda/commit/6ed480159e01be03f2fa2f3986c6985716431ecd)
