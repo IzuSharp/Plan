@@ -2,7 +2,9 @@
 
 ## Current source coverage
 
-The current candidate covers **11,823 of 11,832** pinned jOOQ declarations. Integration at `10be0e87` contains 10,607, with 1,216 additional declarations on candidate branches. Nine still lack an admitted source on any branch. They are two generic SQL/JSON RETURNING methods (E13), six SELECT lock setters (Q10), and implicit single-column MERGE SELECT (M04). The three remaining general profile cells are the SQLite, MySQL and MariaDB RETURNING cells. Coverage, Frontend, Emit and Build still await whole-node acceptance. [Ten verified sources and nine outstanding declarations](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [Additional typed Boolean checks](precompile-binding-work.md#boolean-results-from-physical-and-captured-json-paths).
+Product integration contains **10,607 of 11,832** pinned jOOQ declarations. Product PR #285 carries the next **1,206** (961 primary declarations and 245 verified aliases) to **11,813**. Its four-engine package and all 23 local module checks and 70 selected ORM actions passed. GitHub is running the required checks on commit `9a3fca53`. [Product PR and hosted checks](https://github.com/IzuSharp/Korda/pull/285) · [Local verification and archive](precompile-binding-work.md#product-review-of-1206-additional-jooq-declarations)
+
+A subsequent candidate admits ten SQL/JSON policy declarations after per-source execution on all four databases. This brings the candidate ledger to **11,823**. The **nine** remaining are two E13 typed RETURNING declarations, one M04 positional keyed MERGE declaration and six Q10 lock-wait setters. The ten subsequent admissions are outside PR #285. Three general typed RETURNING capability cells remain open, one each on SQLite, MySQL and MariaDB. [Source disposition commit](https://github.com/IzuSharp/Korda/commit/8ffc42552308f5f2b8847ccf45b938cfaf1533ff) [Ten verified sources and nine outstanding declarations](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [Additional typed Boolean checks](precompile-binding-work.md#boolean-results-from-physical-and-captured-json-paths)
 
 ### Earlier candidates
 
