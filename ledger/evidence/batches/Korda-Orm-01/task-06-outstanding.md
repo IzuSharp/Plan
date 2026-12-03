@@ -16,6 +16,8 @@ The corrected required-numeric candidate completed the 208-site comparison on al
 
 The UUID result candidate passed the installed four-provider comparison after correcting its wire codec. It covers required and nullable UUID results from fixed and changing paths, including numeric UUIDs and SQL NULL. [Exact archive, predecessor failures and remaining general cells](precompile-binding-work.md#uuid-results-from-sqljson-paths).
 
+The combined 208-site run produced 144 template-bearing sites on PostgreSQL, 124 on SQLite and 63 on each MySQL-family provider. A later binary JSON_VALUE candidate covered required and nullable projections with fixed and changing selectors. Each database returned 2,376 expected values and raised eight expected required-null read errors in the installed consumer. The nine outstanding upstream declarations and three general profile cells retain their previous disposition. [Combined inventory, installed binary results and packet regression](precompile-binding-work.md#installed-binary-results-for-sqljson-paths)
+
 ### Earlier candidates
 
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).

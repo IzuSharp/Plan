@@ -1,5 +1,13 @@
 # Task-06 parallel signature work
 
+## Installed binary results for SQL/JSON paths
+
+The shared 208-site fixture on `ce67042d13684eab58bb29dcc92972c6a2d8ed46` produced templates for 144 sites on PostgreSQL, 124 on SQLite and 63 on each of MySQL and MariaDB. The archive SHA256 was `746f08d872429d5d62614695ba089dbda638152c18e443981de96cc35252da3e`. All four real providers ran the same installed consumer, including sites with specific runtime refusals. [Combined product](https://github.com/IzuSharp/Korda/commit/ce67042d13684eab58bb29dcc92972c6a2d8ed46) · [Inventory and comparison command](https://github.com/IzuSharp/Korda/blob/f736daf2ff8f5e575e1471c69b1eada206e77507/tests/Orm/Precompile/Coverage/typed_result_matrix.py)
+
+On this baseline each MySQL-family provider rejected 2,384 binary JSON_VALUE executions with a named capability error. The candidate `01f988a0ecf8cdf352acbf3e733abd2ab3911449` emitted 32 templates for four Require sites and retained four explicit Off controls. A Linux x64 Native AOT consumer restored archive SHA256 `810ab8d359837b2a74e6ec2818218b5b1cdf119aace7af8bf54d5c85538bc67b` from its private feed. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 each verified 2,376 values and eight required-null read errors. SQLite also replayed all 2,384 observations after a profile change. The corpus compares exact bytes, distinct empty and error defaults, all 256 octal escapes, text encodings and the PostgreSQL bytea grammar. [Implementation and database fixture](https://github.com/IzuSharp/Korda/commit/01f988a0ecf8cdf352acbf3e733abd2ab3911449)
+
+At a 64 KiB packet limit MySQL raised HY000/3684 for 18,500 whitespace-separated hex pairs on that candidate. MariaDB decoded the same input. The follow-up passed seven long hex cases on both servers, including valid whitespace and whitespace splitting a byte. Each engine also passed 105 escaped-input comparisons across all seven internal boundaries on the preceding decoder. The scoped VALUE results leave the two generic E13 RETURNING declarations and three general capability cells pending. [Packet fix and regression cases](https://github.com/IzuSharp/Korda/commit/f8e0ec40e3d8721895ead965b77172710eeb1115)
+
 ## Bounded JSON_QUERY character output on MySQL and MariaDB
 
 Two contextual capability rows cover nullable `VARCHAR(n)` on literal or captured SQL/JSON inputs. The checked-in producer and driver fixtures cover fixed and bound member paths, array expansion, three wrapper modes, paired EMPTY/ERROR actions, and single evaluation of the document and path. The general RETURNING source count stays at two pending declarations. [Product and regression fixtures](https://github.com/IzuSharp/Korda/commit/a52ba34f087257f48efd982644e64f8dc9203606)
