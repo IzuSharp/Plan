@@ -2,6 +2,10 @@
 
 ## Current source coverage
 
+The current candidate covers **11,823 of 11,832** pinned jOOQ declarations. Integration at `10be0e87` contains 10,607, with 1,216 additional declarations on candidate branches. Nine still lack an admitted source on any branch. They are two generic SQL/JSON RETURNING methods (E13), six SELECT lock setters (Q10), and implicit single-column MERGE SELECT (M04). The three remaining general profile cells are the SQLite, MySQL and MariaDB RETURNING cells. Coverage, Frontend, Emit and Build still await whole-node acceptance. [Ten verified sources and nine outstanding declarations](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [Additional typed Boolean checks](precompile-binding-work.md#boolean-results-from-physical-and-captured-json-paths).
+
+### Earlier candidates
+
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
 
 A joint candidate now compares changing last-relative indices, array wildcards and chained size/type methods against PostgreSQL for stored and captured inputs. MySQL exposed error 1052 in 2,856 of 6,426 comparisons, all in four fixed selector groups. The derived-column repair is available for an exact-package rerun. Both staged JSON_VALUE defaults were exercised from this exact archive on all four profiles and on changed SQLite. Dynamic inclusive ranges remain under separate verification. [Joint relative-selector and staged-default evidence](precompile-binding-work.md#changing-sqljson-relative-indices-and-item-methods)
