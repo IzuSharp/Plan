@@ -2,6 +2,12 @@
 
 ## Current source coverage
 
+Product integration contains **10,607 of 11,832** pinned jOOQ declarations. Product PR #285 carries the next **1,206** (961 primary declarations and 245 verified aliases) to **11,813**. Its four-engine package and all 23 local module checks and 70 selected ORM actions passed. GitHub is running the required checks on commit `9a3fca53`. [Product PR and hosted checks](https://github.com/IzuSharp/Korda/pull/285) · [Local verification and archive](precompile-binding-work.md#product-review-of-1206-additional-jooq-declarations)
+
+A subsequent candidate admits ten SQL/JSON policy declarations after per-source execution on all four databases. This brings the candidate ledger to **11,823**. The **nine** remaining are two E13 typed RETURNING declarations, one M04 positional keyed MERGE declaration and six Q10 lock-wait setters. The ten subsequent admissions are outside PR #285. [Source disposition commit](https://github.com/IzuSharp/Korda/commit/8ffc42552308f5f2b8847ccf45b938cfaf1533ff)
+
+### Earlier candidate measurements
+
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
 
 A joint candidate now compares changing last-relative indices, array wildcards and chained size/type methods against PostgreSQL for stored and captured inputs. MySQL exposed error 1052 in 2,856 of 6,426 comparisons, all in four fixed selector groups. The derived-column repair is available for an exact-package rerun. Both staged JSON_VALUE defaults were exercised from this exact archive on all four profiles and on changed SQLite. Dynamic inclusive ranges remain under separate verification. [Joint relative-selector and staged-default evidence](precompile-binding-work.md#changing-sqljson-relative-indices-and-item-methods)
