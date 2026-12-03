@@ -2,6 +2,8 @@
 
 ## Current source coverage
 
+The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
+
 A joint candidate now compares changing last-relative indices, array wildcards and chained size/type methods against PostgreSQL for stored and captured inputs. MySQL exposed error 1052 in 2,856 of 6,426 comparisons, all in four fixed selector groups. The derived-column repair is available for an exact-package rerun. Both staged JSON_VALUE defaults were exercised from this exact archive on all four profiles and on changed SQLite. Dynamic inclusive ranges remain under separate verification. [Joint relative-selector and staged-default evidence](precompile-binding-work.md#changing-sqljson-relative-indices-and-item-methods)
 
 Both staged JSON_VALUE default setters now have four-engine Native AOT evidence for eager captures, returned values and exceptions. The changing-path array size renderer matched 28 scalar and 28 wrapped reference results on each MySQL-family engine. The two reproduced MySQL limits on decimal-token depth and packet size still block general source admission. [Staged setter results](precompile-binding-work.md#eager-c-captures-for-both-staged-sqljson-defaults) · [Physical limits and array-size checks](precompile-binding-work.md#array-size-on-changing-sqljson-paths).
