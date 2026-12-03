@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [a905abd9206402c5e6885f425a4cda8acc571fce](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -536,6 +536,31 @@ steps, two safe Observe returns / ten Int32 values per output and clean recorded
 final Runtime snapshots. Keep managed NRE, plain carrier refusal and admission rejection as
 distinct domains, with zero CLR target executions for D0/R0. Multidimensional default
 elements and temporary boxes do not imply broader mutation/box coverage. Accepted38 pins cover 152 source/deployed files, 16 unchanged
-contracts and 58 evidence records. This packet binds the exact published Profile38
+contracts and 58 evidence records. Plan 3.58 bound that published Profile38
 Design with all other packets and the graph. Finite success and the whole-root Producer diagnostic
 grant no product authority.
+
+## Profile39 complete own-slot observations and separated refusal evidence
+
+Retain the original CLR oracle and all nine cases/65 Int32 values per ordinary or
+compact output. Require exact physical/C03/proof/publication/invocation joins,
+37 generated and invoked MethodDefs, 37 contexts, eight original constrained sites,
+zero box instructions, two original defensive-copy paths and zero base Object
+ToString calls. Check concrete value/ref effects, string contents, cctor/catch/
+finally counts and full recorded clean Runtime snapshots. The independent core/
+positive review verifies 1,041 distinct pins without rerunning tools or targets.
+
+Preserve all six canonical controls and exact rejection rules/details. The fourth's
+coordinator enum-order stop precedes its Verifier; reuse its canonical bytes and
+only finish unexecuted steps. Combined totals are six Canonicalize/six Verifier,
+zero Consumer/targets. Reconstruct full transport and applicable hashes; an omitted
+body retains its old edge digest and rejects at physical body closure. N0 has one
+CSC/request/Producer and zero CLR/Verifier/Consumer/targets; its original stderr
+summary mistake is resolved by structured-file review without a rerun.
+
+Accepted39 freezes 155 implementation/tool files, sixteen unchanged declarations
+and 26 evidence pins. Verify all 903 whole-request input pins and exact original
+root/provider equality separately from the positive fixture. Its actual IL17
+localloc failure has no imported-body or combined-publication credit. Keep mixed
+slot/base-body and generic coverage limits explicit, and do not label an older
+recovery package accepted39 solely from this published Design binding.

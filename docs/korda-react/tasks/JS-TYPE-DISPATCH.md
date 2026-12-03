@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a905abd9206402c5e6885f425a4cda8acc571fce`.
+Implement the proposed 0.4.0 declaration contracts from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -842,3 +842,21 @@ String.FormatHelper, whose ValueStringBuilder receiver has a real reuse-slot
 Object.ToString override. The boxing-fallback diagnostic does not establish that
 this concrete call needs a box. Preserve the original call path and separately
 bounded boxing admission cases.
+
+## Profile39 exact concrete own Object-slot dispatch
+
+Resolve the fixed original CoreLib Object.ToString slot through physical ancestry
+and actual class MethodImpl declarations. Deduplicate by module/MethodDef identity
+and reject ambiguity. Select one unique own nonabstract instance virtual nongeneric
+managed override returning String with no explicit arguments. A name/signature
+match, unrelated new-slot shadow or inherited Object/ValueType fallback is not an
+own override. Admit only concrete fully closed nonprimitive/nonenum/nonnullable
+values with complete existing ordinary/ref-field representation.
+
+Keep all globally demanded physical implementation rows and body closure, including
+unrelated dependencies. Concrete borrow substitution selects precisely the proved
+own target; observed allocations or traces must not prune the global closure.
+The existing Runtime receives the original location with no box or extra copy.
+The finite fixture is 9/65 and 37 generated/invoked/contexts per output; closed
+generic owners are part of the admission predicate but no new generic execution
+corpus is claimed. Inherited fallback and open allows-ref-struct remain separate.

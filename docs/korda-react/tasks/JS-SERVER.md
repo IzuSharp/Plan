@@ -1,6 +1,6 @@
 # JS-SERVER — Generate optional ASP.NET and Native AOT contract adapters
 
-Design baseline: [a905abd9206402c5e6885f425a4cda8acc571fce](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 

@@ -6,7 +6,7 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at a905abd9206402c5e6885f425a4cda8acc571fce](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react),
+[IzuSharp/Korda-Design at b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react),
 JS-C01–JS-C15 declaration candidate version 0.4.0; C07/C10 wire schemas 0.3 and
 C03 wire schema 0.3 retain their independent versions. Current operating-system
 scope is Linux only; other OS ports are not pending acceptance requirements.

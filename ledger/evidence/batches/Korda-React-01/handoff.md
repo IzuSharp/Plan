@@ -1,209 +1,186 @@
 # Korda-React-01 maintained handoff
 
-Revision **3.58**, 2026-12-02 (America/Los_Angeles).
+Revision **3.59**, 2026-12-02 (America/Los_Angeles).
 
 ## Authority and publication state
 
 Continue research in the retained Producer, independent Verifier, public C03
-Consumer and shared Runtime. Product code remains read-only. All 75 Plan tasks
-stay planned_candidate with implementation_authorized false; task IDs, write
-scopes and dependency edges do not change. This update grants no product work,
-main merge, deployment or mobile research.
+Consumer/Babel and shared Runtime. Product code stays read-only. All 75 tasks stay
+planned_candidate with implementation_authorized false. Task identities, write
+scopes and dependency edges are unchanged. This publication grants no product
+work, main merge, release, deployment or mobile research.
 
-The finite Profile38 gates and independent main-positive/control/boundary reviews
-have completed. Accepted38 freezes 152 source/deployed files, 16 unchanged C03 0.3
-declaration sources and 58 evidence records. All 75 task packets, the graph and
-execution protocol now bind published Profile38
-Design [`a905abd9206402c5e6885f425a4cda8acc571fce`](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react),
-tree `64db19db27c1f93d17c6001149dedeff7c6ba522`. Its exact-head
-[Documentation CI run 47034341321](https://github.com/IzuSharp/Korda-Design/actions/runs/47034341321)
-succeeded on that exact head. The Design and Plan PRs remain open and unmerged.
-Publication records these finite results without accepting the complete combined
-request or any separate Profile39 research.
+Accepted39 freezes tested source002/deployed002: 155 implementation/tool files,
+sixteen unchanged C03 0.3 declaration sources and 26 evidence pins. All task
+packets, the graph and execution protocol bind published Design
+[`b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react),
+root tree `f46c472998c5877ddc9fecba4061134682efbb46`, docs/korda-react subtree
+`13d935c9751c3d7473b8f8718698ec9ab042e01b`. Its exact-head
+[Documentation CI run 47039036102](https://github.com/IzuSharp/Korda-Design/actions/runs/47039036102)
+succeeded. Both documentation PRs remain open and unmerged. The finite acceptance
+does not accept complete combined LINQ/HashSet or any new frame-storage mechanism.
 
-## Profile38 exact cloning contract
+## Profile39 contract and source boundary
 
-The research profile is 38-memberwise-clone; public C03 remains **0.3**, with all
-16 declaration sources unchanged. The new role is object.memberwise-clone,
-authority korda.platform.bcl, version 1, ABI 0.3. It binds only original CoreLib
-Object.MemberwiseClone 06000633, owner 0200006d, signature 20001c, flags 0085 and
-ImplFlags 0000. Producer and independent Verifier retain the real FamilyOrAssembly,
-ManagedIl, FlagsNone header, 68-byte original IL/locals and NullableContext(1)/
-Intrinsic attributes. C03 Body is null; the exact platform leaf gets no generated
-or invoked managed-body credit.
+Profile 39-constrained-object-slot keeps public C03 **0.3**, all sixteen declaration
+sources and the Runtime template byte-identical to accepted38. It admits an original
+adjacent constrained callvirt to fixed CoreLib Object.ToString 06000636 only when a
+concrete closed nonprimitive/nonenum/nonnullable ordinary or ref struct has its
+own uniquely selected managed virtual override and an admitted representation.
+Producer and independent Verifier separately prove physical ancestry/MethodImpl,
+original method/type operands, single-entry prefix adjacency and body closure.
+Inherited fallback, open allows-ref-struct, unrelated shadows, opaque/RVA owners
+and arbitrary native storage remain outside this new rule.
 
-Calls remain DirectInstance, one receiver evaluation, zero explicit/type arguments
-and Object result, with conservative platform effects. Both exact caller NRE
-TypeShape and RuntimeAbi dependencies are required. The helper checks null before
-storage inspection. Original Array.Clone 060001f6 and Delegate.Clone 06000412 keep
-their seven-byte managed bodies and original IL1 call to MemberwiseClone.
+The call stays DispatchKind.Constrained with the original ManagedRef receiver.
+The Object declaration gets Signature at this proved own call; the real selected
+override remains a MethodBody demand with its physical row and complete summary.
+Slot-only Body null is not a Runtime platform mapping or generated-method credit.
+Executable roots/direct/reference uses still upgrade or retain original bodies;
+later slot requirements cannot downgrade that demand. Global physical receiver/
+slot closure remains conservative, including unrelated unsupported dependencies.
 
-Arrays clone actual descriptors, dimensions and typed element storage. Typed boxes
-receive a fresh ownerless cell with the correct value-copy rule. Ordinary objects
-require complete closed base/instance-field plans, including inherited/private/
-readonly fields. Values copy recursively; references retain identity, including
-aliases and self references to the original object. No constructor, cctor or user
-hook runs; identity hashes and cached views are not copied. Runtime/host/native
-sidecar carriers refuse before ordinary-object fallback. Normal reference fields
-may still refer to those objects by identity.
+Borrow verification substitutes the exact own target and actual readonly metadata.
+Keep permissions, required writes and nonescape. Original IL supplies defensive
+copies; a copied ref field retains its original referent identity. Strict target
+initialization stays at the caller/IL origin. Existing Runtime dispatch adds no
+boxing or copy. Mixed slot/executable-base upgrade is source-reviewed, not a new
+complete base-body/GetType execution gate; the nine cases are nongeneric.
 
-Nominal System.Array gains only the three physical nongeneric upcasts to same-scope,
-zero-argument IEnumerable/ICollection/IList identities. Original InterfaceImpl
-rows prove those relations; opaque Array metadata, Conversion rules and existing
-ArrayRank/Vector/generic branches remain unchanged. RawFloat storage keeps bits
-without a numeric-NaN payload promise. Native pointer/MethodTable/GC machinery,
-finalizer scheduling and native OOM behavior remain outside this finite contract.
+Build001 succeeded, but independent source review found that an own-slot call's
+Signature dependency needed to stay stable even when another use imports the base
+body. Source002/build002 applies that pre-execution correction before the first
+positive Producer or target attempt. Accepted39 is exactly tested deployed002;
+source001/deployed001 are not silently substituted. The accepted snapshot and
+acceptance index themselves execute no compiler or target.
 
-## Actual finite gates
+## Actual complete positive observations
 
-All counts are **per ordinary or compact output**. Prewritten expectations were
-not changed after observing CLR or targets.
+The original two ordinary assemblies and fixed CLR oracle retain nine cases and
+65 complete Int32 observations per ordinary or compact JavaScript output. The
+retained positive chain passes request, Producer, independent Verifier, Consumer
+and JavaScript execution. All **37 generated physical managed MethodDefs execute**,
+with **37 closed contexts**. Original PE evidence joins eight constrained sites,
+zero box instructions and two real ldobj/stloc/ldloca defensive-copy paths.
 
-| Gate | Complete result | Generated / invoked / contexts | Runtime clone |
-| --- | --- | --- | ---: |
-| Ordinary cloning corpus | 20 cases; 244 Int32 values | 56 / 55 / 60 | 19 |
-| Three nominal Array interface upcasts | 3 cases; 31 Int32 values | 3 / 3 / 3 | 0 |
-| Direct-null / opaque-carrier boundary | managed NRE; plain carrier refusal; 2 Observe returns / 10 Int32 values | 7 / 7 / 7 | 2 |
+Cases cover ordinary mutable, mutable in, readonly and throwing overrides; a
+reference-class nonvirtual shadow; and borrowed mutable, mutable in, readonly and
+throwing overrides. They observe concrete values, shared ref referents, string
+contents, dispatch/cctor counts and catch/finally behavior. Copies isolate ordinary
+fields while shared ref-field writes remain visible. Throws retain prior writes
+and original finally execution. Ordinary and compact recorded final Runtime
+snapshots match with no active frame/EH state and no host operation.
 
-Positive-003 is a fresh five-step request/Producer/Verifier/Consumer/JavaScript
-chain after the Runtime correction. Its steps exit 0 in 0.616 / 9.631 / 19.771 /
-2.271 / 0.967 seconds. Both outputs match the same CLR-calibrated 20/244 vectors,
-call original Array.Clone 13 times and ordinary SingleFromBits four times, and
-keep managed-clone calls at zero. Independent review joins the exact deployment,
-proof, source aggregates and Runtime recipes; it reconstructs the complete Runtime
-and all three ordinary/compact module pairs and checks observations and counters.
+The base Object.ToString declaration has null public Body, no Runtime implementation,
+no generated body and zero calls. Its original PE still has real IL; diagnostic
+physical-body-present flags do not establish imported/generated execution credit.
+The runner records complete vectors and EH event counts, not per-event payloads
+or branch coverage. Ordinary fixture roles add no official LINQ/body-union credit.
+Independent core/retained-positive review verifies 1,041 distinct pins, source
+and contract equality, physical/C03/proof/publication/invocation joins and all
+observations without rerunning a compiler, Verifier or target.
 
-The Array supplement independently matches CLR and both outputs for 3/31. Its
-original assignments contain all three no-Throw nominal conversions, with zero
-clone service calls. The present multidimensional cases inspect default-element
-arrays and shape, not nonzero multidimensional mutation. The positive box case
-uses an ordinary temporary ldobj/box/call path; it does not establish arbitrary
-preexisting-box support. Bare Object, scalar boxes and enum boxes have no direct
-finite differential witness. Prior Sqrt/RVA/vector gates remain separate historical
-results and are not added to new source-body unions.
+## Original fallback control and six semantic refusals
 
-## Retained failures and bounded corrections
+N0 compiles a separate ordinary legal value with no own ToString override. One
+CSC compile, request and Producer attempt reach the prewritten
+DISPATCH / CONSTRAINED_OBJECT_TOSTRING_OWN_OVERRIDE. Its initial coordinator
+searched stderr instead of structured JSON and incorrectly marked the summary
+unexpected. File-only review confirms the exact original failure and IL7 callvirt;
+original script/receipts stay unchanged and nothing is rerun. No canonical is
+produced. N0 has zero CLR, Verifier, Consumer and target executions; its expected
+Verifier boundary remains a plan, not a passed execution.
 
-The original CLR fixture retained two Single raw-bit mismatches caused by quieting
-already visible before the first raw storage read. A separate three-input diagnostic
-isolated literal-input construction; a fresh ordinary NoInlining SingleFromBits
-helper then passed all unchanged 20/244 expectations. No exact native JIT stage,
-universal literal-NaN behavior or clone-induced quieting is claimed.
-
-Positive-002 first stopped at the no-Throw Array→IEnumerable CONVERSION_TYPE
-refusal. Its exact three-interface repair did not relax Conversion checks. The
-next downstream chain stopped at B0 LOAD_COPY_BOUNDARY after 17 matching ordinary
-cases; compact never started. The Runtime box branch then adopted the existing
-type-directed load-copy rule. RuntimeSource changed, so positive-003 used fresh
-request/Producer/proof/publication outputs. The old failures remain failed evidence.
-
-## Seven canonical semantic controls
-
-Each control changes exactly one prewritten semantic field or dependency. Original
-PEs and origins remain intact; Canonicalize recomputes every affected catalog and
-dependency hash before independent Verifier admission.
-
-| Mutation | Exact observed rule |
+| Single-cause canonical control | Actual independent Verifier rule |
 | --- | --- |
-| Invent InternalCall on the physical managed method | PHYSICAL_METHOD_EXECUTION_HEADER |
-| Replace the exact clone role | PLATFORM_MEMBER_SOURCE |
-| Omit Allocate from clone call effects | PLATFORM_CALL_EFFECTS |
-| Duplicate receiver evaluation | PLATFORM_CLONE_CALL_CONTEXT |
-| Omit caller NRE TypeShape dependency | MISSING_DEPENDENCY |
-| Omit caller NRE RuntimeAbi dependency | MISSING_DEPENDENCY |
-| Change the ordinary no-Throw Array upcast to unrelated Node | CONVERSION_TYPE |
+| Wrong concrete receiver | CONSTRAINED_MANAGED_RECEIVER |
+| Omitted own dispatch row | DISPATCH_REQUIRED_SLOT_COUNT |
+| Omitted own original body | DISPATCH_REQUIRED_ORIGINAL_BODY |
+| Invented readonly metadata | PHYSICAL_METHOD_EXECUTION_HEADER |
+| Duplicated receiver evaluation | CALL_EVALUATION_ORDER |
+| Omitted strict target cctor dependency | MISSING_DEPENDENCY |
 
-All seven match their prewritten rule and full Detail, with all 579 input pins
-unchanged. Seven Canonicalize runs take 34.879 seconds in total; seven Verifier runs
-take 101.389 seconds. Every negative stops at admission, with zero Consumer or target
-runs. The execution audit compares each entire mutated graph with the positive,
-then compares canonical rehash differences and exact refusal artifacts. The separate
-combined independent review passes all seven controls and complete boundary steps,
-with 1,507 distinct file pins unchanged before and after review.
+Three controls completed before the fourth's canonical enum-string ordering
+triggered a coordinator-only check. No Verifier had run for that fourth canonical.
+The resume uses the same canonical bytes, runs its remaining Verifier and only the
+two unfinished controls. Combined totals are six Canonicalize/six Verifier, zero
+Consumer/targets, with no successful gate rerun, core patch or expectation rewrite.
 
-## Target-only Runtime boundary
+A separate file-only audit reconstructs complete canonical transport, applicable
+hash changes and all six exact original rejection artifacts. The absent body has
+no replacement hash; its original MethodBody dependency digest remains and physical
+body closure rejects before digest checking. Canonical enum spelling preserves the
+same invented readonly flag. This file audit is distinct from the independent
+agent's core/positive review and starts no extra tools or targets.
 
-D0 uses a fresh physical direct call through original Array.Clone with null and
-observes managed NullReferenceException from the helper. R0 uses original
-Delegate.Clone on an opaque delegate carrier and observes plain
-OBJECT_CLONE_UNSUPPORTED_CARRIER. Each is followed by an original managed Observe
-call in the same Runtime, giving two complete returns / 10 Int32 values per output.
+## Actual unchanged whole-root retry and continuation
 
-Array.Clone and Delegate.Clone each run once; both Runtime clone calls fail as
-expected, with zero successful clone returns and zero managed-clone calls. Seven and delegate.invoke each run twice,
-the cctor once. Every saved step has clean managed/EH
-state and both recorded final Runtime snapshots are identical. There are zero CLR target runs;
-these probes provide no CLR native-null safety or differential refusal oracle.
-Ordinary callvirt null checks in the main fixture are a separate observation.
+One new Producer attempt keeps the exact ordered **1,084 BodyRoots, 184 PEs and
+five provider families**. All **903 frozen pins** remain unchanged. Against both
+the original authority and prior Profile38 request, only Scope, MechanismRevision
+and RuntimeSource change. After **29.334 seconds**, Producer exits 2 at
+**UNKNOWN / PROFILE_REFUSED**, original **String.FormatHelper 0600094d IL17 localloc**.
+The same seven-layer physical chain remains ICollectionToArray 0600012b → grouping
+ICollection.CopyTo 0600018a → ThrowIfNegative<Int32> 06000bf1 → ThrowNegative<T>
+06000be8 → SR.Format 06002040 → String.Format 06000944 → FormatHelper 0600094d.
 
-## Complete-root diagnostic and continuation
+The earlier constrained precheck has passed and actual instruction inference now
+rejects localloc. IL17 is earlier than the IL73/79 constrained call in bytecode;
+this is progression between compiler stages, not target execution. The failed
+body has no import credit. There are zero Verifier, Consumer, CLR and JavaScript
+runs and no accepted combined publication. The independent file review verifies
+903 frozen pins / 908 pins including receipt outputs, ordered request equality,
+exact chain/failure/log joins and the two-file failure output set without reruns.
 
-The initial Profile38 whole-root attempt retains **1,084 roots, 184 PEs, five
-provider families and 891 frozen pins**. Producer exits 2 after **28.115 seconds**
-with DISPATCH/CONSTRAINED_INSTANCE_PROFILE in original String.FormatHelper 0600094d.
-The diagnostic names unsupported Object/ValueType/Enum constrained boxing fallback;
-it does not prove that this concrete call requires boxing. Its actual
-chain runs from ICollectionToArray and IGrouping CopyTo through ThrowIfNegative,
-ThrowNegative, SR.Format and String.Format. The earlier native-pointer clone
-frontier is passed. Original-PE follow-up identifies IL73 constrained
-ValueStringBuilder → IL79 callvirt Object.ToString and the existing reuse-slot
-override ValueStringBuilder.ToString 060047ba. Those are physical facts, not a new
-whole-request or target execution.
+The historical profile23/campaign014 partitioned union stays 1,078 eligible
+original/source-generated LINQ MethodDefs plus six resource adapters. Finite
+Profile39 success is not a new whole-source generated count or complete formatting.
 
-This diagnostic uses the initial Profile38 freeze, not the later corrected Runtime
-positive. It has zero Verifier, Consumer, CLR and target executions and no accepted
-combined publication. The partitioned LINQ baseline remains 1,078 eligible original/
-source-generated methods plus six resource adapters. Finite clone gates do not
-increase that baseline or establish complete HashSet/LINQ behavior.
+At this checkpoint common frame-owned stack storage and original Span construction
+are read-only research, with zero execution or acceptance. Preserve allocation
+size, initialization, typed bounds, lifetime, nonescape and unwind cleanup, then
+original Span-to-string and formatting callback closure. Keep original algorithms,
+exceptional branches and every root/provider. No high-level formatter replacement
+or error-path pruning is authorized. A material common mechanism change and its
+finite gate must precede another full request attempt.
 
-Next study common constrained Object-slot dispatch and original override selection
-at that call site, with separately bounded boxing cases. Preserve exact receiver/slot/evaluation/effect evidence and all original
-formatting and exception paths. Keep shared algorithms and every root/provider;
-do not prune error paths or substitute a high-level collection/formatting helper.
-Retry only after a material mechanism change and its finite gate. The separately
-frozen 9-case/65-integer constrained-object-slot proposal is separate unaccepted
-research and has no accepted38 behavioral credit. Its current preparation or
-execution state must be read from its own retained handoff.
+## Exact evidence and recovery
 
-## Current evidence and recovery
-
-Paths are relative to research/platform-bcl-integration; raw receipts stay outside
-the documentation repositories. The accepted38 manifest/index records the existing
-passed gates and bounded coverage; it executes no new compiler or target.
+Paths below are relative to research/platform-bcl-integration; source, binaries,
+logs and temporary receipts remain outside the documentation repositories.
 
 | Evidence | Path |
 | --- | --- |
-| Accepted38 source/deployment/contracts/evidence freeze | checks/accepted-memberwise-clone-v38-source/manifest.json |
-| Accepted38 bounded evidence index | checks/memberwise-clone-stage/acceptance-index-001.json |
-| Tested corrected deployment | checks/memberwise-clone-stage/revised-deployed-003/manifest.json |
-| Exact physical contract | checks/memberwise-clone-stage/memberwise-clone-contract-001.md |
-| Unchanged original 20/244 matrix | checks/memberwise-clone-stage/prewritten-cases-001.json |
-| Ordinary CLR calibration | checks/memberwise-clone-stage/fixture-proposal-002/clr-001/clr.json |
-| Fresh main retained gate | checks/memberwise-clone-stage/positive-003/gate-001/result.json |
-| Main proof | checks/memberwise-clone-stage/positive-003/admission-001/proof.json |
-| Independent main positive proof/Runtime/AST review | checks/memberwise-clone-stage/positive-003/positive-independent-review-001.json |
-| Array supplement actual chain | checks/memberwise-clone-stage/array-upcast-positive-001/chain-review-001.json |
-| Array repair independent static review | checks/memberwise-clone-stage/array-upcast-draft-independent-review-001.json |
-| Seven canonical control results | checks/memberwise-clone-stage/semantic-controls-002/result.json |
-| Complete control execution self-audit | checks/memberwise-clone-stage/semantic-controls-execution-review-002.json |
-| Runtime direct-null/carrier boundary | checks/memberwise-clone-stage/runtime-boundary-001/result.json |
-| Independent seven-control/complete-boundary review | checks/memberwise-clone-stage/semantic-controls-and-boundary-independent-review-001.json |
-| Complete-root first failure | checks/static-abstract-stage/whole-source-closure/profile38-clone-retry/result.json |
+| Accepted39 exact source/deployment/contracts freeze | checks/accepted-constrained-object-slot-v39-source/manifest.json |
+| Bounded acceptance and actual execution index | checks/constrained-object-slot-stage/acceptance-index-001.json |
+| Tested exact deployment | checks/constrained-object-slot-stage/deployed-002/manifest.json |
+| Original positive fixture physical review | checks/constrained-object-slot-stage/fixture-001/physical-review-001.json |
+| Actual complete positive chain | checks/constrained-object-slot-stage/positive-001/gate-001/result.json |
+| Complete positive joins | checks/constrained-object-slot-stage/positive-001/positive-review-001.json |
+| Independent core/retained-positive review | checks/constrained-object-slot-stage/independent-core-review-001.json |
+| Original no-own-override refusal review | checks/constrained-object-slot-stage/no-own-override-001/independent-review.json |
+| First controls and retained coordinator stop | checks/constrained-object-slot-stage/semantic-controls-001/result.json |
+| Three remaining controls and combined process counts | checks/constrained-object-slot-stage/semantic-controls-002/result.json |
+| Separate complete controls file audit | checks/constrained-object-slot-stage/semantic-controls-file-audit-001.json |
+| Actual unchanged complete-root retry | checks/constrained-object-slot-stage/whole-source-retry-001/result.json |
+| Independent complete-root file review | checks/constrained-object-slot-stage/independent-whole-retry-review-001.json |
 
-Accepted38 manifest SHA256 is
-594e67b41ffffda98aa9cb7d34783af82b6c97317a03d9a20c4ab657334047e9.
-Its bounded evidence index SHA256 is
-f18083965bb70aaa5cc0649464d672e998854638ce40ec2a2fe7d164352c6e87.
-They retain the exact tested corrected deployment, unchanged expected observations
-and current limits. Package verification remains separate from this Design binding.
-Refresh and verify one current inventory and one standalone
-Korda_Current_Research.zip with direct SDK, input and reader/tool dependencies;
-do not label an older package as accepted38 merely because Design is published.
-Removed raw archives and old ZIP overlays are not prerequisites. Keep accepted
-sources distinct from any next unaccepted research inside that current package.
+Accepted39 manifest SHA256:
+162a90433f63ce67b89588ecc9b4740c18b79e53b5ac0cf74e6383ea5c8ef219.
+Acceptance index SHA256:
+13e9ae79699673dd05e5f0bfdc5d8f28deedd1cc567274b1312a036c8cb5ff97.
+The separate whole-root file review SHA256 is
+c1f84b3fa768ab694cb94109a5459a78d9690aa68da09d3c70c6dabb4388433f;
+it is added after the immutable accepted39 freeze and does not rewrite that manifest.
+
+Refresh and verify one current inventory and standalone Korda_Current_Research.zip
+with accepted39 sources, fixed inputs, observations and direct SDK/reader/tool
+dependencies. An older package does not gain accepted39 status from publication.
+Keep the accepted freeze distinct from next unaccepted research. Removed old
+archives and ZIP overlays are not prerequisites. Record final package hashes only
+after verification; no package availability is asserted by this binding alone.
 
 Use the retained offline wrapper and fresh result directories for necessary
-execution. Select checks from actual changes. This revision binds the verified
-Design head before full PR document CI against origin/main and HEAD; current branch-wide selection
-includes seven checks and 54 self-tests. Document integrity and publication do not
-grant compiler behavior or product implementation authority.
+execution. The full PR document router compares origin/main and HEAD; current
+branch-wide selection includes seven checks and 54 self-tests. Document checks
+are separate from compiler behavior and grant no product implementation authority.

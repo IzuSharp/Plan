@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -438,3 +438,20 @@ bits without a numeric NaN payload promise. The current box fixture observes the
 ordinary temporary ldobj/box/call path; multidimensional observations use default
 elements and do not establish arbitrary preexisting-box or nonzero multidimensional
 mutation coverage.
+
+## Profile39 selected-target readonly and borrowed receiver semantics
+
+Bind the original constrained ManagedRef to the actual physically selected own
+override, using that method and owner's real readonly metadata. Require its exact
+borrow summary, initialized locations, writes, ref-field permissions and nonescape.
+Do not substitute a declared base/reference target's borrow behavior or turn a
+readonly receiver into permission to modify its ordinary fields.
+
+Original IL supplies defensive copies: a copied ordinary field is isolated while
+a copied writable ref field still names the same original referent. Readonly this
+does not itself make that referent readonly. Runtime dispatch introduces no new
+box, copy or frame authority. The accepted ordinary/ref-struct 9/65 corpus retains
+two physical copy paths, mutable and readonly cases, and pre-throw visible writes.
+Complete snapshots stay clean. Common localloc/Span storage remains next research,
+with explicit size, initialization, typed access, lifetime, nonescape and unwind
+obligations; existing borrow authority does not admit raw stack bytes by itself.

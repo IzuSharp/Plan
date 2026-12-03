@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1196,3 +1196,21 @@ fallback in original String.FormatHelper; its actual ValueStringBuilder receiver
 has an original Object.ToString override. Investigate common constrained Object-slot
 dispatch without assuming that this call requires boxing. Preserve the complete
 request; these finite results do not establish whole-LINQ acceptance.
+
+## Profile39 concrete own Object-slot reuse and complete source accounting
+
+Apply one common constrained dispatch rule to the exact original Object.ToString
+slot, with separately proved concrete ordinary/ref-struct receiver representation
+and its own original managed override. This adds no platform string service,
+ValueStringBuilder-specific algorithm or high-level formatting replacement.
+Keep original managed callers, conservative complete body closure and all physical
+providers. A slot-only Object declaration has no generated or invoked body credit.
+
+Accepted39's ordinary fixture passes 9 cases/65 Int32 observations per output,
+37 generated/invoked managed definitions and 37 contexts, with zero base-slot calls.
+The unchanged 1,084-root/184-PE/five-family request now stops in original
+String.FormatHelper IL17 localloc after 29.334 seconds; its 903 pins are unchanged.
+It has no accepted combined publication or downstream execution. Keep the prior
+partitioned 1,078 eligible source/generated methods and six adapters separate.
+Common stack storage, original Span construction and formatting callback closure
+remain next research, preserving complete algorithms and error paths.

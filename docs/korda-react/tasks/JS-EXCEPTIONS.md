@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -506,3 +506,20 @@ Runtime snapshots. Both Runtime clone calls fail as expected, with zero successf
 clone returns and zero managed-clone credit;
 original Array/Delegate Clone each run once, Seven twice and the cctor once. Do not execute this
 native-null probe on CLR or claim a differential refusal/null-safety oracle.
+
+## Profile39 original override effects and exceptional continuation
+
+Keep strict selected value-owner initialization attached to the original caller
+and IL offset, with the original dependency and conservative effects. Removing
+that cctor edge must independently refuse at MISSING_DEPENDENCY. Retain once-only
+receiver evaluation and every mutation completed by the own override before a
+throw. Original catch/finally behavior and the common frame/EH cleanup must allow
+later roots to execute with clean state.
+
+The 9/65 ordinary/ref-struct corpus records complete value/ref effects, catch and
+finally counts and identical final ordinary/compact Runtime snapshots. It has no
+per-event exception payload or full branch coverage claim. N0's no-own-override
+failure is a bounded Producer admission refusal with zero Verifier/targets, not a
+managed exception. Canonical controls stop at independent Verifier with zero
+Consumer/targets. Preserve original formatting/error paths when the complete-root
+request reaches localloc; stack-storage unwind is an unaccepted next obligation.

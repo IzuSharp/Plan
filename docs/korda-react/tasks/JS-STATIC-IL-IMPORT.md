@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a905abd9206402c5e6885f425a4cda8acc571fce`.
+Implement the proposed 0.4.0 declaration contracts from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -818,3 +818,21 @@ formatting/error paths when investigating the constrained Object-slot refusal at
 String.FormatHelper 0600094d. Its diagnostic names boxing fallback, while raw PE
 shows an original ValueStringBuilder.ToString override; keep that distinction in
 call selection. No copied helper or branch pruning is allowed.
+
+## Profile39 original constrained calls and stable slot-only dependencies
+
+Decode the original adjacent constrained. T/callvirt Object.ToString with exact
+physical operands, single-entry/EH boundaries and stack lineage. Require the
+bounded concrete receiver and own original managed override; preserve original
+ManagedRef evaluation, defensive-copy IL and strict target initialization origin.
+Use Signature for the declaration at this own call and MethodBody for its selected
+implementation. Upgrade prior slot-only declarations before recursive import;
+later metadata requirements cannot erase executable roots/direct/reference bodies.
+
+The accepted nongeneric fixture retains eight original constrained sites, zero
+boxing instructions and two actual ldobj/stloc/ldloca copy paths. Original PE IL
+presence and imported/published/invoked body counts remain different facts.
+The complete original request passes the old prefix precheck, then inference
+rejects FormatHelper IL17 localloc. IL17 precedes IL73/79 in bytecode; do not claim
+target execution through the later call. Keep every original method/provider and
+exceptional branch for the next common frame-storage study.

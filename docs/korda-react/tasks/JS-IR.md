@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.3.0 candidate from Korda-Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
+Implement JS-C03 v0.3.0 candidate from Korda-Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -801,3 +801,23 @@ role, effects, evaluation-order or dependency semantic refusals. The ordinary
 Array upcast repair proves only three exact nominal relations; unchanged no-Throw
 Conversion checks must reject an unrelated Node target. No negative control may
 reach Consumer or target execution.
+
+## Profile39 physical own-slot proof and monotone executable-body demand
+
+Keep public C03 0.3 and all sixteen declarations unchanged. Independently prove
+exact CoreLib Object.ToString identity, original prefix/type/member operands and
+unique physical own override through class ancestry/MethodImpl. Retain the exact
+DispatchKind.Constrained ManagedRef receiver and original evaluation/origin.
+The Object declaration needs Signature at the own call, even when another use
+requires its original body. The selected override needs a real MethodBody, dispatch
+row, layout and full borrow summary. Reconstruct the complete demand/body set from
+physical PEs and roots; metadata-only requirements must never downgrade executable
+root/direct/reference demands. Body null is not an invented platform mapping.
+
+Preserve conservative global physical closure and selected-target readonly/borrow
+checks. Six canonical controls reach exact receiver, row, body, physical-header,
+evaluation-order and cctor-dependency refusals. An omitted body's old MethodBody
+edge digest is retained because no replacement body exists; reject its missing
+physical body before digest admission. Equivalent enum spelling must not be
+mistaken for an extra semantic mutation. Mixed slot/executable-base upgrades are
+source-reviewed; the finite 9/65 gate is not a complete new base-body execution suite.
