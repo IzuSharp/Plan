@@ -34,6 +34,10 @@ The frozen 11,813-source package passed the four-engine core consumer with 684 c
 
 The nested raw-field comparison regression has four-engine compiled and Off results and a standard SQLite-only native SDK result. The six structural pagination sites also passed the four physical profiles and the standard SQLite-only native SDK. These compiler changes await product integration. [Pagination evidence](precompile-binding-work.md#captured-pagination-on-structural-queries) [Nested comparison evidence](precompile-binding-work.md#captured-raw-comparisons-in-nested-json-queries)
 
+A changing array wildcard has 210 additional installed ordinary/compiled policy comparisons apiece on PostgreSQL, MySQL and MariaDB. SQLite's captured-path grammar rejected all 210, including on changed-profile replay. The combined MySQL-family renderer corrected the reproduced scalar Boolean spelling on the broader 880-comparison corpus per engine. [Changing wildcard policies](precompile-binding-work.md#array-wildcards-in-changing-sqljson-paths)
+
+Quoted and Unicode changing member names now have installed-package and direct prepared evidence on both MySQL-family engines. The MariaDB evidence also covers a damaged document in a different, filtered-out row. [Dynamic member and row-isolation evidence](precompile-binding-work.md#dynamic-quoted-json-member-names-and-malformed-stored-documents)
+
 The stored-document/captured-selector and captured-document/stored-selector queries now have ordinary, compiled and changed-profile evidence from the same four-provider archive. Computed selectors and relations without a verified physical source retain their individual preparation checks. [Mixed SQL/JSON input evidence](precompile-binding-work.md#captured-sqljson-operands-beside-a-named-table-column)
 
 The fixed-constructor scalar wire tests now cover bounded character and binary output on the installed package. Captured documents still have a reproduced MySQL-family Boolean and numeric text discrepancy. [Constructed scalar results](precompile-binding-work.md#constructed-sqljson-scalar-character-and-binary-results)
