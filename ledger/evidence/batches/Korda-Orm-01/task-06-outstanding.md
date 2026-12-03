@@ -8,6 +8,8 @@ A subsequent candidate admits ten SQL/JSON policy declarations after per-source 
 
 The joint installed consumer verified ordered point and range lists at all four database profiles, including the MariaDB strict-mode regression. All four matched 7,056 observations each. The source audit verified ten SQL/JSON outcome declarations and kept the two typed RETURNING declarations pending. [Joint candidate, single-profile checks and physical limits](precompile-binding-work.md#ordered-lists-in-changing-sqljson-selectors)
 
+The [typed RETURNING inventory](precompile-binding-work.md#typed-sqljson-result-inventory) lists all 208 tested call sites by provider. The MySQL and MariaDB candidates each emit templates for 42 of these sites, SQLite for 124 and PostgreSQL for 144. The physical comparisons include each named refusal and each read error. The ten admitted outcome declarations also passed from their catalog-updated package.
+
 ### Earlier candidates
 
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
