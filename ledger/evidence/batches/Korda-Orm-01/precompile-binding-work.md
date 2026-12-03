@@ -44,6 +44,21 @@ Run `python3 tests/Orm/Precompile/Corpus/document_path_admission.py <consumer-ru
 
 The four NULL/ERROR policies account for eight original declarations and can be reviewed individually as their general rows and physical behavior are confirmed. The two staged defaults have their own gates. The two generic RETURNING declarations also need typed result evidence beyond the text and JSON targets used here. On the recorded archive all twelve were still pending. Later SQLite general rows are recorded against their own package below.
 
+### Selected Booleans and exact numbers in the four-engine policy corpus
+
+The [expanded consumer](https://github.com/IzuSharp/Korda/commit/5a7bdb811d705f6c07d1a499c1987190448a9e3a) places both JSON Boolean values, their quoted spellings, decimal text, negative zero, scaled and exponent numbers, and a 23-digit integer and its quoted spelling at the paths actually selected. The 34 documents exercise the same 189 call sites on each physical engine. PostgreSQL 18.7 supplied 6,426 direct SQL reference outcomes. The [candidate](https://github.com/IzuSharp/Korda/commit/fb15b30153b692253ef8c3a89b6b3fc06dc2fd3d) used one locally restored Korda.Orm package with SHA256 `7b1ea4b30fd83f785afae8111cbfffdf3dff9dc10bf28180a43a5eed49faafbf`. Its Native AOT manifest contained 189 compiled sites, 1,512 templates and 189 Off controls.
+
+| Engine | Matching outcomes | Differences |
+| --- | ---: | ---: |
+| PostgreSQL 18.7 | 6,426 | 0 |
+| SQLite 3.45.3 | 6,426 | 0 |
+| MySQL 8.4.11 | 6,104 | 322 |
+| MariaDB 11.8.10 | 6,426 | 0 |
+
+SQLite repeated all 6,426 outcomes on a changed profile. Each engine reported 382 expected database errors. On MySQL, JSON_VALUE returned `1.2` for `1.20`, `0.0` for `-0.000`, `0.0000123` for `1.2300e-5`, `100.0` for `1e+2`, and `12345678901234568000000` for `12345678901234567890123`. Those five values affected six paths under each of seven policies. The unwrapped and wrapped JSON_QUERY each rounded the 23-digit integer on eight paths under each policy.
+
+Across the twelve pinned declarations there were 5,202 source-linked outcomes per engine. MySQL had 30 differences on each of seven JSON_VALUE declarations and 16 on each of five JSON_QUERY declarations. Another 32 differences occurred on direct JSON_QUERY default controls. The four proposed MySQL and four proposed MariaDB general outcome cells have separate physical results, and all eight pinned NULL/ERROR declarations still have a MySQL mismatch on this package. No new original declaration qualifies in this run. Use the same expanded fixture on the successor and match its archive fingerprint before updating the totals.
+
 ## SQLite floating results from numeric path methods
 
 On the [product candidate](https://github.com/IzuSharp/Korda/commit/1144bb9315de42c2e9a9fda930cf907446625499), JSON_VALUE and JSON_QUERY accept nullable Float32 and Float64 when the path ends in size(), abs(), floor(), ceiling(), integer() or bigint(). Each successful method returns a number. A string such as `"NaN"` passed to abs() follows ON ERROR. Raw JSON_VALUE string projections retain the separate floating-domain validator. The previous installed package reproduced the missing numeric path support in SDK Require.
