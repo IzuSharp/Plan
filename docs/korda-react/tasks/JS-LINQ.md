@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
+Implement Design **0.4.0 candidate contracts**, publication pin `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -428,6 +428,33 @@ at HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY, original Math.Sqrt 06000596,
 through GetPrime 0600a05b and IsPrime 0600a05a IL 7. Verifier, Consumer, CLR and
 target executions for that request remain zero. The partitioned baseline remains
 1,078 eligible source methods plus six resource adapters; the getter evidence
-does not turn it into a combined publication. Sqrt contract research is pending,
-with no accepted leaf or high-level algorithm replacement. Retained Fill hardware
-branches and their zero dynamic byte-offset calls keep their separate evidence.
+does not turn it into a combined publication. At the Profile36 checkpoint,
+Sqrt contract research remained pending. The Profile37 continuation below adds
+its exact scalar boundary without a high-level algorithm replacement. Retained
+Fill hardware branches and their zero dynamic byte-offset calls keep their separate evidence.
+
+## Profile37 complete original prime algorithms and cloning frontier
+
+The current six-root gate executes both original getter/GetPrime/IsPrime triples
+and original managed Span observers: 58 cases, 342 Int32 values and four original
+ArgumentExceptions per output. It generates 16 and invokes 15 managed definitions
+in 15 contexts, including four generated/invoked source definitions. Per-provider
+getter/GetPrime/IsPrime totals 14/14/25 and 44 shared Runtime Sqrt calls are checked
+case by case. Sqrt has zero managed-body credit; the original two 288-byte table
+regions remain distinct. Preserve the original IsPrime(1) result and every branch.
+Selected path witnesses do not establish a numeric branch-coverage percentage.
+
+The unchanged complete request keeps 1,084 roots, 184 PEs, five families and 885 pins.
+Its 31.218-second Producer run stops at UNKNOWN/PROFILE_REFUSED, through
+Any 0600000a → GetCount 06000229 → HashSet .ctor 0600a3c4 →
+ConstructFrom 0600a3c7 → Array.Clone 060001f6 → Object.MemberwiseClone 06000633 →
+ObjectHandleOnStack.Create 060082da,
+whose System.Object* _ptr field is outside ordinary typed storage. Verifier,
+Consumer, CLR and target counts for that request remain zero. The partitioned
+1,078-method plus six-adapter baseline is not a combined publication.
+
+Investigate a general object-cloning/platform-storage contract before choosing
+how to handle CoreCLR-specific internals. The established JS-platform split does
+not require native pointer/MethodTable/GC ports. Preserve shared collection/LINQ
+algorithms, original dependencies and every root; no HashSet-specific clone leaf,
+branch pruning or source-count inflation is accepted.

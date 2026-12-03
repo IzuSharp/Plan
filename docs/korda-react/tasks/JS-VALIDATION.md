@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [a92daf473d79ccd084dbc4f40aa86bbc4ba2d671](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [7742a627efd00dcf9a0c88cd6d0a122100ab2e2c](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -489,3 +489,30 @@ The affected existing corpus remains 58 cases/3,945 integers with unchanged
 148 generated, 30 invoked and 147 contexts. It is distinct from the new 58-case
 RVA pair's 1,378 integers. A Producer-only whole-root stop has no downstream
 acceptance. Package and document checks prove integrity, not behavior or authority.
+
+## Profile37 scalar, original-prime and separated refusal evidence
+
+Freeze unchanged literals and physical inputs before CLR/target execution. Keep
+four independent per-output results distinct: scalar 20 cases/280 Int32 values;
+original-prime 58 cases/342 values plus four ArgumentExceptions; lookalike 2 cases/2
+values; and three numeric-NaN profile refusals followed by three Observe returns/15
+values. The earlier owned-byte 58-case/3,945-value corpus is separate historical
+evidence. Join generated/invoked/context counts respectively 8/7/8, 16/15/15, 2/2/2
+and 10/9/10. Sqrt Runtime calls are 20, 44, 0 and 6; the exact platform Sqrt has zero managed-body credit.
+
+For original primes, verify all six physical roots, complete original IL/C03
+origin and branch correspondence, original Span reads, every case's getter/prime/
+Sqrt deltas and two separate RVA fields. CLR typed delegates are host-only
+observation glue. For scalar NaN, compare classification instead of invented
+payload bits. Boundary probes never run on CLR: inspect all 12 saved steps across
+outputs, exact non-Managed refusals, unchanged raw input, cumulative evaluation
+counts 2/4/6, complete safe vectors and clean Runtime/EH state after each refusal.
+
+Rehash the two canonical header/role controls and require their exact semantic
+refusals. Keep the MathF Producer refusal separate from the positive ordinary
+lookalike. Independently reconstruct the whole Runtime from proof-bound current
+source/recipe/tool inputs and compare complete ordinary/compact module ASTs;
+source-fragment presence alone is insufficient. Accepted37 pins 150 source/deployed
+files, 16 unchanged contract sources and 37 evidence records with five independent
+reviews. The 885-pin whole-root Producer failure supplies no downstream behavior
+or product authority. Select further tests from actual shared-mechanism changes.

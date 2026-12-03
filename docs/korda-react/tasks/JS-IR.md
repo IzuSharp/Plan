@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.3.0 candidate from Korda-Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
+Implement JS-C03 v0.3.0 candidate from Korda-Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -767,3 +767,20 @@ The module-static readonly Ref ABI witness does not weaken RequiredWrites,
 borrow lifetimes or ordinary readonly-call rules. Preserve all previous byte-offset
 and recursive layout obligations under the new schema. No projected helper body
 or whole-source execution credit follows from admission.
+
+## Profile37 existing C03 schema and exact scalar-role proof
+
+Keep public C03 at 0.3 and all 16 declaration source files unchanged. Represent the
+exact physical Sqrt declaration with ManagedIl code kind, the separate InternalCall
+flag, managed execution mode and null Body. Bind only scalar.sqrt-f64/version 1/ABI 0.3
+through existing runtime catalogs, preserving exact original signatures, dependency
+origins, source/evaluation order and conservative common platform effects.
+
+The independent Verifier reconstructs original physical owner/method/parameter and
+attribute rows without calling Producer's matcher. Erasing InternalCall after
+rehashing must reject at PHYSICAL_METHOD_EXECUTION_HEADER; substituting the exact
+role must reject at PLATFORM_MEMBER_SOURCE. These two actual semantic controls
+produce no Consumer publication or target execution. Keep ordinary lookalikes and
+MathF outside the exact role. Do not synthesize a managed Sqrt body or erase its
+InternalCall flag to import original prime algorithms. No public schema extension,
+receiver policy widening or product authorization follows from this bounded role.

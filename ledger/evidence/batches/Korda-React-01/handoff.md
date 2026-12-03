@@ -1,6 +1,6 @@
 # Korda-React-01 maintained handoff
 
-Revision **3.56**, 2026-12-02 (America/Los_Angeles).
+Revision **3.57**, 2026-12-02 (America/Los_Angeles).
 
 ## Authority and publication state
 
@@ -10,141 +10,149 @@ stay `planned_candidate` with `implementation_authorized: false`; dependencies
 and exclusive ownership do not change. This update authorizes no product work,
 main merge, deployment or mobile research.
 
-The current published Design binding is
-[`a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react),
-tree `75e75f4266a271483c5ea8a32acc9113c87dec8a`. The graph, all 75 packets and
-execution protocol bind it. Exact-head
-[Documentation CI run 47018286543](https://github.com/IzuSharp/Korda-Design/actions/runs/47018286543)
-passed. Positive, canonical/readonly control, late source/deployment,
-original-getter and Runtime-boundary independent reviews all pass. The exact005
-accepted36 freeze records 148 source/deployed files, 16 C03 0.3 declaration
-sources and 43 evidence pins.
+All 75 task packets, the graph and execution protocol bind published Profile37
+Design [`7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react),
+tree `a44e8d0aac720ba5dc60e078ff45c54d49f5f525`. Its exact-head
+[Documentation CI run 47022898322](https://github.com/IzuSharp/Korda-Design/actions/runs/47022898322)
+completed successfully. Accepted37 is frozen with 150
+source/deployed files, 16 unchanged C03 0.3 sources and 37 evidence pins; all five
+independent reviews pass.
 
-## Profile36 contract and finite acceptance
+## Profile37 exact scalar contract
 
-The current research profile is `36-rva-readonly-data`, with public C03 **0.3**.
-Its explicit `FieldOperand(FieldReference)` names metadata without evaluating a
-field. Producer and Verifier separately reconstruct the original adjacent
-`ldtoken FieldDef; RuntimeHelpers.CreateSpan<T>` pattern, every original byte,
-complete provider RVA interval census, real metadata/layout and full PE bounds.
-The projection retains a module-lived readonly reference, independent floor
-count and the original managed `ReadOnlySpan<T>(ref T, int)` constructor.
+The research profile is `37-scalar-sqrt`; public C03 remains **0.3**, with all 16
+public declaration source files unchanged. Original CoreLib
+`System.Math.Sqrt(Double) -> Double` MethodDef 06000596 is the sole new
+`scalar.sqrt-f64` version 1 / ABI 0.3 role. Producer and Verifier independently
+match owner 0200006b, signature 00010d0d, MethodFlags 0096, ImplFlags 1000,
+RVA 0 and actual parameter/attribute metadata. Preserve public ManagedIl plus
+InternalCall and null Body. The role has no managed-body execution credit.
 
-The Ref ABI witness permits that original binding without granting write rights.
-Blob declarations have positive original extents no greater than 16 MiB and
-remain metadata only, preserving their physical layout and absence of ordinary
-executable contents. Scoped module/field identity determines
-storage; equal content is not shared across original fields. Formation, complete
-access width, nominal element identity and readonly capabilities remain checked.
-No projected CreateSpan/GetSpanDataFrom helper receives managed-body credit.
+The declared ES2025-or-newer binary64 operation preserves signed zero and positive
+infinity, correctly rounds finite positive roots and returns numeric NaN for
+negative nonzero or NaN input. Raw input payload is separately preserved; a numeric
+result gains no NaN payload authority. Original caller dependencies, evaluation
+order and conservative platform effects remain intact. Existing readonly-RVA,
+Ref ABI, module/field identity, native64, vector and borrow rules continue unchanged.
 
-| Current gate, per JavaScript output | Complete result | Generated / invoked / contexts |
-| --- | --- | --- |
-| Ordinary RVA | 18 roots; 36 cases; 1,000 integers; 70 RVA materializations; 11 regions; 18 views | 51 / 48 / 139 |
-| Separately authored PE | 11 roots; 22 cases; 378 integers; 22 materializations; 11 regions; 11 views | 37 / 34 / 92 |
-| Original getters | 4 cases; 292 integers; 4 materializations; two distinct 288-byte regions | 6 / 5 / 5 |
-| Affected owned-byte-offset corpus | 58 cases; unchanged 3,945 integers | 148 / 30 / 147 |
-| Runtime boundary | 7 exact refusals; 7 Observe returns; 224 integers; clean final frames/EH | 16 / 15 / 26 |
+## Actual gates
 
-The two positive RVA corpora have a deduplicated physical MethodDef union of
-**74 generated and 71 invoked**. Their 58 cases contain **1,378** complete
-integers per output. Keep this result separate from the affected 58-case corpus
-with **3,945** integers. CLR expectations were written before execution and remain
-unchanged. The ordinary 36-case view selects the original 50-case CLR baseline;
-the separately authored PE has its own recorded 22-case CLR execution.
+All table counts are **per ordinary or compact output**. Prewritten expectations
+were not changed after observing CLR or targets.
 
-The getter gate executes original CoreLib `get_Primes 0600a059` and source
-`get_Primes 060001bb`, retaining both spans across calls and reading Length and
-all 72 values through original managed Span methods. One source MethodDef is
-generated and invoked. The equal 288-byte tables retain distinct original
-module/field identities. No GetPrime, IsPrime, HashSet or full-LINQ behavior is
-claimed. Positive source/PE/output, canonical/readonly control, late
-source/deployment, original-getter and Runtime-boundary independent reviews pass.
+| Gate | Complete result | Generated / invoked / contexts | Sqrt Runtime calls |
+| --- | --- | --- | ---: |
+| Scalar numeric | 20 cases; 280 integers | 8 / 7 / 8 | 20 |
+| Original CoreLib/source prime algorithms | 58 cases; 342 integers; 4 ArgumentExceptions | 16 / 15 / 15 | 44 |
+| Ordinary name lookalike | 2 cases; 2 integers; own managed Sqrt called twice | 2 / 2 / 2 | 0 |
+| Numeric-NaN raw-bit boundary | 3 exact refusals; 3 Observe returns; 15 integers | 10 / 9 / 10 | 6 |
 
-## Controls and limits
+The scalar CLR calibration passes 20/280. The original-prime CLR calibration
+passes 58/342 plus four exceptions. The prime request has six exact physical roots,
+182 providers, zero families and original open Span Length/Item BodyRoots. It
+retains all original getter/GetPrime/IsPrime branches, invokes four source-component
+definitions and checks every case's dynamic method counts. Each provider's
+getter/GetPrime/IsPrime totals are 14/14/25, with two distinct original 288-byte
+regions and 14 references per field. Sqrt managed-body calls remain zero.
 
-Six canonical mutations recompute hashes before independent Verifier admission:
+Prime cases witness table boundaries, negative exceptions, beyond-table search,
+modulo-101 exclusion and strict Int32 upper-bound termination. IsPrime(1) keeps
+its original true result. Complete original bodies and selected path witnesses
+do not measure a branch-edge coverage percentage or accept HashSet/full LINQ.
+The prior owned-byte 58-case/3,945-integer corpus is a separate recorded gate.
+
+## Controls and Runtime limits
+
+Two recomputed-hash canonical mutations reach independent semantic rejection:
 
 | Mutation | Actual refusal |
 | --- | --- |
-| Original byte changed with matching content hash | `RVA_PUBLIC_ORIGINAL_BYTES` |
-| Field operand scope changed | `RVA_REFERENCE_FIELD_AND_ELEMENT` |
-| Derived floor count incremented | `VALUE_CONSTANT_LINEAGE` |
-| Nominal enum element erased | `RVA_REFERENCE_FIELD_AND_ELEMENT` |
-| Constructor bindings reordered | `RVA_CONSTRUCTOR_ARGUMENT_ORDER` |
-| Data blob exposed as an ordinary field location | `RVA_DATA_ONLY_RUNTIME_VALUE` (profile refusal) |
+| Erase original InternalCall execution flag | `PHYSICAL_METHOD_EXECUTION_HEADER` |
+| Replace exact scalar helper role | `PLATFORM_MEMBER_SOURCE` |
 
-These are five semantic refusals and one explicit profile refusal, with zero
-Consumer publications or target executions. Two separate valid-source controls,
-DirectStore and CrossDllWrite, stop at Producer `MANAGED_MEMORY/BORROW_PROVENANCE`.
-They establish readonly-write rejection, not canonical Verifier coverage.
+Neither mutation reaches Consumer or target execution. The separate MathF.Sqrt
+control stops at Producer `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY`, with no
+negative CLR, Verifier, Consumer or target run. The name lookalike remains an
+ordinary managed method and never binds the scalar role.
 
-The seven separate Runtime probes exercise formation extent, full access extent
-and unsupported storage/layout. Each failure is followed by a generated Observe
-call comparing complete state. They are exact non-Managed profile refusals;
-there is no CLR execution or CLR error oracle for those probes. This gate grants
-no write, cross-field access, arbitrary layout or unsupported Boolean/NaN-domain
-coverage. Existing float, enum, native64 and vector limits remain explicit.
+The Runtime probes read result bits after sqrt(-1), a raw quiet NaN and a raw
+signalling NaN. All three reach `FLOAT_NUMERIC_NAN_BITS_PROFILE` as non-Managed
+profile refusals. Each is followed by an original managed Observe call in the
+same Runtime. Complete vectors preserve cumulative argument counts 2/4/6,
+sqrt(4) result bits and the separate raw NaN payload. Across both outputs,
+12 saved steps yield six refusals and 30 safe integers. Frames, EH state and
+foreign segments are clean after every step; final states agree exactly.
+There is no CLR error oracle or numeric-NaN result payload claim.
 
-## Complete-root diagnostic and next mechanism
+Independent Verifier, Producer/Consumer/Runtime delta, scalar/control, original-prime
+and Runtime-boundary reviews pass. The boundary review checks 658 input pins,
+15 physical methods, both complete 391,145-byte Runtime reconstructions and all
+six ordinary/compact emitted module files. These reviews preserve the distinction
+between generated bodies, invoked definitions, closed contexts and platform calls.
 
-The fresh `profile36-rva-retry` Producer attempt retains **1,084 roots, 184 PEs,
-five provider families and 879 frozen pins**. It exits 2 after **28.767 seconds**
-at `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY` for original
-`System.Math.Sqrt 06000596`. Its physical dependency path is:
+## Complete-root diagnostic and continuation
 
-`Aggregate 06000007 → MoveNext 06000225 → HashSet .ctor 0600a3c5 →
-Initialize 0600a3f0 → GetPrime 0600a05b → IsPrime 0600a05a IL 7 → Sqrt 06000596`.
+The `profile37-sqrt-retry` attempt retains **1,084 roots, 184 PEs, five provider
+families and 885 frozen pins**. Producer exits 2 after **31.218 seconds** at
+`UNKNOWN/PROFILE_REFUSED`, rejecting the `System.Object* _ptr` field reached by:
 
-The original RVA/token frontier has been passed. This whole-root attempt has
-zero Verifier, Consumer, CLR and target executions, and no accepted single
-publication. The recorded partitioned LINQ baseline remains 1,078 eligible
-original/source-generated methods plus six resource adapters.
+`Any 0600000a → GetCount 06000229 → HashSet .ctor 0600a3c4 →
+ConstructFrom 0600a3c7 → Array.Clone 060001f6 → Object.MemberwiseClone 06000633 →
+ObjectHandleOnStack.Create 060082da`.
 
-Sqrt physical/numerical research is underway and is not accepted. Its exact
-MethodDef has signature `00010d0d`, MethodFlags `0x0096`, ImplFlags `0x1000`
-(InternalCall) and RVA 0. Preserve `CodeKind=ManagedIl`, the separate InternalCall
-flag and null body. Retain original GetPrime/IsPrime bodies and all dependencies;
-a high-level replacement algorithm or branch pruning is outside the contract.
+The prior Sqrt frontier is passed. This complete request has zero Verifier,
+Consumer, CLR and target executions and no accepted combined publication.
+The partitioned LINQ baseline remains 1,078 eligible original/source-generated
+methods plus six resource adapters. Its counts are not increased by the finite
+prime gate.
+
+Next investigate the general object-cloning/platform-storage contract under the
+established shared-algorithm/JS-platform split. CoreCLR-specific internals may use
+exact JS platform implementations; reproducing native pointers, MethodTable or GC
+machinery is not a prerequisite. Preserve shared collection/LINQ algorithms, their
+dependencies and every root/provider. The refusal grants no arbitrary pointer
+storage, high-level HashSet replacement or branch pruning.
 
 ## Current evidence and recovery
 
-Paths below are relative to `research/platform-bcl-integration`. They identify
-current inputs and results; raw receipts stay outside the documentation repos.
+Paths are relative to `research/platform-bcl-integration`; raw receipts stay
+outside the documentation repositories.
 
-| Current evidence | Path |
+| Evidence | Path |
 | --- | --- |
-| Accepted36 source/deployment/contracts/evidence freeze | `checks/accepted-rva-readonly-v36-source/manifest.json` |
-| Positive physical/output union review | `checks/numeric-guard-stage/rva-positive-independent-summary-005.json` |
-| Original getter result | `checks/numeric-guard-stage/original-prime-getters/gate-002/js/summary.json` |
-| Canonical admission controls | `checks/numeric-guard-stage/rva-semantic-controls-004/result.json` |
-| Direct/cross-DLL readonly controls | `checks/numeric-guard-stage/rva-readonly-controls-004/result.json` |
-| Independent canonical/readonly controls review | `checks/numeric-guard-stage/rva-controls-independent-review-004.json` |
-| Late metadata/deployment review | `checks/numeric-guard-stage/rva-late-metadata-deployed-independent-review-005.json` |
-| Runtime boundary result | `checks/numeric-guard-stage/rva-runtime-boundary-006/result.json` |
-| Independent Runtime boundary review | `checks/numeric-guard-stage/rva-runtime-boundary-independent-review-006.json` |
-| Independent original-getter review | `checks/numeric-guard-stage/rva-original-prime-getters-independent-review-002.json` |
-| Affected byte-offset result | `checks/numeric-guard-stage/affected-owned-byte-offset/js-005/summary.json` |
-| Complete-root diagnostic | `checks/static-abstract-stage/whole-source-closure/profile36-rva-retry/result.json` |
-| Exact original Sqrt metadata/callsites | `checks/numeric-guard-stage/original-prime-getters/sqrt-physical-review.json` |
+| Accepted37 source/deployment/contracts/evidence freeze | `checks/accepted-scalar-sqrt-v37-source/manifest.json` |
+| Accepted37 evidence index | `checks/scalar-sqrt-stage/acceptance-index-001.json` |
+| Frozen scalar matrix | `checks/scalar-sqrt-stage/prewritten-matrix-001.json` |
+| Scalar positive retained gate | `checks/scalar-sqrt-stage/positive-001/gate-001/result.json` |
+| Independent Producer/Consumer/Runtime delta review | `checks/scalar-sqrt-stage/scalar-sqrt-producer-consumer-runtime-independent-review-001.json` |
+| Independent Verifier review | `checks/scalar-sqrt-stage/scalar-sqrt-verifier-independent-review-001.json` |
+| Independent positive/control review | `checks/scalar-sqrt-stage/scalar-sqrt-positive-controls-independent-review-001.json` |
+| Canonical semantic controls | `checks/scalar-sqrt-stage/semantic-controls-001/result.json` |
+| MathF/lookalike controls | `checks/scalar-sqrt-stage/admission-controls-001/execution-001/result.json` |
+| Original prime gate | `checks/scalar-sqrt-stage/original-prime-algorithms/gate-001/result.json` |
+| Independent original-prime audit | `checks/scalar-sqrt-stage/original-prime-algorithms/independent-fixture-review-001.json` |
+| Numeric-NaN Runtime boundary | `checks/scalar-sqrt-stage/runtime-boundary-001/result.json` |
+| Independent Runtime boundary review | `checks/scalar-sqrt-stage/scalar-sqrt-runtime-boundary-independent-review-001.json` |
+| Complete-root first failure | `checks/static-abstract-stage/whole-source-closure/profile37-sqrt-retry/result.json` |
 
-The accepted36 manifest SHA256 is
-`a2e7bfe2cc3a41a3f39df309cbf23810b8757dd7ac160ded8223c46472f6acc4`.
-It freezes the exact005 baseline and recorded evidence; SDK and JavaScript
-dependencies remain external to that snapshot. The separate Profile37 Sqrt draft
-has no accepted36 execution credit.
+Accepted37 manifest SHA256:
+`8f882f4ec0e05b0f29e0bc2bb1f0a24442f72c367e217582d41f0b5369e5c4cc`.
+Its evidence index SHA256 is
+`cc8882bf1d0d8d15aa4139607777bb40a5bb5f8a2fd8cf49282b5adf627bbe30`.
+The snapshot freezes the actual accepted bounded profile; direct SDK and JavaScript
+dependencies remain explicit. Package completion and hashes are recorded separately
+after verification.
 
-Recovery uses one current inventory and one standalone
-`Korda_Current_Research.zip`, including actual source/deployment, original PEs,
-prewritten expectations, oracle, proof/output data and direct reader/tool
-requirements. The user removed superseded experiments and archive chains; old
-ZIP overlays and restoration of historical profiles are not prerequisites.
-Record completed package and manifest hashes only after verification. Packaging
-is not yet claimed complete by this handoff.
+Recovery uses one current inventory and one standalone `Korda_Current_Research.zip`
+with current source/deployment, contracts, original PEs, unchanged expected data,
+oracles, proofs, outputs and direct reader/tool requirements. Superseded archives
+and old ZIP overlays are not prerequisites. Record final package hashes only
+after verification. Keep the accepted baseline distinct from any next research
+draft inside the current package.
 
-Use a fresh result directory and the retained offline wrapper for any necessary
-execution. Preserve original expectations and exact tool/proof correspondence.
-Malformed canonical controls stop at Verifier; valid unsafe-domain probes do not
-run on CLR. Select affected validation from the real source change. Document CI
-and file-integrity checks establish neither behavioral acceptance nor product
-authorization.
+Use the retained offline wrapper and fresh result directories for necessary
+execution. Select validation from actual changes and retain exact source/proof
+correspondence. Bind the final published Design head before the full PR document
+router against `origin/main` and `HEAD`; its current branch-wide gate selects
+seven checks and 54 self-tests. Integrity and document CI do not grant behavioral
+acceptance or product authority.

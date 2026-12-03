@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1147,6 +1147,32 @@ module/field identity. An explicit Ref ABI witness must not grant writes or an
 ordinary blob value. Equal bytes from the CoreLib and source getters remain two
 physical regions. The finite original getter gate adds one source MethodDef
 invoked; it does not establish GetPrime, IsPrime, HashSet or complete LINQ behavior.
-The unchanged complete-root request now stops at original Math.Sqrt 06000596's
-InternalCall boundary. Its numerical/platform study remains unaccepted; retain
-all original algorithms and branches. Product authority and ownership are unchanged.
+The Profile36 complete-root request stopped at original Math.Sqrt 06000596's
+InternalCall boundary; the RVA gate alone did not accept its numerical/platform
+contract. Profile37 below advances that boundary while retaining the algorithms.
+Product authority and ownership are unchanged.
+
+## Profile37 exact scalar routing and original prime execution
+
+Route only the independently matched physical CoreLib Sqrt 06000596 through
+scalar.sqrt-f64/version 1/ABI 0.3. Retain its original execution metadata and common
+platform effects, and keep ordinary names or different-module methods on the
+managed path. The two-case name-lookalike gate has two own managed Sqrt calls and
+zero scalar-role calls; MathF.Sqrt remains a separate Producer refusal.
+
+The six-root original prime gate has 182 providers and zero families, 58 cases,
+342 Int32 observations and four ArgumentExceptions per output. It generates 16,
+invokes 15 managed definitions in 15 contexts, and generates/invokes four original
+source-component definitions. Per provider, getter/GetPrime/IsPrime counts are
+14/14/25; the shared Sqrt has 44 Runtime calls and zero managed-body calls. Preserve
+two distinct 288-byte RVA regions, all original branches and actual source/facade
+resolution. These finite results add no whole-LINQ source-count union.
+
+The unchanged 1,084-root/184-PE/five-family request now stops at the pointer field
+reached by Array.Clone -> Object.MemberwiseClone -> ObjectHandleOnStack.Create.
+Investigate general object cloning/platform storage using the established Design
+shared-algorithm/JS-platform split. Exact JS implementations may replace
+CoreCLR-specific internals; porting native pointer, MethodTable or GC machinery
+is not required before choosing that boundary. Preserve shared collection/LINQ
+algorithms and exact physical contracts; do not replace HashSet algorithms or
+admit arbitrary pointer storage. The complete request has no downstream acceptance.

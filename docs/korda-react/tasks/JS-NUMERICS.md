@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C01/05 0.2.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
+Implement JS-C03 0.3.0 and JS-C01/05 0.2.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -422,8 +422,28 @@ only after finite bounds checks.
 
 Retain original managed generic guard bodies and all dependencies. Advancing the
 complete-root importer past a guard does not establish every closed instantiation's
-behavior. The current request stops at Math.Sqrt 06000596, called by original
-IsPrime. Its exact header has InternalCall, RVA 0 and no managed body; the separate
-physical/numerical contract study is not accepted or implemented by the RVA gates.
+behavior. The Profile36 request stopped at Math.Sqrt 06000596, called by original
+IsPrime. Its exact header has InternalCall, RVA 0 and no managed body; the RVA gates
+alone did not accept its separate physical/numerical contract. Profile37 below
+records that bounded continuation.
 Do not replace GetPrime/IsPrime or infer a NaN/rounding promise from JavaScript
 Number alone. Checked floating-to-integral conversion keeps its separate boundary.
+
+## Profile37 numeric square root and retained raw-bit boundaries
+
+Keep RawFloat input bits distinct from newly computed Number results. The exact
+Double Sqrt role decodes once and returns a numeric result under the declared
+ES2025-or-newer binary64 rounding/signed-zero/infinity/NaN contract. Its 20-case
+matrix compares 14 non-NaN result bit patterns and six NaN classifications through
+280 complete Int32 observations per output. Preserve the immutable original input;
+no numeric NaN result acquires raw payload, sign or quiet-bit authority.
+
+Three separate target-only result-bit probes must refuse with
+FLOAT_NUMERIC_NAN_BITS_PROFILE, followed in the same Runtime by three complete
+safe Observe vectors. The per-output 15 integers retain argument counts 2/4/6,
+sqrt(4) bits and unchanged raw quiet-NaN input bits. Six Runtime Sqrt calls, six
+ordinary argument/wrapper calls, one cctor and clean state prove the observed
+sequence; these refusals have no CLR error oracle. They are distinct from the
+scalar CLR differential gate and the original-prime 58-case gate. Keep existing
+checked floating-to-integral, other scalar widths and ordinary codec boundaries.
+Public C03 remains 0.3; none of the 16 declaration sources changes.

@@ -1,6 +1,6 @@
 # Korda-React-01 research and delivery plan
 
-Revision **3.56**, 2026-12-02 (America/Los_Angeles).
+Revision **3.57**, 2026-12-02 (America/Los_Angeles).
 
 ## Authority and current binding
 
@@ -10,129 +10,137 @@ and ordinary assemblies use one static IL/IR route. Product implementation,
 main-branch merges, deployment and mobile research remain outside scope. All 75
 product tasks stay `planned_candidate`; `implementation_authorized` stays false.
 
-The published Design binding is
-[`a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react),
-tree `75e75f4266a271483c5ea8a32acc9113c87dec8a`. The graph, all 75 task packets
-and the execution protocol bind this exact Profile36/C03 0.3 revision. Its
-[Documentation CI](https://github.com/IzuSharp/Korda-Design/actions/runs/47018286543)
-passed. Positive, control, late source/deployment, original-getter and
-Runtime-boundary independent reviews all pass. Accepted36 is frozen with 148
-source/deployed files, 16 C03 0.3 declaration sources and 43 evidence pins.
+The graph, all 75 task packets and execution protocol bind published Profile37
+Design [`7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react),
+tree `a44e8d0aac720ba5dc60e078ff45c54d49f5f525`. Its exact-head
+[Documentation CI run 47022898322](https://github.com/IzuSharp/Korda-Design/actions/runs/47022898322)
+completed successfully. Accepted37 freezes 150
+source/deployed files, 16 unchanged C03 0.3 declaration sources and 37 evidence
+pins; all five independent reviews pass.
 
-Task identities, statuses, write scopes and dependency edges are unchanged:
+Task identities, statuses, write scopes and dependency edges remain unchanged:
 74 start edges, 438 acceptance edges, 506 distinct combined edges, and maximum
-prerequisite depth 20 nodes / 19 edges. These properties grant no product authority.
+prerequisite depth 20 nodes / 19 edges. Document changes grant no product authority.
 
 ## Current shared contract
 
-Public C03 **0.3** adds `FieldOperand(FieldReference)` as an explicit,
-non-evaluating metadata operand. The contract is not a private token string or
-an ordinary field value. Carry the new public schema and contract hashes through
-Producer, Verifier and Consumer together.
+Public C03 remains **0.3** and all 16 declaration source files are unchanged.
+Profile36's explicit FieldOperand, complete original readonly-RVA proof,
+metadata-only blobs, module-lived Ref ABI witness and original managed Span
+construction remain in force. Profile37 introduces one exact platform role
+through the existing method/runtime contracts.
 
-- Independently prove the exact original `ldtoken FieldDef; CreateSpan<T>` site,
-  helper and constructor metadata/IL, adjacency, control flow and EH region.
-  Project the readonly data reference, independently derived floor count and
-  original managed `ReadOnlySpan<T>(ref T, int)` constructor with exact origins,
-  argument/evaluation order and consuming-site dependencies.
-- Prove complete original bytes and every provider FieldRVA extent against the
-  physical PE, virtual section, raw section and file bounds. Reject unknown,
-  overlapping or writable storage and misaligned selected element views. Keep
-  original layout, legal packing and a positive blob extent no greater than 16 MiB. An empty explicit
-  blob is metadata only, including its real physical absence of fields, methods,
-  MethodImpl rows and initialization.
-- Preserve scoped module/field identity, nominal element type, module lifetime
-  and readonly rights. The explicit Ref ABI witness permits the original
-  constructor binding; it grants no writable capability. Cache equal bytes from
-  different modules as distinct regions. Ordinary blob values, locals, parameters,
-  returns and executable receiver participation remain unsupported.
-- Keep the readonly RVA codec separate from ordinary raw storage. Retain exact
-  scalar/native64/RawFloat representation, canonical Boolean and nominal integral
-  enum rules, finite formation bounds and complete-width access checks. Do not
-  add arbitrary reference/aggregate storage or cross-field address movement.
-- Preserve original getter, Span, collection, HashHelpers and LINQ algorithms.
-  Projected CreateSpan/GetSpanDataFrom helpers receive no managed-body execution
-  credit. Generated definitions, invoked definitions, contexts, Runtime calls and
-  branch observations remain separate evidence categories.
+- Match original CoreLib `System.Math.Sqrt(Double) -> Double` independently in
+  Producer and Verifier: MethodDef 06000596, owner 0200006b, signature 00010d0d,
+  MethodFlags 0096, ImplFlags 1000, RVA 0, exact original parameter and attribute
+  metadata. Keep public ManagedIl/InternalCall metadata and null Body. Ordinary
+  names or another physical provider do not select this role.
+- Use `scalar.sqrt-f64`, authority `korda.platform.bcl`, version 1, ABI 0.3,
+  with the existing conservative platform effects. Preserve original call-site
+  dependencies, argument evaluation order, typed Double values and nongeneric
+  static context. Decode RawFloat once and evaluate the scalar operation once.
+- Require the ES2025-or-newer binary64 square-root contract: correctly rounded
+  finite positive results, both signed zeros and positive infinity retained,
+  and numeric NaN for negative nonzero or NaN inputs. No managed arithmetic
+  exception or NaN sign/payload promise is invented. A numeric NaN result still
+  refuses raw-bit observation with `FLOAT_NUMERIC_NAN_BITS_PROFILE`; a separate
+  original RawFloat source retains its exact bits.
+- Keep original getters, GetPrime, IsPrime, Span and collection callers as complete
+  managed bodies. Sqrt and projected CreateSpan/GetSpanDataFrom receive no managed
+  body credit. MathF/Single, other Math overloads, SIMD and native payload behavior
+  retain independent boundaries.
 
-The existing native64 byte-offset, certified-vector, ordinary borrow, readonly
-write and exception contracts continue to apply. Owner packets specify the
-acceptance obligations; detailed design belongs in Korda-Design.
+Detailed rationale belongs in Design. The owners below carry these exact
+obligations through their existing product scopes when implementation is authorized.
 
-## Current finite results
+## Actual finite results
 
-All counts below are **per ordinary or compact JavaScript output**, unless a
-physical union is explicitly named. Prewritten complete expectations are unchanged.
+Counts are **per ordinary or compact JavaScript output**. Each gate retains its
+own original inputs, unchanged prewritten expectations and exact proof/source pins.
 
-| Gate | Complete observations | Managed definitions / contexts | RVA evidence |
-| --- | --- | --- | --- |
-| Ordinary RVA corpus | 18 roots; 36 cases; 1,000 Int32 values | 51 generated; 48 invoked; 139 contexts | 70 materializations; 11 regions; 18 typed views |
-| Separately authored PE corpus | 11 roots; 22 cases; 378 Int32 values | 37 generated; 34 invoked; 92 contexts | 22 materializations; 11 regions; 11 typed views |
-| Original CoreLib/source getters | 2 roots; 4 cases; 292 Int32 values | 6 generated; 5 invoked; 5 contexts | 4 materializations; two distinct 288-byte regions |
-| Affected owned-byte-offset corpus | 58 cases; 3,945 Int32 values | 148 generated; 30 invoked; 147 contexts | Original corpus and expectations retained |
-| Separate Runtime boundary | 7 refusals plus 7 Observe returns; 224 Int32 values | 16 generated; 15 invoked; 26 contexts | Complete state after each refusal; clean frames/EH |
+| Gate | Complete observations | Generated / invoked / contexts | Runtime Sqrt |
+| --- | --- | --- | ---: |
+| Scalar numeric corpus | 20 cases; 280 Int32 values | 8 / 7 / 8 | 20 |
+| Original prime algorithms | 6 roots; 58 cases; 342 Int32 values; 4 ArgumentExceptions | 16 / 15 / 15 | 44 |
+| Ordinary name lookalike | 2 cases; 2 Int32 values | 2 / 2 / 2 | 0 |
+| Numeric-NaN raw-bit boundary | 3 refusals; 3 Observe returns; 15 Int32 values | 10 / 9 / 10 | 6 |
 
-The two positive RVA corpora have a **74 generated / 71 invoked physical
-MethodDef union**. Their 58 cases contain **1,378** integers; they are distinct
-from the affected 58-case/3,945-integer corpus. Do not sum per-publication contexts
-or duplicate physical definitions into a new coverage claim. The ordinary CLR
-baseline is an unchanged selection of the recorded 50-case CLR run; selecting
-36 cases did not create another CLR execution.
+The scalar matrix has 14 exact non-NaN result-bit cases and six NaN classification
+cases. CLR calibrates the same 20/280 observations. The original prime CLR gate
+passes its unchanged 58/342 plus four exceptions; reflection only resolves and
+binds typed host delegates, and that observer assembly never enters the target.
 
-The original getter gate invokes CoreLib `0600a059` and source `060001bb`, then
-observes all 72 table elements and Length through original managed Span methods.
-It adds exactly **one source definition generated and invoked**, with two
-separate original field identities. It does not execute GetPrime, IsPrime,
-HashSet or the complete LINQ component.
+The prime gate requests 182 exact providers and zero families. It executes both
+original getter/GetPrime/IsPrime triples and original managed Span Length/Item
+reads. Four source-component definitions are generated and invoked. Per provider,
+getter/GetPrime/IsPrime calls are 14/14/25; each table retains its distinct 288-byte
+RVA region and materializes 14 references. The 44 Sqrt calls are Runtime calls,
+with zero managed Sqrt calls. Cases cover table hits, negative exceptions,
+beyond-table search, the original modulo-101 exclusion and strict Int32 upper
+bound. IsPrime(1) retains the original true result. These are selected behavioral
+witnesses with complete original bodies, not numeric branch-edge coverage.
 
-Six rehashed canonical controls reach five semantic refusals and one explicit
-profile refusal. Direct and cross-DLL readonly writes produce two separate
-Producer refusals. Neither control family reaches Consumer or targets. The
-seven valid-source Runtime boundary probes have no CLR execution or CLR error
-oracle credit. Positive physical/output, canonical/readonly control, late
-source/deployment, original-getter and Runtime-boundary independent reviews pass.
-The accepted36 freeze records those actual gates; a file freeze alone grants no
-additional behavioral acceptance.
+Two recomputed-hash canonical controls reject erased InternalCall metadata at
+`PHYSICAL_METHOD_EXECUTION_HEADER` and a substituted role at
+`PLATFORM_MEMBER_SOURCE`. Neither reaches Consumer or targets. MathF.Sqrt 06000618
+stops at Producer `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY`, with no negative
+CLR or downstream run. The ordinary name lookalike invokes its own managed Sqrt
+twice and makes zero scalar-role calls.
+
+The three NaN boundary probes are target-only profile refusals, without a CLR
+error oracle. The same Runtime then returns complete safe vectors with cumulative
+argument counts 2, 4 and 6, sqrt(4) bits and the unchanged separate raw NaN input.
+Every step has clean frames/EH. Twelve saved steps across both outputs yield six
+refusals and 30 integers. Independent scalar/control, Verifier, original-prime and
+boundary reviews pass, including complete Runtime reconstruction and output joins.
+No new union is added to earlier source counts; the older 58-case/3,945-integer
+owned-byte corpus remains separate historical evidence.
 
 ## Real complete-root frontier
 
-One Profile36 RVA Producer attempt retains **1,084 roots, 184 PEs and five
-provider families**, with **879 frozen pins**. It stops after **28.767 seconds**
-at `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY`, exact original
-`System.Math.Sqrt` MethodDef `06000596`, reached from original
-`GetPrime 0600a05b` and `IsPrime 0600a05a` at IL 7.
+The Profile37 Producer retry keeps **1,084 roots, 184 PEs, five provider families
+and 885 frozen pins**. Only scope, mechanism revision and current Runtime source
+pins change. After **31.218 seconds**, it stops with `UNKNOWN/PROFILE_REFUSED` on
+`System.Object* _ptr` storage in ObjectHandleOnStack. Its exact dependency chain is:
 
-That attempt has zero Verifier, Consumer, CLR and JavaScript target executions;
-it is not an accepted single publication. The historical partitioned LINQ result
-remains 1,078 eligible original/source-generated methods plus six resource
-adapters. No whole-source execution or branch coverage follows from these counts.
+`Any 0600000a → GetCount 06000229 → HashSet .ctor 0600a3c4 →
+ConstructFrom 0600a3c7 → Array.Clone 060001f6 → Object.MemberwiseClone 06000633 →
+ObjectHandleOnStack.Create 060082da`.
 
-Continue the exact low-level Sqrt physical and numerical contract study. The
-original declaration has RVA 0 and InternalCall; it is a platform boundary with
-no managed body. The separate Profile37 Sqrt draft is **not accepted** by this update.
-Keep GetPrime and IsPrime as original algorithms, including every branch and
-dependency. Retry the unchanged complete request only after a material shared
-mechanism change and its finite acceptance gate.
+That request has zero Verifier, Consumer, CLR or JavaScript executions and no
+accepted single publication. Passing Sqrt moves the original dependency frontier;
+it does not establish cloning, pointer-containing structs or complete LINQ.
+The partitioned baseline stays 1,078 eligible original/source-generated methods
+plus six resource adapters.
+
+Investigate the general object-cloning/platform-storage contract next, following
+the established shared-algorithm/JS-platform split. Exact JS platform
+implementations may replace CoreCLR-specific internals; native pointer, MethodTable
+and GC machinery need not be ported before that architectural judgment. Preserve
+shared collection/LINQ algorithms and the complete request. Do not admit arbitrary
+raw object-pointer fields as ordinary typed storage, replace a HashSet algorithm,
+prune branches or drop roots. Retry only after a material shared mechanism change
+and its finite gate.
 
 ## Ownership, validation and recovery
 
-The existing owners are JS-BCL, JS-STATIC-IL-IMPORT, JS-IR, JS-LOWERING,
-JS-LOCATIONS, JS-MEMORY-SPANS, JS-NUMERICS, JS-TYPE-DISPATCH, JS-VALIDATION,
-JS-LINQ and JS-EXCEPTIONS. Their current task obligations add the RVA contract
-without changing exclusive product paths or dependency gates. Coordinate one
-source/deployment build; keep source authors and independent evidence review
-separate where practical. Choose regressions from the actual diff, not an
-unrelated historical suite replay.
+JS-MATH and JS-NUMERICS own the exact scalar semantics and value/bit distinctions.
+JS-BCL owns physical platform routing and the next complete closure boundary.
+JS-STATIC-IL-IMPORT and JS-IR preserve original metadata, complete bodies, origins,
+evaluation order and independent physical proof. JS-LINQ retains the original
+algorithms and complete request. JS-VALIDATION owns exact observations, separated
+refusal domains, current source/proof correspondence and independent audit.
+Existing readonly-data/location owners retain their accepted36 obligations.
 
 Keep one current inventory and one standalone `Korda_Current_Research.zip` with
 its checked manifest and direct tool/input dependencies. Superseded raw archives
 and old ZIP chains were removed at the user's request. They are not prerequisites
-for current recovery. Record package hashes only after the package exists and is
-verified; current results do not prove that packaging has completed.
+for recovery. Record final accepted and package hashes only after those artifacts
+exist and are verified; this draft does not claim packaging complete.
 
-Maintain contracts, concise plans and conclusions in the documentation repos.
-Keep temporary source, logs, binaries and execution receipts outside them. Run
-only the existing document checks selected by the actual diff, review exact
-Design/task bindings, and publish the authorized documentation. Document CI
-proves document integrity, not compiler behavior or product acceptance. The
-[handoff](handoff.md) identifies the current evidence and remaining gates.
+Maintain concise contracts, plans and conclusions in the documentation repos.
+Keep temporary source, logs, binaries and execution receipts outside them. After
+exact Design rebinding, run the full PR router against `origin/main` and `HEAD`,
+not only the last commit. Current branch-wide selection includes seven checks and
+54 self-tests. Document CI establishes document integrity, not compiler behavior
+or product acceptance. The [handoff](handoff.md) records current evidence.

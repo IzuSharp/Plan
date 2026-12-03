@@ -1,71 +1,79 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**, maintained Plan **3.56**. **75 planned candidate
+Direction: **Korda-React-01**, maintained Plan **3.57**. **75 planned candidate
 tasks; product implementation is not authorized.** The operating-system scope
 is **Linux only**. Browser, Node, worker and server-rendering capabilities have
 separate declared profiles. Kotlin/JS plus Kotlin Wrappers is the minimum product
 reference; the independent stable C# inventory determines language scope. React
 has one strongly typed declarative Props API.
 
-Published Design binding:
-[IzuSharp/Korda-Design at a92daf473d79ccd084dbc4f40aa86bbc4ba2d671](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react),
-tree `75e75f4266a271483c5ea8a32acc9113c87dec8a`, contracts JS-C01–JS-C15,
-candidate version 0.4.0 and public C03 0.3. The graph, all 75 task packets and
-the execution protocol bind that exact published head. Its
-[Documentation CI](https://github.com/IzuSharp/Korda-Design/actions/runs/47018286543)
-passed. Task identities, dependencies, owned paths and authorization are unchanged.
+The graph, all 75 task packets and execution protocol bind published Profile37
+Design [`7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react),
+tree `a44e8d0aac720ba5dc60e078ff45c54d49f5f525`. Its exact-head
+[Documentation CI run 47022898322](https://github.com/IzuSharp/Korda-Design/actions/runs/47022898322)
+completed successfully.
+Contracts remain JS-C01–JS-C15, candidate version 0.4.0 and public C03 **0.3**;
+all 16 declaration source files are unchanged by Profile37.
 
 ## Current research and finite results
 
 Continue official shared BCL algorithms, exact JavaScript platform contracts and
 one retained Producer → independent Verifier → public C03 Consumer → shared
 Runtime pipeline. Ordinary SDK-reference assemblies use that same compiler.
-Public C03 **0.3** adds explicit, non-evaluating `FieldOperand(FieldReference)`.
 
-Profile36 proves original readonly FieldRVA bytes, complete provider interval and
-PE bounds, actual metadata-only blob layout with positive extent at most 16 MiB,
-original CreateSpan projection and the managed ReadOnlySpan constructor. Module-lived readonly references retain an
-explicit Ref ABI witness and exact scoped module/field identity. Equal bytes in
-different original fields remain separate storage. Ordinary blob values and
-executable receiver participation remain unsupported. Original getters and
-consumer algorithms stay managed; projected helpers receive no managed credit.
+Profile37 adds one exact scalar platform role: original CoreLib
+`System.Math.Sqrt(Double) -> Double`, MethodDef `06000596`, becomes
+`scalar.sqrt-f64` version 1 / ABI 0.3. Producer and Verifier independently match
+its physical metadata. Its public header stays ManagedIl + InternalCall with
+null Body; it receives Runtime calls and no managed-body execution credit.
+The ES2025-or-newer binary64 contract preserves signed zero and positive infinity,
+rounds finite positive roots correctly, and produces numeric NaN for negative
+nonzero or NaN inputs. Numeric NaN has no raw payload authority.
 
-| Current evidence, per ordinary/compact output | Observations | Generated / invoked / contexts |
-| --- | --- | --- |
-| Ordinary RVA corpus | 18 roots; 36 cases; 1,000 integers | 51 / 48 / 139 |
-| Separately authored PE corpus | 11 roots; 22 cases; 378 integers | 37 / 34 / 92 |
-| Original CoreLib/source getters | 4 cases; 292 integers | 6 / 5 / 5 |
-| Affected owned-byte-offset corpus | 58 cases; unchanged 3,945 integers | 148 / 30 / 147 |
-| Separate Runtime boundary | 7 refusals + 7 Observe returns; 224 integers | 16 / 15 / 26 |
+| Current gate, per ordinary/compact output | Complete result | Generated / invoked / contexts | Sqrt Runtime calls |
+| --- | --- | --- | ---: |
+| Scalar numeric corpus | 20 cases; 280 Int32 values | 8 / 7 / 8 | 20 |
+| Original CoreLib/source prime algorithms | 58 cases; 342 Int32 values; 4 ArgumentExceptions | 16 / 15 / 15 | 44 |
+| Ordinary name lookalike | 2 cases; 2 Int32 values; own managed Sqrt called twice | 2 / 2 / 2 | 0 |
+| Numeric-NaN bit boundary | 3 exact refusals + 3 Observe returns; 15 Int32 values | 10 / 9 / 10 | 6 |
 
-The two RVA positive corpora have a **74 generated / 71 invoked physical-method
-union** and 1,378 integers across their 58 cases. This is separate from the
-58-case/3,945-integer affected corpus. Original getter execution contributes
-exactly one source definition, preserves two distinct 288-byte regions and
-reads all 72 table elements. It grants no GetPrime, IsPrime, HashSet or full-LINQ
-acceptance. Six rehashed admission controls produce five semantic refusals and
-one profile refusal; two readonly controls stop at Producer. Positive independent
-reviews, canonical/readonly controls, late source/deployment, original-getter and
-Runtime-boundary independent reviews all pass. The accepted36 freeze pins 148
-source/deployed files, 16 C03 0.3 source files and 43 evidence records.
+The prime gate executes six exact original getter/GetPrime/IsPrime roots and
+original managed Span observers. It generates and invokes four source-component
+definitions, preserves two distinct 288-byte RVA regions, and checks each case's
+getter/GetPrime/IsPrime/Sqrt counts. All original branches remain in the admitted
+bodies. Selected path witnesses do not measure a branch coverage percentage or
+establish HashSet/full-LINQ acceptance. Prior readonly-RVA, native64 and vector
+contracts remain in force; their historical results are not new executions.
+
+Two rehashed canonical mutations reach exact independent semantic refusals.
+MathF.Sqrt remains a Producer refusal, while the ordinary lookalike retains its
+own managed implementation. The three target-only numeric-NaN probes have no CLR
+error oracle; every refusal is followed by complete safe observations in the same
+Runtime. All five current independent reviews pass. The accepted37 freeze pins 150
+source/deployed files, 16 unchanged C03 0.3 declaration sources and 37 evidence
+records. These bounded results provide the behavioral evidence; the freeze
+records their exact source and input identities.
 
 ## Current complete-root frontier
 
-The unchanged request retains **1,084 roots, 184 PEs, five provider families and
-879 frozen pins**. Its Profile36 RVA Producer attempt stops after **28.767 seconds**
-at `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY`, original
-`System.Math.Sqrt 06000596`, reached through original GetPrime/IsPrime. That
-attempt has no Verifier, Consumer, CLR or JavaScript execution and no accepted
-combined publication. The partitioned baseline remains 1,078 eligible source
-methods plus six resource adapters.
+The unchanged complete request retains **1,084 roots, 184 PEs, five provider
+families and 885 frozen pins**. Profile37's Producer run stops after
+**31.218 seconds** at `UNKNOWN/PROFILE_REFUSED`: original
+`Array.Clone 060001f6 → Object.MemberwiseClone 06000633 →
+ObjectHandleOnStack.Create 060082da` reaches the unsupported `System.Object* _ptr`
+field. The Sqrt frontier has been passed. This attempt has zero Verifier,
+Consumer, CLR and target executions, and no accepted combined publication.
+The partitioned baseline remains 1,078 eligible source methods plus six resource
+adapters.
 
-The next work is the exact scalar Sqrt physical/numerical contract. That study
-is not accepted or implemented by these results. Preserve the original algorithms,
-all branches and the complete root/provider request. The
-[research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
-defines ownership and continuation; the
-[handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) identifies current
-evidence and the exact publication binding. Recovery uses one standalone current
+Investigate the general object-cloning/platform-storage contract next. The
+established shared-algorithm/JS-platform split permits exact JS implementations
+for CoreCLR-specific internals; porting native pointer, MethodTable or GC machinery
+is not a prerequisite. Preserve shared collection/LINQ algorithms, dependencies
+and the complete request. This diagnostic grants no arbitrary pointer-storage
+permission or high-level HashSet replacement. The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
+and [handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) record current
+ownership, evidence and continuation. Recovery uses one standalone current
 package, without historical raw archives or an old ZIP chain.
 
 ## Read the plan

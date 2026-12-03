@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C05 version 0.2.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`, target profile
+Implement JS-C05 version 0.2.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`, target profile
 B02/B03/B05/B34 and runtime numeric/equality rules. This shard owns Math/MathF,
 portable Complex and vector/matrix/quaternion algorithms plus their declared
 generic-math members. JS-NUMERICS owns primitive arithmetic, widths, conversion
@@ -188,3 +188,26 @@ managed algorithms. General arithmetic, conversions, Half/Int128 behavior and
 checked floating-to-integral conversion keep their independent boundaries.
 Continue common mechanisms without translating high-level Vector/Math methods
 individually or increasing the retained source-generation count.
+
+## Profile37 exact Double Sqrt platform contract
+
+Select only original CoreLib System.Math.Sqrt 06000596 on owner 0200006b,
+Double -> Double, signature 00010d0d, MethodFlags 0096, ImplFlags 1000 and RVA 0.
+Producer and Verifier independently prove the exact physical declaration and
+actual parameter/attribute metadata. Keep public ManagedIl/InternalCall and null
+Body; `scalar.sqrt-f64` version 1 / ABI 0.3 earns Runtime calls, never managed-body
+credit. Do not turn Math into an opaque owner or match an ordinary name lookalike.
+
+The declared ES2025-or-newer binary64 contract requires correctly rounded finite
+positive roots, signed-zero and positive-infinity preservation, and numeric NaN
+for negative nonzero or NaN input. Decode a RawFloat input once and perform the
+operation once. A computed NaN gains no payload authority; its raw-bit observation
+retains FLOAT_NUMERIC_NAN_BITS_PROFILE. The separate original raw input remains
+observable. No MathF/Single, wider Math family, FMA, hardware or payload claim follows.
+
+The 20-case/280-integer scalar gate passes both outputs with 8 generated, 7 invoked
+methods, 8 contexts and 20 Runtime Sqrt calls. The ordinary name lookalike invokes
+its own managed Sqrt twice and the scalar role zero times. MathF.Sqrt 06000618 still
+stops at Producer's InternalCall boundary. Preserve all original prime/collection
+callers and their complete branches; bounded Sqrt evidence does not authorize a
+high-level prime replacement or product implementation.

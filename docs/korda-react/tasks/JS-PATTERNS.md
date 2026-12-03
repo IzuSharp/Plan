@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C02/05 0.2.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
+Implement JS-C03 0.3.0 and JS-C02/05 0.2.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
 `compiler-frontend.md`, `compiler-ir.md`, `language-coverage.md` F09/F10 and
 `runtime-semantics.md`. Preserve the bound pattern tests, conversions, member
 selections, variable scopes and legal evaluation order. C# patterns are not

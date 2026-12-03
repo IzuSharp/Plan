@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`; JS-C08 v0.2.0 in
+Design revision: `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`; JS-C08 v0.2.0 in
 `docs/korda-react/react-props.md`; consumes JS-C06/C07 and JS-C03 intrinsic seams.
 
 

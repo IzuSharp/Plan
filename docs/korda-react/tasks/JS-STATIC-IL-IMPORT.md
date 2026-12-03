@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`.
+Implement the proposed 0.4.0 declaration contracts from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -777,3 +777,25 @@ Retain exact AddByteOffset UIntPtr 0600826c / IntPtr 06008281 metadata, native
 signatures and method-formal flags 32. The Tiny : Byte ldind.u1 observation at
 IL 191 remains one actual nominal-enum case, not all-underlying-type execution
 or an ordinary enum byte codec.
+
+## Profile37 original scalar metadata and complete caller bodies
+
+Classify exact original CoreLib Math.Sqrt 06000596 as the declared scalar.sqrt-f64
+platform member only after independent physical owner, signature, parameter,
+attribute and execution-header proof. Preserve MethodFlags 0096, ImplFlags 1000,
+RVA 0, public ManagedIl/InternalCall and null Body. A platform mapping gives no
+managed-body credit and does not admit MathF or a same-name ordinary definition.
+
+Import complete original CoreLib/source getter/GetPrime/IsPrime bodies, including
+negative exceptions, table/search loops, modulo 101 exclusion and strict Int32
+termination. Preserve original Sqrt consuming origins, dependencies, argument
+order and the original Span methods. The six-root, 58-case gate passes all 342
+integer observations and four exceptions per output, with every original root
+instruction represented in used C03 origins. No copied algorithm or branch pruning
+is permitted. C03 stays 0.3 and its 16 declaration sources remain unchanged.
+
+The next whole-request refusal is System.Object* _ptr in ObjectHandleOnStack.
+Record its exact UNKNOWN/PROFILE_REFUSED classification. First decide the general
+object-cloning/platform-storage contract: CoreCLR-specific internals may use exact
+JS platform implementations, while shared collection/LINQ bodies stay original.
+Do not equate advancing this frontier with arbitrary pointer-value admission.
