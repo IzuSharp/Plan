@@ -1,4 +1,13 @@
 # Task-06 parallel signature work
+## MariaDB SQL/JSON NULL and ERROR outcomes
+
+The MariaDB 11.8 profile declares `document.null-on-empty`, `document.error-on-empty`, `document.null-on-error` and `document.error-on-error` as dialect emulations for grouped scalar and document paths. The renderer looks up the selected rule and phase at each explicit outcome. Its fixtures replace each rule on the scalar, document, integer, bounded text and wrapped-document paths, then check the operation-specific rejection. [Product candidate](https://github.com/IzuSharp/Korda/commit/9b9e1c83fab15274bdf8bb85a16fe399f9a70bfb).
+
+The exact installed package `c66852776ff1a730b621f4cb88b564fb6ae82476d3f1947f8eac7c1c9a67630d` produced the same 6,044 values and 382 expected errors on PostgreSQL, SQLite and MariaDB. The separate MySQL result still had 112 differences on the two document receivers. Its general cells retain their previous state in this candidate.
+
+The installed 11.8.10 driver matched PostgreSQL 18.7 on all 6,426 outcomes across 34 input documents, 189 compiled calls, 1,512 templates and 189 ordinary calls. The declaration audit covered 306 results per scalar outcome and 612 per document outcome across the ordinary and wrapped receivers. ERROR ON EMPTY produced 87 scalar errors and 174 document errors. ERROR ON ERROR produced 80 and 41, respectively. Both NULL policies returned matched results for every input. The corpus includes JSON booleans, strings with the corresponding text, decimal scale, negative zero, scientific notation and integers with 23 digits. [Four-engine executable and per-declaration audit](https://github.com/IzuSharp/Plan/pull/535).
+
+The candidate resolves all 11,121 published language signatures against the pinned 15,326 Java declarations. It still has 19 required source declarations across all profiles. The remaining general cells comprise three MariaDB entries for the two staged defaults and RETURNING, seven MySQL entries and one SQLite RETURNING entry. PostgreSQL has zero.
 
 ## Constructed SQL/JSON scalar character and binary results
 

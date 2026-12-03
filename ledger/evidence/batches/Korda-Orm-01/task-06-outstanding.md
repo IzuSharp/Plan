@@ -2,6 +2,8 @@
 
 ## Current source coverage
 
+Four general MariaDB NULL and ERROR policy cells now have an independently packaged candidate. Its exact 11.8.10 driver matched the PostgreSQL reference for all 6,426 inputs. The profile inventory for that candidate has 11 unresolved general cells across the four providers. The source ledger remains at 11,813 of 11,832. [MariaDB outcome routes and error counts](precompile-binding-work.md#mariadb-sqljson-null-and-error-outcomes).
+
 The enlarged four-engine policy run found 322 MySQL differences across 6,426 outcomes on candidate fb15b301. PostgreSQL, SQLite and MariaDB matched every reference outcome. All eight pinned NULL/ERROR declarations still have a MySQL difference on that archive. [Exact input values and per-source counts](precompile-binding-work.md#selected-booleans-and-exact-numbers-in-the-four-engine-policy-corpus).
 
 The installed package now executes all 189 SQL/JSON calls on all four engines, including the captured member/index selector. Four additional queries verify filtered physical JSON columns. [Stored text selectors from named tables](precompile-binding-work.md#sqljson-selectors-stored-in-physical-table-rows) have additional MySQL and MariaDB prepared-statement and packet-limit evidence. The general source and profile gates remain open. [Captured and physical-column receipts](precompile-binding-work.md#captured-member-and-array-paths-and-filters-on-physical-json-columns) The [per-declaration audit](precompile-binding-work.md#evidence-for-individual-pinned-declarations) identifies each of the twelve SQL/JSON sources, its physical outcomes and its remaining provider gates.
