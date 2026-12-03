@@ -1,5 +1,11 @@
 # Task-06 parallel signature work
 
+## Constructed SQL/JSON scalar character and binary results
+
+The installed four-provider Korda.Orm package for `2d456a60eec85343f4c2cdfbecd57591ede15d7a` had SHA256 `f0e4d19dffb6153dff83baa90178f03b7cac79a10a30da3202192561c0ac5951`. Its Native AOT consumer compiled 20 queries to 140 templates and executed 20 explicit Off controls. PostgreSQL 18.7 with UTF-8, MySQL 8.4.11 and MariaDB 11.8.10 each agreed on 100 ordinary and compiled cases. These use a typed captured scalar in a constructed object or array, a fixed member or index, and a bounded character or UTF-8 binary result. The comparisons include Boolean text, SQL NULL, supplementary characters, character-count truncation, trailing spaces and JSON_QUERY wrappers. SQLite 3.45.3 on this earlier package returned its recorded target or evaluation refusal at all 100 cases, including on changed-profile replay. [Product and regression fixtures](https://github.com/IzuSharp/Korda/commit/2d456a60eec85343f4c2cdfbecd57591ede15d7a)
+
+A separate test on a document parameter found a remaining JSON_VALUE text difference. PostgreSQL returns `t` for the JSON Boolean `true` and `true` for the JSON string `"true"`. Both MySQL-family engines returned `true` for both inputs. PostgreSQL rendered `1.2300e-5` as `0.000012300`; MySQL returned `0.0000123` and MariaDB returned `1.2300e-5`. The two general MySQL-family profile matrices and twelve original E13 source declarations still require verification. [Original source acceptance criteria](https://github.com/IzuSharp/Korda/commit/2112ad00ac71cb960c9edc2e2a530fc679b78f29)
+
 ## Captured member and array paths, and filters on physical JSON columns
 
 The installed four-provider Korda.Orm archive for commit `e4bf89dd1e68842907ea4ca8059c2d31d48aa475` has SHA256 `bd395ebeed76a186bc51816c46d6e41755e8d66e39994bef1a00d4ba9e2abc02`. It compiled all 189 source calls to 1,512 templates and retained the 189 explicitly Off calls. The nine path forms include a captured ASCII member and array-index path. The fixture checks the document, path and session getters and compares every result or exception with the PostgreSQL 18.7 reference. [Source, profile checks and runner](https://github.com/IzuSharp/Korda/tree/e4bf89dd1e68842907ea4ca8059c2d31d48aa475/tests/Orm/Precompile/Corpus)
