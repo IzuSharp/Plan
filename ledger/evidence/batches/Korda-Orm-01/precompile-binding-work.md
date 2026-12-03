@@ -1,5 +1,13 @@
 # Task-06 parallel signature work
 
+## SQLite floating results from numeric path methods
+
+On the [product candidate](https://github.com/IzuSharp/Korda/commit/1144bb9315de42c2e9a9fda930cf907446625499), JSON_VALUE and JSON_QUERY accept nullable Float32 and Float64 when the path ends in size(), abs(), floor(), ceiling(), integer() or bigint(). Each successful method returns a number. A string such as `"NaN"` passed to abs() follows ON ERROR. Raw JSON_VALUE string projections retain the separate floating-domain validator. The previous installed package reproduced the missing numeric path support in SDK Require.
+
+PostgreSQL 18.7 supplied 1,064 independent binary results for 28 receiver, result-width and path combinations over 38 documents. Inputs cover long decimal halfway cases, range errors, strict nested operations, arrays with multiple matches and numeric-looking or nonnumeric strings. Korda.Orm archive SHA256 `f20df35c8d06fbb80dc5ec94a77b129e1d3dcc3cf7084a6209e7e9cb2087e13d` from [dd69a86d](https://github.com/IzuSharp/Korda/commit/dd69a86d73a075c7eb456cda14990db9b5eecaa4) compiled 28 sites into 28 templates with 28 Off controls. The Linux x64 SQLite 3.45.3 Native AOT executable matched all 1,064 reference results in both matching-profile dispatch and changed-profile replay.
+
+The registered Documents fixture passed with SQLite 3.45.3 and PostgreSQL 18.7 with XML support. The ordinary SDK Require and Auto fixture and the installed native consumer also exercise the two new floating projections, including a Float32 halfway value and a negative decimal below zero. The package adds 32 receiver-specific availability rows. General profile and pinned declaration totals retain their preceding counts.
+
 ## Captured member and array paths, and filters on physical JSON columns
 
 The installed four-provider Korda.Orm archive for commit `e4bf89dd1e68842907ea4ca8059c2d31d48aa475` has SHA256 `bd395ebeed76a186bc51816c46d6e41755e8d66e39994bef1a00d4ba9e2abc02`. It compiled all 189 source calls to 1,512 templates and retained the 189 explicitly Off calls. The nine path forms include a captured ASCII member and array-index path. The fixture checks the document, path and session getters and compares every result or exception with the PostgreSQL 18.7 reference. [Source, profile checks and runner](https://github.com/IzuSharp/Korda/tree/e4bf89dd1e68842907ea4ca8059c2d31d48aa475/tests/Orm/Precompile/Corpus)
