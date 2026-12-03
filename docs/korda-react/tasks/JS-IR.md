@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.3.0 candidate from Korda-Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
+Implement JS-C03 v0.3.0 candidate from Korda-Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -821,3 +821,20 @@ edge digest is retained because no replacement body exists; reject its missing
 physical body before digest admission. Equivalent enum spelling must not be
 mistaken for an extra semantic mutation. Mixed slot/executable-base upgrades are
 source-reviewed; the finite 9/65 gate is not a complete new base-body execution suite.
+
+## Profile40 independent physical storage and SSA proof
+
+Keep public C03 0.3 and all sixteen declarations unchanged. Independently reconstruct
+the original five-instruction allocation/constructor pattern, execution header,
+InitLocals, element layout, exact product, actual SSA capture and original count.
+The existing frame-storage-reference intrinsic retains Value/Type/Boolean operands;
+own allocation effects are Allocate | Throw, and the captured-size read contributes
+Read. Require exact transitive Read | Allocate | Throw and the original managed
+ref-constructor MethodBody/dependency. No slot, physical-body-present or pointer
+constructor flag grants executable-body credit.
+
+Preserve the six single-cause rules for InitLocals, wrong same-native-type capture,
+same-width element substitution, changed count, duplicated allocating store and
+omitted ref-constructor dependency. Reconstruct complete canonical transport and
+applicable body digests without disguising invalid C03 as a target test. The six
+actual controls stop at Verifier, with zero Consumer or target execution.

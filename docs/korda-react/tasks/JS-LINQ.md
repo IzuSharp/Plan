@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
+Implement Design **0.4.0 candidate contracts**, publication pin `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -498,3 +498,26 @@ runs follow and no combined publication is accepted. The historical partitioned
 baseline remains 1,078 eligible source/generated MethodDefs plus six adapters.
 Research common frame storage and original Span construction/formatting callbacks
 without changing roots, replacing high-level algorithms or pruning exceptional paths.
+
+## Profile40 unchanged full request and original comparer frontier
+
+Retain the same ordered 1,084 BodyRoots, 184 PEs and five provider families. Only
+Scope, MechanismRevision and RuntimeSource change against original authority and
+the prior Profile39 request. All 1,283 frozen pins remain unchanged. One Producer
+attempt exits 2 after 27.603 seconds with UNKNOWN / PROFILE_REFUSED: struct fields
+require ordinary typed value/reference storage Void* _ptr.
+
+The physical chain is TryGetLast 0600026c → GetComparer 06000287 → Comparer<T>
+get_Default 0600a2b5 → .cctor 0600a2ba → Create 0600a2b4 → ComparerHelpers
+CreateDefaultComparer 0600a2c1 IL58 → System.RuntimeTypeHandle
+CreateInstanceForAnotherGenericParameter 06000658 IL19 → System.Runtime.CompilerServices
+QCallTypeHandle..ctor(ref RuntimeType) 060082e2. Preserve exact owners and original
+ref-like _ptr void* / _handle native-int fields; arbitrary pointer storage remains
+refused. No final constructor instruction offset is asserted.
+
+The old FormatHelper localloc boundary is no longer first, but this grants no
+complete formatter import/execution, failed-body credit or accepted combined
+publication. Verifier/Consumer/CLR/target counts are zero. Historical partitioned
+1,078 eligible original/source-generated methods plus six adapters remain separate;
+there is no new whole-source generated count. Another full attempt requires a
+material common mechanism change and its finite gate with all roots/providers fixed.

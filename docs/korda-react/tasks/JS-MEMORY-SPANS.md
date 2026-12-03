@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`.
+Implement the proposed 0.4.0 declaration contracts from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -661,3 +661,20 @@ formation/access/layout refusals and complete following state, without CLR execu
 Preserve existing owned byte-offset and certified-vector storage behavior,
 including live replacement, complete-width checks and all-cell write preflight
 before any permitted mutation of ordinary writable storage.
+
+## Profile40 finite scalar frame storage and original Span construction
+
+Prove the closed scalar width and exact positive byte-size/count product against
+original physical IL. Consume the existing frame-storage-reference intrinsic and
+invoke original Span(ref T,int) or ReadOnlySpan(ref T,int); preserve original count,
+extent, slice behavior, readonly permissions and actual allocating-frame lifetime.
+The original pointer constructors have no imported/generated body or call credit.
+This does not admit dynamic allocation size, arbitrary pointer storage or an
+aggregate codec beyond the already admitted scalar/storage domains.
+
+Fourteen positive cases / 64 values per output retain 22 physical sites and 23
+dynamic allocations / 146 bytes. Original ref constructors execute 25 and three
+times, including ordinary slicing; these are not allocation counts. Separate
+unknown and partial-byte guards preserve initialization masks and reject before
+observation. Limits are 16 MiB per region, 64 MiB shared live bytes and 65,536 active
+regions, stated as profile budgets rather than CLR exception equivalence.

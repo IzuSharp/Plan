@@ -6,13 +6,20 @@ The graph is the authority for task identities/dependencies; the pinned Design
 is the authority for technical decisions.
 
 Design baseline:
-[IzuSharp/Korda-Design at b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react),
+[IzuSharp/Korda-Design at becba34ecf8c7d369d65f2c0dcfabca9a819fc22](https://github.com/IzuSharp/Korda-Design/tree/becba34ecf8c7d369d65f2c0dcfabca9a819fc22/docs/korda-react),
 JS-C01–JS-C15 declaration candidate version 0.4.0; C07/C10 wire schemas 0.3 and
 C03 wire schema 0.3 retain their independent versions. Current operating-system
 scope is Linux only; other OS ports are not pending acceptance requirements.
 Do not substitute moving main or infer a product pass from these documents.
 Earlier profile-specific packet evidence keeps its recorded schema version;
 current implementation obligations consume this C03 0.3 Design binding.
+
+The current bounded checkpoint is accepted Profile40 frame storage, as recorded
+in the maintained Plan 3.60 handoff. Source002/deployed002 reuse actual build001;
+the intervening change is runner-only, with zero additional compiler executions.
+The 14/64 positive oracle, four unknown-byte guards, six canonical controls and
+failed full 1,084-root request are separate evidence domains. Their publication
+does not authorize product implementation or accept a future comparer mechanism.
 
 The accepted route is the pinned Design's `platform-bcl-feasibility-round4.md`:
 official shared algorithms, JS platform implementations, a general Runtime and

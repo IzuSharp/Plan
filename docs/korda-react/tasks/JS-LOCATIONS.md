@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -455,3 +455,19 @@ two physical copy paths, mutable and readonly cases, and pre-throw visible write
 Complete snapshots stay clean. Common localloc/Span storage remains next research,
 with explicit size, initialization, typed access, lifetime, nonescape and unwind
 obligations; existing borrow authority does not admit raw stack bytes by itself.
+
+## Profile40 frame-owned unknown bytes and nonescape
+
+Use private Byte-source storage and per-byte initialization masks for the actual
+allocating frame. InitLocals false stays unknown despite zeroed host buffers;
+complete byte writes initialize their own cells without reading unknown data.
+Retain existing typed codecs, complete-width preflight, readonly aliases, bounds,
+active lifetime and FrameStorage borrow origin. A view or ref-constructor projection
+must not turn a frame reference into a heap or method-return escape.
+
+Positive source supplies 22 sites / 23 dynamic allocations per output, with all
+regions released. Four separate unknown-byte invocations stop before completed
+observation and retain full frameStorage state plus pinned frame/EH predicates.
+Those guards have no CLR result or successful-read credit. The additional invalid-
+escape fixture proposal remains uncompiled/unexecuted at accepted40; source proof
+and the actual four guards do not establish that proposed test's execution.

@@ -1,6 +1,6 @@
 # Korda-React-01 research and delivery plan
 
-Revision **3.59**, 2026-12-02 (America/Los_Angeles).
+Revision **3.60**, 2026-12-02 (America/Los_Angeles).
 
 ## Authority and current binding
 
@@ -11,170 +11,143 @@ implementation, main-branch merges, deployment and mobile research remain outsid
 scope. All 75 tasks stay planned_candidate and implementation_authorized stays
 false. Task IDs, statuses, write scopes and dependencies are unchanged: 74 start
 edges, 438 acceptance edges, 506 distinct combined edges and maximum prerequisite
-depth 20 nodes / 19 edges.
+depth 20 nodes / 19 edges. Linux remains the only operating-system scope.
 
-All task packets, the graph and execution protocol now bind published Profile39
-Design [`b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react),
-tree `f46c472998c5877ddc9fecba4061134682efbb46`. Its exact-head
-[Documentation CI run 47039036102](https://github.com/IzuSharp/Korda-Design/actions/runs/47039036102)
-succeeded. Accepted39 preserves the exact tested source002/deployed002: 155
-implementation/tool files, sixteen unchanged C03 0.3 declaration sources and 26
-evidence pins. Creating the freeze and acceptance index performs no compiler or
-target execution. Both documentation PRs remain open and unmerged.
+All task packets, the graph and execution protocol bind published Profile40
+Design [`becba34ecf8c7d369d65f2c0dcfabca9a819fc22`](https://github.com/IzuSharp/Korda-Design/tree/becba34ecf8c7d369d65f2c0dcfabca9a819fc22/docs/korda-react),
+root tree `0c05a265c346124be5840bf7ae8f6a8207b34db3`, docs subtree
+`66b4aa3dfa1f1bb3b87f4d201f58b6205fd103bd`. Its exact-head
+[Documentation CI run 47044283718](https://github.com/IzuSharp/Korda-Design/actions/runs/47044283718)
+succeeded. Accepted40 preserves tested source002/deployed002: 157 implementation/
+tool files, sixteen unchanged C03 0.3 declaration sources and 41 evidence pins.
+The freeze and acceptance index execute no compiler or target. Both documentation
+PRs remain open and unmerged; declaration candidates remain version 0.4.0.
 
-## Current shared contract
+## Current shared contract and build lineage
 
-Profile39 is 39-constrained-object-slot. Public C03 remains **0.3**, all sixteen
-shared declaration sources and the complete Runtime template remain byte-identical
-to accepted38. Prior clone, readonly-RVA, scalar Sqrt, RawFloat, native64 and vector
-contracts continue with their original evidence scope.
+Profile 40-frame-storage proves a finite original five-instruction sequence:
+constant byte size, conv.u, localloc, constant element count and the original
+Span/ReadOnlySpan pointer constructor. Producer and independent Verifier each
+check the physical IL, method execution header, actual InitLocals, closed scalar
+width, exact size/count product, single entry and EH boundaries. The existing
+frame-storage-reference intrinsic consumes the actual nativeUInt SSA capture;
+the pointer construction projects through the original managed ref-T constructor.
+No original pointer-constructor body receives import, generation or call credit.
 
-- Admit only the original adjacent constrained callvirt to exact CoreLib Object
-  TypeDef 0200006d / ToString MethodDef 06000636, signature 20000e and original
-  public virtual managed execution header. Source names do not confer identity.
-- Independently prove physical slot ancestry and actual MethodImpl declarations.
-  The receiver must be a concrete, fully closed, nonprimitive, nonenum, nonnullable
-  value with admitted complete representation. Select one unique own nonabstract,
-  instance virtual nongeneric managed override with String result and no explicit
-  parameters. Ordinary and ref structs share this physical rule. Inherited
-  fallback, unrelated shadows, open allows-ref-struct and opaque/RVA values gain
-  no new permission.
-- Keep DispatchKind.Constrained, the exact ManagedRef receiver, original call
-  origin and once-only evaluation. The declared Object slot needs Signature at
-  this own call; the selected implementation requires its real MethodBody,
-  physical dispatch row, layout, dependencies and borrow summary. A slot-only
-  Body null is not platform service or managed generation credit. Executable
-  roots, direct calls or reference facets must upgrade or retain the original
-  body; a later metadata demand cannot downgrade it.
-- Preserve conservative global physical dispatch/body closure. Concrete borrow
-  substitution selects the proved own target and its actual readonly metadata,
-  writes, ref-field permissions and escapes. Original IL supplies defensive
-  copies. Ref fields retain referent identity even when ordinary struct fields
-  are copied; readonly this does not itself remove writable-ref permission.
-  No boxing, extra copy or new Runtime/frame authority is introduced.
-- Retain strict target-owner initialization at the original caller/IL offset,
-  conservative effects, mutations before throws and common frame/EH cleanup.
-  Original managed formatting and collection algorithms remain complete.
+Allocation's own effects are Allocate | Throw. Reading the captured size adds
+Read, making the exact complete C03 effect Read | Allocate | Throw. The actual
+count and original constructor body/dependencies remain visible. The shared
+Runtime uses private byte storage with per-byte initialization masks and releases
+it through the true owner frame's finally path. Unknown data, complete-width
+writes, active lifetime, bounds, readonly permissions and nonescape are preserved;
+the existing byte codecs, scalar representation restrictions and borrow semantics
+are not widened. Null tracking leaves old nonallocating calls unchanged.
 
-Closed generic owners satisfy the bounded admission predicate but have no new
-directly executed generic corpus. Mixed slot-only/executable-base upgrade is
-source-reviewed, not a complete new base-body/GetType execution gate. Detailed
-rationale and contract boundaries belong in Design §35 and public-contracts §13.
+Explicit budgets are 16 MiB per region, 64 MiB shared live bytes and 65,536 active
+regions. Their profile errors are not CLR exception equivalence. This rule does
+not admit arbitrary pointer arithmetic, pointer fields, dynamic size/count,
+unbounded aggregates or escaping frame references.
 
-## Actual finite results
+Actual build001 passes in 20.989 seconds with zero warnings/errors. Before the
+first target, a runner-only correction adds required frameStorage observations
+and cleanup predicates. Source002/deployed002 reuse all actual build001 binary
+pins with additionalCompiler = 0. There is no build002. Independent source and
+runner-lineage reviews verify this distinction without building or running targets.
 
-The original ordinary cross-DLL fixture and CLR oracle retain their prewritten
-nine-case/65-Int32 matrix. Per ordinary or compact JavaScript output, all **37
-managed MethodDefs are generated and invoked**, with **37 closed contexts**.
-Both outputs match every observation, including values, shared ref referents,
-string contents, dispatch counters, strict cctor count, catches and finally counts.
-The physical fixture has eight original constrained sites, zero box instructions
-and two ldobj/stloc/ldloca defensive-copy paths. Mutable in copies isolate ordinary
-fields while sharing writable ref-field referents. Throwing overrides preserve
-prior mutations and run finally; later roots retain clean execution state.
+## Finite positive, guarded and malformed domains
 
-The declared base Object.ToString has null C03 Body, no Runtime implementation,
-no generated body and zero calls. Its original PE still contains IL; a physical
-ledger's body-present field does not count as import or generation. Final ordinary
-and compact Runtime snapshots match, with no active managed/EH state or host
-operation. The runner records complete vectors and EH event counts, not per-event
-payloads or branch coverage. Ordinary fixture roles add no official-source count.
+| Retained domain | Actual execution and result |
+| --- | --- |
+| Positive fixture | Each ordinary/compact output matches all 14 cases / 64 Int32 observations against the original CLR oracle; 33 generated physical managed definitions, 30 invoked, 55 closed contexts |
+| Unknown-byte boundary | Four fresh-Runtime invocations: two source cases × two outputs, exact FRAME_STORAGE_UNINITIALIZED_READ before observation, zero CLR runs |
+| Malformed canonical controls | Six first-attempt Canonicalize and six Verifier processes; all six exact rules reject; zero Consumer/targets |
+| Complete-root request | One Producer-only failed attempt; zero Verifier/Consumer/CLR/targets and no accepted combined publication |
 
-Independent core/positive review checks 1,041 distinct pins and accepted38 versus
-source002/deployed002/live sources, exact physical/C03/publication/invocation joins,
-all eight original sites and every observation. It starts no additional compiler,
-Verifier or target. The earlier successful build001 is not this accepted deployment:
-pre-execution source review stabilized the own-slot Signature dependency in
-source002 before the first positive Producer or target attempt.
+Twenty-two physical positive sites produce 23 dynamic allocations and 146 bytes
+per output. All are released; final active regions/live bytes are zero. Three
+generated ThrowHelper bodies remain uninvoked. Original Span and ReadOnlySpan
+managed ref constructors execute, while both pointer constructors have no body or
+call credit. The supplementary source-derived byteWrites total is 173. The prior
+textual sum 193 was corrected as arithmetic before reading the target result;
+neither value was an original frozen matrix criterion.
 
-## Controls and retained coordinator stops
-
-N0 is a separate legal source whose concrete value has no own override. One CSC
-compile, request construction and Producer execution retain
-DISPATCH / CONSTRAINED_OBJECT_TOSTRING_OWN_OVERRIDE. The original coordinator
-incorrectly searched stderr for the structured code; file-only review confirms
-the exact producer-failure.json and original callvirt site. Original receipts
-remain unchanged and no execution is repeated. No canonical is produced, and
-N0 has zero CLR, Verifier, Consumer and target runs. Its planned Verifier refusal
-is not an executed negative result.
+Unknown-byte guards retain complete frameStorage objects, exact call maps and
+the runner's clean-state predicates. Raw frame/EH arrays are not retained there;
+do not upgrade those predicates into a claim of full snapshot equality. Every
+guard has zero completed observations, releases its own region and leaves no live
+frame storage. No CLR comparison is claimed for this guarded unknown-data domain.
 
 | Single-cause canonical control | Actual independent Verifier rule |
 | --- | --- |
-| Wrong concrete receiver | CONSTRAINED_MANAGED_RECEIVER |
-| Omitted own dispatch row | DISPATCH_REQUIRED_SLOT_COUNT |
-| Omitted own original body | DISPATCH_REQUIRED_ORIGINAL_BODY |
-| Invented readonly metadata | PHYSICAL_METHOD_EXECUTION_HEADER |
-| Duplicated receiver evaluation | CALL_EVALUATION_ORDER |
-| Omitted strict target cctor dependency | MISSING_DEPENDENCY |
+| Invented InitLocals | FRAME_STORAGE_ACTUAL_INIT_LOCALS |
+| Same-native-type earlier size capture | VALUE_CAPTURE_READ_AND_COPY |
+| Wrong same-width element type | FRAME_STORAGE_ORIGINAL_ELEMENT_TYPE |
+| Changed original count | VALUE_CONSTANT_LINEAGE |
+| Repeated allocating store under a fresh statement ID | VALUE_STATEMENT_ORDER_AND_OWNER |
+| Omitted original managed ref-constructor MethodBody dependency | MISSING_DEPENDENCY |
 
-The first three controls completed; the fourth canonicalizer completed before a
-coordinator-only enum-string-order check stopped. Its canonical bytes are reused
-for the remaining Verifier, followed by the final two controls. No completed tool
-is rerun. Combined actual totals are six Canonicalize and six Verifier processes,
-zero Consumer and zero targets. Expectations, original PEs and source stay fixed.
+Independent file-only reviews reparse original PE/header/IL and join complete
+physical/C03/proof/publication/invocation evidence. The positive review verifies
+1,210 pins, unknown review 760, controls review 772 and whole-request review 1,289.
+Counts belong to separate audits and are not summed into unique global evidence.
+The controls review independently reconstructs full canonical transport and the
+five changed body hashes; the sixth preserves its original body and removes only
+the outgoing constructor dependency. No audit reruns a compiler or target.
 
-A separate file-only audit reconstructs complete canonical transport and applicable
-hashes and checks all six exact rejections. The deliberately absent body has no
-new digest: its original MethodBody edge hash remains and physical original-body
-closure rejects before digest validation. The equivalent flag spelling does not
-change the invented readonly semantic fact. This audit is separate from the
-independent agent's static/positive review and runs no canonicalizer or target.
+## Actual complete-root frontier
 
-## Real complete-root frontier
+The same ordered 1,084 BodyRoots, 184 PEs and five provider families are preserved
+against both the original authority and previous Profile39 request. Only Scope,
+MechanismRevision and RuntimeSource change. All 1,283 frozen input pins remain
+unchanged. One Producer attempt exits 2 after 27.603 seconds with
+UNKNOWN / PROFILE_REFUSED and the diagnostic
+`struct fields require ordinary typed value/reference storage Void* _ptr`.
 
-One Producer attempt retains the same ordered **1,084 BodyRoots, 184 PEs and five
-provider families**, with **903 frozen pins**. Against both the original authority
-and Profile38 request, only Scope, MechanismRevision and RuntimeSource change.
-After **29.334 seconds**, Producer exits 2 at **UNKNOWN / PROFILE_REFUSED**,
-original **String.FormatHelper 0600094d, IL17 localloc**. The actual chain remains:
+The exact physical chain is LINQ TryGetLast 0600026c → GetComparer 06000287 →
+Comparer<T>.get_Default 0600a2b5 → .cctor 0600a2ba → Create 0600a2b4 →
+ComparerHelpers.CreateDefaultComparer 0600a2c1 IL58 →
+System.RuntimeTypeHandle.CreateInstanceForAnotherGenericParameter 06000658 IL19 →
+System.Runtime.CompilerServices.QCallTypeHandle..ctor(ref RuntimeType) 060082e2.
+QCallTypeHandle is ref-like and has physical _ptr void* and _handle native-int
+fields. The last failure does not claim an instruction offset in its constructor.
 
-`ICollectionToArray 0600012b → ICollection<IGrouping>.CopyTo 0600018a →
-ThrowIfNegative<Int32> 06000bf1 → ThrowNegative<T> 06000be8 →
-SR.Format 06002040 → String.Format 06000944 → String.FormatHelper 0600094d`.
-
-The old constrained precheck passes and actual instruction inference reaches
-localloc. IL17 occurs before the IL73 constrained / IL79 callvirt sequence; this
-is compiler-stage progress, not target execution through the later call. The
-attempt has zero Verifier, Consumer, CLR and JavaScript runs, no imported failed
-body and no accepted combined publication. A separate file-only review verifies
-all 903 input pins, the ordered root/provider equality and the exact failure/log/
-output joins without rerunning anything.
-
-The historical profile23/campaign014 partitioned union remains 1,078 eligible
-original/source-generated LINQ MethodDefs plus six separately classified resource
-adapters. No new Profile39 whole-source generated count follows from this attempt.
+The earlier String.FormatHelper localloc boundary is no longer the first failure.
+This is compiler-stage progress; complete FormatHelper import and execution are
+not established. There is no failed-body import credit, accepted combined
+publication or downstream execution. The historical profile23/campaign014
+partitioned union stays 1,078 eligible original/source-generated LINQ MethodDefs
+plus six separately classified adapters, with no new whole-source generated count.
 
 ## Next work and ownership
 
-At this checkpoint frame-storage work is read-only research with zero execution
-or acceptance. Study common frame-owned stack storage and original Span constructor
-semantics: size, initialization, typed bounds, receiver lifetime, nonescape and
-unwind cleanup. Keep original Span-to-string construction, formatting callbacks,
-algorithms and exceptional branches in the dependency closure. Preserve the entire
-request. A new whole attempt follows only a material shared mechanism change and
-its finite gate; do not replace a high-level formatter or prune a failure path.
+Investigate the real closed comparer factory, RuntimeTypeHandle and QCallTypeHandle
+boundary from original metadata and IL. Preserve all roots/providers and original
+algorithms and exceptional branches. A high-level comparer replacement or arbitrary
+pointer carrier is not an accepted substitute. New mechanisms and the unexecuted
+invalid-escape fixture proposal remain outside accepted40. Another full request
+attempt requires a material common mechanism change and its finite gate first.
 
-JS-TYPE-DISPATCH owns exact own-slot resolution and conservative physical closure.
-JS-LOCATIONS owns selected-target readonly/borrow/copy permissions. JS-STATIC-IL-IMPORT
-owns original prefix/evaluation/origin and monotone body-demand import; JS-IR owns
-independent physical reconstruction and exact public body/dependency sets.
-JS-EXCEPTIONS owns strict initialization and clean exceptional continuation.
-JS-BCL/JS-LINQ own original algorithm/provider preservation and separate accounting.
-JS-VALIDATION owns full vectors, physical/proof/publication joins, control/refusal
-domains and exact frozen pins. Next stack-storage obligations also retain the
-existing JS-MEMORY-SPANS boundary; this document grants no product execution.
+JS-STATIC-IL-IMPORT owns the exact original allocation sequence and evaluation;
+JS-IR owns independent physical proof, SSA/effects and constructor dependencies.
+JS-LOCATIONS owns frame origin, permissions, initialization and nonescape;
+JS-MEMORY-SPANS owns scalar extents and original ref-constructor/slice semantics.
+JS-EXCEPTIONS owns owner-frame cleanup and unwind. JS-BCL/JS-LINQ preserve original
+algorithm/provider closure and separate accounting. JS-TYPE-DISPATCH retains exact
+closed identity and conservative body requirements at the next factory boundary.
+JS-VALIDATION owns all full vectors, separate boundary/control domains, build
+lineage, frozen inputs and independent proof/output joins.
 
 ## Validation and recovery
 
-Refresh and verify one current inventory and standalone Korda_Current_Research.zip
-with accepted39 source, original inputs, expectations, proof/output records and
-direct SDK/reader/tool dependencies. An older archive is not accepted39 merely
-because the documents are published. Keep the accepted snapshot immutable and
-separate from next unaccepted research. Removed old archives and ZIP overlays are
-not recovery prerequisites. Record package hashes only after full verification.
+Require one verified current inventory and standalone Korda_Current_Research.zip
+with accepted40 sources, original inputs, observations, proofs and direct SDK/
+reader/tool dependencies. Document publication does not update an older archive
+or establish current package availability. Keep accepted40 immutable and distinct
+from new unaccepted research. Removed old archives and ZIP overlays are not
+recovery prerequisites. Record package hashes only after full verification.
 
-Run the full PR document router against origin/main and HEAD. Branch-wide selection
-includes seven checks and 54 self-tests. Document CI proves document integrity,
-not compiler behavior or product acceptance. Raw source, experiments, binaries,
-logs and receipts stay outside both documentation repositories. The maintained
-[handoff](handoff.md) provides exact current evidence paths and acceptance hashes.
+Run the full PR document router against origin/main and HEAD. Branch-wide
+selection includes seven checks and 54 self-tests. These establish document
+integrity, not compiler or product acceptance. Source, experiments, binaries,
+logs and temporary receipts stay outside both documentation repositories. The
+[handoff](handoff.md) supplies exact evidence paths and acceptance hashes.

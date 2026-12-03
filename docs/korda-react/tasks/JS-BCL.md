@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1214,3 +1214,20 @@ It has no accepted combined publication or downstream execution. Keep the prior
 partitioned 1,078 eligible source/generated methods and six adapters separate.
 Common stack storage, original Span construction and formatting callback closure
 remain next research, preserving complete algorithms and error paths.
+
+## Profile40 common frame storage with original algorithm closure
+
+Keep the one shared Runtime, existing C03 0.3 intrinsic and original managed Span
+ref constructors. Frame storage adds private byte masks, true-owner lifetime and
+explicit budgets while preserving byte codecs, scalar limitations, readonly/borrow
+permissions and original algorithm/exceptional branches. The finite rule replaces
+only the proved pointer-construction projection; both original pointer constructor
+bodies have zero generated/call credit. Original ref-constructor calls are observed
+separately from the 23 dynamic allocations per output.
+
+Accepted40 includes 157 implementation/tool files, sixteen unchanged declarations
+and 41 evidence pins. Actual build001 is reused by runner-only source002/deployed002
+with zero additional compiler executions. The full request now refuses the void*
+_ptr field of ref-like QCallTypeHandle through the original RuntimeTypeHandle factory.
+Study a shared exact closed-type mechanism without substituting the high-level
+comparer, dropping providers or claiming complete formatting/combined BCL execution.

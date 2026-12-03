@@ -1,20 +1,21 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**, maintained Plan **3.59**. **75 planned candidate
+Direction: **Korda-React-01**, maintained Plan **3.60**. **75 planned candidate
 tasks; product implementation is not authorized.** The operating-system scope
 is **Linux only**. Browser, Node, worker and server-rendering capabilities have
 separate declared profiles. Kotlin/JS plus Kotlin Wrappers is the minimum product
 reference; the independent stable C# inventory determines language scope. React
 has one strongly typed declarative Props API.
 
-This revision records accepted bounded Profile39. The graph, all 75 task packets
+This revision records accepted bounded Profile40. The graph, all 75 task packets
 and execution protocol bind published Design
-[`b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react),
-tree `f46c472998c5877ddc9fecba4061134682efbb46`. Its exact-head
-[Documentation CI run 47039036102](https://github.com/IzuSharp/Korda-Design/actions/runs/47039036102)
-succeeded. The Design and Plan PRs remain open and unmerged. JS-C01–JS-C15
-remain declaration candidate 0.4.0, public C03 remains **0.3**, and all sixteen
-shared declaration sources and the Runtime template are unchanged from accepted38.
+[`becba34ecf8c7d369d65f2c0dcfabca9a819fc22`](https://github.com/IzuSharp/Korda-Design/tree/becba34ecf8c7d369d65f2c0dcfabca9a819fc22/docs/korda-react),
+root tree `0c05a265c346124be5840bf7ae8f6a8207b34db3`, docs subtree
+`66b4aa3dfa1f1bb3b87f4d201f58b6205fd103bd`. Its exact-head
+[Documentation CI run 47044283718](https://github.com/IzuSharp/Korda-Design/actions/runs/47044283718)
+succeeded. Both documentation PRs remain open and unmerged. JS-C01–JS-C15 remain
+declaration candidate 0.4.0, public C03 remains **0.3**, and all sixteen shared
+declaration sources remain unchanged. Accepted39 is the immutable historical base.
 
 ## Current research and finite results
 
@@ -22,72 +23,85 @@ Continue official shared BCL algorithms, exact JavaScript platform contracts and
 one retained Producer → independent Verifier → public C03 Consumer/Babel → shared
 Runtime route. Ordinary SDK-reference assemblies use that same compiler.
 
-Profile39 admits the original adjacent constrained Object.ToString call only for
-a concrete closed ordinary or ref-struct receiver with an admitted representation
-and its own exact physical managed override. Producer and Verifier separately
-resolve the original class slot. They retain original evaluation, readonly and
-borrow permissions, original defensive-copy IL and strict target initialization.
-A slot-only Object declaration has null C03 Body; it is not a platform binding
-or a generated method. A later executable demand must still upgrade or retain the
-original body. Global physical body closure remains conservative.
+Profile40 proves the original consecutive constant-size / conv.u / localloc /
+constant-count / pointer-constructor sequence against original PE headers and IL.
+The finite rule preserves actual InitLocals, nativeUInt size capture, scalar width,
+exact byte/count product, single-entry and EH boundaries. It uses the existing
+frame-storage-reference C03 intrinsic and the original managed ref-T constructor.
+Its complete transitive effect is Read | Allocate | Throw; no pointer-constructor
+body is imported or counted as generated execution.
 
-| Actual gate, per ordinary or compact output | Complete result | Generated / invoked / contexts | Base Object.ToString calls |
-| --- | --- | --- | ---: |
-| Ordinary mutable/in/readonly/throw, reference shadow, borrowed mutable/in/readonly/throw | 9 cases; 65 Int32 values | 37 / 37 / 37 | 0 |
+The shared Runtime owns private byte storage and a per-byte initialization mask
+for the actual allocating frame. Unwritten bytes remain unknown even when the
+host buffer is zeroed. Existing typed access, readonly/borrow permissions,
+nonescape and original cleanup remain authoritative. Owner-frame finally releases
+the region, including unwind. Explicit profile budgets are 16 MiB per region,
+64 MiB shared live bytes and 65,536 active regions; these are not CLR exception
+equivalence claims or support for arbitrary pointer operations.
 
-Both outputs match every prewritten integer and the same original CLR oracle.
-Eight original constrained sites, zero box instructions and two original
-defensive-copy paths retain their physical identities. Value and referent
-mutations, string contents, strict cctor count, catches and finally counts agree.
-The recorded final Runtime snapshots match, with no active frame/EH state or host
-operation. The independent core/retained-positive audit verifies 1,041 distinct
-pins without additional compiler or target execution.
+| Actual gate, per ordinary or compact output | Complete result | Generated / invoked / contexts | Frame allocations / bytes |
+| --- | --- | --- | --- |
+| Fixed positive fixture and original CLR oracle | 14 cases; 64 Int32 values | 33 / 30 / 55 | 23 / 146 |
 
-Six canonical single-cause controls reach their exact independent Verifier rules.
-An interrupted fourth-control coordinator check confused equivalent enum-flag
-spelling; its original canonical artifact is reused without rerunning completed
-controls or changing the expectation. Combined actual totals are six Canonicalize
-and six Verifier processes, zero Consumer and zero targets. A separate file-only
-audit reconstructs complete canonical transport and applicable hashes. The omitted
-body retains its old edge digest and is rejected by physical body closure before
-digest validation; no valid replacement-body digest is claimed.
+Both outputs match every original CLR vector. Twenty-two original allocation
+sites produce the dynamic totals above. The three uninvoked generated bodies are
+original ThrowHelper methods, not observed calls. Both original pointer constructors
+have zero generated-body/call credit; original managed Span and ReadOnlySpan ref
+constructors execute. All 23 regions / 146 bytes are released with no active or
+live storage left. The independently source-derived byteWrites total is 173; an
+earlier textual total 193 was an arithmetic error, not a frozen matrix criterion
+or an expectation change. It remains a supplementary observation.
 
-A separate legal no-own-override fixture receives the prewritten Producer refusal.
-Its initial coordinator summary searched stderr instead of the structured failure;
-file-only review confirms the exact original category/code without rerunning it.
-N0 has zero CLR, Verifier, Consumer or target executions. Inherited boxing fallback,
-open allows-ref-struct domains and complete generic/ref-like dispatch remain open.
-Accepted39 freezes 155 implementation/tool files, sixteen unchanged declarations
-and 26 evidence pins. Prior cloning, Sqrt, RVA, native64 and vector gates retain
-their original scope; they are not new Profile39 executions.
+Four separate fresh-Runtime unknown-byte invocations cover unwritten and partially
+written storage in both outputs. Each stops with FRAME_STORAGE_UNINITIALIZED_READ
+before any completed observation, with zero CLR runs and clean recorded release
+predicates. Complete frameStorage objects and method call maps are retained;
+raw frame/EH arrays are represented only by the pinned runner's stored predicates.
+These guarded boundaries are separate from the positive CLR comparison.
+
+Six first-attempt canonical single-cause controls reach their exact independent
+Verifier rules: six Canonicalize and six Verifier processes, zero Consumer/targets.
+Separate independent file audits reconstruct their complete canonical transport,
+single mutations, physical witnesses and applicable dependency digests.
+
+The actual compiler build is **build001**, which passed with zero warnings/errors.
+Before the first target, source002 changes only the runner's missing frameStorage
+observations and clean-state predicates. Deployed002 reuses the exact build001
+binaries with **additionalCompiler = 0**; no build002 is claimed. Accepted40 freezes
+157 implementation/tool files, sixteen unchanged declaration files and 41 evidence
+pins. Creating that freeze and index performs no new execution. Earlier accepted
+mechanisms retain their recorded scope; Profile39 targets were not replayed.
 
 ## Current complete-root frontier
 
-The same ordered **1,084 roots, 184 PEs and five provider families** now pass the
-old constrained precheck. One Producer attempt stops after **29.334 seconds** at
-original **String.FormatHelper 0600094d, IL17 localloc**, with
-`UNKNOWN/PROFILE_REFUSED`. All 903 frozen pins remain unchanged. The seven-method
-physical dependency chain remains ICollectionToArray → grouping ICollection.CopyTo
-→ ThrowIfNegative → ThrowNegative → SR.Format → String.Format → FormatHelper.
+One Producer-only attempt retains the exact ordered **1,084 roots, 184 PEs and
+five provider families**. All **1,283 frozen pins** remain unchanged; only Scope,
+MechanismRevision and RuntimeSource change from the prior complete request.
+After **27.603 seconds**, it exits 2 at **UNKNOWN / PROFILE_REFUSED**. The physical
+chain is TryGetLast → GetComparer → Comparer<T>.get_Default → .cctor → Create →
+ComparerHelpers.CreateDefaultComparer → System.RuntimeTypeHandle.CreateInstanceForAnotherGenericParameter
+06000658 IL19 → System.Runtime.CompilerServices.QCallTypeHandle..ctor(ref RuntimeType)
+060082e2. The diagnostic is
+`struct fields require ordinary typed value/reference storage Void* _ptr`.
 
-This is progress into actual instruction inference; IL17 precedes IL73/79 in
-bytecode order. It is not execution through the later constrained call. The
-attempt has zero Verifier, Consumer, CLR and JavaScript runs, no imported failed
-body and no accepted combined publication. The historical profile23/campaign014
-partitioned union remains 1,078 eligible original/source-generated LINQ MethodDefs
-plus six resource adapters, with no new whole-source generated count.
+The prior FormatHelper localloc boundary is no longer the first failure. This
+does not establish complete FormatHelper import, formatting behavior or target
+execution. The whole attempt has zero Verifier, Consumer, CLR and JavaScript runs,
+no failed-body import credit and no accepted combined publication. The historical
+profile23/campaign014 partitioned union remains 1,078 eligible original/source-
+generated LINQ MethodDefs plus six resource adapters, with no new whole-source
+generated count.
 
-At this checkpoint, common frame-owned stack storage and the original Span
-constructor are read-only research, with no execution or acceptance. Preserve
-allocation size, initialization, typed bounds, lifetime, nonescape and unwind
-cleanup, plus original formatting callbacks and Span-to-string dependencies.
-Keep every root/provider and original exceptional branch. Retry only after a
-material shared mechanism change and its finite gate.
+Continue physical closed comparer-factory, RuntimeTypeHandle and QCallTypeHandle
+research without admitting arbitrary pointer storage or substituting a high-level
+comparer. Keep every root/provider, original algorithm and exceptional branch.
+Any new mechanism and unexecuted escape-fixture proposal remain outside accepted40;
+a material shared mechanism change and its finite gate precede another full retry.
 
 The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
 and [handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) record current
 ownership and evidence. Recovery requires one verified standalone current package;
-an older package does not gain accepted39 status from this document publication.
+document publication does not update an older archive or establish package availability.
 
 ## Read the plan
 

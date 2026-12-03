@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`.
+Implement the proposed 0.4.0 declaration contracts from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -836,3 +836,20 @@ The complete original request passes the old prefix precheck, then inference
 rejects FormatHelper IL17 localloc. IL17 precedes IL73/79 in bytecode; do not claim
 target execution through the later call. Keep every original method/provider and
 exceptional branch for the next common frame-storage study.
+
+## Profile40 original allocation sequence and exact constructor projection
+
+Prove the original consecutive literal byte size / conv.u / localloc / literal
+count / pointer-constructor sequence from physical IL, method headers and actual
+InitLocals. Retain closed scalar width, positive exact size/count product, original
+evaluation and one-entry/EH boundaries. The existing frame-storage-reference
+intrinsic consumes the actual nativeUInt SSA capture; original managed ref-T
+constructor projection keeps the actual count and original MethodBody dependency.
+No pointer-constructor body receives import/generation/call credit.
+
+Do not infer dynamic sizes, pointer-field representation, arbitrary pointer access
+or complete formatting support from the 14/64 finite fixture. Preserve all 1,084
+roots and 184 PEs in the whole request. Its actual new failure reaches original
+QCallTypeHandle..ctor(ref RuntimeType) through RuntimeTypeHandle IL19; the void* _ptr
+field remains refused. New mechanisms retain original physical origin and complete
+exceptional dependency closure before another material-change retry.

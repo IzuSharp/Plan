@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465](https://github.com/IzuSharp/Korda-Design/tree/b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [becba34ecf8c7d369d65f2c0dcfabca9a819fc22](https://github.com/IzuSharp/Korda-Design/tree/becba34ecf8c7d369d65f2c0dcfabca9a819fc22/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -564,3 +564,30 @@ root/provider equality separately from the positive fixture. Its actual IL17
 localloc failure has no imported-body or combined-publication credit. Keep mixed
 slot/base-body and generic coverage limits explicit, and do not label an older
 recovery package accepted39 solely from this published Design binding.
+
+## Profile40 complete observations and separate frame-storage domains
+
+Preserve the frozen 14-case / 64-value CLR oracle per ordinary/compact output and
+all physical/C03/proof/publication/invocation joins. Check 33 generated definitions,
+30 actual invoked definitions, 55 contexts, 22 physical sites, 23 allocations /
+146 bytes and zero pointer-constructor generated/call credit. Keep the three
+uninvoked ThrowHelper bodies explicit. The independently source-derived byteWrites
+total is 173; the earlier textual 193 was a corrected arithmetic sum, not a changed
+frozen matrix criterion. Full recorded positive snapshots and all region releases
+must agree, without claiming unobserved branches.
+
+Keep four separate fresh-Runtime unknown-byte guards with exact plain pre-observation
+refusals, zero CLR/completed observations, complete frameStorage objects and exact
+stored frame/EH predicates. Do not claim retained raw frame/EH arrays there. Keep
+the six first-attempt canonical controls as independent Verifier rejections: six
+Canon/six Verifier and zero Consumer/targets. Reconstruct complete single-mutation
+canonical transport, five changed body digests and the sixth omitted dependency.
+
+Verify source001 actual build001 and source002 runner-only lineage: deployed002
+reuses all compiled pins with additionalCompiler 0. No build002 or Profile39 target
+replay is claimed. Independent positive/unknown/control/whole audits check 1,210 /
+760 / 772 / 1,289 pins respectively; those separate counts are not a unique union.
+Accepted40 freezes 157 files, sixteen unchanged declarations and 41 evidence pins.
+The whole-request 1,283 input pins and original root/provider equality are distinct
+from fixture success; its QCallTypeHandle refusal has zero downstream/combined
+acceptance credit. Unexecuted invalid-escape proposals remain unexecuted.

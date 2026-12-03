@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`.
+Implement the proposed 0.4.0 declaration contracts from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -860,3 +860,18 @@ The existing Runtime receives the original location with no box or extra copy.
 The finite fixture is 9/65 and 37 generated/invoked/contexts per output; closed
 generic owners are part of the admission predicate but no new generic execution
 corpus is claimed. Inherited fallback and open allows-ref-struct remain separate.
+
+## Profile40 closed identity and the original comparer-factory boundary
+
+Frame-storage admission preserves the closed scalar identity and original
+constructor MethodBody requirement; same-width type substitution is invalid.
+Retain accepted39's exact own-slot resolution, monotone executable demand and
+conservative physical closure. Profile40 changes no shared declarations and does
+not replay the prior nine own-slot target cases.
+
+The unchanged full request now reaches original Comparer<T> initialization and
+ComparerHelpers.CreateDefaultComparer, then System.RuntimeTypeHandle and the
+ref-like QCallTypeHandle constructor. Its void* _ptr field remains refused. Any
+future closed-type factory or handle mechanism needs independently proved exact
+physical identity and dependency/effect semantics; it cannot be inferred from
+the 14/64 frame-storage fixture or used to erase an original exceptional branch.

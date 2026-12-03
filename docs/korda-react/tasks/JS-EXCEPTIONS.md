@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `b181ecd9e2dcfd0d079ce8fd0b411577b4f7e465`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `becba34ecf8c7d369d65f2c0dcfabca9a819fc22`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -523,3 +523,18 @@ failure is a bounded Producer admission refusal with zero Verifier/targets, not 
 managed exception. Canonical controls stop at independent Verifier with zero
 Consumer/targets. Preserve original formatting/error paths when the complete-root
 request reaches localloc; stack-storage unwind is an unaccepted next obligation.
+
+## Profile40 true-owner cleanup and guarded unknown reads
+
+Attach frame storage to the actual allocating call frame. Release it through that
+frame's finally after its own managed/EH cleanup on return or unwind; child exit
+must not release parent regions. The null-tracker path leaves existing calls
+unchanged. Retain original exceptional branches, strict initialization and original
+Span constructor exceptions rather than replacing managed algorithms.
+
+The positive fixture releases all 23 regions / 146 bytes per output. Four separate
+fresh-Runtime unknown-byte calls reach plain FRAME_STORAGE_UNINITIALIZED_READ with
+zero completed observations and no CLR or managed-exception equivalence claim.
+Full frameStorage objects and exact cleanup predicates are retained; raw frame/EH
+arrays are not stored by that boundary runner. Resource-budget refusals also remain
+profile-domain errors and add no unexecuted CLR resource-exception evidence.
