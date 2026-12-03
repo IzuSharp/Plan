@@ -11,8 +11,8 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement the common JS-C03 v0.2.0 candidate pass framework and P00–P10 schedule from
-Korda-Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`, `docs/korda-react/compiler-ir.md` and
+Implement the common JS-C03 v0.3.0 candidate pass framework and P00–P10 schedule from
+Korda-Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`, `docs/korda-react/compiler-ir.md` and
 `compiler-backend.md`. Consume JS-C01/02/04/05/06/13. Do not reselect a frontend,
 IR, printer or C# semantic policy.
 
@@ -274,14 +274,20 @@ Fresh affected outputs cover 168 cases across four separate publications.
 Dynamic branch coverage, arbitrary aggregate layouts and complete source-closure
 acceptance remain outside this bounded result.
 
-## Profile35 preserve callers and observe actual leaf execution
+## Profile36 non-evaluating data operands and original constructor calls
 
-Emit the independently verified borrow.add-byte-offset role in the common
-Runtime. Preserve source/offset evaluation order, original exceptions, static
-initialization and cross-DLL ref returns. Keep wrappers, Fill and its hardware
-guard. Use the same admitted publication for ordinary and compact output and
-join per-root Runtime calls to exact physical definitions and aggregate counts.
-Each OriginalFill record contains 88 integers and zero byte-offset invocations.
-Retained hardware paths have no branch-execution credit. A failed active36
-Producer attempt supplies no Consumer or JavaScript acceptance. Keep one
-compiler and the original managed algorithms.
+Lower admitted public FieldOperand as metadata through the common semantic
+Runtime; do not evaluate a field location, initialize its owner, allocate an
+observable managed array or introduce a private token/string representation.
+Keep complete original InitialData bytes, exact scoped field identity and nominal
+typed-view descriptors. Data-only blob metadata must not allocate an ordinary
+runtime value or enter executable dispatch.
+
+Preserve the independent projection's source order and original managed
+ReadOnlySpan(ref T,int) constructor, then emit original getter/Length/Item and
+consumer bodies normally in both JavaScript formats. Use the exact admitted
+publication and whole Runtime source, with no method-specific result shortcut.
+Join per-root materializations and managed invocations to physical definitions;
+projected CreateSpan/GetSpanDataFrom helpers receive no execution credit. Retain
+existing Fill hardware branches and their actual zero byte-offset call count.
+Whole-root Producer failure remains distinct from the passing finite publications.

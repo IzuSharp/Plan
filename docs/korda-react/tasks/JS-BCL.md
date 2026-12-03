@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1132,16 +1132,21 @@ stage. Independent boundary auditing passes; accepted34 freezes the same 145 dep
 files and 52 evidence pins. No new
 source-count union or product authorization is recorded.
 
-## Profile35 owned byte-address contract and current source continuation
+## Profile36 original readonly data and managed algorithms
 
-Use one shared low-level role for the two exact AddByteOffset definitions.
-Their CORECLR bodies are JIT placeholders; cross-DLL wrappers, Span.Fill and
-SpanHelpers.Fill keep all original bodies and branches. Preserve native
-signatures, flags 32 generic permission, consuming-site metadata and separate
-Runtime/managed-body counts. Accepted35 passes 58 cases and 3,945 integers per
-output. Unsigned/signed leaves run 34/35 times; original Fill's four offset
-sites remain dynamically unexecuted. The active36 candidate reaches original
-HashHelpers.get_Primes IL 0 and refuses its token handle before downstream
-verification or execution. Continue the common token/data/span contract with
-all roots and providers intact. Do not replace a BCL algorithm. Product
-implementation authority is unchanged.
+Carry public C03 0.3 and the exact RVA data contract through the same retained
+compiler and shared Runtime. Prove the original CreateSpan pattern and preserve
+the original managed ReadOnlySpan constructor, getters and consuming algorithms.
+The low-level projection supplies only a readonly module-lived typed reference
+and independently derived count; it is not a HashHelpers/table/Int32-specific
+registration. CreateSpan/GetSpanDataFrom projection receives no managed-body
+execution credit. Keep existing AddByteOffset and original Fill obligations.
+
+Preserve real field/blob metadata, complete readonly PE bytes and exact scoped
+module/field identity. An explicit Ref ABI witness must not grant writes or an
+ordinary blob value. Equal bytes from the CoreLib and source getters remain two
+physical regions. The finite original getter gate adds one source MethodDef
+invoked; it does not establish GetPrime, IsPrime, HashSet or complete LINQ behavior.
+The unchanged complete-root request now stops at original Math.Sqrt 06000596's
+InternalCall boundary. Its numerical/platform study remains unaccepted; retain
+all original algorithms and branches. Product authority and ownership are unchanged.

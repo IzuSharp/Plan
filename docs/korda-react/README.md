@@ -1,67 +1,72 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**, maintained Plan **3.55**. **75 planned candidate
+Direction: **Korda-React-01**, maintained Plan **3.56**. **75 planned candidate
 tasks; product implementation is not authorized.** The operating-system scope
 is **Linux only**. Browser, Node, worker and server-rendering capabilities have
 separate declared profiles. Kotlin/JS plus Kotlin Wrappers is the minimum product
 reference; the independent stable C# inventory determines language scope. React
 has one strongly typed declarative Props API.
 
-Design baseline: [IzuSharp/Korda-Design at d48d1b88375e2018b77c16e8fd896f5fe0670c5a](https://github.com/IzuSharp/Korda-Design/tree/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react),
-tree `1e876babd3090ac055f7b752838ad9afa99f7df7`, contracts JS-C01–JS-C15,
-candidate version 0.4.0. The graph and all 75 task packets bind that exact commit.
-Task identities, dependencies, owned paths and authorization are unchanged.
+Published Design binding:
+[IzuSharp/Korda-Design at a92daf473d79ccd084dbc4f40aa86bbc4ba2d671](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react),
+tree `75e75f4266a271483c5ea8a32acc9113c87dec8a`, contracts JS-C01–JS-C15,
+candidate version 0.4.0 and public C03 0.3. The graph, all 75 task packets and
+the execution protocol bind that exact published head. Its
+[Documentation CI](https://github.com/IzuSharp/Korda-Design/actions/runs/47018286543)
+passed. Task identities, dependencies, owned paths and authorization are unchanged.
 
-## Current research and accepted contract
+## Current research and finite results
 
 Continue official shared BCL algorithms, exact JavaScript platform contracts and
 one retained Producer → independent Verifier → public C03 Consumer → shared
 Runtime pipeline. Ordinary SDK-reference assemblies use that same compiler.
-The current Design contract is
-[owned byte-address formation and nominal enum access](https://github.com/IzuSharp/Korda-Design/blob/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react/platform-bcl-integration-round4.md#31-owned-byte-address-formation-and-nominal-enum-indirect-access).
+Public C03 **0.3** adds explicit, non-evaluating `FieldOperand(FieldReference)`.
 
-Accepted Profile35 preserves native64 byte arithmetic, source ownership,
-lifetime, write rights and full-width access checks. Zero displacement returns
-the same typed reference without a codec. Nonzero formation stays within the
-owned region, including one-past. Ordinary enum indirect access retains nominal
-identity and does not grant an enum byte codec. Original wrappers and complete
-Span.Fill algorithms remain managed IL.
+Profile36 proves original readonly FieldRVA bytes, complete provider interval and
+PE bounds, actual metadata-only blob layout with positive extent at most 16 MiB,
+original CreateSpan projection and the managed ReadOnlySpan constructor. Module-lived readonly references retain an
+explicit Ref ABI witness and exact scoped module/field identity. Equal bytes in
+different original fields remain separate storage. Ordinary blob values and
+executable receiver participation remain unsupported. Original getters and
+consumer algorithms stay managed; projected helpers receive no managed credit.
 
-| Accepted Profile35 evidence, per output | Actual result |
-| --- | --- |
-| Positive ordinary corpus | 58 cases; 3,945 complete Int32 observations |
-| Managed definitions and closed contexts | 148 generated; 30 invoked; 147 contexts |
-| Exact AddByteOffset invocations | Signed 35; unsigned 34; original Fill sites 0 |
-| Separate Runtime-domain corpus | 9 refusals + 9 Observe calls; 180 integers; 6/6 methods; 10 contexts |
-| Rehashed semantic controls | 4 exact independent Verifier refusals; no target execution |
+| Current evidence, per ordinary/compact output | Observations | Generated / invoked / contexts |
+| --- | --- | --- |
+| Ordinary RVA corpus | 18 roots; 36 cases; 1,000 integers | 51 / 48 / 139 |
+| Separately authored PE corpus | 11 roots; 22 cases; 378 integers | 37 / 34 / 92 |
+| Original CoreLib/source getters | 4 cases; 292 integers | 6 / 5 / 5 |
+| Affected owned-byte-offset corpus | 58 cases; unchanged 3,945 integers | 148 / 30 / 147 |
+| Separate Runtime boundary | 7 refusals + 7 Observe returns; 224 integers | 16 / 15 / 26 |
 
-Four ordinary readonly/escape refusals were executed on initial001. Their reuse
-for source002 is supported by independent source-impact review; they are not
-four fresh source002 executions. The recorded partitioned LINQ baseline remains
-1,078 eligible source MethodDefs plus six resource adapters. These measurements
-do not establish a combined publication or execution of the full source set.
+The two RVA positive corpora have a **74 generated / 71 invoked physical-method
+union** and 1,378 integers across their 58 cases. This is separate from the
+58-case/3,945-integer affected corpus. Original getter execution contributes
+exactly one source definition, preserves two distinct 288-byte regions and
+reads all 72 table elements. It grants no GetPrime, IsPrime, HashSet or full-LINQ
+acceptance. Six rehashed admission controls produce five semantic refusals and
+one profile refusal; two readonly controls stop at Producer. Positive independent
+reviews, canonical/readonly controls, late source/deployment, original-getter and
+Runtime-boundary independent reviews all pass. The accepted36 freeze pins 148
+source/deployed files, 16 C03 0.3 source files and 43 evidence records.
 
-## Current diagnostic continuation
+## Current complete-root frontier
 
-The Profile36 candidate builds and makes one Producer-only attempt on the same
-1,084 roots, 184 PEs and five provider families. It advances past Profile35's
-Int64 argument-guard refusal and stops at
-`MANAGED_MEMORY/UNSUPPORTED_TOKEN_HANDLE`, original
-`HashHelpers.get_Primes` MethodDef `0600a059`, IL 0. No Verifier, Consumer, CLR or
-JavaScript target runs for that attempt. Profile36 is a diagnostic candidate,
-not another accepted behavioral profile.
+The unchanged request retains **1,084 roots, 184 PEs, five provider families and
+879 frozen pins**. Its Profile36 RVA Producer attempt stops after **28.767 seconds**
+at `HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY`, original
+`System.Math.Sqrt 06000596`, reached through original GetPrime/IsPrime. That
+attempt has no Verifier, Consumer, CLR or JavaScript execution and no accepted
+combined publication. The partitioned baseline remains 1,078 eligible source
+methods plus six resource adapters.
 
-The next work is the original token-handle/data-to-ReadOnlySpan dependency and
-its common physical, metadata and owned-storage contract. Preserve the original
-HashHelpers and collection algorithms. Continue the candidate's finite semantic
-validation before assigning acceptance to its managed numeric guards.
-
-The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
-defines the current work sequence; the
-[handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) records actual
-results and current recovery inputs. Recovery uses the current keep inventory
-and a single self-contained package, without a chain of old experimental ZIPs.
-Earlier document versions remain in ordinary Git history.
+The next work is the exact scalar Sqrt physical/numerical contract. That study
+is not accepted or implemented by these results. Preserve the original algorithms,
+all branches and the complete root/provider request. The
+[research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
+defines ownership and continuation; the
+[handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) identifies current
+evidence and the exact publication binding. Recovery uses one standalone current
+package, without historical raw archives or an old ZIP chain.
 
 ## Read the plan
 

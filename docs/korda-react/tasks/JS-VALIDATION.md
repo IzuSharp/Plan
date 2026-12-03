@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [d48d1b88375e2018b77c16e8fd896f5fe0670c5a](https://github.com/IzuSharp/Korda-Design/tree/d48d1b88375e2018b77c16e8fd896f5fe0670c5a/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a92daf473d79ccd084dbc4f40aa86bbc4ba2d671](https://github.com/IzuSharp/Korda-Design/tree/a92daf473d79ccd084dbc4f40aa86bbc4ba2d671/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -463,17 +463,29 @@ with no later stage or target. Accepted34 freezes 145 exact deployed files and
 52 evidence pins, with no compiler or target replay. Its Design binding completed;
 the current leading binding identifies the maintained contract.
 
-## Profile35 complete observations and current candidate validation
+## Profile36 complete RVA observations and separated refusal gates
 
-Reuse the unchanged two ordinary DLLs and prewritten 58-case/3,945-integer oracle.
-Join 240 original calls, 593 closure Call/New nodes, 104 TypeOf projections and
-four RVA initializers to the actual PE/C03/proof and both outputs. Verify 148
-generated bodies, 30 invoked definitions, 147 contexts and 118 uninvoked bodies;
-source-component credit remains zero. Keep Fill's four static offset sites and
-zero dynamic calls distinct. Canonical mutations use independent rehash and
-Verifier only; ordinary readonly/escape controls retain their actual revision.
-Runtime boundaries require exact non-Managed errors, complete following state
-and clean frames/EH. The active36 build and Producer-only frontier establish no
-positive behavioral pass. Choose new finite guard/token/storage cases and
-affected regressions from the actual diff. Current package/CI checks prove
-neither language coverage nor product authorization.
+Freeze original inputs and prewritten complete expectations before execution.
+Join the ordinary 18-root/36-case/1,000-integer and authored-PE
+11-root/22-case/378-integer publications to CLR, physical metadata, C03/proofs,
+whole Runtime source and both outputs. Deduplicate the 74 generated / 71 invoked
+physical MethodDef union; do not add contexts or executions as definitions.
+The original getter gate has four cases/292 integers, six generated/five invoked
+methods and one source definition invoked. It observes complete tables through
+original managed Length/Item and proves two distinct original 288-byte regions,
+without GetPrime/IsPrime or full-source execution credit.
+
+Rehash six canonical mutations and require their exact independent admission
+outcomes: five semantic refusals and one explicit data-only profile refusal.
+Keep direct/cross-DLL readonly Producer refusals separate. No malformed canonical
+input reaches Consumer or targets. Seven valid-source Runtime probes require
+seven exact non-Managed refusals, seven Observe returns, 224 integers and clean
+frames/EH per output; never use CLR as their unsafe/error oracle. The current
+canonical/readonly, original-getter and Runtime-boundary independent reviews
+all pass and are pinned in the accepted36 freeze; future revisions must retain
+their own exact source/deployment/evidence correspondence.
+
+The affected existing corpus remains 58 cases/3,945 integers with unchanged
+148 generated, 30 invoked and 147 contexts. It is distinct from the new 58-case
+RVA pair's 1,378 integers. A Producer-only whole-root stop has no downstream
+acceptance. Package and document checks prove integrity, not behavior or authority.

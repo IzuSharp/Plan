@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03/05 version 0.2.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -471,15 +471,20 @@ for certified Vector<Boolean>/Vector<Char>, including original post-call state
 stores. Preserve the historical six-refusal result separately. The independent boundary
 artifact audit passes without new compiler, CLR or target execution.
 
-## Profile35 Runtime-domain refusals and cleanup remain distinct
+## Profile36 admission failures and Runtime-domain state
 
-Preserve original managed evaluation and initialization exceptions. The nine
-separate address probes exercise explicit Runtime-profile boundaries: nonzero
-typed null, out-of-region formation, unsupported nonzero storage and one-past
-full-width access. Do not invent CLR exception results or execute those probes
-on CLR. Each failed generated Probe is followed by generated Observe checking
-phase and complete storage; require clean managed/EH state before and after
-each call. Each output matches nine exact non-Managed refusals and 180 integers.
-This does not implement the wider native-address domain or default exception
-messages. The active36 import refusal is a separate compiler outcome, not a
-managed exception or a generated target test.
+Keep original managed evaluation, initialization and exception behavior through
+the exact readonly-data projection and original managed constructor/getter calls.
+Do not invent managed exceptions for invalid physical storage or unsupported
+profile domains. Five canonical semantic refusals, one data-only profile refusal,
+and two readonly Producer refusals remain distinct admission evidence with no
+negative Consumer publication or target execution.
+
+Seven valid-source Runtime probes establish finite formation/access/layout
+boundaries. Each exact non-Managed refusal is followed by an original generated
+Observe call and complete state comparison; require clean managed/EH frames on
+every step. Each format observes seven refusals, seven returns and 224 integers.
+Do not execute those probes on CLR or claim a CLR error oracle. This does not
+widen unsupported Boolean/NaN data, default exception messages or raw layouts.
+The whole-root Sqrt InternalCall refusal is a compiler boundary, not an observed
+managed exception or target test.

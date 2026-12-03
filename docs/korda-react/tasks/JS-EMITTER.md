@@ -12,7 +12,7 @@ file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
 Implement JS-C04 v0.2.0 candidate's `korda.emit/1` adapter from Korda-Design
-`d48d1b88375e2018b77c16e8fd896f5fe0670c5a`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
+`a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`, `docs/korda-react/compiler-backend.md` sections 3–4/8.
 Consume JS-C03/06/12/13/15. Direct JS plus declarations is fixed; the printer
 does not bind C#, infer managed runtime behavior or become a TS semantic frontend.
 

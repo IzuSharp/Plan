@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
+Implement Design **0.4.0 candidate contracts**, publication pin `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -412,15 +412,22 @@ Unsafe research and live locations, without per-BCL replacement algorithms.
 Campaign014/profile23 retains 1,078 eligible MethodDefs; all task state,
 dependencies, old failures and product authority remain unchanged.
 
-## Profile35 retained Fill and the active complete-root frontier
+## Profile36 original getters and the complete-root Sqrt boundary
 
-Keep original SpanHelpers.Fill and its four AddByteOffset sites. The software
-policy reaches none of those sites; separate ordinary wrappers establish the
-byte-offset behavior. The full request retains 1,084 roots, 184 PEs and five
-provider families. The active36 candidate's one Producer attempt takes 27.429
-seconds and stops at MANAGED_MEMORY/UNSUPPORTED_TOKEN_HANDLE in original
-HashHelpers.get_Primes 0600a059 IL 0, reached through Aggregate, enumeration and
-collection/GetPrime dependencies. No later stage or source-method credit
-follows. The recorded partitioned baseline remains 1,078 eligible source
-MethodDefs plus six adapters. Continue the common token/data/span mechanism
-without dropping a root or substituting a LINQ or collection algorithm.
+Retain the exact CoreLib and source HashHelpers getters and their original table
+fields. The finite getter gate executes both originals, reads Length and all 72
+values through original managed Span methods, and adds one source MethodDef
+invoked. It does not exercise GetPrime/IsPrime, HashSet or the complete LINQ
+component. Keep all collection/HashHelpers algorithms and branches; no copied
+prime table algorithm, target reflection leaf or name/token-specific answer is
+an acceptable substitute.
+
+The unchanged complete request retains 1,084 roots, 184 PEs, five provider
+families and 879 pins. Its Profile36 RVA Producer run stops after 28.767 seconds
+at HOST_CAPABILITY/INTERNAL_CALL_BODY_BOUNDARY, original Math.Sqrt 06000596,
+through GetPrime 0600a05b and IsPrime 0600a05a IL 7. Verifier, Consumer, CLR and
+target executions for that request remain zero. The partitioned baseline remains
+1,078 eligible source methods plus six resource adapters; the getter evidence
+does not turn it into a combined publication. Sqrt contract research is pending,
+with no accepted leaf or high-level algorithm replacement. Retained Fill hardware
+branches and their zero dynamic byte-offset calls keep their separate evidence.

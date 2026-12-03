@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
+Implement the proposed 0.4.0 declaration contracts from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -807,15 +807,19 @@ This does not widen ordinary Boolean/enum codecs, ref-like generic permission
 or unrelated aggregate type identity. Profile34 binding completed at the recorded Design commit; the maintained
 handoff carries the current later revision.
 
-## Profile35 zero displacements retain admitted type identity
+## Profile36 metadata-only blobs and exact nominal identity
 
-Pure formation must not unconditionally demand Storage(T): zero preserves an
-admitted Boolean, enum, value, reference, ref-like or typed-null location without
-raw access. Normal type admission and generic constraints still apply. Nonzero
-movement uses existing scalar codecs or exact vector certificates and retains
-explicit unsupported-layout boundaries. Enum opcode classification validates
-the actual integral field while nominal identity governs locations, tokens and
-casts. Vector phantom arguments and lane support keep their existing separate
-contracts. Names, equal widths and unrelated handles cannot replace complete
-physical/module identity. A newly encountered token handle requires its own
-verified semantic contract.
+A proven RVA blob retains its actual public declaration/layout metadata while
+remaining outside ordinary runtime values, locals, parameters, returns, generic
+value arguments and executable receiver evidence. Verify its actual empty fields,
+methods, MethodImpl rows and cctor independently; never erase executable metadata
+to manufacture a data-only type. Do not register the blob in instance or static
+dispatch. Provider ownership and actual type identity remain exact, including
+layouts resolved from a different pinned provider.
+
+FieldOperand is a non-evaluating metadata reference. Its scope, module, physical
+field and nominal closed element type must survive every projection and cache.
+Equal contents, equal widths, names or enum-underlying substitution do not replace
+identity. Original CoreLib/source getter fields stay distinct. The readonly RVA
+enum codec does not widen ordinary enum storage or casts. Keep zero byte-offset,
+phantom vector arguments, lane support and certified storage as separate domains.

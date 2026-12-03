@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
+Implement the proposed 0.4.0 declaration contracts from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -754,16 +754,26 @@ versioned policies; independent auditing passes and accepted34 freezes 145 deplo
 52 evidence pins.
 No product or complete-LINQ acceptance follows.
 
-## Profile35 physical byte offsets and ordinary enum access
+## Profile36 exact FieldRVA projection and physical admission
 
-Resolve AddByteOffset UIntPtr 0600826c and IntPtr 06008281 by exact fixed PE,
-MVID, owner, MethodDef, signature, Param and method-formal metadata. Both use
-ref T source/result; actual T may be ref-like where the original flags allow it.
-Register one borrow.add-byte-offset role with distinct native descriptors.
-Preserve original calls and all four Fill sites. Tokenless scalar enum opcodes
-use validated value__ storage only for classification, retaining nominal
-locations, stack conversion and token-bearing checks. The Tiny : Byte ldind.u1
-case at IL 191 establishes that actual domain, not an eight-underlying-type
-execution matrix or raw enum codec. For the current get_Primes IL 0 refusal,
-inspect the exact token operand, original data and immediate consumers before
-extending import; do not substitute a typeof projection or invented constant.
+Recognize only independently proven original adjacent `ldtoken FieldDef` and
+pinned `RuntimeHelpers.CreateSpan<T>` calls: no control-flow entry into the
+removed call and no crossed EH region. Verify the exact helper and constructor
+metadata/IL. Emit public C03 0.3 FieldOperand and TypeOperand, the derived
+floor(byteCount/elementWidth), and the original ReadOnlySpan(ref T,int)
+constructor with original binary origins, parameter order and dependencies.
+Do not substitute a typeof token, ordinary field expression or invented constant.
+
+Independently census every FieldRVA interval in each used provider; reject
+unknown extents or overlap. Verify complete virtual-section, raw-section and
+file bounds, readonly section permissions, natural alignment and legal packing.
+Storage is a supported primitive or a proven empty sealed explicit blob bounded
+to 1..16 MiB; enum element views do not make enum storage legal. Prove all actual
+blob fields/methods/MethodImpl rows/cctor absent. Resolve a blob declared in a
+different pinned provider without an invented same-module restriction. Preserve
+all real declaration metadata; blob import grants no ordinary value or receiver
+permission. Existing scalar enum opcode and original managed-call rules remain.
+Retain exact AddByteOffset UIntPtr 0600826c / IntPtr 06008281 metadata, native
+signatures and method-formal flags 32. The Tiny : Byte ldind.u1 observation at
+IL 191 remains one actual nominal-enum case, not all-underlying-type execution
+or an ordinary enum byte codec.

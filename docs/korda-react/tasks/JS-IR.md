@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.2.0 candidate from Korda-Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
+Implement JS-C03 v0.3.0 candidate from Korda-Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -748,15 +748,22 @@ state, dependencies and implementation authorization are unchanged. Accepted34
 freezes the exact deployed revision. Its Design binding completed; the current
 leading binding identifies the maintained contract.
 
-## Profile35 unchanged public C03 and independent byte-address proof
+## Profile36 public C03 0.3 and independent readonly-data proof
 
-Retain C03 0.2 and the accepted35 research boundary. Represent exact platform
-members with existing RuntimeAbi, Ref result, method-formal flags, native
-primitives and original-site dependencies. Transfer source provenance,
-permissions and lifetime; zero is not permission escalation. Vector arguments
-retain their complete recursive TypeShape/field Signature obligations at the
-consuming IL site. Independent verification reconstructs physical signatures
-and enum storage rather than trusting Producer classification. Token-bearing
-operations retain nominal identity; scalar opcodes retain width/signedness
-checks. Any token/data/span extension must prove its own original physical and
-metadata contract; the active36 Producer refusal is not accepted C03 evidence.
+Adopt the explicit public `FieldOperand(FieldReference)` operand and update the
+schema/contract identity consistently. It names metadata without field value or
+location evaluation. The exact `korda.il/rva-data-reference/1` expression carries
+FieldOperand plus TypeOperand, a ManagedRef result, Unchecked mode and no element
+read/write/initialization effect. Preserve original ldtoken origin separately
+from the original CreateSpan call origin of the derived count and constructor.
+
+Independent verification must reconstruct complete PE bytes, provider interval
+ownership, field/scope and nominal element identity, count, constructor binding,
+source/evaluation order, real metadata and consuming-site dependencies. Rehashing
+changed canonical data must not bypass those semantic checks. Keep InitialData
+bytes and hash exact, including trailing bytes. A blob is metadata only and
+cannot enter ordinary locals, parameters, returns or the executable type universe.
+The module-static readonly Ref ABI witness does not weaken RequiredWrites,
+borrow lifetimes or ordinary readonly-call rules. Preserve all previous byte-offset
+and recursive layout obligations under the new schema. No projected helper body
+or whole-source execution credit follows from admission.

@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`.
+Implement the proposed 0.4.0 declaration contracts from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -642,17 +642,22 @@ Accepted34 freezes the audited deployed revision, and independent primary and
 boundary audits pass. Continue common byte-address offsets from the existing
 live-location model without weakening the recorded storage limits.
 
-## Profile35 one byte-displacement engine over existing owned storage
+## Profile36 readonly module data and finite typed views
 
-Use requireLocation and exact native64 ABI validation. Normalize displacement
-to unsigned64 bits; zero returns the original reference and nonzero typed null
-refuses. Obtain the existing BigInt origin/length, compute
-unsigned64(origin + offsetBits), and require a coordinate in [0,length]. Retain
-the original T: movement is by bytes, independent of sizeof(T). Actual access
-uses existing complete-width checks and all-cell write preflight, including
-live replacement and partial writes. Add no ordinary Boolean, enum, reference
-or arbitrary-struct byte codec. Accepted35 covers thirteen scalar codecs, five
-vector families, ten zero domains, ownership/order and original Fill. Its nine
-separate Runtime-domain cases compare 180 integers per output without CLR
-execution. The active token/data/ReadOnlySpan path needs an exact original
-backing/extent/lifetime contract before admission.
+Cache original RVA storage by exact scoped module/field identity, with nominal
+closed element descriptors for typed views. Preserve every original byte, including
+trailing bytes and a zero-count view's non-null data origin. Derive Length by
+floor(byteCount/elementWidth), retain natural alignment and full formation/access
+bounds, and invoke the original managed ReadOnlySpan(ref T,int) constructor.
+Do not merge regions by content hash or construct an ordinary blob runtime value.
+
+Use a distinct readonly RVA codec for admitted scalar/native64/RawFloat and
+nominal integral-enum data. Enforce canonical Boolean and existing NaN/representation
+limits; this grants no ordinary Boolean/enum raw codec, mutable data, arbitrary
+aggregate/reference layout or cross-field movement. Ref ABI bindability does not
+grant writes. Original getter evidence retains two separate 288-byte regions with
+complete Length/Item observations. Seven separate Runtime probes establish exact
+formation/access/layout refusals and complete following state, without CLR execution.
+Preserve existing owned byte-offset and certified-vector storage behavior,
+including live replacement, complete-width checks and all-cell write preflight
+before any permitted mutation of ordinary writable storage.

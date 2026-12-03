@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C01/03/05 version 0.2.0 from Design `d48d1b88375e2018b77c16e8fd896f5fe0670c5a`,
+Implement JS-C03 0.3.0 and JS-C01/05 0.2.0 from Design `a92daf473d79ccd084dbc4f40aa86bbc4ba2d671`,
 `runtime-semantics.md`, `csharp-target-profile.md`, `compiler-ir.md`,
 `language-coverage.md` F02 and `semantic-validation.md` SV-02/03/06. JavaScript
 Number/BigInt and exact width/bit carriers are selected representations with
@@ -408,15 +408,22 @@ as sixteen-byte physical payloads while four aggregate domains still refuse.
 Independent boundary auditing passes with current proofs and complete records;
 accepted34 freezes the same deployed revision with explicit storage limits.
 
-## Profile35 native64 displacement and active managed-guard research
+## Profile36 exact data decoding and the scalar Sqrt frontier
 
-Keep IntPtr/UIntPtr exact nominal ABIs with BigInt carriers. Normalize native
-address arithmetic modulo 2^64, then enforce the finite owned extent.
-UIntPtr.MaxValue from coordinate one reaches zero; IntPtr(-1) has the same bits
-while retaining its different physical overload. High bits never round through
-Number; host indices are formed only after finite bounds checks. Profile35's
-whole-root result stopped at original ThrowIfNegative<Int64>. The active36
-managed-guard candidate advances to get_Primes' token-handle boundary in one
-Producer attempt, with no new behavioral acceptance. Validate the original
-generic guard bodies and numeric boundaries through the same pipeline. Earlier
-checked floating-to-integral conversion remains a separate unresolved domain.
+Preserve exact native64 BigInt carriers, original signedness, full-width scalar
+loads and nominal integral-enum identity. Derive the RVA span count only from
+independently verified byte extent and element width. Retain RawFloat bits and
+canonical Boolean/NaN boundaries through the separate readonly data codec;
+forming a view is not permission for ordinary raw storage. Existing AddByteOffset
+modulo-2^64 arithmetic and owned-region bounds remain unchanged. UIntPtr.MaxValue
+from coordinate one reaches zero; IntPtr(-1) has the same bits with a distinct
+physical overload. High bits never round through Number; host indices are formed
+only after finite bounds checks.
+
+Retain original managed generic guard bodies and all dependencies. Advancing the
+complete-root importer past a guard does not establish every closed instantiation's
+behavior. The current request stops at Math.Sqrt 06000596, called by original
+IsPrime. Its exact header has InternalCall, RVA 0 and no managed body; the separate
+physical/numerical contract study is not accepted or implemented by the RVA gates.
+Do not replace GetPrime/IsPrime or infer a NaN/rounding promise from JavaScript
+Number alone. Checked floating-to-integral conversion keeps its separate boundary.
