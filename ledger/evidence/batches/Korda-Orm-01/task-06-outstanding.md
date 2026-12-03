@@ -2,6 +2,8 @@
 
 ## Current source coverage
 
+The changing-selector `type()` fixture passed 6,426 reference observations on each engine, plus the physical and mixed selector checks. In a separate candidate the new MySQL packet path produced error 1210 on 4,998 observations. Its 4 KiB fix still has a large-document case under verification. The eight NULL/ERROR source declarations remain pending on the cumulative product. [Verified cases, candidate inputs and exact remaining failure](precompile-binding-work.md#item-type-on-changing-mysql-and-mariadb-selectors).
+
 Candidate 06229058 cleared all 322 MySQL scalar-policy differences first observed on fb15b301. PostgreSQL, SQLite, MySQL and MariaDB each matched all 6,426 reference outcomes. All eight original NULL/ERROR declarations now have this evidence. Source-wide acceptance awaits a cumulative package with the mixed row/captured paths and the filtered malformed-document correction. The two staged defaults and two generic RETURNING declarations retain separate requirements. [Per-receiver progress and exact package receipts](precompile-binding-work.md#exact-numeric-results-from-captured-sqljson-documents).
 
 Four general MariaDB NULL and ERROR policy cells now have an independently packaged candidate. Its exact 11.8.10 driver matched the PostgreSQL reference for all 6,426 inputs. The profile inventory for that candidate has 11 unresolved general cells across the four providers. The source ledger remains at 11,813 of 11,832. [MariaDB outcome routes and error counts](precompile-binding-work.md#mariadb-sqljson-null-and-error-outcomes).
