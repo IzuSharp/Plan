@@ -12,6 +12,8 @@ The [typed RETURNING inventory](precompile-binding-work.md#typed-sqljson-result-
 
 The next required-numeric candidate offers 53 of the 208 sites on each MySQL-family profile. MariaDB completed its 624 broad and 198 focused checks. MySQL still needs the raw number conversion corrected and the installed consumer rerun. A document containing `1e309` reproduced the premature MySQL failure. Both generic RETURNING sources remain pending. [Numeric results, exact package and reproducible consumer](precompile-binding-work.md#required-numeric-json_value-results)
 
+The UUID result candidate passed the installed four-provider comparison after correcting its wire codec. It covers required and nullable UUID results from fixed and changing paths, including numeric UUIDs and SQL NULL. [Exact archive, predecessor failures and remaining general cells](precompile-binding-work.md#uuid-results-from-sqljson-paths).
+
 ### Earlier candidates
 
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
