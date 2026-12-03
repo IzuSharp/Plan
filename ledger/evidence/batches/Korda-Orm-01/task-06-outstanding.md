@@ -8,7 +8,7 @@ A subsequent candidate admits ten SQL/JSON policy declarations after per-source 
 
 The joint installed consumer verified ordered point and range lists at all four database profiles, including the MariaDB strict-mode regression. All four matched 7,056 observations each. The source audit verified ten SQL/JSON outcome declarations and kept the two typed RETURNING declarations pending. [Joint candidate, single-profile checks and physical limits](precompile-binding-work.md#ordered-lists-in-changing-sqljson-selectors)
 
-The [SQLite floating JSON_QUERY paths](precompile-binding-work.md#sqlite-floating-json_query-results-after-path-filters-and-item-methods) track filtered numbers, quoted results and the ordinary JSON_VALUE NaN boundary.
+The [SQLite floating JSON_QUERY paths](precompile-binding-work.md#sqlite-floating-json_query-results-after-path-filters-and-item-methods) cover filtered numbers, quoted results and the ordinary JSON_VALUE NaN boundary on a single installed archive.
 
 The [typed RETURNING inventory](precompile-binding-work.md#typed-sqljson-result-inventory) lists all 208 tested call sites by provider. The MySQL and MariaDB candidates each emit templates for 42 of these sites, SQLite for 124 and PostgreSQL for 144. The physical comparisons include each named refusal and each read error. The ten admitted outcome declarations also passed from their catalog-updated package.
 
