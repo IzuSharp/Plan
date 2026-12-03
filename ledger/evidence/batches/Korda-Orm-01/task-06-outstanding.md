@@ -2,6 +2,8 @@
 
 ## Current source coverage
 
+Both staged JSON_VALUE default setters now have four-engine Native AOT evidence for eager captures, returned values and exceptions. The changing-path array size renderer matched 28 scalar and 28 wrapped reference results on each MySQL-family engine. The two reproduced MySQL limits on decimal-token depth and packet size still block general source admission. [Staged setter results](precompile-binding-work.md#eager-c-captures-for-both-staged-sqljson-defaults) · [Physical limits and array-size checks](precompile-binding-work.md#array-size-on-changing-sqljson-paths).
+
 The changing-selector `type()` fixture passed 6,426 reference observations on each engine, plus the physical and mixed selector checks. In a separate candidate the new MySQL packet path produced error 1210 on 4,998 observations. Its 4 KiB fix still has a large-document case under verification. The eight NULL/ERROR source declarations remain pending on the cumulative product. [Verified cases, candidate inputs and exact remaining failure](precompile-binding-work.md#item-type-on-changing-mysql-and-mariadb-selectors).
 
 Candidate 06229058 cleared all 322 MySQL scalar-policy differences first observed on fb15b301. PostgreSQL, SQLite, MySQL and MariaDB each matched all 6,426 reference outcomes. All eight original NULL/ERROR declarations now have this evidence. Source-wide acceptance awaits a cumulative package with the mixed row/captured paths and the filtered malformed-document correction. The two staged defaults and two generic RETURNING declarations retain separate requirements. [Per-receiver progress and exact package receipts](precompile-binding-work.md#exact-numeric-results-from-captured-sqljson-documents).
