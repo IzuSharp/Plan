@@ -1,5 +1,17 @@
 # Task-06 parallel signature work
 
+## Eager C# captures for both staged SQL/JSON defaults
+
+Both original JSON_VALUE setters, `Default(...).OnEmpty()` and `Default(...).OnError()`, now have a consumer that records the document, path, fallback and session getters in order. A present item, JSON null, SQL NULL, an empty match and a nonscalar match each check the returned value and all four getter calls. A separate case throws from each getter and checks the exception and the exact prefix of calls. These 36 observations per engine cover both Require and Off, including eager evaluation of the C# fallback when SQL returns a present value. Each of the two compiled calls produced eight profile templates and had its own Off control. The manifest check rejects a missing provider template or the other staged setter's operation. [C# fixtures and manifest checks](https://github.com/IzuSharp/Korda/commit/f7917e89eb7c10a7311ac0d69256cb384e5ddf64).
+
+The native consumer restored [product dc65090a](https://github.com/IzuSharp/Korda/commit/dc65090a9f1eda41f6b02c3e2778536e276dc6e3), archive SHA256 `e8356f0d60e6959e06c7f2d790ee66690565d7e4a522517a56c9bf83c02c5716`. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 passed. SQLite repeated the staged checks on a changed session profile. In the same consumer, each engine also agreed with the direct PostgreSQL reference on 6,044 values and 382 expected errors from the 189-site policy matrix. The source ledger remains at 11,813 of 11,832 on the successor. A cumulative archive still needs to pass the MySQL physical limits and provider checks recorded below.
+
+## Array size on changing SQL/JSON paths
+
+A captured or stored selector now supports `size()` on MySQL and MariaDB. Tests distinguish empty and nonempty arrays, lax singleton coercion including JSON null, strict errors, wildcard ordering and chaining with `type()`. A 28-case direct PostgreSQL 18.7 reference found eight scalar differences on the predecessor. On the corrected renderer each database matched all 28 scalar results and all 28 wrapped results and passed its stored and mixed query suite (396 prepared cases on MySQL, 398 on MariaDB). These are renderer checks. The joint installed package is being verified separately. [Renderer and ordinary SQL tests](https://github.com/IzuSharp/Korda/commit/47d4595ee34ce300ba07a193dfdca0dcd9d9b00a).
+
+MySQL 8.4.11 has two reproducible limits on [the packet correction at 90e0a804](https://github.com/IzuSharp/Korda/commit/90e0a804a38a26089809f4241bb315500abfa0ab). With the default CTE recursion limit, a legal document with 1,001 decimal tokens raises 3636 while reading a later member. With a 4 KiB packet limit, an input accepted by ordinary JSON extraction can raise 1301 after the candidate adds internal numeric markers. These cases remain open for the general SQL/JSON declarations.
+
 ## MariaDB SQL/JSON NULL and ERROR outcomes
 
 The MariaDB 11.8 profile declares `document.null-on-empty`, `document.error-on-empty`, `document.null-on-error` and `document.error-on-error` as dialect emulations for grouped scalar and document paths. The renderer looks up the selected rule and phase at each explicit outcome. Its fixtures replace each rule on the scalar, document, integer, bounded text and wrapped-document paths, then check the operation-specific rejection. [Product candidate](https://github.com/IzuSharp/Korda/commit/9b9e1c83fab15274bdf8bb85a16fe399f9a70bfb).
