@@ -17,6 +17,15 @@ A separate four-provider archive from `030a4c865bd7f486879eae8283248750a7045a09`
 
 The successor contains both verified heads. Its source inventory remains 11,813 of 11,832 required declarations. The remaining 12 generic E13 source declarations and the seven general SQL/JSON cells on each of SQLite, MySQL and MariaDB still require receiver and profile acceptance. [Combined product head](https://github.com/IzuSharp/Korda/commit/be05816f5f449991dc89cad1e4e70b2b4b568163)
 
+
+### Evidence for individual pinned declarations
+
+The [declaration audit](https://github.com/IzuSharp/Korda/commit/2112ad00ac71cb960c9edc2e2a530fc679b78f29) reconciled the twelve original E13 declarations against the archive and four engine runs above. Each engine supplied 198 executions for each of the seven JSON_VALUE declarations and 396 for each of the five JSON_QUERY declarations. Those 3,366 outcomes all matched the PostgreSQL reference, including expected database errors. Another 792 executions exercised the direct JSON_QUERY default conveniences. The two pinned default declarations use the staged JSON_VALUE CLR methods OnEmpty and OnError.
+
+Run `python3 tests/Orm/Precompile/Corpus/document_path_admission.py <consumer-run> <package-build-receipt>` in the candidate checkout. The output identifies each original signature and CLR member, its general cell on each engine and physical disagreements for that source. The audit checks the candidate archive, local feed, restored catalog, build commit, consumer sources, manifest and dispatch totals. Mutating one MySQL value identified the affected declaration alone. Replacing the archive fingerprint or source checksum, or omitting an engine, failed the audit.
+
+The four NULL/ERROR policies account for eight original declarations and can be reviewed individually as their general rows and physical behavior are confirmed. The two staged defaults have their own gates. The two generic RETURNING declarations also need typed result evidence beyond the text and JSON targets used here. On the recorded archive all twelve were still pending. Later SQLite general rows are recorded against their own package below.
+
 ## SQL/JSON fixed predicates and bound outcome defaults across four engines
 
 The positive SQL/JSON filter compares a current item or a named member with JSON true, false or null. It preserves the order of candidates, unwraps arrays in lax mode, and keeps SQL NULL, JSON null and missing members distinct. On MySQL 8.4.11 a correlated inner test originally lost the second member when `ok` held `[false,true]`. MariaDB 11.8.10 resolves duplicate and escaped member names before comparing the selected value. The Native AOT emitter and the databases verified 1,423 MySQL and 1,832 MariaDB prepared outcomes on the correction. [Filter implementation and original expressions](https://github.com/IzuSharp/Korda/commit/6ed480159e01be03f2fa2f3986c6985716431ecd)
