@@ -8,6 +8,8 @@ Product integration contains **11,813 of 11,832** pinned jOOQ declarations. Prod
 
 The joint installed consumer verified ordered point and range lists at all four database profiles, including the MariaDB strict-mode regression. All four matched 7,056 observations each. The source audit verified ten SQL/JSON outcome declarations and kept the two typed RETURNING declarations pending. [Joint candidate, single-profile checks and physical limits](precompile-binding-work.md#ordered-lists-in-changing-sqljson-selectors)
 
+The [SQLite floating JSON_QUERY paths](precompile-binding-work.md#sqlite-floating-json_query-results-after-path-filters-and-item-methods) cover filtered numbers, quoted results and the ordinary JSON_VALUE NaN boundary on a single installed archive.
+
 The [typed RETURNING inventory](precompile-binding-work.md#typed-sqljson-result-inventory) lists all 208 tested call sites by provider. The MySQL and MariaDB candidates each emit templates for 42 of these sites, SQLite for 124 and PostgreSQL for 144. The physical comparisons include each named refusal and each read error. The ten admitted outcome declarations also passed from their catalog-updated package.
 
 The corrected required-numeric candidate completed the 208-site comparison on all four providers. MySQL and MariaDB each offer 53 sites and pass 624 broad comparisons plus 206 focused checks. The previously failing raw `1e309` and long decimal inputs now follow the selected JSON_VALUE outcome and precision. Both generic RETURNING sources remain pending. [Completed package, numeric limits and remaining result domains](precompile-binding-work.md#fixed-path-numeric-results-on-all-four-providers)
