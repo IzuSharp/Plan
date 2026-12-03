@@ -6,7 +6,7 @@ their final directories, without behavioral implementations, then transfers thos
 files to this module owner. Consume those real shared types; do not create a
 second private BindingGraph/NativeCallPlan/protocol copy. Later shared changes
 require coordinated contract review, not concurrent edits by multiple owners.
-Design revision: `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`; JS-C06 v0.2.0 in
+Design revision: `a905abd9206402c5e6885f425a4cda8acc571fce`; JS-C06 v0.2.0 in
 `docs/korda-react/interop-bindings.md`. Read the pinned target/runtime contracts
 as well. This packet does not authorize product changes before the user's gate.
 

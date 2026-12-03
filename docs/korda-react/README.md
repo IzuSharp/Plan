@@ -1,19 +1,20 @@
 # Korda JavaScript and React implementation plan
 
-Direction: **Korda-React-01**, maintained Plan **3.57**. **75 planned candidate
+Direction: **Korda-React-01**, maintained Plan **3.58**. **75 planned candidate
 tasks; product implementation is not authorized.** The operating-system scope
 is **Linux only**. Browser, Node, worker and server-rendering capabilities have
 separate declared profiles. Kotlin/JS plus Kotlin Wrappers is the minimum product
 reference; the independent stable C# inventory determines language scope. React
 has one strongly typed declarative Props API.
 
-The graph, all 75 task packets and execution protocol bind published Profile37
-Design [`7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react),
-tree `a44e8d0aac720ba5dc60e078ff45c54d49f5f525`. Its exact-head
-[Documentation CI run 47022898322](https://github.com/IzuSharp/Korda-Design/actions/runs/47022898322)
-completed successfully.
-Contracts remain JS-C01–JS-C15, candidate version 0.4.0 and public C03 **0.3**;
-all 16 declaration source files are unchanged by Profile37.
+This revision records the completed finite Profile38 gates. The graph, all 75 task
+packets and execution protocol now bind published Profile38 Design
+[`a905abd9206402c5e6885f425a4cda8acc571fce`](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react),
+tree `64db19db27c1f93d17c6001149dedeff7c6ba522`, whose exact-head
+[Documentation CI run 47034341321](https://github.com/IzuSharp/Korda-Design/actions/runs/47034341321)
+succeeded on that exact head. Accepted38 is frozen and both documentation PRs
+remain open and unmerged. Contracts remain JS-C01–JS-C15, candidate version 0.4.0 and public C03
+**0.3**; all 16 declaration source files remain unchanged.
 
 ## Current research and finite results
 
@@ -21,60 +22,73 @@ Continue official shared BCL algorithms, exact JavaScript platform contracts and
 one retained Producer → independent Verifier → public C03 Consumer → shared
 Runtime pipeline. Ordinary SDK-reference assemblies use that same compiler.
 
-Profile37 adds one exact scalar platform role: original CoreLib
-`System.Math.Sqrt(Double) -> Double`, MethodDef `06000596`, becomes
-`scalar.sqrt-f64` version 1 / ABI 0.3. Producer and Verifier independently match
-its physical metadata. Its public header stays ManagedIl + InternalCall with
-null Body; it receives Runtime calls and no managed-body execution credit.
-The ES2025-or-newer binary64 contract preserves signed zero and positive infinity,
-rounds finite positive roots correctly, and produces numeric NaN for negative
-nonzero or NaN inputs. Numeric NaN has no raw payload authority.
+Profile38 maps original CoreLib `Object.MemberwiseClone`, MethodDef `06000633`,
+to `object.memberwise-clone` version 1 / ABI 0.3. Independent physical checks retain
+its real FamilyOrAssembly/ManagedIl/FlagsNone header, signature and attributes;
+the 68-byte CoreCLR implementation receives no generated or executed managed-body
+credit. Original `Array.Clone`, `Delegate.Clone` and shared collection/LINQ callers
+remain ordinary managed bodies.
 
-| Current gate, per ordinary/compact output | Complete result | Generated / invoked / contexts | Sqrt Runtime calls |
+The finite storage contract creates a fresh object, array or typed box; recursively
+copies value fields/elements; and retains reference identities, including aliases
+and self references. Arrays preserve their actual descriptor, rank, bounds and
+lengths. Ordinary classes require complete inherited/private/readonly field plans.
+Runtime-owned or host sidecar carriers refuse before any ordinary-object fallback.
+Constructors, type initializers and user hooks do not run during the copy, and
+identity hashes or storage-view caches are not copied.
+
+| Current gate, per ordinary/compact output | Complete result | Generated / invoked / contexts | Clone Runtime calls |
 | --- | --- | --- | ---: |
-| Scalar numeric corpus | 20 cases; 280 Int32 values | 8 / 7 / 8 | 20 |
-| Original CoreLib/source prime algorithms | 58 cases; 342 Int32 values; 4 ArgumentExceptions | 16 / 15 / 15 | 44 |
-| Ordinary name lookalike | 2 cases; 2 Int32 values; own managed Sqrt called twice | 2 / 2 / 2 | 0 |
-| Numeric-NaN bit boundary | 3 exact refusals + 3 Observe returns; 15 Int32 values | 10 / 9 / 10 | 6 |
+| Ordinary cloning corpus | 20 cases; 244 Int32 values | 56 / 55 / 60 | 19 |
+| Nominal Array interface upcasts | 3 cases; 31 Int32 values | 3 / 3 / 3 | 0 |
+| Direct-null and opaque-carrier boundary | 4 calls across 3 roots: managed NRE, exact carrier refusal, 2 Observe returns / 10 Int32 values | 7 / 7 / 7 | 2 |
 
-The prime gate executes six exact original getter/GetPrime/IsPrime roots and
-original managed Span observers. It generates and invokes four source-component
-definitions, preserves two distinct 288-byte RVA regions, and checks each case's
-getter/GetPrime/IsPrime/Sqrt counts. All original branches remain in the admitted
-bodies. Selected path witnesses do not measure a branch coverage percentage or
-establish HashSet/full-LINQ acceptance. Prior readonly-RVA, native64 and vector
-contracts remain in force; their historical results are not new executions.
+The main gate calls original `Array.Clone` 13 times and the ordinary
+`SingleFromBits` helper four times per output. Its unchanged 20/244 prewritten
+matrix passes CLR and both target outputs. The three Array upcasts use exact
+same-scope nominal identities for nongeneric IEnumerable/ICollection/IList;
+Conversion rules, generic interfaces and the existing ArrayRank/Vector branches
+are unchanged. The separate boundary gate is target-only, with zero CLR target
+runs: original Array.Clone and Delegate.Clone run once each, and both clone service
+calls fail as expected, with zero successful clone returns. Complete safe
+observations follow with clean Runtime/EH
+state. All clone service calls have zero managed-clone body credit.
 
-Two rehashed canonical mutations reach exact independent semantic refusals.
-MathF.Sqrt remains a Producer refusal, while the ordinary lookalike retains its
-own managed implementation. The three target-only numeric-NaN probes have no CLR
-error oracle; every refusal is followed by complete safe observations in the same
-Runtime. All five current independent reviews pass. The accepted37 freeze pins 150
-source/deployed files, 16 unchanged C03 0.3 declaration sources and 37 evidence
-records. These bounded results provide the behavioral evidence; the freeze
-records their exact source and input identities.
+Seven single-cause, canonically rehashed mutations reach their exact independent
+Verifier refusals. They cover physical headers, role identity, effects, receiver
+evaluation, both NullReferenceException dependencies and an unrelated upcast target.
+None reaches Consumer or target execution. Independent main-positive and combined
+control/boundary reviews pass, including complete proof/Runtime/module/observation
+checks and 1,507 unchanged file pins in the combined review. Accepted38 pins 152
+source/deployed files, 16 unchanged contract sources and 58 evidence records.
+This revision binds that published Design. Prior Sqrt,
+readonly-RVA, native64 and vector results remain separate historical evidence.
 
 ## Current complete-root frontier
 
 The unchanged complete request retains **1,084 roots, 184 PEs, five provider
-families and 885 frozen pins**. Profile37's Producer run stops after
-**31.218 seconds** at `UNKNOWN/PROFILE_REFUSED`: original
-`Array.Clone 060001f6 → Object.MemberwiseClone 06000633 →
-ObjectHandleOnStack.Create 060082da` reaches the unsupported `System.Object* _ptr`
-field. The Sqrt frontier has been passed. This attempt has zero Verifier,
-Consumer, CLR and target executions, and no accepted combined publication.
+families and 891 frozen pins**. The initial Profile38 Producer-only diagnostic
+stops after **28.115 seconds** with `DISPATCH/CONSTRAINED_INSTANCE_PROFILE` in
+original `String.FormatHelper 0600094d`. The diagnostic names unsupported
+Object/ValueType/Enum constrained boxing fallback. Physical follow-up shows IL73
+constrained ValueStringBuilder → IL79 Object.ToString and an existing original
+ValueStringBuilder override `060047ba`; that diagnostic does not prove this call
+requires boxing. The earlier clone/native-pointer frontier has been passed.
+This diagnostic has zero Verifier, Consumer, CLR and target executions, and no
+accepted combined publication; it is not a rerun of the final corrected Runtime.
 The partitioned baseline remains 1,078 eligible source methods plus six resource
 adapters.
 
-Investigate the general object-cloning/platform-storage contract next. The
-established shared-algorithm/JS-platform split permits exact JS implementations
-for CoreCLR-specific internals; porting native pointer, MethodTable or GC machinery
-is not a prerequisite. Preserve shared collection/LINQ algorithms, dependencies
-and the complete request. This diagnostic grants no arbitrary pointer-storage
-permission or high-level HashSet replacement. The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
+Investigate common constrained Object-slot dispatch and original override selection
+at that call site, with separately bounded boxing cases. Preserve shared
+collection/LINQ algorithms, formatting and exception paths,
+exact dependencies and every root/provider. The finite clone gate grants no native
+pointer, MethodTable or GC permission and no high-level collection replacement.
+The [research plan](../../ledger/evidence/batches/Korda-React-01/research-plan.md)
 and [handoff](../../ledger/evidence/batches/Korda-React-01/handoff.md) record current
-ownership, evidence and continuation. Recovery uses one standalone current
-package, without historical raw archives or an old ZIP chain.
+ownership, evidence and continuation. Recovery requires one verified standalone
+current package, without historical raw archives or an old ZIP chain; an older
+package does not gain accepted38 status from this document publication.
 
 ## Read the plan
 

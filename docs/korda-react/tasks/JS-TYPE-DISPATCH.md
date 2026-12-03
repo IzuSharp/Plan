@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`.
+Implement the proposed 0.4.0 declaration contracts from Design `a905abd9206402c5e6885f425a4cda8acc571fce`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -823,3 +823,22 @@ Equal contents, equal widths, names or enum-underlying substitution do not repla
 identity. Original CoreLib/source getter fields stay distinct. The readonly RVA
 enum codec does not widen ordinary enum storage or casts. Keep zero byte-offset,
 phantom vector arguments, lane support and certified storage as separate domains.
+
+## Profile38 actual clone types and exact nominal Array relations
+
+Preserve actual runtime type identity when cloning through Object or System.Array.
+An array retains element type, vector/rank, lengths and lower bounds; a typed box
+retains its closed value type. An ordinary object requires complete closed base and
+instance-field plans. No runtime/host/native sidecar carrier may become an ordinary
+object merely because an object-storage entry also exists.
+
+Prove only the three original nominal System.Array relations to same-scope,
+zero-argument nongeneric IEnumerable/ICollection/IList using complete TypeSymbol
+identity and raw InterfaceImpl evidence. Keep opaque Array metadata and existing
+ArrayRank/Vector/generic branches unchanged. The original assignments pass 3/31
+per output; a rehashed unrelated Node target must reject at CONVERSION_TYPE.
+Next investigate common constrained Object-slot dispatch in original
+String.FormatHelper, whose ValueStringBuilder receiver has a real reuse-slot
+Object.ToString override. The boxing-fallback diagnostic does not establish that
+this concrete call needs a box. Preserve the original call path and separately
+bounded boxing admission cases.

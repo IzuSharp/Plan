@@ -1,6 +1,6 @@
 # JS-VALIDATION — Implement attributable differential and module test harnesses
 
-Design baseline: [7742a627efd00dcf9a0c88cd6d0a122100ab2e2c](https://github.com/IzuSharp/Korda-Design/tree/7742a627efd00dcf9a0c88cd6d0a122100ab2e2c/docs/korda-react), candidate contracts 0.4.0.
+Design baseline: [a905abd9206402c5e6885f425a4cda8acc571fce](https://github.com/IzuSharp/Korda-Design/tree/a905abd9206402c5e6885f425a4cda8acc571fce/docs/korda-react), candidate contracts 0.4.0.
 
 Status: `planned_candidate`; product implementation is **not authorized**.
 
@@ -516,3 +516,26 @@ source-fragment presence alone is insufficient. Accepted37 pins 150 source/deplo
 files, 16 unchanged contract sources and 37 evidence records with five independent
 reviews. The 885-pin whole-root Producer failure supplies no downstream behavior
 or product authority. Select further tests from actual shared-mechanism changes.
+
+## Profile38 complete cloning observations and separated admission boundaries
+
+Keep the original 20/244 cloning matrix byte-identical across its retained CLR
+mismatch, fresh NoInlining input-construction fixture and final positive-003 chain.
+Compare all observations per output, 56/55/60 generated/invoked/contexts, 19 Runtime
+clone calls, 13 original Array.Clone calls and four ordinary SingleFromBits calls.
+The separate Array interface gate is 3/31 with 3/3/3 and zero clone calls. Never
+count the earlier Verifier or B0 failures as passed positives, and regenerate the
+full chain when RuntimeSource changes.
+
+Rehash all seven single-cause controls, compare full before/after semantic graphs
+and catalog/dependency digests, retain exact rules/details and verify all 579 input
+pins unchanged. Invalid C03 stops at Verifier with no Consumer/target execution.
+Independently reconstruct the complete proof-bound Runtime and all three emitted
+module pairs; source fragments alone are insufficient. Check all target-only D0/R0
+steps, two safe Observe returns / ten Int32 values per output and clean recorded
+final Runtime snapshots. Keep managed NRE, plain carrier refusal and admission rejection as
+distinct domains, with zero CLR target executions for D0/R0. Multidimensional default
+elements and temporary boxes do not imply broader mutation/box coverage. Accepted38 pins cover 152 source/deployed files, 16 unchanged
+contracts and 58 evidence records. This packet binds the exact published Profile38
+Design with all other packets and the graph. Finite success and the whole-root Producer diagnostic
+grant no product authority.

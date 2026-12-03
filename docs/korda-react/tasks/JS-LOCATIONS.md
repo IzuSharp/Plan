@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
 `runtime-semantics.md`, `compiler-ir.md`, `csharp-target-profile.md` and
 `language-coverage.md` F03/F06/F20. Preserve C# copies, boxing, ref lifetimes and
 single evaluation; stable unsafe code has an arena-backed implementation track.
@@ -418,3 +418,23 @@ actual backing is module-lived, while normal caller-owned borrows retain their
 original lifetime restrictions. Zero native displacement still returns the same
 typed handle, including typed null, without referent access, a new location or
 permission escalation. Actual full-width access at one-past still refuses.
+
+## Profile38 shallow references and complete typed value copies
+
+Clone to fresh ordinary-object slots, array values or an ownerless typed box cell.
+Recursively copy value fields/elements and retain reference identities. Private,
+inherited and readonly instance fields participate through complete field plans;
+readonly initialization inside this allocation does not grant later mutable access.
+A self reference continues to reference the original object. Do not deep-copy
+references, retarget aliases, invoke constructors/cctors/hooks or copy identity
+hashes and storage-view caches.
+
+Use the existing type-directed load-copy contract for boxed values; the retained
+B0 LOAD_COPY_BOUNDARY failure was fixed at the clone call's copy flag, not by
+weakening load validation. Optional existing box view caches are not cloned.
+Refuse opaque receiver carriers before ordinary storage fallback, while retaining
+ordinary references to opaque objects by identity. RawFloat copies preserve source
+bits without a numeric NaN payload promise. The current box fixture observes the
+ordinary temporary ldobj/box/call path; multidimensional observations use default
+elements and do not establish arbitrary preexisting-box or nonzero multidimensional
+mutation coverage.

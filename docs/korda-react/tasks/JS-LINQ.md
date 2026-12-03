@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Frozen outcome, source pin and dependency boundary
 
-Implement Design **0.4.0 candidate contracts**, publication pin `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
+Implement Design **0.4.0 candidate contracts**, publication pin `a905abd9206402c5e6885f425a4cda8acc571fce`,
 `docs/korda-react/public-contracts.md`, `public-contracts-core.md`,
 `bcl-members.md`, `bcl-implementation.md` and `bcl-validation.md`, for **B11**.
 Historical 0.1.0 remains at `35a2f96fd5d0f567671989b9daf4d0eb426846ad`; it is not a
@@ -458,3 +458,24 @@ how to handle CoreCLR-specific internals. The established JS-platform split does
 not require native pointer/MethodTable/GC ports. Preserve shared collection/LINQ
 algorithms, original dependencies and every root; no HashSet-specific clone leaf,
 branch pruning or source-count inflation is accepted.
+
+## Profile38 original clone callers and the constrained Object-slot frontier
+
+Keep complete shared collection/LINQ algorithms when original Array.Clone reaches
+the exact MemberwiseClone platform boundary. The platform service handles admitted
+storage; no HashSet-specific clone implementation, copied collection algorithm or
+pruned error path is authorized. The finite clone, interface and target-boundary
+gates do not add new LINQ source unions or accept a complete combined publication.
+
+The initial Profile38 whole-root diagnostic keeps 1,084 roots, 184 PEs, five provider
+families and 891 pins, then stops after 28.115 seconds at
+DISPATCH/CONSTRAINED_INSTANCE_PROFILE. The original chain is ICollectionToArray →
+ICollection<IGrouping>.CopyTo → ThrowIfNegative → ThrowNegative → SR.Format →
+String.Format → String.FormatHelper 0600094d. The actual diagnostic names
+Object/ValueType/Enum constrained boxing fallback, but original PE shows a
+ValueStringBuilder receiver with its own Object.ToString reuse-slot override
+060047ba. The diagnostic does not prove this call requires boxing. This attempt has zero Verifier,
+Consumer, CLR and target runs and uses the initial Profile38 deployment. Preserve
+all original roots/providers and the 1,078 eligible-method plus six-adapter baseline.
+Investigate common constrained Object-slot dispatch, original override selection
+and separately bounded boxing cases before another complete retry; the later corrected Runtime positive is a separate gate.

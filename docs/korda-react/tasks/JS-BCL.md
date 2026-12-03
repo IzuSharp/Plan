@@ -9,7 +9,7 @@ Use the single `Korda.JavaScript.Contracts` assembly; do not duplicate earlier d
 Foundation seeds the specified interfaces in final owner files and hands them off before
 parallel domain edits; JS-INTEGRATION owns shared registration and workspace lockfiles.
 
-Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
+Implement JS-C01/04/05/13 round-three declaration candidate version 0.4.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
 `csharp-target-profile.md` B01–B34, `runtime-semantics.md` and the symbol/member
 provenance in `dotnet-sources.md`. This task owns reference inventory, canonical
 member manifests, resolution and the library coverage aggregate. Algorithms are
@@ -1176,3 +1176,23 @@ CoreCLR-specific internals; porting native pointer, MethodTable or GC machinery
 is not required before choosing that boundary. Preserve shared collection/LINQ
 algorithms and exact physical contracts; do not replace HashSet algorithms or
 admit arbitrary pointer storage. The complete request has no downstream acceptance.
+
+## Profile38 exact cloning boundary and complete closure accounting
+
+Bind only original CoreLib Object.MemberwiseClone 06000633 to
+object.memberwise-clone/version 1/ABI 0.3. Preserve its real ManagedIl/FlagsNone,
+FamilyOrAssembly header and full physical proof, while its CoreCLR-specific body
+receives no managed execution credit. Keep original Array.Clone/Delegate.Clone
+and collection callers as ordinary managed bodies. A name match, copied algorithm
+or high-level HashSet/LINQ clone route cannot substitute for exact identity.
+
+Require complete object/base field plans, actual array descriptors and typed box
+cells; reject opaque sidecars before ordinary object fallback. Keep both caller
+NRE dependencies and conservative effects. The finite main gate is 20/244 per
+output with 56/55/60 generated/invoked/contexts, 19 Runtime clone calls and 13
+original Array.Clone calls. The separate three-interface supplement is 3/31.
+The initial 1,084-root/184-PE/five-family diagnostic names constrained boxing
+fallback in original String.FormatHelper; its actual ValueStringBuilder receiver
+has an original Object.ToString override. Investigate common constrained Object-slot
+dispatch without assuming that this call requires boxing. Preserve the complete
+request; these finite results do not establish whole-LINQ acceptance.

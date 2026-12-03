@@ -11,7 +11,7 @@ the canonical units supply the complete signatures. Foundation seeds each comple
 file once and transfers it to the one declared owner; consumers never duplicate
 or edit another owner's shared records.
 
-Implement JS-C03 v0.3.0 candidate from Korda-Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
+Implement JS-C03 v0.3.0 candidate from Korda-Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
 `docs/korda-react/compiler-ir.md`; consume JS-C01/02/04/05/06/13. The source map
 and actual research are `kotlin-sources.md`, `dotnet-sources.md` and
 `kotlin-validation.md`. The target is an independent C# semantic IR, not Roslyn
@@ -784,3 +784,20 @@ produce no Consumer publication or target execution. Keep ordinary lookalikes an
 MathF outside the exact role. Do not synthesize a managed Sqrt body or erase its
 InternalCall flag to import original prime algorithms. No public schema extension,
 receiver policy widening or product authorization follows from this bounded role.
+
+## Profile38 unchanged C03 and independent clone call proof
+
+Keep C03 0.3 and all 16 declaration sources unchanged. Original MemberwiseClone
+06000633 retains FamilyOrAssembly, ManagedIl and FlagsNone metadata with null C03
+Body; independently prove the raw signature, 68-byte body/locals and both real
+attributes. Do not invent InternalCall metadata to represent the platform service.
+The exact role is object.memberwise-clone/version 1/ABI 0.3 under korda.platform.bcl.
+
+Verify DirectInstance receiver-only evaluation exactly once, zero explicit/type
+arguments, Object result, conservative platform effects and both caller NRE
+TypeShape/RuntimeAbi edges. Reuse independent complete physical class-field checks;
+Producer allowlists are not proof. Rehashed mutations must reach exact header,
+role, effects, evaluation-order or dependency semantic refusals. The ordinary
+Array upcast repair proves only three exact nominal relations; unchanged no-Throw
+Conversion checks must reject an unrelated Node target. No negative control may
+reach Consumer or target execution.

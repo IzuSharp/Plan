@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependencies
 
-Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`,
+Implement JS-C03 0.3.0 and JS-C05 0.2.0 from Design `a905abd9206402c5e6885f425a4cda8acc571fce`,
 `runtime-semantics.md` exception protocol and `compiler-ir.md` region/pass rules.
 The selected architecture has first-pass handler/filter search, second-pass
 cleanup, dynamic activation identities and FilterBarrier. It is not ordinary
@@ -488,3 +488,21 @@ Do not execute those probes on CLR or claim a CLR error oracle. This does not
 widen unsupported Boolean/NaN data, default exception messages or raw layouts.
 The whole-root Sqrt InternalCall refusal is a compiler boundary, not an observed
 managed exception or target test.
+
+## Profile38 direct-helper null and opaque-carrier refusal domains
+
+Require both exact NullReferenceException TypeShape and RuntimeAbi dependencies
+on original callers of object.memberwise-clone. The helper itself checks null
+before storage inspection. Ordinary callvirt Array.Clone null observations do not
+replace the direct-call witness. Deleting either caller dependency in canonical
+C03 must independently refuse at MISSING_DEPENDENCY before Consumer/targets.
+
+The separate target-only boundary has four calls across three root definitions
+per output: D0 reaches managed
+NRE through original Array.Clone; R0 reaches plain OBJECT_CLONE_UNSUPPORTED_CARRIER
+through original Delegate.Clone; two subsequent Observe returns yield all ten
+Int32 values. Require clean frames/EH after every step and identical recorded final
+Runtime snapshots. Both Runtime clone calls fail as expected, with zero successful
+clone returns and zero managed-clone credit;
+original Array/Delegate Clone each run once, Seven twice and the cctor once. Do not execute this
+native-null probe on CLR or claim a differential refusal/null-safety oracle.

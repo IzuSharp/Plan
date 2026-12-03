@@ -4,7 +4,7 @@ Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Fixed outcome and dependency boundary
 
-Implement the proposed 0.4.0 declaration contracts from Design `7742a627efd00dcf9a0c88cd6d0a122100ab2e2c`.
+Implement the proposed 0.4.0 declaration contracts from Design `a905abd9206402c5e6885f425a4cda8acc571fce`.
 `public-contracts-core.md`, `public-contracts-backend.md`,
 `compiler-frontend.md`, `language-implementation.md`, `runtime-semantics.md`
 and `language-validation-round2.md` define the shared data and experimental limits.
@@ -799,3 +799,22 @@ Record its exact UNKNOWN/PROFILE_REFUSED classification. First decide the genera
 object-cloning/platform-storage contract: CoreCLR-specific internals may use exact
 JS platform implementations, while shared collection/LINQ bodies stay original.
 Do not equate advancing this frontier with arbitrary pointer-value admission.
+
+## Profile38 original clone callers and exact platform metadata
+
+Preserve original Array.Clone 060001f6 and Delegate.Clone 06000412 seven-byte bodies,
+including their IL1 direct call to Object.MemberwiseClone. Independently match the
+latter's real FamilyOrAssembly/ManagedIl/FlagsNone header, signature, attributes,
+68-byte IL and locals before using its bodyless platform mapping. Do not synthesize
+managed clone IL, mark it InternalCall or import CoreCLR pointer internals merely
+to preserve a shared caller. Original managed callers keep their origins and credit;
+Runtime service calls receive none.
+
+The unchanged 20/244 oracle passes through ordinary compiled fixtures, including
+the NoInlining SingleFromBits helper and natural ldobj/box/call temporary box path.
+The exact Array→nongeneric-interface repair preserves original no-Throw conversions,
+without new interface declarations or widened generic/Vector policy. Keep original
+formatting/error paths when investigating the constrained Object-slot refusal at
+String.FormatHelper 0600094d. Its diagnostic names boxing fallback, while raw PE
+shows an original ValueStringBuilder.ToString override; keep that distinction in
+call selection. No copied helper or branch pruning is allowed.
