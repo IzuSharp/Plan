@@ -18,6 +18,8 @@ The UUID result candidate passed the installed four-provider comparison after co
 
 The combined 208-site run produced 144 template-bearing sites on PostgreSQL, 124 on SQLite and 63 on each MySQL-family provider. A later binary JSON_VALUE candidate covered required and nullable projections with fixed and changing selectors. Each database returned 2,376 expected values and raised eight expected required-null read errors in the installed consumer. The nine outstanding upstream declarations and three general profile cells retain their previous disposition. [Combined inventory, installed binary results and packet regression](precompile-binding-work.md#installed-binary-results-for-sqljson-paths)
 
+The installed binary JSON_QUERY candidate now emits all 96 templates for its twelve focused sites. PostgreSQL, SQLite, MySQL and MariaDB each produced 1,260 expected values and twelve required-null read errors. The nine outstanding declarations retain their current disposition. [Binary query results, physical paths and scoped defaults](precompile-binding-work.md#serialized-binary-query-results-and-scoped-defaults)
+
 ### Earlier candidates
 
 The constructed-scalar Boolean result now passes twelve compiled sites in all four databases. The verified candidate still has three unimplemented general RETURNING cells, one on each of SQLite, MySQL and MariaDB. The branch source balance is 11,813 of 11,832. [Per-provider return types, archive and remaining cells](precompile-binding-work.md#boolean-results-from-constructed-json-scalars).
