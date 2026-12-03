@@ -1,5 +1,22 @@
 # Task-06 parallel signature work
 
+## Typed SQL/JSON result inventory
+
+The two general RETURNING sources remain pending. A [repeatable package consumer](https://github.com/IzuSharp/Korda/commit/f736daf2ff8f5e575e1471c69b1eada206e77507) tests 22 scalar descriptors and four length or precision variants. It exercises JSON_VALUE and JSON_QUERY, required and nullable results, and literal and captured paths. This gives 208 distinct C# call sites. Each executes a typed input, an empty result and a JSON null through both ordinary and Auto paths. The fixture emits the exact method names without a template for each provider.
+
+| Provider | Sites with a template | Sites without a template | Matching ordinary and Auto observations |
+| --- | ---: | ---: | ---: |
+| PostgreSQL 18.7 | 144 | 64 | 624 of 624 |
+| SQLite 3.45.3 | 124 | 84 | 1,248 of 1,248, including a changed-profile replay |
+| MySQL 8.4.11 | 42 | 166 | 624 of 624 |
+| MariaDB 11.8.10 | 42 | 166 | 624 of 624 |
+
+The [candidate](https://github.com/IzuSharp/Korda/commit/670eef6539ef5ee142f380ee08ce149afa2daa0c) used archive SHA256 `70ae4e23a2943031f6f95bd9570d982411f102028a87de15e29d125c565db5b7`. The fixture checked its isolated restore and feed, manifest source checksums, profile identities, ordinary controls, returned values and specific error outcomes. A missing template can accompany a valid runtime result, a declared provider limitation or an unimplemented result. Entries from this sample do not establish support for all facets or paths. Run `typed_result_matrix.py --write <consumer>` to generate the sources and `--check <run> --profiles <installed-profiles>` to reconcile an installed consumer run.
+
+The [required text and JSON result change](https://github.com/IzuSharp/Korda/commit/636902b869ca09cc24957b77e6f7ddce5123903d) restored twelve previously rejected MySQL-family sites. Before the change both engines rejected all 216 required reads in the dedicated corpus. The corrected archive, SHA256 `621a29c4c40a32453547f62c72b5d4042ab39b225fb1a07e3688422d20690154`, supplied 24 compiled sites, 192 templates and 24 Off controls. Each engine compared 216 required reads to their nullable counterparts, including 144 returned results and 72 expected `KORM-MAP-003` errors at Read. SQLite repeated all 216 comparisons with a changed profile.
+
+The ten original outcome declarations also passed a second verification after updating the source catalog. The [catalog commit](https://github.com/IzuSharp/Korda/commit/8ffc42552308f5f2b8847ccf45b938cfaf1533ff) produced archive SHA256 `7ebcfe13681ef84b588e1d91be808404d591cbe72d7053690288cefb412e8c8e`. All four engines passed the 6,426 primary comparisons and the two 210-case changing-selector groups. The source audit accepted exactly the ten setters and kept both generic RETURNING methods pending. The Coverage worker, CI index and 122 tooling tests also passed.
+
 ## Product review of 1,206 additional jOOQ declarations
 
 The product review advances the integration inventory from 9,181 primary declarations and 1,426 forwarding aliases to 10,142 primary declarations and 1,671 aliases. Its 11,813 admitted declarations leave 19 outside that product tree. All 11,121 public CLR signatures resolve across the 62 families. The four-engine Linux Native AOT consumer records 684 compiled sites, 4,791 templates and 685 explicit Off sites from Korda.Orm package SHA256 `825ce2ae69b9d47b3a1bf4d6d08f1d4bd1d00a4096e5e345072ad60555497e3a`. PostgreSQL 18.7, SQLite 3.45.3, MySQL 8.4.11 and MariaDB 11.8.10 ran the same executable and package. [Product PR](https://github.com/IzuSharp/Korda/pull/285) · [Archive and native checks](https://github.com/IzuSharp/Plan/pull/524).
