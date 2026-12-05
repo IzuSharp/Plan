@@ -34,7 +34,7 @@ Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [m
 
 ### Whole-node acceptance on the integration branch
 
-**All four Task-06 nodes remain open.** COVERAGE and FRONTEND retain the two generic SQL/JSON declaration gaps. An installed SDK reproduced a separate EMIT and BUILD gap. Off wrote the true original source checksum into the portable PDB. Auto accepted the same two files but recorded a conflicting checksum of 32 zero bytes for that source. BUILD also reported ORMPC018 for two distinct sources with the same logical link, although ORMPC023 is the required provenance diagnostic. The numbered rows still needing evidence are PCOV-01, PCF-19, EMIT-23 and PCB-26. [Exact archive, checksum and packet evidence](precompile-acceptance.md#integrated-emission-and-build-acceptance)
+**ORM-PRECOMPILE-EMIT and ORM-PRECOMPILE-BUILD are accepted.** Their first integration containing the verified ORMPC023 provenance and ORMPC024 schema-owner diagnostics is [51be7bff](https://github.com/IzuSharp/Korda/commit/51be7bffe950e7e51472f3cf4a5785a58f6a6e39). EMIT has 60 of 60 direct numbered conditions and BUILD has 55 of 55. COVERAGE has 20 of 21 and FRONTEND has 67 of 68. PCOV-01 and PCF-19 still require two generic SQL/JSON result declarations and three general profile entries. The combined 202 of 204 count measures numbered conditions. The four-engine installed matrix and package-wide verification have their own evidence. [Diagnostic, peer and SDK evidence](precompile-acceptance.md#integrated-emission-and-build-acceptance)
 
 ### What the 104 unresolved temporal sites measure
 
