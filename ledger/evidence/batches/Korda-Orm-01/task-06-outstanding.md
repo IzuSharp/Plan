@@ -8,7 +8,7 @@ Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [m
 
 ### Whole-node acceptance on the integration branch
 
-**One of the four Task-06 nodes is accepted.** ORM-PRECOMPILE-EMIT has 60 numbered conditions and an integrated production consumer at 6026ea74. COVERAGE and FRONTEND retain the PCOV-01 and PCF-19 gaps. BUILD has 55 numbered cases with direct evidence, but its diagnostic assignment also requires ORMPC023 for a generated-source provenance or source-map identity collision. At integration 22a6c336 no host or task emits this diagnostic and no product test asserts it. BUILD remains open until the ordinary compiler paths implement and exercise that requirement and the remaining mandatory clauses are reconciled. The duplicate schema-owner diagnostic ORMPC024 first arrived after 6026ea74. [Packet and product evidence](precompile-acceptance.md#integrated-emission-and-build-acceptance)
+**All four Task-06 nodes remain open.** COVERAGE and FRONTEND retain the two generic SQL/JSON declaration gaps. An installed SDK reproduced a separate EMIT and BUILD gap. Off wrote the true original source checksum into the portable PDB. Auto accepted the same two files but recorded a conflicting checksum of 32 zero bytes for that source. BUILD also reported ORMPC018 for two distinct sources with the same logical link, although ORMPC023 is the required provenance diagnostic. The numbered rows still needing evidence are PCOV-01, PCF-19, EMIT-23 and PCB-26. [Exact archive, checksum and packet evidence](precompile-acceptance.md#integrated-emission-and-build-acceptance)
 
 ### Checked stored JSON_VALUE numeric results on MySQL and MariaDB
 
