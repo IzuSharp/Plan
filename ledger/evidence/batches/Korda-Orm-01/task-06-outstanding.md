@@ -17,6 +17,12 @@ The fixture covers a frozen nullable document and a fixed or captured selector. 
 
 <!-- task06-installed-matrix {"source":"bfd1f7a4c91267be723a9aa15c33a4df57982d3e","packageSha256":"64cfd3cf01b33154e8d6ad308867811026e64ed2c35b09121bf7715412617dde","perProfile":{"PostgreSql":200,"Sqlite":192,"MySql":200,"MariaDb":200},"sitesPerProfile":208,"admitted":792,"total":832,"verifiedExclusions":40,"unclassifiedSites":0,"genericSourcePending":2,"sqliteMinimum":"3.45.3","mutationControls":{"missingTemplates":240,"wrongValues":5}} -->
 
+## MySQL and MariaDB dates with escaped whitespace
+
+PostgreSQL 18 evaluated 3,380 absolute calendar results and 5,880 relative-day or date-order results. JSON_VALUE reads the decoded scalar. JSON_QUERY passes the serialized JSON to the date parser. A tab after an ISO date therefore takes ON ERROR for JSON_QUERY. A final escaped vertical tab on `today` still requires the transaction clock, while the same suffix on `now` takes ON ERROR.
+
+The [candidate](https://github.com/IzuSharp/Korda/commit/e3023f018e02384659c63a52530dc7b95b443256) passed all 6,760 prepared comparisons on each of MySQL 8.4.11 and MariaDB 11.8.10 with literal and captured selectors. The preceding renderer disagreed with PostgreSQL on 2,296 MySQL and 1,946 MariaDB comparisons. Each provider also passed 6,760 public Bind checks for absolute inputs and 3,920 for relative or ambiguous inputs, including the specific missing-context diagnostic. The maintained provider tests run both receivers through the physical driver. This evidence covers the listed frozen DATE inputs. General stored documents, other RETURNING types and their carrier boundaries remain in the two open E13 declarations.
+
 ## SQLite dates under different field orders and JSON receivers
 
 PostgreSQL 18.0 evaluated 9,261 short calendar inputs under each of MDY, DMY and YMD. Each of the 27,783 rows checked JSON_VALUE and JSON_QUERY for both DATE and TIME. A TIME result discards the date only after the date parses successfully. A DATE result must also agree on the resulting day. The [date-order candidate](https://github.com/IzuSharp/Korda/commit/97c68f36a1f48061009d1fc88acef2fbdd8b81c3) distinguishes invalid input, order-independent results and results requiring a session DateStyle. The [combined source](https://github.com/IzuSharp/Korda/commit/aeeca45ebf7269140396a33ac269773db2b8023a) also contains the compact clock guard and restores compilation of the calendar fixture.
