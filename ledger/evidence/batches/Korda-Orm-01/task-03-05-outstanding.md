@@ -55,6 +55,8 @@ For ADVPC-09, an installed managed Off consumer at 64294dad on PostgreSQL 18 com
 
 The separate [range membership package](https://github.com/IzuSharp/Korda/commit/aec189c93b27e697729848ce2aada6efa83f5f6f) has SHA256 `baf691b0dfcf7e1f1255a4c10ced9094feecb770640057f1cdf0dbc353b8beb1`. Its independently published Require Native AOT binary returned the projected range and the expected results for all four scalar membership overloads on PostgreSQL 18. The Off binary and exact selected CI remain tracked on [product PR #330](https://github.com/IzuSharp/Korda/pull/330).
 
+The [fixed shape package](https://github.com/IzuSharp/Korda/pull/331) at 2566002aa7897d653ba64ece8e20935bc885aa2d has SHA256 b741f2245ed1c34f371e3a953a2b18b9d55921994349b0d3d3bab78436fc8950. Its installed Require Native AOT consumer exercised eight sites on PostgreSQL 18 and checked the ordinary template identities, results and capture callbacks for fixed JSON, array, range and XML shapes. Off and the selected local CI remain separate checks.
+
 The full generator packet, `bash tests/Orm/Generation/check.sh`, passed on [the combined diagnostic candidate](https://github.com/IzuSharp/Korda/commit/d7ec851bfda5dca957c6858772ec4ab638a31a77). It compiled the normal analyzer without Raw, checked invalid and competing issuers, and ran external, mapped and schema-declared consumers as Linux Native AOT binaries. Both fixes have entered the product branch through [#307](https://github.com/IzuSharp/Korda/pull/307) and [#311](https://github.com/IzuSharp/Korda/pull/311). A separate full run on the integrated tree and its packet review are pending.
 
 ### Generator diagnostics for file-local result types
