@@ -264,6 +264,8 @@ The compiler-facing factory recursively accepts any implemented SQL child, so
 adding a CTE, derived table, window, row, array lambda or document expression does
 not add a different frontend translation pipeline.
 
+For Q10, implement the three immutable query-model waiting setters in Design §4.3. Initialize an absent lock to Update, preserve an existing strength and ordered OF targets, and replace the wait mode with its associated seconds. Verify that earlier query values retain their original waiting behavior and the Fluent methods still reject a missing or contradictory wait selection.
+
 Named relations preserve identity separate from alias text. CTE allocation occurs
 before body validation; recursive reference scope is explicit. SQL array lambda
 parameters have lexical SQL-variable IDs, typed body and captured slots. Runtime
