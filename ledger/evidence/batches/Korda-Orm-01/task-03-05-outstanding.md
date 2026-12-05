@@ -451,6 +451,29 @@ The local timestamp bound in the MySQL driver packet is 9999-12-31 23:59:59.4999
 
 All twenty unrestricted sites per provider remain open. In particular, two JSON_QUERY casts of `"now"` in the same PostgreSQL transaction returned identical microseconds across a 150 ms wait. Both MySQL-family servers advanced their native `NOW(6)` by the elapsed statement interval. PostgreSQL also accepts compact numeric dates, ordinal dates, epoch and some quoted or repeatedly wrapped inputs. The existing native JSON_VALUE casts did not produce equivalent values for these forms. Keep the general result status separate from the proven constant and item-type paths.
 
+#### Remaining unrestricted temporal sites by receiver
+
+The [installed 208-site matrix](https://github.com/IzuSharp/Korda/blob/d6fdda512b8b690e422e24dae4cbeef3bb2a56cf/tests/Orm/Precompile/Coverage/typed_result_matrix.py) used the private Korda.Orm archive at SHA256 `68eb79142dc2dba94dc3fffba0d0d081d7cdd6ea70980ad615094de7bf04cfee`. Each cell below counts required and nullable CLR results crossed with literal and captured path arguments. All four receive an arbitrary bound JSON document. A literal path fixes only the selector. A required result observes an additional materialization error when the SQL result is NULL.
+
+| Receiver | SQL result | MySQL 8.4 sites without templates | MariaDB 11.8 sites without templates |
+| --- | --- | ---: | ---: |
+| JSON_QUERY | DATE | 4 | 4 |
+| JSON_QUERY | TIME(6) | 4 | 4 |
+| JSON_QUERY | TIME(3) | 4 | 4 |
+| JSON_QUERY | TIMESTAMP(6) | 4 | 4 |
+| JSON_QUERY | TIMESTAMP(3) | 4 | 4 |
+| JSON_VALUE | TIMESTAMP WITH TIME ZONE | 4 | 4 |
+| JSON_QUERY | TIMESTAMP WITH TIME ZONE | 4 | 4 |
+| Total | | 28 | 28 |
+
+The manifest excluded all three installed case-mode identities for these sites, 84 site/profile combinations per provider. On MySQL the runtime excluded 24 at `document.json-table-path.returning` and four JSON_VALUE UTC sites at `document.mysql.json-value.temporal-domain`. MariaDB excluded all 28 at `document.json-table-path.returning`. These are observed product diagnostics. They leave all 56 generic obligations open under the [approved pinned design](https://github.com/IzuSharp/Korda-Design/tree/9bd9fee6/docs/korda-orm).
+
+To reproduce the transaction witness on PostgreSQL 18.0, begin a transaction and bind `{"v":"now"}` to `JSON_QUERY($1, '$.v' RETURNING time(3) NULL ON EMPTY NULL ON ERROR)`. Compare the result with `transaction_timestamp()::time(3)`, wait 1.15 seconds and repeat in the same transaction. Repeat with a bound `$.v` path and the other six receiver/target pairs above. All 56 comparisons passed under UTC and Asia/Tokyo. Both target engines advanced their statement clocks across a wait in an already open transaction.
+
+Five bound documents across the same 14 SQL forms, DateStyle MDY, DMY and YMD, and UTC and Asia/Tokyo produced 420 reference observations. `02/29/04 04:05:06` yielded 04:05:06 for both TIME precisions in MDY and SQL NULL in the other two orders. `04/02/29 04:05:06` yielded the same clock under all three orders while its DATE changed between 2029-04-02, 2029-02-04 and 2004-02-29. An unzoned midnight on 2000-01-01 yielded UTC instants nine hours apart. Explicit offsets still leave ambiguous date order on inputs such as `01/02/03 04:05:06+00`.
+
+Fixed, in-range absolute inputs, individually proved invalid inputs and typed SQL constructors have separate bounded receipts. Each generic site also accepts relative clocks and date-order-dependent strings. UTC conversion additionally accepts strings requiring the source zone. A general template needs equivalent conversion and failure behavior for every admitted document, or a reviewed contract defining a narrower input domain and its diagnostics. The [proposed context rule](https://github.com/IzuSharp/Korda-Design/pull/52) and [companion Plan](https://github.com/IzuSharp/Plan/pull/727) distinguish positively identified context dependencies. They do not classify an arbitrary document as an unsupported value.
+
 ### MySQL typed JSON integer defaults
 
 The [integer fallback candidate](https://github.com/IzuSharp/Korda/commit/594f2d9d1e6baa85fb662ed9e34e5758f6a606dd) adds 48 qualified MySQL 8.4 profile entries for signed and unsigned 8-, 16-, 32- and 64-bit JSON_VALUE targets. For each target, parameters and qualified outer columns independently control ON EMPTY and ON ERROR on a fixed singular path. The scope retains the declared integer width after the native signed or unsigned conversion and preserves SQL NULL for JSON null. Int16 and Int32 use the existing checked readers. Arbitrary fallback expressions and multi-target paths retain their normal rejection.
