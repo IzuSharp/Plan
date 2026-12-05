@@ -1,6 +1,6 @@
 # Task-03 through Task-05 outstanding work
 
-This record follows the product through [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a). The [implementation graph](../../../../docs/korda-orm/implementation-graph.json) assigns the owners. A merged leaf PR establishes the specific behavior it tested. Whole-profile and final-package acceptance require the additional evidence listed below.
+The sections below retain the evidence at their named revisions. The Task-04 and Task-05 integration checkpoint is [Korda `e3bc40aa`](https://github.com/IzuSharp/Korda/commit/e3bc40aa30ead90ed1dfbe9491b56f5cd5cb28f9). The [implementation graph](../../../../docs/korda-orm/implementation-graph.json) assigns the owners. A merged leaf PR establishes the specific behavior it tested. Whole-profile and final-package acceptance require the additional evidence listed below.
 
 ## Task-03 — shared model, rendering and execution
 
@@ -33,12 +33,14 @@ The private [N05 declaration consumer](https://github.com/IzuSharp/Korda/pull/26
 
 All four dialects have real-engine evidence. Task-02's ORM-LANGUAGE-EXPANSION owns the shared catalogue and expansion writers. Dialect owners own their profile-specific lowering and tests, and driver owners supply the indicated wire/codec evidence.
 
-| Packet | Existing evidence | Open catalogue cells |
+| Packet | Existing evidence | Unimplemented at `e3bc40aa` |
 | --- | --- | ---: |
-| [ORM-POSTGRES-DIALECT](../../../../docs/korda-orm/tasks/ORM-POSTGRES-DIALECT.md) | Binding, mutations, windows, locks, advanced/nested shapes and PostgreSQL 18 execution. [#98](https://github.com/IzuSharp/Korda/pull/98), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/postgresql-18.json) | 8 |
+| [ORM-POSTGRES-DIALECT](../../../../docs/korda-orm/tasks/ORM-POSTGRES-DIALECT.md) | Binding, mutations, windows, locks, advanced/nested shapes and PostgreSQL 18 execution. [#98](https://github.com/IzuSharp/Korda/pull/98), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/postgresql-18.json) | 0 |
 | [ORM-SQLITE-DIALECT](../../../../docs/korda-orm/tasks/ORM-SQLITE-DIALECT.md) | SQL, layout, shape, DDL and RETURNING with SQLite 3.45.3 and 3.53.1. [#99](https://github.com/IzuSharp/Korda/pull/99), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/sqlite-3.45.json) | 7 |
-| [ORM-MYSQL-DIALECT](../../../../docs/korda-orm/tasks/ORM-MYSQL-DIALECT.md) | MySQL 8.4.11 old-row upsert, nullable comparisons, windows, DDL and locks. [#96](https://github.com/IzuSharp/Korda/pull/96), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/mysql-8.4.json) | 8 |
-| [ORM-MARIADB-DIALECT](../../../../docs/korda-orm/tasks/ORM-MARIADB-DIALECT.md) | MariaDB 11.8.10 INSERT/DELETE RETURNING, lock errors and the 32/40/41-byte aggregation boundary. [#97](https://github.com/IzuSharp/Korda/pull/97), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/mariadb-11.8.json) | 8 |
+| [ORM-MYSQL-DIALECT](../../../../docs/korda-orm/tasks/ORM-MYSQL-DIALECT.md) | MySQL 8.4.11 old-row upsert, nullable comparisons, windows, DDL and locks. [#96](https://github.com/IzuSharp/Korda/pull/96), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/mysql-8.4.json) | 7 |
+| [ORM-MARIADB-DIALECT](../../../../docs/korda-orm/tasks/ORM-MARIADB-DIALECT.md) | MariaDB 11.8.10 INSERT/DELETE RETURNING, lock errors and the 32/40/41-byte aggregation boundary. [#97](https://github.com/IzuSharp/Korda/pull/97), [profile](https://github.com/IzuSharp/Korda/blob/5c785c473db0b7557bc4c3308c3c50fd7ee49566/src/Orm/Language/Catalog/profiles/mariadb-11.8.json) | 7 |
+
+The four integrated profile files contain **21** entries with `State == "Unimplemented"`. Each of SQLite, MySQL and MariaDB has the six general SQL/JSON outcome policies and `document.returning`; all seven use `AvailabilityId == "default"`. PostgreSQL declares all eight tracked `pg-type.*` defaults Native, and the two MySQL-family `relation.values` defaults use the typed UNION ALL emulation. The joint candidate implements 18 of the 21 SQL/JSON entries, leaving three general `document.returning` entries. The candidate still requires joint verification and product integration. [Integrated profiles](https://github.com/IzuSharp/Korda/tree/e3bc40aa30ead90ed1dfbe9491b56f5cd5cb28f9/src/Orm/Language/Catalog/profiles) · [Candidate profiles](https://github.com/IzuSharp/Korda/tree/8c9b7b4ec21782245bf64bd2523794fe4c68bf0a/src/Orm/Language/Catalog/profiles) · [Compiler acceptance](task-06-outstanding.md)
 
 MySQL and MariaDB now have the checked signed Int32 literal reader and the NULL-only result handling on the integration branch. [The cumulative product PR](https://github.com/IzuSharp/Korda/pull/228) merged at [787f97b1](https://github.com/IzuSharp/Korda/commit/787f97b18ecd378438403050d969603b033858d9) after its exact [Verify](https://github.com/IzuSharp/Korda/actions/runs/46657797759/job/142721670821). Its ancestors include the signed-literal candidate `0f2af224989b37527c922008279f6ae5f4a5e1ba` from [the original PR](https://github.com/IzuSharp/Korda/pull/216), the NULL candidate `441e9979b7341a7294d49be8b9c797f5469859a2` and [the Float32 integration](https://github.com/IzuSharp/Korda/pull/204) at `aacd930f4eeda5e8675aba585bb15723a00e1339`. Each signed-literal and NULL candidate independently passed the complete managed and Linux x64 Native AOT driver fixtures on MySQL 8.4.11 and MariaDB 11.8.10. The original signed-literal head also passed its [own Verify](https://github.com/IzuSharp/Korda/actions/runs/46641456294/job/142680305388). Treat these cases as integrated when rehearsing the cumulative N01 compiler PR. The full provider and compiler packets remain open.
 
@@ -48,7 +50,7 @@ The Task-06 ordinary `SELECT 1` control exposed a MySQL result-width mismatch. M
 
 MySQL 8.4.11 and MariaDB 11.8.10 report `MySqlDbType.Null` for a typed Text parameter containing DBNull in a direct projection. The same statement reports VARCHAR for a string value. Candidate `5ef3650f` uses the already selected static result codec for that NULL-only column, preserving the declared nullable result or KORM-MAP-003 for a required result. A concrete BINARY column containing NULL still fails a text declaration with KORM-MAP-002. Both complete native driver fixtures and the previously failing ordinary and compiled row projection passed on the two servers. [Static scalar reader](https://github.com/IzuSharp/Korda/pull/228) · [Four-engine consumer](https://github.com/IzuSharp/Korda/pull/227)
 
-### All 31 entries marked Unimplemented
+### Historical inventory of 31 entries at `5c785c47`
 
 Each operation below represents one cell per named profile. The earlier inventory had 59 cells. The two elapsed-time operations on all four profiles, seven PostgreSQL timetz cells and PostgreSQL TID account for 16 closed cells. SQLite CurrentInstant at `149e8d91` closed one more. The two SQLite UTC offset-date-time operations integrated at [`e1ab3d3d`](https://github.com/IzuSharp/Korda/commit/e1ab3d3dec2eb8d95da1f45224e10e3dd2a8a707). At that commit the four profile files contained 11 PostgreSQL, seven SQLite, 11 MySQL and 11 MariaDB entries marked Unimplemented. [#115](https://github.com/IzuSharp/Korda/pull/115) The grouped driver and dialect change closed nine more cells. At [5c785c47](https://github.com/IzuSharp/Korda/commit/5c785c473db0b7557bc4c3308c3c50fd7ee49566), PostgreSQL has eight, SQLite seven, MySQL eight and MariaDB eight.
 
@@ -204,7 +206,7 @@ The [test-only successor](https://github.com/IzuSharp/Korda/commit/bdba1ff2075a5
 
 ### PostgreSQL closed codecs
 
-Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. The product column records each integrated scope or open candidate. The eight generic `pg-type.* / default` entries still require a per-identity closed codec or documented unsupported behavior.
+Task-04 and Task-05 share these named routes. Each product PR contains the reproducer, driver version and Native AOT evidence. The product column records each integrated scope or open candidate. The eight generic `pg-type.* / default` entries are Native on the integrated PostgreSQL profile. Each closed codec below retains its SQL identity and registration boundaries.
 
 | SQL identity | Tested behavior and remaining boundary | Product status |
 | --- | --- | --- |
