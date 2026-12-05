@@ -386,3 +386,7 @@ Verify the independent declarations of `SelectQuery.setForLockModeNoWait`, `setF
 ### E13 SQLite session-dependent temporal input
 
 Verify both generic JSON RETURNING receivers at the exact SQLite profile. Record separately proven absolute inputs, positively identified session-dependent inputs and remaining unimplemented temporal conversion. Assert the precise pre-execution diagnostic for identified context-dependent input and unchanged compiled/Off behavior for admitted cases. An opaque source alone cannot close either declaration. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0fc2e7b09fb9d641c9a2fd8a32890f9a05f3122d/docs/korda-orm/precompile-coverage.md#e13-sqlite-sqljson-temporal-results-and-session-context)
+
+### E13 MySQL-family temporal input and session context
+
+Exercise Auto and Off with the same value, SQL type, conversion and failure stage on each exact MySQL and MariaDB profile. Keep 20 local temporal and eight UTC sites per family open until a generic decision is proved. Track scoped literal and constructor proofs separately. A known unsupported site must identify its missing semantic input. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0f872aa428b0abee3bb1932eb3a268c1d71003fc/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)

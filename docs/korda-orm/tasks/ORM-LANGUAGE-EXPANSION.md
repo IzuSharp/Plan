@@ -504,3 +504,7 @@ Follow Design A02 parameter value inspection and forced rendering. Keep the two 
 ### E13 SQLite session-dependent temporal input
 
 Classify temporal E13 inputs by selected value and logical result type. An explicit numeric offset determines a UTC instant, while an unzoned spelling can be independent for a local timestamp and session-dependent for an instant. Preserve path, wrapper, outcomes and checked carrier failures for each admitted variant. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0fc2e7b09fb9d641c9a2fd8a32890f9a05f3122d/docs/korda-orm/precompile-coverage.md#e13-sqlite-sqljson-temporal-results-and-session-context)
+
+### E13 MySQL-family temporal input and session context
+
+Classify temporal input by receiver, target and selected value. Determine separately whether date order, source zone rules or an existing transaction’s start time affects the value or its validity. Preserve independently provable TIME and explicit-offset instants. Carry unresolved stored documents and paths in the generic inventory. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0f872aa428b0abee3bb1932eb3a268c1d71003fc/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)

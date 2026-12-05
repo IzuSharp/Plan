@@ -299,3 +299,7 @@ request value or driver reflection chooses support. Add a missing/changed transp
 fixture expecting KORM-DIALECT-001 and no emitted template, plus the fixed-profile
 compiled/runtime parity fixture. Current execution always uses CanPrepare=false;
 future prepared transport requires a new reviewed capability/profile contract.
+
+### E13 MySQL-family temporal input and session context
+
+Compare MySQL 8.4 SQL/JSON temporal results with PostgreSQL 18 using all three date orders, two reference time zones, and two statements in a transaction open at ORM entry. Check the actual adjusted UTC instant, target precision, wire type, and both driver endpoints. Check time-only and ambiguous-date inputs separately. Preserve each receiver’s empty, error, null and wrapper behavior. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0f872aa428b0abee3bb1932eb3a268c1d71003fc/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
