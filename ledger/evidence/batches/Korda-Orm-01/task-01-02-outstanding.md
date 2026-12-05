@@ -2,6 +2,12 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Shared PostgreSQL tool verification
+
+The PostgreSQL 18 XML build profile in [Korda #300](https://github.com/IzuSharp/Korda/pull/300) changes the shared PostgreSQL build script. The impact plan for [d3515a71](https://github.com/IzuSharp/Korda/commit/d3515a71f4d8ce1907e6e9be4896b1656db9077b) selects the legacy Linux regression group and the PostgreSQL and SQLite provider package groups alongside the ORM jobs. Run the three legacy groups with the workflow's pinned toolchain, historical Design and Plan checkouts, and the provider version from the impact plan. The ORM document job already passed with real PostgreSQL 18 XML support on [e50ecdda](https://github.com/IzuSharp/Korda/commit/e50ecddade36005d72b20ce8f340e2918c667fdc).
+
+On that candidate, 20 of 21 legacy CTest cases passed. The failing `native.command_completion` assertion concerns retryable rollback after a failed worker launch. An independently built [integration baseline](https://github.com/IzuSharp/Korda/commit/7388a85579acd879160797f6290a9d3a1e4314de) reproduced the identical assertion once in three consecutive runs. The two trees have the same `native/cpp` Git tree, `ee295f53a323624e225ad5563c1e194b32192f4f`. Reproduce with `ctest --test-dir artifacts/cmake/linux-x64-release -R '^native.command_completion$' --output-on-failure`. Keep the intermittent regression visible alongside the complete three-group replay on the actual PR head.
+
 ## Integrated checkpoint, 2026-12-05
 
 At [product integration `e3bc40aa`](https://github.com/IzuSharp/Korda/commit/e3bc40aa30ead90ed1dfbe9491b56f5cd5cb28f9), all 11,118 original CLR signatures and three subsequent receivers have compiler bindings. On the separate jOOQ inventory, 11,813 of 11,832 required source declarations have been admitted on the integration branch. The [compiler ledger](task-06-outstanding.md) identifies the 19 remaining declarations and the subset with a remote candidate.
