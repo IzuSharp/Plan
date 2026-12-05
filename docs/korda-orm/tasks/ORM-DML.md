@@ -244,12 +244,33 @@ the operation with a transaction and two commands on another profile.
 9. Keep actual server affected-row conventions visible through provider metadata;
    do not equate MySQL changed rows with matched rows without its configured mode.
 
+PostgreSQL DML compares quoted target names under the profile's identifier
+byte limit in the database encoding. PostgreSQL clips at the last complete
+character that fits. Apply physical identity to duplicate INSERT, UPDATE and
+conflict assignments and to explicit conflict-column matching. Retain the
+caller's quoted spelling when rendering a valid target, including a solitary
+overlength name. Keep exact short names and case distinctions.
+
+The disconnected PostgreSQL 18 factory describes the standard UTF8/63 profile.
+[ORM-POSTGRES-DRIVER](ORM-POSTGRES-DRIVER.md) supplies the measured facts for
+a real connection. A caller may declare the same complete facts offline. For an
+unverified profile or an unsupported encoding, preserve independently provable
+results. If deciding a possible collision requires an unknown byte mapping or
+limit, report KORM-DIALECT-003 before producing a template.
+
+Exercise names sharing a full byte prefix, a multibyte character straddling the
+limit, spellings that differ within the limit, and a lone long target. Use the
+same pair on UTF8 and LATIN1 to check that only the colliding profile rejects it.
+A different declared width must change the disconnected result and prevent
+reuse of the old compiled template. The factory signature and ordinary
+read/execute behavior of standard-profile clients remain compatible.
+
 ## Required fixture matrix
 
 | ID | Case | Expected |
 | --- | --- | --- |
 | DML-01 | Two rows × three insert columns | Six occurrences in row-major order |
-| DML-02 | Duplicate insert/update target column | KORM-QUERY-002 |
+| DML-02 | Duplicate insert/update target column, including PostgreSQL names resolving to the same physical target | KORM-QUERY-002 before rendering |
 | DML-03 | Values degree differs from column list | Negative compile where expressible, otherwise KORM-QUERY-002 |
 | DML-04 | InsertFromSelect wrong SQL type/domain | Explicit type failure |
 | DML-05 | Int64 target x assigned x.Add(1L) | Valid native assignment; source value is old x |
