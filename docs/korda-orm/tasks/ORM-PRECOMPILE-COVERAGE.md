@@ -390,3 +390,7 @@ Verify both generic JSON RETURNING receivers at the exact SQLite profile. Record
 ### E13 MySQL-family temporal input and session context
 
 Exercise Auto and Off with the same value, SQL type, conversion and failure stage on each exact MySQL and MariaDB profile. Keep 20 local temporal and eight UTC sites per family open until a generic decision is proved. Track scoped literal and constructor proofs separately. A known unsupported site must identify its missing semantic input. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/6174692765ac1cc76a59c2b5c4797cc512617d8a/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
+
+### E13 elapsed interval input style
+
+Exercise both SQL/JSON receivers with the same ordinary and compiled selections. Include a style-independent signed duration, a selection that changes under PostgreSQL interval input styles, a conversion error and a valid reference value beyond the elapsed carrier. Keep general stored inputs pending until the selection and transport are established. [Design interval input style](https://github.com/IzuSharp/Korda-Design/blob/704f2ad1630105757680141fae56af1d4d56fdd9/docs/korda-orm/precompile-coverage.md#e13-sqljson-elapsed-interval-results-and-input-style)

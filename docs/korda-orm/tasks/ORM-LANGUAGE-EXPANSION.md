@@ -508,3 +508,7 @@ Classify temporal E13 inputs by selected value and logical result type. An expli
 ### E13 MySQL-family temporal input and session context
 
 Classify temporal input by receiver, target and selected value. Determine separately whether date order, source zone rules or an existing transaction’s start time affects the value or its validity. Preserve independently provable TIME and explicit-offset instants. Carry unresolved stored documents and paths in the generic inventory. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/6174692765ac1cc76a59c2b5c4797cc512617d8a/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
+
+### E13 elapsed interval input style
+
+Distinguish style-independent elapsed intervals from a selected spelling that needs the absent reference interval input style. Verify invalid input, checked transport and lazy outcome defaults independently. [Design interval input style](https://github.com/IzuSharp/Korda-Design/blob/704f2ad1630105757680141fae56af1d4d56fdd9/docs/korda-orm/precompile-coverage.md#e13-sqljson-elapsed-interval-results-and-input-style)
