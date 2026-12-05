@@ -321,3 +321,7 @@ reintroducing an earlier-stage node are errors, not an iterative fallback loop.
 ### E13 SQLite session-dependent temporal input
 
 Compare both SQL/JSON receivers with PostgreSQL 18 under MDY, DMY, YMD and two session time zones. Use separate statements in a caller transaction already open at ORM entry to distinguish transaction-relative values from the SQLite statement clock. Verify the supported absolute counterparts on the baseline and bundled SQLite engines. Determine each missing semantic input before rejecting a capability. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0fc2e7b09fb9d641c9a2fd8a32890f9a05f3122d/docs/korda-orm/precompile-coverage.md#e13-sqlite-sqljson-temporal-results-and-session-context)
+
+### E13 elapsed interval input style
+
+Verify signed integer microseconds for style-independent interval inputs on SQLite. Compare the same selected interval under PostgreSQL input styles before reporting a missing reference setting. [Design interval input style](https://github.com/IzuSharp/Korda-Design/blob/704f2ad1630105757680141fae56af1d4d56fdd9/docs/korda-orm/precompile-coverage.md#e13-sqljson-elapsed-interval-results-and-input-style)

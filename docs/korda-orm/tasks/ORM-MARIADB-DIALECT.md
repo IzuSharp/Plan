@@ -292,3 +292,7 @@ case-insensitive DISTINCT key represented by A versus a.
 ### E13 MySQL-family temporal input and session context
 
 Compare MariaDB 11.8 with PostgreSQL 18 on both SQL/JSON receivers. Exercise an explicit non-hour offset that crosses midnight, a missing source zone, ambiguous date field order and two statements in an existing transaction. Confirm the target SQL type, UTC endpoints, rounded result and selected default. Check the behavior with the profile’s ordinary time-zone tables. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/6174692765ac1cc76a59c2b5c4797cc512617d8a/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
+
+### E13 elapsed interval input style
+
+Verify signed integer microseconds and CLR transport bounds on MariaDB 11.8. Compare a selected mixed-sign interval under the PostgreSQL input styles and preserve empty, error and skipped outcomes. [Design interval input style](https://github.com/IzuSharp/Korda-Design/blob/704f2ad1630105757680141fae56af1d4d56fdd9/docs/korda-orm/precompile-coverage.md#e13-sqljson-elapsed-interval-results-and-input-style)

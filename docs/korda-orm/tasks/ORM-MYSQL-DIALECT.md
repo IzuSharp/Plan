@@ -303,3 +303,7 @@ future prepared transport requires a new reviewed capability/profile contract.
 ### E13 MySQL-family temporal input and session context
 
 Compare MySQL 8.4 SQL/JSON temporal results with PostgreSQL 18 using all three date orders, two reference time zones, and two statements in a transaction open at ORM entry. Check the actual adjusted UTC instant, target precision, wire type, and both driver endpoints. Check time-only and ambiguous-date inputs separately. Preserve each receiver’s empty, error, null and wrapper behavior. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/6174692765ac1cc76a59c2b5c4797cc512617d8a/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
+
+### E13 elapsed interval input style
+
+Verify signed integer microseconds and CLR transport bounds on MySQL 8.4. Compare a selected mixed-sign interval under the PostgreSQL input styles and preserve empty, error and skipped outcomes. [Design interval input style](https://github.com/IzuSharp/Korda-Design/blob/704f2ad1630105757680141fae56af1d4d56fdd9/docs/korda-orm/precompile-coverage.md#e13-sqljson-elapsed-interval-results-and-input-style)
