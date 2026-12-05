@@ -6,6 +6,23 @@ Product integration contains **11,813 of 11,832** pinned jOOQ declarations. Prod
 
 **19 declarations remain outside product integration.** A subsequent candidate admits ten SQL/JSON policy declarations after per-source execution on all four databases, bringing its ledger to **11,823**. The **nine** still awaiting admission on that ten-declaration candidate were two E13 typed RETURNING declarations, one M04 positional keyed MERGE declaration and six Q10 lock-wait setters. Three general typed RETURNING capability cells remain open, one each on SQLite, MySQL and MariaDB. [Source disposition commit](https://github.com/IzuSharp/Korda/commit/8ffc42552308f5f2b8847ccf45b938cfaf1533ff) · [Ten verified sources and nine outstanding declarations](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [Additional typed Boolean checks](precompile-binding-work.md#boolean-results-from-physical-and-captured-json-paths)
 
+### Installed four-provider typed results, 2026-12-05
+
+The [combined candidate](https://github.com/IzuSharp/Korda/commit/45c194a9a2e0d0a75a2ca75a16e9f345f41c75be) includes the required temporal VALUE capture fix, changing numeric QUERY selectors and the corrected SQLite CASE and COALESCE consumer. Its catalogue resolves all 11,121 CLR signatures. It admits 11,823 of 11,832 jOOQ source declarations, with nine remaining on this candidate. The independent javac audit reconciled 15,326 upstream signatures. All 122 routing tests passed.
+
+A private Korda.Orm archive with SHA256 `43ace3beb8217ce6274b53ae3c339dee086dd132c077f4b58ce97f30115a86c2` supplied both Native AOT consumers. The source checksums and template provenance matched the installed package. The [208-site inventory](https://github.com/IzuSharp/Korda/blob/45c194a9a2e0d0a75a2ca75a16e9f345f41c75be/tests/Orm/Precompile/Coverage/typed_result_matrix.py) passed through ordinary and Auto execution on each engine.
+
+| Engine | Sites with a template, out of 208 | Compared observations |
+| --- | ---: | ---: |
+| PostgreSQL 18.0 | 144 | 624 |
+| SQLite 3.45.3 | 128 | 1,248 including changed-profile replay |
+| MySQL 8.4.11 | 120 | 624 |
+| MariaDB 11.8.10 | 120 | 624 |
+
+SQLite repeated every observed outcome with its bundled 3.53.4 native library. The [focused numeric consumer](https://github.com/IzuSharp/Korda/blob/45c194a9a2e0d0a75a2ca75a16e9f345f41c75be/tests/Orm/Precompile/Coverage/required_numeric_results.py) passed 712 result, SQL NULL, fallback and capture-order observations apiece on MySQL and MariaDB. These checks include fixed-selector VALUE and QUERY and changing-selector QUERY.
+
+The 4 KiB provider fixture still failed on this candidate before the sequence query executed. MySQL reported 1153 and MariaDB reported 2006 while transmitting the generated SQL. Verification of command transport and result width, the complete selected CI run, product integration, changing numeric VALUE selectors and both general E13 RETURNING declarations remain open. The separate M04, Q10 and temporal QUERY candidates retain their own integration checks. [Product acceptance clauses](precompile-acceptance.md)
+
 ### Reviewed contracts and recovered candidate, 2026-12-05
 
 The merged Design now specifies positional implicit keys in MERGE SELECT and immutable query-model lock wait setters. Plan pins the joint Design commit `ebe35077d5ebfd8f61795c0f85b030abe66cf75b`. The standalone M04 candidate now admits the positional MERGE after four-engine installed Auto and Off verification. It contributes one additional source beyond product integration. The six Q10 setters require their own candidate receipt. [Positional MERGE results](precompile-binding-work.md#positional-primary-key-merge-select) [MERGE design](https://github.com/IzuSharp/Korda-Design/pull/48) · [Lock design](https://github.com/IzuSharp/Korda-Design/pull/49) · [MERGE packet](https://github.com/IzuSharp/Plan/pull/433) · [Joint design pin and lock packet](https://github.com/IzuSharp/Plan/pull/464)
