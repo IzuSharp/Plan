@@ -86,12 +86,20 @@ internal resolver chain or invoke Reflection.Emit/MakeGenericType.
 2. Run one read-only profile command on the open connection, enlisting the supplied
    transaction when present:
    `SELECT current_setting('server_version_num')::integer,
-   current_setting('standard_conforming_strings'), current_database()`.
-   Parse 180000 <= version < 190000 and require standard_conforming_strings=on.
-   Reject mismatch with KORM-EXEC-001; never issue a corrective SET.
-3. Construct PostgreSqlProfile.Create() with numbered placeholders and immutable
-   verified settings. Preserve the actual server version only in diagnostic/schema
-   metadata; do not narrow the template's [18,19) interval to a single patch version.
+   current_setting('standard_conforming_strings'), current_database(),
+   current_setting('max_identifier_length')::integer, current_setting('server_encoding')`.
+   Parse 180000 <= version < 190000, require standard_conforming_strings=on, a
+   positive physical identifier byte limit and the actual database encoding.
+   These read-only settings are visible to an ordinary login. Reject malformed
+   profile results with KORM-EXEC-001. Use only this read during admission and
+   preserve cancellation and driver errors.
+3. Keep PostgreSqlProfile.Create() and the existing immutable profile identity
+   for a verified UTF8 database with the standard 63-byte limit. Carry a
+   different measured limit or database encoding in the acquired profile's
+   semantics-relevant settings. Compiled and runtime profile matching must
+   distinguish these values. Keep the single-command startup, numbered
+   placeholders and [18,19) interval. Preserve the actual server patch version
+   only in diagnostic/schema metadata.
 4. Construct PostgreSqlServices, its closed codecs and LayoutCommandFactory. Return
    OrmSession.Own for the acquired connection, or Borrow for the caller connection
    and transaction. On initialization failure dispose only an acquired connection,
@@ -427,6 +435,7 @@ CREATE TABLE child_key(id bigint GENERATED ALWAYS AS IDENTITY,
 | PG10 | Catalog has enum order sad/ok/happy, domain identity, varchar length12, nullable default NULL, stored expression, identityAlways and ordered composite FK; excluded parent stays external |
 | PG11 | Profile version/mode mismatch→EXEC-001; denied catalog access or unsupported relation/type never emits a silently partial accepted snapshot |
 | PG12 | Run all explicit cast boundary/null/native-overflow and effective-ID cases above; wrong BIGINT storage stays MAP-002 |
+| PG13 | A non-superuser reads the encoding and identifier byte limit along with the existing profile data in one command. The standard UTF8/63 session matches the existing disconnected profile. A LATIN1 database or a different declared limit yields a different profile identity, including for compiled reuse. Verify real encoding-specific DML outcomes as specified in [ORM-DML](ORM-DML.md). |
 
 ```sh
 python3 tests/Orm/Providers/PostgreSql/check.py --mode managed --connection-env KORDA_TEST_POSTGRES
