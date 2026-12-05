@@ -27,6 +27,22 @@ The [ea702f87 installed package](https://github.com/IzuSharp/Korda/commit/ea702f
 
 For the four stored DATE discrepancies documented below, this archive emitted byte-identical SQL to 72f8f29f on the reference and both target servers. Those four remain outstanding in addition to the 31 rendering cases, for a minimum of 35 source/profile combinations requiring work. The [corrective source](https://github.com/IzuSharp/Korda/commit/5a8cf7e23177eb2404e429e6a9eca6e22f8013a4) declines a raw date input with unproved row contents on both target servers. Its registered consumer programs passed on MySQL 8.4.11 and MariaDB 11.8.10, including a known empty projection, a row restricted to a SQL-null document and a non-null row fallback. Its own installed package census is pending.
 
+### Ordinary physical replay across four databases
+
+A clean managed SDK project restored only [Korda.Orm from ea702f87](https://github.com/IzuSharp/Korda/commit/ea702f8700e173a68780d14dedc24a7509d1052f). The restored package and local-feed archive matched SHA256 `6c68f0ed4b962511b2313c61d56f1c9abd0653509701f264aac04c747868594e`. The consumer used RenderAndBind and read the rows for each admitted source. It ran all 38 sources on each profile against twelve independent table states. These included an empty table, SQL and JSON nulls, a NULL selector, a valid ISO date, a relative date, a field-order-dependent date, a compact numeric date, epoch, an invalid calendar, a missing member and a two-element array selected by wildcard. The separate ordinary precompile mode and Native AOT runs retain their own acceptance gates.
+
+| Package source | Admitted by RenderAndBind | Correct on all twelve physical controls | Physical mismatches | Expected context diagnoses | Outstanding rendering cases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ea702f87](https://github.com/IzuSharp/Korda/commit/ea702f8700e173a68780d14dedc24a7509d1052f) | 115 | 107 | 8 | 6 | 31 |
+
+PostgreSQL passed 36 of 38 admitted forms, SQLite 23 of 25, MySQL 23 of 25 and MariaDB 25 of 27. Out of 1,824 attempts, the 115 admitted source/profile combinations accounted for 1,380 executions. The 31 awaiting rendering and eight requiring physical corrections leave at least 39 of 152 still requiring work on this archive.
+
+* PostgreSQL failed both typed-date constructors using a row-sourced error default. Its parser reported 42804 because the emitted native DEFAULT expression contained a column reference. A literal DATE default under the same constructor succeeded on PostgreSQL. With a valid day column the reference returns the leap date for an existing row and no result from an empty table.
+* SQLite raised a database path error in the two stored DecimalInteger sources when the row held `$.v[*]` and the JSON member contained two items. PostgreSQL returned the requested NULL ON ERROR for both receivers. Eleven other table states matched.
+* The four MySQL-family raw-column DATE forms had the same mismatches documented below. The other admitted forms returned the expected rows for the twelve controls at the default server packet limits.
+
+The dedicated [72f8f29f archive](https://github.com/IzuSharp/Korda/commit/72f8f29f13bd5c1fe320eabf10962f60b60e968a) completed its MariaDB stored-integer Linux Native AOT replay. At default session settings Auto and Require each recorded 21 compiled hits and zero misses; a separate explicitly declared session recorded two more hits. Off recorded no dispatch in either session. All three returned the expected values and preserved the error controls.
+
 ### Four physical counterexamples among the successful RenderAndBind results
 
 On the [72f8f29f archive](https://github.com/IzuSharp/Korda/commit/72f8f29f13bd5c1fe320eabf10962f60b60e968a) four successful RenderAndBind observations remain physically incorrect. They are `value-stored-doc-fixed` and `value-stored-doc-row-default` on MySQL and MariaDB. Each reads the stored JSON column at the literal path `$.v` and requests DATE. The second form also reads its error default from the current row. These four count among the 113 admitted observations above and the six expected diagnoses and 33 rendering issues remain separately identified. There are at least 37 outstanding ordinary source/profile observations requiring work on this archive.
