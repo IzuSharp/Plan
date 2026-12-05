@@ -17,6 +17,12 @@ The fixture covers a frozen nullable document and a fixed or captured selector. 
 
 <!-- task06-installed-matrix {"source":"bfd1f7a4c91267be723a9aa15c33a4df57982d3e","packageSha256":"64cfd3cf01b33154e8d6ad308867811026e64ed2c35b09121bf7715412617dde","perProfile":{"PostgreSql":200,"Sqlite":192,"MySql":200,"MariaDb":200},"sitesPerProfile":208,"admitted":792,"total":832,"verifiedExclusions":40,"unclassifiedSites":0,"genericSourcePending":2,"sqliteMinimum":"3.45.3","mutationControls":{"missingTemplates":240,"wrongValues":5}} -->
 
+## Constructed row dates with a captured selector
+
+The [row-date candidate](https://github.com/IzuSharp/Korda/commit/7a6916937ca2d1e09e372fb948e2090828947958) resolves JSON_VALUE on a one-member object or one-element array constructed from a DATE column. JSON_QUERY also accepts the array without wrapping. A captured path selects the current row, including in a derived relation or CTE. NULL ON NULL and ABSENT ON NULL retain their distinct outcomes. Every date of the same JSON kind occupies ten bytes, so type and size methods can run on the two possible document shapes without correlating a recursive derived table to the outer MariaDB row.
+
+On both MySQL 8.4.11 and MariaDB 11.8.10, 72/72 prepared results agreed with PostgreSQL 18 across six selectors, both null policies and present or null dates. A second fixture uses two different dates and a null in the same statement. It checks quoted member names, colliding relation aliases, a repeated index, strict failures, and separate ON EMPTY and ON ERROR results. Both maintained provider suites passed. The preceding renderer rejected every tested constructor/receiver combination. PostgreSQL showed that serializing an entire singleton object can make its key affect DATE parsing. The 24 object JSON_QUERY combinations in the reference remain pending on this candidate. Other RETURNING types and the two general E13 declarations remain open.
+
 ## MySQL and MariaDB dates with escaped whitespace
 
 PostgreSQL 18 evaluated 3,380 absolute calendar results and 5,880 relative-day or date-order results. JSON_VALUE reads the decoded scalar. JSON_QUERY passes the serialized JSON to the date parser. A tab after an ISO date therefore takes ON ERROR for JSON_QUERY. A final escaped vertical tab on `today` still requires the transaction clock, while the same suffix on `now` takes ON ERROR.
