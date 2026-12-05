@@ -17,6 +17,10 @@ The six nodes have merged deliveries. The renderer, execution and generator inte
 
 ### Array membership after fixed arrays and captured lambdas integrated
 
+After the PostgreSQL range changes reached the integration branch, the [updated #326 candidate](https://github.com/IzuSharp/Korda/commit/bd4482028cea46a4cb6c086015597ae3d7592853) restored both the range and array declaration paths. The exact local `Korda.Orm` archive (SHA256 `c7799e85695dd9d417f76bf47662ffcdd6821d5f7c0db448d294fc48973ac68f`) was restored into an isolated Linux x64 consumer. Both the Require and Off binaries executed 8 sequence and 6 membership overloads on PostgreSQL 18, with three stored lower bounds, seven nullable-array sites and 20 single-evaluation checks. The Require manifest classified all 14 ordinary calls as compiled. The merged range reader and its registrations remain part of the candidate.
+
+The GitHub PR-event tree `e1cb3f4f` compared against target `06ee1f09` selected one ORM consumer job with 23 modules and 50 actions. All 26 fields of its plan matched the corresponding local event. The local index, whitespace and 125 Tooling cases passed. The full selected package run and hosted Verify remain acceptance gates. [Hosted run](https://github.com/IzuSharp/Korda/actions/runs/47566225063)
+
 [Product #326](https://github.com/IzuSharp/Korda/pull/326) reconciles two overlapping source changes at [be7cbfa9](https://github.com/IzuSharp/Korda/commit/be7cbfa9d942a34f7434c3b29e871b7f144f1994). The structural compiler retains all three routes for closed lambdas, scalar array membership and sequence positions. The frontend tests retain both the one-based position controls and the integrated fixed-constructor captures. The Release compiler built and the array-values and document frontend suites passed on this candidate. The [new PR event](https://github.com/IzuSharp/Korda/actions/runs/47554106024) selected 23 internal modules and 50 actions in one consumer job. The local routing index and diff passed. The remaining exact local worker, hosted verification and integration are pending.
 
 ### ADVPC-04 PostgreSQL array lambda with a captured operand
