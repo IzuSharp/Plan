@@ -288,3 +288,7 @@ cardinality error as its ordinary SQLSTATE and driver error number. Include the 
 object result versus four bytes after materialization at cap 4, repeated outer
 aggregation, duplicate keys, first-key lookup, SQL NULL keys/values and one
 case-insensitive DISTINCT key represented by A versus a.
+
+### E13 MySQL-family temporal input and session context
+
+Compare MariaDB 11.8 with PostgreSQL 18 on both SQL/JSON receivers. Exercise an explicit non-hour offset that crosses midnight, a missing source zone, ambiguous date field order and two statements in an existing transaction. Confirm the target SQL type, UTC endpoints, rounded result and selected default. Check the behavior with the profile’s ordinary time-zone tables. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/6174692765ac1cc76a59c2b5c4797cc512617d8a/docs/korda-orm/precompile-coverage.md#e13-mysql-and-mariadb-sqljson-temporal-results-and-session-context)
