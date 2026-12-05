@@ -500,3 +500,7 @@ Implement the qualified PostgreSQL heap locator and its immutable relation gette
 ### A02 parameter value inspection and forced rendering
 
 Follow Design A02 parameter value inspection and forced rendering. Keep the two host raw-value getters as non-language. Preserve the five available upstream rendering-policy signatures as unsupported-mode with their individual source evidence and a02.parameter-render-mode or a02.subtree-render-mode. Preserve frozen named, indexed and repeated slots through field, predicate and nested-query composition. Do not synthesize a public CLR or SQL operation for these five declarations.
+
+### E13 SQLite session-dependent temporal input
+
+Classify temporal E13 inputs by selected value and logical result type. An explicit numeric offset determines a UTC instant, while an unzoned spelling can be independent for a local timestamp and session-dependent for an instant. Preserve path, wrapper, outcomes and checked carrier failures for each admitted variant. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0fc2e7b09fb9d641c9a2fd8a32890f9a05f3122d/docs/korda-orm/precompile-coverage.md#e13-sqlite-sqljson-temporal-results-and-session-context)

@@ -317,3 +317,7 @@ lookup from precompile-coverage section3.3. The common renderer owns BeforeDiale
 and AfterDialect expansion; this dialect's Lower remains NestedLowering followed
 by its own transform and never references Rendering. Unknown facts or a later pass
 reintroducing an earlier-stage node are errors, not an iterative fallback loop.
+
+### E13 SQLite session-dependent temporal input
+
+Compare both SQL/JSON receivers with PostgreSQL 18 under MDY, DMY, YMD and two session time zones. Use separate statements in a caller transaction already open at ORM entry to distinguish transaction-relative values from the SQLite statement clock. Verify the supported absolute counterparts on the baseline and bundled SQLite engines. Determine each missing semantic input before rejecting a capability. [Design §6.2](https://github.com/IzuSharp/Korda-Design/blob/0fc2e7b09fb9d641c9a2fd8a32890f9a05f3122d/docs/korda-orm/precompile-coverage.md#e13-sqlite-sqljson-temporal-results-and-session-context)
