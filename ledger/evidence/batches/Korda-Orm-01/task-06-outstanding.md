@@ -1,5 +1,14 @@
 # Task-06 outstanding precompiler work
 
+## Date defaults and the isolated NULL-selector reference
+
+At ea702f87 every one of the twelve inputs to each PostgreSQL JSON_VALUE and JSON_QUERY constructor with a row DATE default failed during statement preparation with SQLSTATE 42804. PostgreSQL does not allow a column reference in the native SQL/JSON DEFAULT clause. The [renderer correction](https://github.com/IzuSharp/Korda/commit/f0015e0dac770bfb0230cc26e0da2003b2b8ba2d) preserves the correlated fallback outside the native clause for repeatable JSON constructors. The registered PostgreSQL 18 driver passed including the empty table, row default and leap date. The next packaged four-provider replay uses [86c9c587](https://github.com/IzuSharp/Korda/commit/86c9c5879594761138216ad152b5f5844f505059).
+
+On [the ea702f87 archive](https://github.com/IzuSharp/Korda/commit/ea702f8700e173a68780d14dedc24a7509d1052f), a native consumer using a frozen JSON document and stored DATE selector ran in Auto, Require and Off on both MySQL and MariaDB. Auto and Require each emitted 14 templates and used three compiled dispatches without misses on each server. Off used runtime dispatch. The returned values for a SQL NULL selector in this fixture and in the subsequent frozen QUERY comparison used an incorrect PostgreSQL reference.
+
+To reproduce the distinction on PostgreSQL 18.0, evaluate JSON_VALUE or JSON_QUERY on the JSON number 20240229 with a nullable jsonpath and DATE defaults of 1990-01-01 on empty and 1991-01-01 on error. A NULL selector returns SQL NULL when run alone. A successful root selection or a lax missing member preceding the NULL selector also leaves it NULL. A strict missing member preceding the NULL selector in a single multirow statement can leak the previous row's error outcome. Separate executions under both forced custom and forced generic prepared plans consistently return SQL NULL. The maintained SQLite oracle already isolates its rows for this reason. The [MySQL-family DATE correction](https://github.com/IzuSharp/Korda/commit/f00db5b2351b5c887fa7663133be2f9a772d32c2) applies the isolated result to both receivers. Its registered Linux native checks and the updated installed consumer are pending. Exact-integer selectors are tracked separately. This correction does not close either unrestricted E13 declaration.
+
+
 
 ## MariaDB frozen document and stored date selector
 
