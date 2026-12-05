@@ -24,6 +24,10 @@ On Linux x64 with SDK 11.0.100, the hosted build of ab4bd2a1 ran the full fronte
 
 COVERAGE remains at 20 direct of 21 numbered rows, and FRONTEND at 67 direct of 68. PCOV-01 and PCF-19 require the two remaining generic SQL/JSON result declarations and their general SQLite, MySQL and MariaDB rules. Package-wide native verification belongs to ORM-PRECOMPILE-VERIFY and remains independently tracked. The graph and packets use the reviewed Design at ebe35077. [Current upstream counts](task-06-outstanding.md#current-source-coverage) · [Pinned design](https://github.com/IzuSharp/Korda-Design/tree/ebe35077d5ebfd8f61795c0f85b030abe66cf75b/docs/korda-orm)
 
+### Generated-source provenance candidate
+
+[Product PR #315](https://github.com/IzuSharp/Korda/pull/315) tracks the EMIT-23 and PCB-26 correction at [f510234b](https://github.com/IzuSharp/Korda/commit/f510234bed7baeadde7cd2968b00edc06bc4e31b). Its private Korda.Orm archive has SHA256 `c2eb6ae3cd3450b6607d53025129623d9699d4e3e8e9d1d8232a3a688e410f4f`. A normal consumer with two distinct Compile inputs and the same logical link failed with ORMPC023. A conflicting checksum pragma against a rewritten original failed in Auto and Require with ORMPC023 at the original Companion.cs line. The retained generation pointer and original sources stayed unchanged. A matching pragma built successfully and restoring the earlier valid sources reused the same generation. A separate C# binding error retained ORMPC017 and the fixture's SQL grammar error retained ORMPC008. The three selected module checks and five selected action groups are being run locally and on GitHub. Both node acceptance decisions remain open on the integration branch. [Installed-package fixture](https://github.com/IzuSharp/Korda/blob/f510234bed7baeadde7cd2968b00edc06bc4e31b/tests/Orm/Precompile/Build/Integrated/rejected_outputs.py)
+
 ## Coverage (PCOV)
 
 The packet numbers the first 18 rows and then continues at 20. There is no PCOV-19. Each status applies to every listed number.

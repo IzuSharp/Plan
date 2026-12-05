@@ -2,6 +2,10 @@
 
 This ledger reconciles the original implementation PRs with [Korda `a1e051db`](https://github.com/IzuSharp/Korda/commit/a1e051db626dbd7493527ca60ad7235768e1ea7a) and the [reviewed Plan graph](https://github.com/IzuSharp/Plan/blob/6e5ac051443e7c84a9bca570628b2e7321f508de/docs/korda-orm/implementation-graph.json). An entry marked **verify** identifies a missing comparison or test. An entry marked **consumer** requires a named downstream implementation or the integrated candidate.
 
+## Physical checks for typed document renderers
+
+The routing matrix reproduced missing physical actions for isolated renderer changes in the cumulative SQL/JSON candidate. The [routing correction](https://github.com/IzuSharp/Korda/commit/304a40997abada21b12829208bff515df10c0b5d) assigns nine MySQL-family files to both MySQL and MariaDB, five SQLite files to the SQLite/PostgreSQL reference comparison, and the shared fixed-input selector to all three physical actions. Every case still runs the offline Documents action. The committed-difference fixtures check selected and excluded actions and database resources. The complete tooling suite passed all 122 cases in 638 seconds. The registration index also passed. The correction is on the cumulative product branch. [Selection matrix](https://github.com/IzuSharp/Korda/blob/304a40997abada21b12829208bff515df10c0b5d/tests/Tooling/test_orm_impact.py)
+
 ## Shared PostgreSQL tool verification
 
 The PostgreSQL 18 XML build profile in [Korda #300](https://github.com/IzuSharp/Korda/pull/300) changes the shared PostgreSQL build script. The impact plan for [d3515a71](https://github.com/IzuSharp/Korda/commit/d3515a71f4d8ce1907e6e9be4896b1656db9077b) selects the legacy Linux regression group and the PostgreSQL and SQLite provider package groups alongside the ORM jobs. Run the three legacy groups with the workflow's pinned toolchain, historical Design and Plan checkouts, and the provider version from the impact plan. The ORM document job already passed with real PostgreSQL 18 XML support on [e50ecdda](https://github.com/IzuSharp/Korda/commit/e50ecddade36005d72b20ce8f340e2918c667fdc).
