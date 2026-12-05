@@ -8,7 +8,7 @@ Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [m
 
 ### Whole-node acceptance on the integration branch
 
-**Two of the four Task-06 nodes are accepted at product merge 6026ea74.** ORM-PRECOMPILE-EMIT satisfies all 60 numbered conditions with the real frontend, types, renderer, execution infrastructure and mapping generator. ORM-PRECOMPILE-BUILD satisfies all 55 with the real compiler, schema and generator through the packaged Linux x64 SDK and Native AOT consumer. The two nodes still in progress are ORM-PRECOMPILE-COVERAGE (PCOV-01) and ORM-PRECOMPILE-FRONTEND (PCF-19). The general E13 typed-result rules are the remaining numbered work. [Reconciled packet evidence and CI](precompile-acceptance.md#integrated-emission-and-build-acceptance)
+**One of the four Task-06 nodes is accepted.** ORM-PRECOMPILE-EMIT has 60 numbered conditions and an integrated production consumer at 6026ea74. COVERAGE and FRONTEND retain the PCOV-01 and PCF-19 gaps. BUILD has 55 numbered cases with direct evidence, but its diagnostic assignment also requires ORMPC023 for a generated-source provenance or source-map identity collision. At integration 22a6c336 no host or task emits this diagnostic and no product test asserts it. BUILD remains open until the ordinary compiler paths implement and exercise that requirement and the remaining mandatory clauses are reconciled. The duplicate schema-owner diagnostic ORMPC024 first arrived after 6026ea74. [Packet and product evidence](precompile-acceptance.md#integrated-emission-and-build-acceptance)
 
 ### Checked stored JSON_VALUE numeric results on MySQL and MariaDB
 
