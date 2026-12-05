@@ -306,8 +306,11 @@ Verify an actual conflict arbiter and trigger-modified input for VALUES, the
 ordered key projection and duplicated source cardinality for SELECT, and the
 explicit profile failures before publication. When keys are omitted, cover
 VALUES with a default-populated primary key outside the input list, and SELECT
-with the primary key in leading declared positions and the rejected reordered
-case. Include the source's degree 1–22
+with the declared key paired to leading source positions, including a one-column
+source assigned to a different target column. Check that an explicit key outside
+the target input list and an empty matched SET fail before SQL emission. For
+omitted keys, reject an insufficient source degree or an incompatible comparison
+type. Include the source's degree 1–22
 and runtime-degree KEY, VALUES and SELECT APIs in the signature ledger.
 
 Complete D01–D09 by mapping the available public Create/Alter/Drop/Truncate Step
