@@ -327,7 +327,7 @@ exposes its session in_transaction flag. MySQL requires a reviewed same-session
 observation that works with normal catalog privileges and performance_schema
 disabled. Absence of rows or counters interpreted as transaction state cannot
 establish admission. Keep this acceptance condition open until both the idle
-and active cases pass on the approved driver. [Design decision](https://github.com/IzuSharp/Korda-Design/blob/120123116126bb20abaf39fd576f0a1ada206bc8/docs/korda-orm/dialects-and-generation.md#mysql-family-catalog-transaction-admission)
+and active cases pass on the approved driver. [Design decision](https://github.com/IzuSharp/Korda-Design/blob/9bd9fee63d5cb55f89644517773b045f11db2af4/docs/korda-orm/dialects-and-generation.md#mysql-family-catalog-transaction-admission)
 
 Execute the following fixed queries for every complete catalog pass. All collect
 the same selected user-schema set conservatively; shared filtering is performed
