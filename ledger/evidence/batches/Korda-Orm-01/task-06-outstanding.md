@@ -1,5 +1,11 @@
 # Task-06 outstanding precompiler work
 
+## Prepared exact decimal results on MySQL
+
+The [checked numeric candidate](https://github.com/IzuSharp/Korda/commit/12fdcf2ab03124cdc1ccd41b72a1920736b132dd) has a separate physical protocol discrepancy. On MySQL 8.4.11 the ordinary text query for JSON_VALUE at `$.n` returned 255 for `{"n":"0xff"}` and 7 for `{"n":7}`. Preparing the same rendered SQL with its one document parameter returned SQL NULL for both. The MySQL document worker reproduced the first mismatch. An independent comparison verified the SHA256 of the SQL passed to PREPARE and replayed both documents on a single prepared handle. Placing the source parameter in a one-row CTE shared by both conversion paths restored both results in that comparison. Acceptance still requires the actual renderer and the registered database workers on the successor.
+
+The checked numeric input must also reject a PostgreSQL-invalid JSONB number or escaped NUL in an unselected document member when the SQL expression is reached. A separate test must exercise a branch and a zero-row query in which that expression is never reached. The general source declarations remain open.
+
 ## Current source coverage
 
 Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [merge 6026ea74](https://github.com/IzuSharp/Korda/commit/6026ea743b837c40028fbc7bc55e9a49185500f3). [Product PR #290](https://github.com/IzuSharp/Korda/pull/290) added seventeen distinct declarations from repaired head `ab4bd2a1`: ten E13 SQL/JSON outcome policies, the M04 positional implicit-key MERGE, and six Q10 lock setters and aliases. Its inventory has 10,156 primary declarations, 1,674 admitted aliases and 11,124 bound CLR signatures. The single hosted consumer job and Verify passed. The native Q10 consumer and registered API action had also passed locally. The separate full local plan was still in progress at integration. [Hosted checks](https://github.com/IzuSharp/Korda/actions/runs/47491547714) · [Exact lock package and repaired API](https://github.com/IzuSharp/Plan/pull/593)
