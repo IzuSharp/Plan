@@ -1,5 +1,9 @@
 # Task-06 outstanding precompiler work
 
+## Stored local timestamp results with a captured selector
+
+The [candidate e87309bf](https://github.com/IzuSharp/Korda/commit/e87309bf0937344ecbb20a0cdefa02bdbcf18284) covers a stored DATE, local TIMESTAMP or TIME in a singleton constructor with a captured selector and a local TIMESTAMP result at precision zero through six. Against the frozen previous renderer all 42 source, receiver and precision combinations rejected on each server. On MySQL 8.4.11 and MariaDB 11.8.10, each server matched 3,024 expected prepared results against the PostgreSQL 18 reference and the specified physical upper bound. The 95 reference results above the local DATETIME bound selected the expected fallback on each server. The maintained provider tests also exercised before-epoch half ties, a time without a calendar day, SQL null, an absent selection and unspecified DateTime kind. This candidate is on the remote successor branch. The installed four-profile fixture below retains its own measured coverage. The two general SQL/JSON RETURNING declarations and the complete E13 cross-profile proof remain open.
+
 ## Installed four-profile matrix
 
 The [candidate](https://github.com/IzuSharp/Korda/commit/bfd1f7a4c91267be723a9aa15c33a4df57982d3e) compiled 792 of the 832 profile/site combinations in this 208-site fixture. The archive was `Korda.Orm.0.0.0-ci.bfd1f7a4c9`, SHA256 `64cfd3cf01b33154e8d6ad308867811026e64ed2c35b09121bf7715412617dde`. The consumer restored the archive from the isolated candidate feed with an empty package cache, published for Linux x64 with Native AOT and ran with dynamic code disabled. All 208 explicit Off controls retained zero templates.
