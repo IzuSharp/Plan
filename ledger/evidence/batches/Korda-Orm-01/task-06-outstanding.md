@@ -6,6 +6,25 @@ Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [m
 
 **Two declarations remain outside the integration branch and the published successor union.** They are the generic JSON_VALUE RETURNING and JSON_QUERY RETURNING methods. Each still needs the general typed-result capability on SQLite, MySQL and MariaDB. A targeted result test can improve one of those implementations without adding a declaration to the total. The previous integration receipt was 11,813 after [product PR #285](https://github.com/IzuSharp/Korda/pull/285). [Ten E13 outcomes](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [M04 verification](https://github.com/IzuSharp/Plan/pull/574) · [Q10 verification](https://github.com/IzuSharp/Plan/pull/576)
 
+### Combined four-provider result dispatch
+
+[Candidate f92c2f1c](https://github.com/IzuSharp/Korda/commit/f92c2f1cd3b7714bdc05aace77636fd8ffc2c558) combines the SQLite stored numeric results with the two MySQL-family JSON_QUERY numeric conversions. The private Korda.Orm archive has SHA256 `c84e4483703b279727efcc4dc1200c6f86d59d07f1da132e5fba2c5bf0ac02a8`. Its 208 compiled sites and 208 explicit Off controls ran from one Linux x64 Native AOT executable on four physical engines. The profile identities, expected sites and dispatch outcomes were checked against the catalogue installed from that archive. The two SQLite runtime versions produced identical values and dispatch records for all 1,248 result pairs. [Installed corpus](https://github.com/IzuSharp/Korda/blob/f92c2f1cd3b7714bdc05aace77636fd8ffc2c558/tests/Orm/Precompile/Coverage/typed_result_matrix.py)
+
+| Physical profile | Admitted sites / 208 | Compiled hits | Profile misses |
+| --- | ---: | ---: | ---: |
+| PostgreSQL 18.0 | 200 | 600 | 24 |
+| SQLite 3.53.4, repeated on 3.45.3 | 144 | 432 | 192 |
+| MySQL 8.4.11 | 164 | 492 | 132 |
+| MariaDB 11.8.10 | 164 | 492 | 132 |
+
+Each site exercised a typed result, an empty path and a JSON null. The alternate SQLite profile used frozen replay in all 624 cases. Across the four engines, the standard profiles and that SQLite replay produced 3,120 matching ordinary/Auto pairs with 2,016 compiled hits and 1,104 profile misses. Explicit Off generated zero dispatch events. The remaining site counts are 8, 64, 44 and 44 respectively and include existing evidenced type rejections. They are per-provider samples. The integration branch and this successor still admit 11,830 of the 11,832 pinned source declarations.
+
+### SQLite UTC instants with an explicit offset
+
+[Candidate 6279d756](https://github.com/IzuSharp/Korda/commit/6279d756f7c9c5344e432b1876f4f6accbe3d9fb) normalizes an immutable JSON scalar with an explicit offset to its UTC instant before the shared SQLite path, wrapper and precision rules run. Across 19 emitted queries, both SQLite versions matched 97 expected outcomes each. Each PostgreSQL 18 expectation was independently checked in UTC, Pacific/Honolulu and Asia/Kathmandu. The cases cover the 2000-01-01 precision boundary from both sides, leap-day and year rollover, signed offsets, a captured path and per-row paths, missing versus strict-rejection outcomes, nested singleton arrays and a fixed member of a mixed document. The general session-dependent conversion remains open. [Physical verifier](https://github.com/IzuSharp/Korda/blob/6279d756f7c9c5344e432b1876f4f6accbe3d9fb/tests/Orm/LanguageExpansion/Documents/sqlite_json_absolute_date.py)
+
+The previous archive had no usable SQLite template for either ExplicitOffsetValue or ExplicitOffsetQuery and returned the temporal-domain reason. The new Korda.Orm archive has SHA256 `16d16cac62e0f14c215300aebad40e3eb3466a3df596db9c0b05cf08554c42c0`. The installed consumer passed 81 compiled sites and 81 Off controls on SQLite 3.45.3 and 3.53.4 at maximum parameter counts 32,766 and 41. [Finite-input consumer](https://github.com/IzuSharp/Korda/blob/6279d756f7c9c5344e432b1876f4f6accbe3d9fb/tests/Orm/Precompile/Build/Integrated/sqlite_json_temporal_results.py) · [Combined successor](https://github.com/IzuSharp/Korda/commit/c8516a2f3de08d049a95b4095a20106e60fd087b)
+
 ### Absolute Gregorian and Julian date inputs on SQLite
 
 [Product 9a306107](https://github.com/IzuSharp/Korda/commit/9a306107fc1158a584dd3cb8714df8a142dd69a6) accepts known calendar, ordinal and Julian date spellings for JSON_VALUE and JSON_QUERY with a fixed, bound or row member/index path. The twelve-value corpus covers 0001-01-01 to 9999-12-31, leap days, an ordinary-year day 366 rolling to January 1, numeric 20240229, epoch, nested singleton arrays, SQL/JSON nulls, missing paths and defaults. The 28 generated statements ran in a derived query and a stored view with WHERE. Each of 60 results on SQLite 3.45.3 and 3.53.4 matched the same six PostgreSQL 18 reference configurations, covering MDY, DMY, YMD, UTC and Pacific/Honolulu. [Physical oracle](https://github.com/IzuSharp/Korda/blob/9a306107fc1158a584dd3cb8714df8a142dd69a6/tests/Orm/LanguageExpansion/Documents/sqlite_json_absolute_date.py)
