@@ -6,6 +6,22 @@ Product integration contains **11,830 of 11,832** pinned jOOQ declarations at [m
 
 **Two declarations remain outside the integration branch and the published successor union.** They are the generic JSON_VALUE RETURNING and JSON_QUERY RETURNING methods. Each still needs the general typed-result capability on SQLite, MySQL and MariaDB. A targeted result test can improve one of those implementations without adding a declaration to the total. The previous integration receipt was 11,813 after [product PR #285](https://github.com/IzuSharp/Korda/pull/285). [Ten E13 outcomes](precompile-binding-work.md#ten-original-sqljson-outcome-declarations) · [M04 verification](https://github.com/IzuSharp/Plan/pull/574) · [Q10 verification](https://github.com/IzuSharp/Plan/pull/576)
 
+### Physical dispatch for generic typed results
+
+The private Korda.Orm package from [PR 300 head d3515a71](https://github.com/IzuSharp/Korda/commit/d3515a71f4d8ce1907e6e9be4896b1656db9077b) has SHA256 `0a0470836b43aaeabcf79e58150b80524d12eb09e203e27af45492fc8f519641`. A fresh NuGet cache resolved that archive from the private feed. The [successor consumer](https://github.com/IzuSharp/Korda/commit/b30fde77e38ca788d088c2935647783015ad850d) computes the identity of its actual session profile, matches it to the installed compiler manifest, and listens to the public precompile dispatch meter around each terminal call. The 208 Auto sites and 208 explicit Off controls ran as a Linux x64 Native AOT consumer. Each call used a typed value, missing member or JSON null. Every Off control emitted zero dispatch events.
+
+| Session | Sites with a matching template | Compiled hits | Profile misses | Ordinary / Auto result pairs |
+| --- | ---: | ---: | ---: | ---: |
+| PostgreSQL 18.0 | 200 / 208 | 600 | 24 | 624 |
+| SQLite 3.53.4, 32,766 parameters | 128 / 208 | 384 | 240 | 624 |
+| SQLite 3.53.4, 41 parameters | 0 / 208 | 0 | 624 | 624 |
+| MySQL 8.4.11 | 156 / 208 | 468 | 156 | 624 |
+| MariaDB 11.8.10 | 156 / 208 | 468 | 156 | 624 |
+
+All 3,120 result pairs matched, including the declared dialect reason for each rejected native profile. Running the same Native AOT executable against SQLite 3.45.3 reproduced both 3.53.4 session identities, all 1,248 dispatch measurements and all 1,248 result pairs. Six independent negative replays changed one native hit to a miss, one SQLite replay miss to a hit, removed a measurement, duplicated a measurement, replaced the native profile identity, or returned the same incorrect SQL NULL on both paths for a rejected PostgreSQL UInt64 result. The consumer checker rejected every replay. The 63 temporal SQLite Auto sites and 63 Off controls also passed on both shipped and pinned SQLite with both parameter limits. The 11,830 admitted jOOQ declarations and the two pending generic declarations retain their separate acceptance gates. [Installed consumer and manifest checks](https://github.com/IzuSharp/Korda/blob/b30fde77e38ca788d088c2935647783015ad850d/tests/Orm/Precompile/Coverage/typed_result_matrix.py)
+
+The PR's GitHub test merge `cb4b6605` has base `6026ea74` and head `d3515a71`. The local topic plan and the test-merge plan matched in all 25 fields. The index check and 122 routing tests passed. The full local plan selects 18 ORM modules, 71 ORM action groups, and three legacy consumers of the shared PostgreSQL tooling input. The full local and hosted gates remain tracked on [product PR 300](https://github.com/IzuSharp/Korda/pull/300).
+
 ### Conditional typed JSON members on MySQL and MariaDB
 
 A fixed member path can select a scalar supplied by a typed CASE or COALESCE when every possible leaf is a literal or a bound parameter. The earlier 4b63e1f5 SDK produced no MySQL or MariaDB template for three queries using this shape. The [renderer and compiler change](https://github.com/IzuSharp/Korda/commit/07bff5eca9527ca281deb1d18bd2af87f2a62df1) is included on the [successor to PR 300](https://github.com/IzuSharp/Korda/commit/c296fc1cf62903ce505abd17d4f975c4cec1ac8b).
