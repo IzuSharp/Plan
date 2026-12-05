@@ -1,5 +1,13 @@
 # Task-06 outstanding precompiler work
 
+## Conditional and unconditional temporal wrappers over singleton row values
+
+[Candidate 9059c533](https://github.com/IzuSharp/Korda/commit/9059c533b5bceb8f87727bc3938d6f3f2888c6f7) handles wrapped JSON_QUERY selections from the tested single temporal column in an array or previously verified single-key object. The frozen f3fbc63a renderer rejected all 72 combinations of source, target, wrapper, constructor and null policy on each server. Each of MySQL 8.4.11 and MariaDB 11.8.10 matched all 11,664 reference expectations, including 100 declared physical carrier range fallbacks, missing, strict, repeated, and ordered selections. The maintained temporal suite also ran on each server. PostgreSQL across MDY, DMY and YMD accepts a sequence of three numeric one items as 2001-01-01 for DATE and local TIMESTAMP. TIME selects its error outcome. The rule counts these items directly and the 35-item negative case exercises longer selections. This is direct candidate evidence. Installed package, generic source and formal Coverage/Frontend acceptance remain distinct.
+
+## Captured selector sites in the installed consumer corpus
+
+The [registered fixture 7a9022bf](https://github.com/IzuSharp/Korda/commit/7a9022bf4fbc4dce1a0eaca1c5fc55649b8d47c5) adds four ordinary C# sites over a stored local timestamp, date and time. The generated Auto and explicit Off controls include nine result pairs. Each terminal checks how often the captured selector executes. The original generated C# and all the assertions compiled. When analyzed against the tested renderer, each of the four sites emitted six templates across the three MySQL and three MariaDB identifier profiles. Each edited C# compilation rebound successfully. This registered consumer test is in successor 91c0752d. The dedicated installed Require and Off executables and complete generic source acceptance remain under verification.
+
 ## Captured object selectors and calendar or clock results
 
 [Candidate f3fbc63a](https://github.com/IzuSharp/Korda/commit/f3fbc63a23e3de18e6be2a2c7dd6902c8a5e4e6d) extends the stored-column result to JSON_QUERY on singleton objects whose key contributes no calendar or clock token. PostgreSQL 18 compared 935 keys and seven input values for each of DATE, TIME and TIMESTAMP. All 19,635 comparisons matched the corresponding scalar. Other keys changed the expected whole-object conversion in the counterexamples and stay outside this rule. On MySQL 8.4.11 and MariaDB 11.8.10, prepared queries over a real nullable row each matched 4,536 PostgreSQL-reference expectations including 228 explicit physical range fallbacks. The frozen e87309bf renderer rejected all 42 input, precision and null-policy combinations on each server.
