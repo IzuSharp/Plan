@@ -12,6 +12,21 @@ The [shared temporal-literal caller](https://github.com/IzuSharp/Korda/commit/10
 
 The [private service fix](https://github.com/IzuSharp/Korda/pull/332) follows two failures of the real nested MariaDB module under a long temporary directory. MariaDB reported a 109-byte Unix socket name and exited before readiness. The same server reached SQL readiness under a 71-byte path. At [fa2032a3](https://github.com/IzuSharp/Korda/commit/fa2032a3f154c24e633f4a40f12dd0e1a982ab4d), both pinned servers start with a relative socket in their private data directory, and their TCP SQL probes verify identity, modes and time zone. MariaDB 11.8.10 and MySQL 8.4.11 passed using directories that would have produced 114- and 112-byte socket names. The AF_UNIX regression failed on each family before the fix and passed afterward. The ordinary CI plan selected tooling and Python checks and zero product module or package jobs. All 125 local tooling tests and [hosted Verify](https://github.com/IzuSharp/Korda/actions/runs/47534588627/job/145721083590) passed. The fix merged into the integration branch at [7aaa3d98](https://github.com/IzuSharp/Korda/commit/7aaa3d9867e240c13ec4dc18111d68facf3a1b07).
 
+## Local and hosted plans for six ORM pull requests
+
+On Linux, the pull-request event was replayed with `eng/ci/plan_run.py` using the exact merge commit recorded by the GitHub checkout step and its two parents. All 26 fields of each local plan matched the corresponding hosted `ci-plan` artifact, including input fingerprints, actions, modules, resources and publication selection. Each event selected one ORM consumer job and zero publication candidates. The counts below describe the work selected for each PR. Individual execution and integration results belong to their product nodes.
+
+| Product PR | Hosted merge | Internal modules | Action groups | Hosted event |
+| --- | --- | ---: | ---: | --- |
+| [#291](https://github.com/IzuSharp/Korda/pull/291) | `60fcae006e` | 20 | 52 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47535143333/job/145720776414) |
+| [#306](https://github.com/IzuSharp/Korda/pull/306) | `a170695c05` | 16 | 32 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47515340591/job/145659501610) |
+| [#308](https://github.com/IzuSharp/Korda/pull/308) | `9a88941a0a` | 17 | 50 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47520074889/job/145674190264) |
+| [#323](https://github.com/IzuSharp/Korda/pull/323) | `4ad49a9384` | 17 | 50 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47520885608/job/145676765744) |
+| [#329](https://github.com/IzuSharp/Korda/pull/329) | `4a8ffc13b2` | 1 | 20 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47525698054/job/145691647641) |
+| [#335](https://github.com/IzuSharp/Korda/pull/335) | `74e99c1989` | 23 | 73 | [Plan job](https://github.com/IzuSharp/Korda/actions/runs/47542802007/job/145746160638) |
+
+A separate replay used integration parent [`fa0b0e0d`](https://github.com/IzuSharp/Korda/commit/fa0b0e0d175f069ada070053769ea9bf1b1eb3b8) and each of the six unchanged heads. All six merged cleanly and selected the same work. Each comparison matched 24 of the 26 fields directly. The two differing fields, `inputs` and `payload_inputs`, changed only for the legacy PostgreSQL and SQLite package fingerprints. Every changed fingerprint matched the integration parent exactly.
+
 ## Shared PostgreSQL tool verification
 
 The PostgreSQL 18 XML build profile in [Korda #300](https://github.com/IzuSharp/Korda/pull/300) changes the shared PostgreSQL build script. The impact plan for [d3515a71](https://github.com/IzuSharp/Korda/commit/d3515a71f4d8ce1907e6e9be4896b1656db9077b) selects the legacy Linux regression group and the PostgreSQL and SQLite provider package groups alongside the ORM jobs. Run the three legacy groups with the workflow's pinned toolchain, historical Design and Plan checkouts, and the provider version from the impact plan. The ORM document job already passed with real PostgreSQL 18 XML support on [e50ecdda](https://github.com/IzuSharp/Korda/commit/e50ecddade36005d72b20ce8f340e2918c667fdc).
