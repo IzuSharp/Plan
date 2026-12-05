@@ -315,6 +315,20 @@ stable identities and TABLE_SCHEMA as the database/schema name. Generated SQL
 qualification is schema+local name, not catalog.schema.local. Case behavior is
 validated against lower_case_table_names; never apply universal lowercase to IDs.
 
+Verify admission under the ordinary metadata account on each engine. Acquire a
+valid catalog at idle. Repeat after ADO.NET BeginTransaction, SQL-issued START
+TRANSACTION READ ONLY and START TRANSACTION READ WRITE. Each active case must
+reject acquisition, keep an earlier caller savepoint and a subsequent rollback
+usable, and allow the idle acquisition to succeed afterward. Exercise an active
+reader and confirm that it can continue reading after rejection.
+
+Observe the current state without changing the caller's transaction. MariaDB
+exposes its session in_transaction flag. MySQL requires a reviewed same-session
+observation that works with normal catalog privileges and performance_schema
+disabled. Absence of rows or counters interpreted as transaction state cannot
+establish admission. Keep this acceptance condition open until both the idle
+and active cases pass on the approved driver. [Design decision](https://github.com/IzuSharp/Korda-Design/blob/9bd9fee63d5cb55f89644517773b045f11db2af4/docs/korda-orm/dialects-and-generation.md#mysql-family-catalog-transaction-admission)
+
 Execute the following fixed queries for every complete catalog pass. All collect
 the same selected user-schema set conservatively; shared filtering is performed
 later. No include/exclude pattern becomes an SQL fragment.

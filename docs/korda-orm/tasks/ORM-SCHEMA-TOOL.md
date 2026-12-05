@@ -156,6 +156,9 @@ automatically.
    or cancellation. Respect a provider's read-snapshot/concurrent-DDL checks;
    surface a consistency failure instead of writing mixed metadata. Do not add
    automatic retries that hide schema changes.
+   Run the installed MySQL capture with the ordinary catalog account and
+   optional instrumentation disabled. The adapter's independent active-session
+   controls are specified in the [MySQL driver packet](ORM-MYSQL-DRIVER.md#read-only-catalog-acquisition-and-coherent-model-construction).
 5. Accept only the reader's successfully transformed/validated snapshot. Verify
    its returned profile and generation options match the request, then canonicalize
    it with SchemaSnapshotCodec. A schema validation exception is exit 2, except
