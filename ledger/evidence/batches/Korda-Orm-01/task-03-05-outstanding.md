@@ -4,6 +4,15 @@ The sections below retain the evidence at their named revisions. The Task-04 and
 
 ## Task-03 — shared model, rendering and execution
 
+### Generator source diagnostics and advanced-type verification
+
+[Product PR #307](https://github.com/IzuSharp/Korda/pull/307) merged at [4f3fdee8](https://github.com/IzuSharp/Korda/commit/4f3fdee85dedb8a47c8f752644786cf3e3fdd554). For three legal C# uses of file-local result types, the baseline emitted six CS0400 errors in generated files. The candidate reports ORMGEN001 at each original source site without secondary compiler errors. All six selected modules, thirteen action groups and 122 tooling tests passed locally at 7fa50fe506f9393be2fd50c0fa093793904251b7. The full SDK build gate took 8,780.55 seconds. The hosted plan selected the same work and [Verify passed](https://github.com/IzuSharp/Korda/actions/runs/47509538456/job/145658635396). Whole ORM-GENERATOR acceptance still requires ORM-EXECUTION.
+
+For ADVPC-07, the installed Require consumer at 64294dad produced ORMPC002 for two captured range membership calls and ORMPC003 for two stored nullable range columns. The projected range itself compiled. [Product PR #330](https://github.com/IzuSharp/Korda/pull/330) registers the four public `Ranges.Contains` overloads at aec189c93b27e697729848ce2aada6efa83f5f6f. The registered frontend compared four closed overloads across PostgreSQL, SQLite, MySQL and MariaDB, including profile rejection and the PostgreSQL ordinary renderer. The isolated candidate and its PostgreSQL Native AOT consumers in Require and Off are pending. These four advanced methods sit outside the 11,124 public SQL language signatures.
+
+For ADVPC-09, an installed managed Off consumer at 64294dad on PostgreSQL 18 compared eight query shapes. Changing JSON text, array elements, range endpoints or XML payload preserved the ordinary template ID. Changing a property path, constructor degree, int4range/int8range identity or XML serialization mode changed the ID. All eight returned the expected data on the real connection. The two fixed-degree field-array sites with captured elements produced ORMPC004 in Require. The candidate compiler comparison, static template identities and Native AOT parity remain open.
+
+
 The six nodes have merged deliveries. The renderer, execution and generator interfaces requested by the compiler landed together at [Korda `eeb188c4`](https://github.com/IzuSharp/Korda/commit/eeb188c4aa877912a377d51d6bd1704c5fd0f565). Linux x64 verified native execution and rendering, profile hit and fallback, and compilation of the three shared Roslyn sources. [Product change](https://github.com/IzuSharp/Korda/pull/181) · [Verify](https://github.com/IzuSharp/Korda/actions/runs/46609261833/job/142532054061) The compiler, driver and integration combinations below remain open where their required inputs or evidence are incomplete.
 
 | Owner | Delivered evidence | Outstanding work |
