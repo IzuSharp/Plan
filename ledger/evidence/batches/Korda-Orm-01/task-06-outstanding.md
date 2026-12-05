@@ -1,5 +1,22 @@
 # Task-06 outstanding precompiler work
 
+## Installed four-profile matrix
+
+The [candidate](https://github.com/IzuSharp/Korda/commit/bfd1f7a4c91267be723a9aa15c33a4df57982d3e) compiled 792 of the 832 profile/site combinations in this 208-site fixture. The archive was `Korda.Orm.0.0.0-ci.bfd1f7a4c9`, SHA256 `64cfd3cf01b33154e8d6ad308867811026e64ed2c35b09121bf7715412617dde`. The consumer restored the archive from the isolated candidate feed with an empty package cache, published for Linux x64 with Native AOT and ran with dynamic code disabled. All 208 explicit Off controls retained zero templates.
+
+| Physical profile | Sites with a template | Verified exclusions | Ordinary/Auto result pairs |
+| --- | ---: | --- | ---: |
+| PostgreSQL 18.0 | 200/208 | 8 UInt64 | 624 |
+| SQLite 3.53.4 | 192/208 | 8 UInt64, 8 OffsetTime | 1,248 |
+| MySQL 8.4.11 | 200/208 | 8 OffsetTime | 624 |
+| MariaDB 11.8.10 | 200/208 | 8 OffsetTime | 624 |
+
+SQLite 3.45.3 passed another 1,248 ordinary/Auto comparisons. Both SQLite versions used the native and changed parameter-limit profiles. The physical runs verified typed inputs, missing members, JSON null, specific exclusion reasons, selected templates and per-operation dispatch counts. The 104 previously unverified frozen-document temporal forms are now covered. The [regression check](https://github.com/IzuSharp/Korda/commit/2f3dade2d6ef4bcea75afe1ac419a98684b51871) detected each of 240 individually removed temporal templates (48 per physical run) and five controls that supplied the same wrong date to ordinary and compiled paths. The complete physical fixture can be generated and verified with [typed_result_matrix.py](https://github.com/IzuSharp/Korda/blob/bfd1f7a4c91267be723a9aa15c33a4df57982d3e/tests/Orm/Precompile/Coverage/typed_result_matrix.py).
+
+The fixture covers a frozen nullable document and a fixed or captured selector. Its 40 exclusions all have recorded profile/type reasons. The two generic E13 source declarations still have unverified inputs outside this fixture, including runtime-selected stored rows, additional conversions and checked carrier boundaries. Their source ledger remains 11,830/11,832. PCOV-01 and PCF-19 are pending. EMIT and BUILD retain their separate integrated acceptance.
+
+<!-- task06-installed-matrix {"source":"bfd1f7a4c91267be723a9aa15c33a4df57982d3e","packageSha256":"64cfd3cf01b33154e8d6ad308867811026e64ed2c35b09121bf7715412617dde","perProfile":{"PostgreSql":200,"Sqlite":192,"MySql":200,"MariaDb":200},"sitesPerProfile":208,"admitted":792,"total":832,"verifiedExclusions":40,"unclassifiedSites":0,"genericSourcePending":2,"sqliteMinimum":"3.45.3","mutationControls":{"missingTemplates":240,"wrongValues":5}} -->
+
 ## SQLite dates under different field orders and JSON receivers
 
 PostgreSQL 18.0 evaluated 9,261 short calendar inputs under each of MDY, DMY and YMD. Each of the 27,783 rows checked JSON_VALUE and JSON_QUERY for both DATE and TIME. A TIME result discards the date only after the date parses successfully. A DATE result must also agree on the resulting day. The [date-order candidate](https://github.com/IzuSharp/Korda/commit/97c68f36a1f48061009d1fc88acef2fbdd8b81c3) distinguishes invalid input, order-independent results and results requiring a session DateStyle. The [combined source](https://github.com/IzuSharp/Korda/commit/aeeca45ebf7269140396a33ac269773db2b8023a) also contains the compact clock guard and restores compilation of the calendar fixture.
