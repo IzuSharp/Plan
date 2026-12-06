@@ -87,15 +87,21 @@ unrecorded fallback, introduce a parallel interface or label a stub as complete.
 
 ## Authorization and launch
 
-Before ORM-FOUNDATION, require the user's acceptance of the paired Design/Plan
-revisions and authorization for product implementation. Read the then-current
-Korda AGENTS, module and CI rules. Resolve actual conflicts through reviewed
-contract updates while preserving unrelated products and accepted work.
+The current user instruction authorizes implementation, verification and
+closure of Task-01 through Task-06, including reconciliation of existing topic
+branches and PRs. Work and merge targets are `korda-orm` in Korda, Plan and
+Korda-Design. Read the current Korda AGENTS, module and CI rules, preserve
+unrelated work, and complete the relevant checks before merging. Resolve
+contract conflicts through coordinated Design and Plan revisions.
 
-Every graph node remains `planned_candidate`; `implementation_authorized` remains
-false. Editing a flag grants no permission. Passing product acceptance does not
-itself authorize package publication, cutover or deletion; those later actions
-retain the concrete scope gates in their packets.
+The graph preserves the initial research-handoff record: all nodes remain
+`planned_candidate` and `implementation_authorized` remains false. These are
+historical graph fields; the active continuation scope is recorded in
+[CURRENT-PHASE.md](../../CURRENT-PHASE.md#active-implementation-direction).
+Use the maintained evidence ledgers and exact source revisions to determine
+implemented, verified and accepted work. The present scope does not complete
+the separate final-package, publication, cutover or retirement gates merely
+by updating those records.
 
 ## Parallel scheduling and ownership
 

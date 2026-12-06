@@ -1,17 +1,31 @@
 # Current phase and recorded scope
 
-## Independent proposed direction
+## Active implementation direction
 
-[Korda-Orm-01](docs/korda-orm/README.md) defines a new jOOQ-derived pure C# SQL
+[Korda-Orm-01](docs/korda-orm/README.md) defines the jOOQ-derived pure C# SQL
 framework with independent rendering, ordinary Fluent SQL precompilation and
-mature .NET driver execution. The fourth-round 0.4 contracts and 39-node graph
-retain the complete reviewed jOOQ SQL coverage, preserving exact C# evaluation
-and one shared compile/runtime semantic pipeline. They add automatic Auto/static
-mapping, natural Raw SQL and provider batch/typed multiple-result execution. Its
-implementation graph is isolated from the historical graphs below. Research and
-bounded prototype results are recorded in the [Linux handoff](ledger/evidence/batches/Korda-Orm-01/handoff-linux.md).
-All new product tasks remain planned candidates; this study does not authorize
-implementation, cutover, deletion or merge.
+mature .NET driver execution. Its fourth-round 0.4 contracts and 39-node graph
+preserve exact C# evaluation and one shared compile/runtime semantic pipeline,
+including automatic static mapping, Raw SQL, provider batching and typed
+multiple-result execution.
+
+The current user instruction authorizes continuation of Task-01 through
+Task-06: reconcile existing work, implement remaining behavior, run Linux
+validation, maintain the corresponding Plan and Design conclusions, and open
+and merge reviewed PRs into `korda-orm` in all three repositories. Read the
+current repository guidance and modular CI rules before changing each owner’s
+paths. Complete the applicable checks before merging.
+
+The graph retains its research-handoff `planned_candidate` states and
+`implementation_authorized: false` record. Interpret those fields as the
+historical planning snapshot alongside this explicit continuation scope.
+Recorded module acceptance belongs to the source revision and evidence named
+in the [outstanding-work index](docs/korda-orm/README.md#outstanding-implementation-work).
+It does not establish acceptance of an untested integration or release archive.
+Publication, product cutover and retirement keep their separate packet gates.
+
+Research and bounded prototype history remains in the
+[Linux handoff](ledger/evidence/batches/Korda-Orm-01/handoff-linux.md).
 
 ## Existing product and historical records
 
